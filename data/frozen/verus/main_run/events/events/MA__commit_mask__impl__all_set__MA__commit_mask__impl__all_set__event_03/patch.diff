@@ -1,0 +1,18 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -67,11 +67,12 @@
+ 		unimplemented!()
+ 	}
+ 
+-    pub fn all_set(&self, other: &CommitMask) -> (res: bool)
+-        ensures res == other@.subset_of(self@)
++    pub fn all_set(&self, other: &CommitMask, words: usize) -> (res: bool)
++        requires words <= 8,
++        ensures res == (forall|x: int| 0 <= x < words * 64 && other@.contains(x) ==> self@.contains(x))
+     {
+         let mut i = 0;
+-        while i < 8
++        while i < words
+         {
+             if self.mask[i] & other.mask[i] != other.mask[i] {
+                 return false;

@@ -1,0 +1,17 @@
+{
+  "event_id": "NR__spec_t__mmu__rl2__lemma_writes_tso_empty_implies_sbuf_empty__event_02",
+  "task": "NR__spec_t__mmu__rl2__lemma_writes_tso_empty_implies_sbuf_empty",
+  "task_file": "NR__spec_t__mmu__rl2__lemma_writes_tso_empty_implies_sbuf_empty.rs",
+  "title": "Track TSO writes by page",
+  "intent": "Compute a page key for each write and track stale-write keys at page granularity. Update the buffer invariant and drain proof to use the same key.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Every buffered address maps to a tracked page key, so an empty key set still implies an empty valid-core buffer.",
+  "affected_items": [
+    "tso_page_key",
+    "tso_page_key_spec",
+    "writer_sbuf_subset_tso_writes",
+    "lemma_writes_tso_empty_implies_sbuf_empty"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Page-granularity tracking reduces the state needed to model stale translations."
+}

@@ -1,0 +1,24 @@
+--- base_task.v
++++ changed_task.v
+@@ -29,7 +29,7 @@
+ Proof. exact: equiv_ofE. Qed.
+ 
+ Definition pairs A := seq (A*A).
+-Definition map_pairs A B (f: A -> B): pairs A -> pairs B := map (fun x => (f x.1,f x.2)). 
++Definition map_pairs A B (f: A -> B): pairs A -> pairs B := fun l => rev (map (fun x => (f x.1,f x.2)) l). 
+ 
+ 
+ Definition rel_of_pairs (A : eqType) (l : pairs A) : rel A := [rel x y | (x,y) \in l].
+@@ -73,10 +73,9 @@
+   eqv_clot l x y -> eqv_clot (map_pairs f l) (f x) (f y).
+ Proof.
+   rewrite eqv_clotE /=. apply: equiv_ofE => {x y} x y H.
+-  apply: eqv_clot_pair. by apply/mapP; exists (x,y).
++  apply: eqv_clot_pair. rewrite /map_pairs mem_rev. by apply/mapP; exists (x,y).
+ Qed.
+ 
+ Lemma eqv_clot_iso (A B: finType) (h: bij A B) (l: pairs A):
+   map_equiv h^-1 (eqv_clot l) =2 eqv_clot (map_pairs h l).
+-Proof.
+-Admitted.
++Proof. Admitted.

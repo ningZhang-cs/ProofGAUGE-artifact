@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -127,7 +127,7 @@
+ Qed.
+ 
+ Lemma equalBeforerZEval :
+- forall (f g : rNat -> bool) (n : rNat) (p : rZ),
+- rVlt p n -> equalBefore n f g -> rZEval f p = rZEval g p.
+-Proof.
+-Admitted.
++ forall (f g : rNat -> bool) (n : rNat),
++ equalBefore n f g <->
++ forall p : rZ, rVlt p n -> rZEval f p = rZEval g p.
++Proof. Admitted.

@@ -1,0 +1,13 @@
+{
+  "event_id": "dblib__src__Environments__agree_insert__event_03",
+  "task_id": "dblib__src__Environments__agree_insert",
+  "title": "Allow insertion beyond the agreement bound",
+  "intent": "Remove the insertion-position precondition and retain the original bound when insertion is beyond it.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Insertion at or before the bound extends agreement; later insertion preserves the original bound.",
+  "changed_symbols": [
+    "agree_insert"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients can insert outside an existing known prefix."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__result2_idx_out_of_range_has_different_bin_size__event_02",
+  "task": "MA__bin_sizes__result2_idx_out_of_range_has_different_bin_size",
+  "task_file": "MA__bin_sizes__result2_idx_out_of_range_has_different_bin_size.rs",
+  "title": "Count bins while checking a range",
+  "intent": "Provide an executable range traversal that returns the number of bins traversed and retains the range-property guarantee.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The traversal returns the length of the ordered bin range and lifts a passing checker to the quantified property.",
+  "affected_items": [
+    "result2_idx_out_of_range_has_different_bin_size"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A caller traversing the bins can use the count for progress or allocation while retaining the verification guarantee."
+}

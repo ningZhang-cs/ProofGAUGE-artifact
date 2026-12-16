@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__Divides__divides_plus2__event_04",
+  "task_id": "bertrand__theories__Divides__divides_plus2",
+  "title": "Carry a quotient in the divisibility representation",
+  "intent": "Provide a quotient-bearing representation for divisibility and return the difference of the two input quotients.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Given quotient records for the first addend and the sum, the returned record witnesses divisibility of the second addend with their quotient difference.",
+  "changed_symbols": [
+    "division_witness",
+    "divides_plus2"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Algorithms that consume divisibility certificates need the actual quotient and its relation to input certificates."
+}

@@ -1,0 +1,19 @@
+--- base_task.v
++++ changed_task.v
+@@ -82,7 +82,12 @@
+       auto with arith.
+ Qed.
+ 
+-Lemma countable_sum (X Y : Type) :
+-  CountableT X -> CountableT Y -> CountableT (X + Y).
+-Proof.
+-Admitted.
++Require Import Lia.
++
++Definition encode_sum {X Y : Type} (f : X -> nat) (g : Y -> nat)
++  (s : X + Y) : nat :=
++  match s with inl x => 2 * f x | inr y => S (2 * g y) end.
++
++Lemma countable_sum (X Y : Type) (f : X -> nat) (g : Y -> nat) :
++  injective f -> injective g -> injective (encode_sum f g).
++Proof. Admitted.

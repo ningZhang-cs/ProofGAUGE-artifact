@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -79,6 +79,5 @@
+ 
+ 
+ Theorem Couple_inj_right :
+- forall A A' B B' : Ens, EQ (Couple A A') (Couple B B') -> EQ A' B'.
+-Proof.
+-Admitted.
++ forall A A' B' : Ens, EQ (Couple A A') (Couple A B') <-> EQ A' B'.
++Proof. Admitted.

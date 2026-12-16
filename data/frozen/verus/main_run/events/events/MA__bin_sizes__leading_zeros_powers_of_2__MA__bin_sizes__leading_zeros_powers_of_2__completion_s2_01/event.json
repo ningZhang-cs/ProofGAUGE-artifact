@@ -1,0 +1,16 @@
+{
+  "event_id": "MA__bin_sizes__leading_zeros_powers_of_2__completion_s2_01",
+  "task": "MA__bin_sizes__leading_zeros_powers_of_2",
+  "task_file": "MA__bin_sizes__leading_zeros_powers_of_2.rs",
+  "title": "Use unsigned exponent representations",
+  "intent": "Represent the power-of-two specification with natural-number exponents and accept a u32 exponent in the leading-zero lemma. Update the supporting properties and proof to use these representations.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For each u32 exponent below 64 and u64 value equal to its power of two, the leading-zero count is 63 minus the exponent; power properties are stated over natural-number exponents.",
+  "affected_items": [
+    "pow2",
+    "pow2_properties",
+    "leading_zeros_powers_of_2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Bit-width APIs commonly use u32 counts, while natural numbers express the nonnegative domain of mathematical exponents without a negative-input convention."
+}

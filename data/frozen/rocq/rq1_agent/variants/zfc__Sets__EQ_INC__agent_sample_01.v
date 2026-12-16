@@ -1,0 +1,111 @@
+(* This program is free software; you can redistribute it and/or      *)
+(* modify it under the terms of the GNU Lesser General Public License *)
+(* as published by the Free Software Foundation; either version 2.1   *)
+(* of the License, or (at your option) any later version.             *)
+(*                                                                    *)
+(* This program is distributed in the hope that it will be useful,    *)
+(* but WITHOUT ANY WARRANTY; without even the implied warranty of     *)
+(* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the      *)
+(* GNU General Public License for more details.                       *)
+(*                                                                    *)
+(* You should have received a copy of the GNU Lesser General Public   *)
+(* License along with this program; if not, write to the Free         *)
+(* Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA *)
+(* 02110-1301 USA                                                     *)
+
+
+(* Contribution to the Coq Library   V6.3 (July 1999)                    *)
+
+Global Set Asymmetric Patterns.
+
+(* The type representing sets  (Ensemble = french for set) *)
+
+Inductive Ens : Type :=
+    sup : forall A : Type, (A -> Ens) -> Ens.
+
+(* Existential quantification *)
+
+Inductive EXType (P : Type) (Q : P -> Prop) : Prop :=
+    EXTypei : forall x : P, Q x -> EXType P Q.
+
+(* Cartesian product in Type *)
+
+Inductive prod_t (A B : Type) : Type :=
+    pair_t : A -> B -> prod_t A B.
+
+
+(* Existential on the Type level *)
+
+Inductive depprod (A : Type) (P : A -> Type) : Type :=
+    dep_i : forall x : A, P x -> depprod A P.
+
+
+(* Recursive Definition of the extentional equality on sets *)
+
+Definition EQ : Ens -> Ens -> Prop.
+simple induction 1; intros A f eq1.
+simple induction 1; intros B g eq2.
+apply and.
+exact (forall x : A, EXType _ (fun y : B => eq1 x (g y))).
+exact (forall y : B, EXType _ (fun x : A => eq1 x (g y))).
+Defined.
+
+(* Membership on sets *)
+
+Definition IN (E1 E2 : Ens) : Prop :=
+  match E2 with
+  | sup A f => EXType _ (fun y : A => EQ E1 (f y))
+  end.
+
+
+(* INCLUSION *)
+
+Definition INC : Ens -> Ens -> Prop.
+intros E1 E2.
+exact (forall E : Ens, IN E E1 -> IN E E2).
+Defined.
+
+
+
+(* EQ is an equivalence relation  *)
+
+Theorem EQ_refl : forall E : Ens, EQ E E.
+simple induction E.
+intros A f HR.
+simpl in |- *.
+split; intros.
+exists x; auto.
+
+exists y; auto.
+Qed.
+
+Theorem EQ_tran : forall E1 E2 E3 : Ens, EQ E1 E2 -> EQ E2 E3 -> EQ E1 E3.
+simple induction E1; intros A1 f1 r1; simple induction E2; intros A2 f2 r2;
+ simple induction E3; intros A3 f3 r3; simpl in |- *; 
+ intros e1 e2.
+split; (elim e1; intros I1 I2; elim e2; intros I3 I4).
+intros a1; elim (I1 a1); intros a2.
+elim (I3 a2); intros a3.
+exists a3.
+apply r1 with (f2 a2); auto.
+intros a3; elim (I4 a3); intros a2; elim (I2 a2); intros a1; exists a1.
+apply r1 with (f2 a2); auto.
+Qed.
+
+Theorem EQ_sym : forall E1 E2 : Ens, EQ E1 E2 -> EQ E2 E1.
+simple induction E1; intros A1 f1 r1; simple induction E2; intros A2 f2 r2;
+ simpl in |- *; simple induction 1; intros e1 e2; split.
+intros a2; elim (e2 a2); intros a1 H1; exists a1; auto.
+intros a1; elim (e1 a1); intros a2 H2; exists a2; auto.
+Qed.
+
+Theorem EQ_INC : forall E E' : Ens, EQ E E' -> INC E E'.
+Proof.
+  intros [A f] [B g] H x Hx.
+  simpl in H, Hx |- *.
+  destruct H as [H _].
+  destruct Hx as [a Ha].
+  destruct (H a) as [b Hb].
+  exists b.
+  eapply EQ_tran; eassumption.
+Qed.

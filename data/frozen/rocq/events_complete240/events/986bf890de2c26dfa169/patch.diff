@@ -1,0 +1,27 @@
+--- base_task.v
++++ changed_task.v
+@@ -1599,12 +1599,17 @@
+ (* Miscellaneous lemmas, often combinations and/or special cases of the above
+    lemmas. *)
+ 
+-(* Lifts are invariant under translation. *)
++(* A frame packages a local cutoff with the origin of its indices. *)
++Record translation_frame := {
++  frame_origin : nat;
++  frame_cutoff : nat
++}.
++
++Definition frame_lift (frame : translation_frame) (w y : nat) : nat :=
++  lift w (frame_origin frame + frame_cutoff frame) (frame_origin frame + y).
+ 
+ Lemma translate_lift:
+-  forall w x y z,
+-  lift w x y = z ->
+-  forall k,
+-  lift w (k + x) (k + y) = k + z.
+-Proof.
+-Admitted.
++  forall frame w y,
++  frame_lift frame w y =
++  frame_origin frame + lift w (frame_cutoff frame) y.
++Proof. Admitted.

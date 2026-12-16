@@ -1,0 +1,17 @@
+{
+  "event_id": "zfc__zfc__IN_Paire_right__event_04",
+  "task_id": "zfc__zfc__IN_Paire_right",
+  "title": "Use explicit pair positions",
+  "intent": "Represent the two pair positions with a sum of singleton types instead of booleans, preserving the membership interface.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The right component remains a member after changing the index representation.",
+  "changed_symbols": [
+    "Paire",
+    "Paire_sound_left",
+    "Paire_sound_right",
+    "IN_Paire_left",
+    "IN_Paire_right"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Explicit tagged positions distinguish constructor positions from boolean data."
+}

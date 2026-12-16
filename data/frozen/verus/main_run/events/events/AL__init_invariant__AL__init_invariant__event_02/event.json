@@ -1,0 +1,16 @@
+{
+  "event_id": "AL__init_invariant__event_02",
+  "task": "AL__init_invariant",
+  "task_file": "AL__init_invariant.rs",
+  "title": "Clamp counter advancement at its configured limit",
+  "intent": "Model the counter implementation that increments below its limit and clamps at the limit otherwise, and prove invariants for its executions.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable counter stays at or below its limit and every execution following that operation preserves an inductive invariant.",
+  "affected_items": [
+    "counter_next",
+    "advance_counter",
+    "init_invariant"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Bounded counters commonly clamp at capacity to prevent overflow and recover from out-of-range values."
+}

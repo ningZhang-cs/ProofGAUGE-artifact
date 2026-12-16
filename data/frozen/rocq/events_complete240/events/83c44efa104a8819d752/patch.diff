@@ -1,0 +1,28 @@
+--- a/base_task.v
++++ b/changed_task.v
+@@ -17,7 +17,7 @@
+     Proof of Bertrand's conjecture: PowerDiv.v
+                                          Laurent.Thery@inria.fr (2002)
+   *********************************************************************)
+-From Coq Require Import ArithRing.
++From Coq Require Import ArithRing Lia.
+ From Bertrand Require Export Div Gcd Factorial_bis DivDirac Summation.
+ 
+ (** Auxillary function that tries to find the maximal exponent of q that
+@@ -96,10 +96,12 @@
+ apply power_id_lt; auto.
+ Qed.
+ 
++Definition power_div_checked (p q r : nat) : option nat :=
++  if divides1_dec (power q (1 + r)) p then None else Some (power_div p q).
++
+ Theorem power_div_inv :
+- forall p q r : nat,
+- 0 < p ->
+- 1 < q ->
+- divides (power q r) p -> ~ divides (power q (1 + r)) p -> r = power_div p q.
++ forall p q r : nat, 0 < p -> 1 < q ->
++ (power_div_checked p q r = Some r <->
++  divides (power q r) p /\ ~ divides (power q (1 + r)) p).
+ Proof.
+ Admitted.

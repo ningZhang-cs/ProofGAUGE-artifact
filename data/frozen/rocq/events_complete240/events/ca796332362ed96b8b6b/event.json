@@ -1,0 +1,16 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__interState__interStateSym__event_04",
+  "task_id": "stalmarck__theories__Algorithm__interState__interStateSym",
+  "title": "Package intersection operands",
+  "intent": "Package the two intersection operands in a record and expose a swap operation for clients constructing intersection requests.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Evaluating a request and its swapped form yields equivalent states.",
+  "changed_symbols": [
+    "InterRequest",
+    "swapInterRequest",
+    "runInterRequest",
+    "interStateSym"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Bundling operands makes intersection requests easier to pass through APIs and transform."
+}

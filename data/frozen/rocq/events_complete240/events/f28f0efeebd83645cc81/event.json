@@ -1,0 +1,13 @@
+{
+  "event_id": "buchberger__theories__Bar__monExistsL1__event_03",
+  "task_id": "buchberger__theories__Bar__monExistsL1",
+  "title": "Accept a witness in either list",
+  "intent": "Support a witness in the prefix as well as one in the suffix when proving existence in an appended list.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Evidence from either input list yields evidence for their concatenation, including when the other list is empty.",
+  "changed_symbols": [
+    "monExistsL1"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Concatenation clients may have existence evidence for either input."
+}

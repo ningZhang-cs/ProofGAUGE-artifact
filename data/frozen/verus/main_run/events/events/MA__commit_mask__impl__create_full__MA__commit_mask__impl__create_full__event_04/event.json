@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__commit_mask__impl__create_full__event_04",
+  "task": "MA__commit_mask__impl__create_full",
+  "task_file": "MA__commit_mask__impl__create_full.rs",
+  "title": "Index logical bits directly in the mask view",
+  "intent": "Represent the logical mask view using quotient and remainder indexing instead of mapping pairs.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The logical view contains precisely the in-range indices whose backing word has the corresponding bit set.",
+  "affected_items": [
+    "CommitMask::view",
+    "CommitMask::create_full"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Direct indexing makes the representation easier for clients to query by logical bit index."
+}

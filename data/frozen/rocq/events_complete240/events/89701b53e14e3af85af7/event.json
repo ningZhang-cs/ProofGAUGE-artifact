@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__triplet__realizeTripletIncl__event_03",
+  "task_id": "stalmarck__theories__Algorithm__triplet__realizeTripletIncl",
+  "title": "Permit independently verified destination entries",
+  "intent": "Allow a destination triplet absent from the source batch when its evaluation has already been verified.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Every destination entry may either come from the realized source or be individually known to evaluate to true, including when the source is empty.",
+  "changed_symbols": [
+    "realizeTripletIncl"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Incremental validation can supply new entries alongside those inherited from an existing batch, including an empty starting batch."
+}

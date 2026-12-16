@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -35,6 +35,8 @@
+ Lemma bool_Rxx b : bool_R b b.
+ Proof. by case: b. Qed.
+ 
+-Lemma nat_Rxx n : nat_R n n.
+-Proof.
+-Admitted.
++Record nat_box := NatBox { nat_box_value : nat }.
++Parametricity nat_box.
++
++Lemma nat_Rxx (n : nat_box) : nat_box_R n n.
++Proof. Admitted.

@@ -1,0 +1,24 @@
+--- base_task.v
++++ changed_task.v
+@@ -1126,12 +1126,18 @@
+ Qed.
+ 
+ 
++From Coq Require Import Lia.
++
++(* The exposed polarity follows the opposite convention: negate the old tag. *)
++Definition Qhomographic_sign_reversed a b c d p h :=
++  let '(s, payload) := Qhomographic_sign a b c d p h in ((- s)%Z, payload).
++
+ Lemma sg_neg_1 :
+  forall (a b c d : Z) (p : Qpositive)
+-   (H_Qhomographic_sg_denom_nonzero : Qhomographic_sg_denom_nonzero c d p)
++   (h : Qhomographic_sg_denom_nonzero c d p)
+    (na nb nc nd : Z) (np : Qpositive),
+- Qhomographic_sign a b c d p H_Qhomographic_sg_denom_nonzero =
+- ((-1)%Z, (na, (nb, (nc, nd)), np)) ->
++ Qhomographic_sign_reversed a b c d p h =
++ (1%Z, (na, (nb, (nc, nd)), np)) ->
+  {(0 < na + nb)%Z /\ (nc + nd < 0)%Z} + {(na + nb < 0)%Z /\ (0 < nc + nd)%Z}.
+ Proof.
+ Admitted.

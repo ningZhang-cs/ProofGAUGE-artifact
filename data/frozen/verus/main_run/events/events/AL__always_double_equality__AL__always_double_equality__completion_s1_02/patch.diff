@@ -1,0 +1,28 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -52,6 +52,12 @@
+     TempPred::new(|ex: Execution<T>| forall |i: nat| #[trigger] temp_pred.satisfied_by(ex.suffix(i)))
+ }
+ 
++// The temporal property holds from the given offset, including offset zero.
++pub open spec fn always_from<T>(temp_pred: TempPred<T>, start: nat) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| forall |i: nat| i >= start ==>
++        #[trigger] temp_pred.satisfied_by(ex.suffix(i)))
++}
++
+ pub open spec fn valid<T>(temp_pred: TempPred<T>) -> bool {
+     forall |ex: Execution<T>| temp_pred.satisfied_by(ex)
+ }
+@@ -76,8 +82,10 @@
+ 		unimplemented!()
+ 	}
+ 
+-proof fn always_double_equality<T>(p: TempPred<T>)
+-    ensures always(always(p)) == always(p),
++proof fn always_double_equality<T>(p: TempPred<T>, start: nat)
++    ensures
++        always(always(p)) == always(p),
++        always_from(always(p), start) == always_from(p, start),
+ {
+ }
+ 

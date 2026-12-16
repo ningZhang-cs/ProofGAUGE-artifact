@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -103,6 +103,8 @@
+ proof fn result_bin(size_start:int, size_end:int)
+     requires size_start % 8 == 0,
+     ensures
++        (forall |size: int| size_start <= size < size_end && size % 8 == 0 ==>
++                 #[trigger] id(size) && property_bin(size)) ==> check_bin(size_start, size_end),
+         check_bin(size_start, size_end) ==>
+             (forall |size: int| size_start <= size < size_end && size % 8 == 0 ==>
+                  #[trigger] id(size) && property_bin(size)),

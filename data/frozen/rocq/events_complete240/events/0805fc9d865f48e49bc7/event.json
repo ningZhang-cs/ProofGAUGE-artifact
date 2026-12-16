@@ -1,0 +1,13 @@
+{
+  "event_id": "sudoku__theories__Div__div_is_0__event_01",
+  "task_id": "sudoku__theories__Div__div_is_0",
+  "title": "Characterize zero quotients for positive divisors",
+  "intent": "Strengthen div_is_0 to characterize exactly when a quotient is zero for a positive divisor.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For positive m, div n m = 0 if and only if n < m.",
+  "changed_symbols": [
+    "div_is_0"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients can use the converse to recover a bound from a zero quotient."
+}

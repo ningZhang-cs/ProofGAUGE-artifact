@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -24,6 +24,8 @@
+         buffer_size > 0,
+     ensures
+         log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),
++        log_entry_alive_value(i, buffer_size) == log_entry_alive_value(i + 2 * (buffer_size as int), buffer_size),
++        log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i - (buffer_size as int), buffer_size),
+ {
+ }
+ 

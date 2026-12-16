@@ -1,0 +1,14 @@
+{
+  "event_id": "buchberger__theories__Dickson__monO_n0__event_04",
+  "task_id": "buchberger__theories__Dickson__monO_n0",
+  "title": "Represent zero-dimensional exponents as a length-indexed list",
+  "intent": "Move the zero-dimensional exponent representation to lists equipped with a length invariant and retain the canonical empty-list guarantee.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Every exponent list whose length is zero has an empty underlying list.",
+  "changed_symbols": [
+    "zero_dim_exponents",
+    "monO_n0"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A list-based serialization benefits from a length invariant while preserving the zero-dimensional canonical form."
+}

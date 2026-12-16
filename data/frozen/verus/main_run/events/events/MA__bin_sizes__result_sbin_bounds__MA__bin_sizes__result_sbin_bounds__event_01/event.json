@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__result_sbin_bounds__event_01",
+  "task": "MA__bin_sizes__result_sbin_bounds",
+  "task_file": "MA__bin_sizes__result_sbin_bounds.rs",
+  "title": "Certify contained subranges",
+  "intent": "Strengthen the range proof to certify every contained half-open subrange as well as each member.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every ordered subrange inside a certified range is itself certified.",
+  "affected_items": [
+    "result_sbin_bounds",
+    "check_sbin_bounds"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients splitting a certified allocation range can reuse the certificate for each slice."
+}

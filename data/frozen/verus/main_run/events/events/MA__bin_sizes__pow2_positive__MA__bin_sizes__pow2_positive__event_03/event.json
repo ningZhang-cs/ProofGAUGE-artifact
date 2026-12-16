@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__pow2_positive__event_03",
+  "task": "MA__bin_sizes__pow2_positive",
+  "task_file": "MA__bin_sizes__pow2_positive.rs",
+  "title": "Support negative exponents as magnitudes",
+  "intent": "Extend the integer-indexed power specification to treat negative indices as their absolute magnitude.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Powers remain positive across all integers, and negative indices now grow symmetrically with their magnitude.",
+  "affected_items": [
+    "pow2",
+    "pow2_positive"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Signed offsets can naturally be interpreted by magnitude instead of collapsing all negative inputs to the base case."
+}

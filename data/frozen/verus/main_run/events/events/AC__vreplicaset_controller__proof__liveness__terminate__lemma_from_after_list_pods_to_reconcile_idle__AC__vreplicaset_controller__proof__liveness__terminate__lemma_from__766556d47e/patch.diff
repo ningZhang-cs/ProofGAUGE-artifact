@@ -1,0 +1,12 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -4433,7 +4433,8 @@
+         controller_id, vrs.object_ref(), 
+         |s: ReconcileLocalState| {
+             let unmarshalled_state = VReplicaSetReconcileState::unmarshal(s).unwrap();
+-            unmarshalled_state.reconcile_step == step
++            VReplicaSetReconcileState::unmarshal(s) is Ok
++                && unmarshalled_state.reconcile_step == step
+         }
+     )
+ }

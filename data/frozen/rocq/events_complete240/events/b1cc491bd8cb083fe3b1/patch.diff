@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -327,12 +327,8 @@
+ contradiction (H0 alpha); trivial.
+ Qed.
+ 
+-Inductive successor_ordinal : Ordinal->Prop :=
+-  | intro_succ_ord: forall alpha:Ordinal,
+-    successor_ordinal (ordS alpha)
+-  | succ_ord_wd: forall alpha beta:Ordinal,
+-    successor_ordinal alpha -> alpha == beta ->
+-    successor_ordinal beta.
++Definition successor_ordinal (alpha:Ordinal) : Prop :=
++  exists beta:Ordinal, ordS beta == alpha.
+ Inductive limit_ordinal : Ordinal->Prop :=
+   | intro_limit_ord: forall {I:Type} (alpha:I->Ordinal),
+     (forall i:I, exists j:I, alpha i < alpha j) ->

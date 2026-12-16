@@ -1,0 +1,15 @@
+{
+  "event_id": "NR__spec_t__mmu__pt_mem__impl0__lemma_write_seq__event_03",
+  "task": "NR__spec_t__mmu__pt_mem__impl0__lemma_write_seq",
+  "task_file": "NR__spec_t__mmu__pt_mem__impl0__lemma_write_seq.rs",
+  "title": "Accept an absent write batch",
+  "intent": "Allow callers to pass an absent batch as well as a present sequence, treating absence as a no-op. Retain the existing guarantees for present batches.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "None leaves the entire state unchanged; Some(batch) applies the batch in order and preserves the existing invariants.",
+  "affected_items": [
+    "PTMem::write_seq",
+    "PTMem::lemma_write_seq"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Optional update batches naturally arise when a page-table operation has no writes to commit."
+}

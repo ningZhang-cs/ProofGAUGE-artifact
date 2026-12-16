@@ -1,0 +1,15 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__proof__eventually_stable_reconciliation_holds__event_01",
+  "task": "AC__vreplicaset_controller__proof__liveness__proof__eventually_stable_reconciliation_holds",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__proof__eventually_stable_reconciliation_holds.rs",
+  "title": "Expose per-resource reconciliation guarantees",
+  "intent": "Strengthen the aggregate liveness theorem to expose the per-resource guarantees directly, so clients can instantiate them without unpacking a temporal universal.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The theorem entails aggregate reconciliation and separately entails reconciliation for every individual replica set.",
+  "affected_items": [
+    "eventually_stable_reconciliation_holds",
+    "vrs_eventually_stable_reconciliation_per_cr"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers commonly need the result for a particular workload, not only a quantified temporal formula."
+}

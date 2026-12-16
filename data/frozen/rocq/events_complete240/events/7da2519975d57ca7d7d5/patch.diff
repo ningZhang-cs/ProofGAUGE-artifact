@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -275,6 +275,7 @@
+ 
+ (* Trace permutation. *)
+ 
+-Lemma permt_id et : permt Eperm123 et = et.
++Lemma permt_id (g : edge_perm) et :
++  (forall c, c \in et -> g c = c) -> permt g et = et.
+ Proof.
+ Admitted.

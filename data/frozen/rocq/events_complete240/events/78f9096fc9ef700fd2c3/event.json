@@ -1,0 +1,14 @@
+{
+  "event_id": "dblib__src__Environments__concat_app__event_02",
+  "task_id": "dblib__src__Environments__concat_app",
+  "title": "Concatenate optional bindings while skipping gaps",
+  "intent": "Support batches of optional bindings, ignoring missing entries instead of adding environment slots.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Concatenating two batches of optional bindings at once has the same effect as processing them in sequence; None entries do not extend the environment.",
+  "changed_symbols": [
+    "concat_present",
+    "concat_app"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Optional batch entries arise when collecting bindings from incomplete or conditional patterns."
+}

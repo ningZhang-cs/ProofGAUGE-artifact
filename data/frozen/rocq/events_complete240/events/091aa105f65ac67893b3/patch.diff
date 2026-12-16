@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -361,6 +361,5 @@
+ (** Majoration of the product of primes *)
+ 
+ Theorem prod_prime_lt :
+- forall n : nat, 1 < n -> prod_nm 0 n (fun x => prime_dirac x) < power 4 n.
+-Proof.
+-Admitted.
++ forall n : nat, 0 < n -> prod_nm 0 n (fun x => prime_dirac x) < power 4 n.
++Proof. Admitted.

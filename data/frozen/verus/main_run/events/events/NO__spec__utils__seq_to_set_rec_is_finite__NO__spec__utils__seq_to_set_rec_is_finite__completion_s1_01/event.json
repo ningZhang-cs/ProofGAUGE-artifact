@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__spec__utils__seq_to_set_rec_is_finite__completion_s1_01",
+  "task": "NO__spec__utils__seq_to_set_rec_is_finite",
+  "task_file": "NO__spec__utils__seq_to_set_rec_is_finite.rs",
+  "title": "Bound the size of the sequence-to-set result",
+  "intent": "Strengthen the sequence-to-set finiteness lemma to guarantee that the resulting set has no more elements than the input sequence. Keep the guarantee valid when the sequence contains duplicates.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For every input sequence, its recursively constructed set is finite and its cardinality is at most the length of the sequence.",
+  "affected_items": [
+    "seq_to_set_rec_is_finite"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers that use the set representation may need a cardinality bound to prove storage or resource limits, including for sequences with repeated elements."
+}

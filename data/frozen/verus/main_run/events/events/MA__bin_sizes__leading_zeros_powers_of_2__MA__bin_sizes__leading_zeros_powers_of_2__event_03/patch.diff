@@ -1,0 +1,15 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -47,10 +47,9 @@
+ 
+ proof fn leading_zeros_powers_of_2(i: u64, exp: nat)
+     requires
+-        i == pow2(exp as int),
+-        exp < 64
++        (i == 0 && exp == 64) || (i == pow2(exp as int) && exp < 64)
+     ensures
+-        u64_leading_zeros(i) == 64 - exp - 1,
++        u64_leading_zeros(i) == if i == 0 { 64 } else { 64 - exp - 1 },
+ {
+ }
+ 

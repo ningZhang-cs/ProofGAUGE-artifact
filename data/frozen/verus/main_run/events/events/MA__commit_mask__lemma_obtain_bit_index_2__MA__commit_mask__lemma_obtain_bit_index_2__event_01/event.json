@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__lemma_obtain_bit_index_2__event_01",
+  "task": "MA__commit_mask__lemma_obtain_bit_index_2",
+  "task_file": "MA__commit_mask__lemma_obtain_bit_index_2.rs",
+  "title": "Prefer the first bit when it is free",
+  "intent": "Strengthen the witness contract to return bit zero whenever that bit is free.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The witness identifies a clear bit, and is zero whenever bit zero is clear.",
+  "affected_items": [
+    "lemma_obtain_bit_index_2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A caller can allocate the first slot predictably when it is available."
+}

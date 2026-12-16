@@ -1,0 +1,27 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -64,11 +64,13 @@
+ 		unimplemented!()
+ 	}
+ 
+-    pub fn any_set(&self, other: &CommitMask) -> (res: bool)
+-        ensures res == !self@.disjoint(other@)
++    pub fn any_set(&self, other: &CommitMask, words: usize) -> (res: bool)
++        requires words <= 8
++        ensures res == (exists|x: int| 0 <= x < words * 64
++            && self@.contains(x) && other@.contains(x))
+     {
+         let mut i = 0;
+-        while i < 8
++        while i < words
+         {
+             if self.mask[i] & other.mask[i] != 0 {
+                 return true;
+@@ -77,6 +79,7 @@
+         }
+         return false;
+     }
++
+ }
+ 
+ }

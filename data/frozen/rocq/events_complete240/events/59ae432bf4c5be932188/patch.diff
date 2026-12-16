@@ -1,0 +1,19 @@
+--- base_task.v
++++ changed_task.v
+@@ -264,6 +264,13 @@
+  auto with zfc.
+ Qed.
+ 
+-Theorem IN_Paire_right : forall E E' : Ens, IN E' (Paire E E').
+-Proof.
+-Admitted.
++(* An absent left input yields a singleton containing the right input. *)
++Definition Paire_optional (left : option Ens) (right : Ens) : Ens :=
++ match left with
++ | Some E => Paire E right
++ | None => sup unit (fun _ => right)
++ end.
++
++Theorem IN_Paire_right : forall (left : option Ens) (right : Ens),
++  IN right (Paire_optional left right).
++Proof. Admitted.

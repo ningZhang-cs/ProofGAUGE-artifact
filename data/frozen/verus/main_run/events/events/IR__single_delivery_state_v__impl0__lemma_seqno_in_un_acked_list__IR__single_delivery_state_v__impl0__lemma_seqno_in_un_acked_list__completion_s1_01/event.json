@@ -1,0 +1,16 @@
+{
+  "event_id": "IR__single_delivery_state_v__impl0__lemma_seqno_in_un_acked_list__completion_s1_01",
+  "task": "IR__single_delivery_state_v__impl0__lemma_seqno_in_un_acked_list",
+  "task_file": "IR__single_delivery_state_v__impl0__lemma_seqno_in_un_acked_list.rs",
+  "title": "Store unacknowledged messages newest first",
+  "intent": "Represent the unacknowledged message list in newest-first order so recent sends are at the front. Update the list invariants and sequence-number lemma to match the new indexing.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Adjacent messages decrease by one in list order, the final element has sequence number num_packets_acked + 1, and element k has sequence number num_packets_acked + list length - k.",
+  "affected_items": [
+    "CAckState::un_acked_list_sequential",
+    "CAckState::valid_list",
+    "CAckState::lemma_seqno_in_un_acked_list"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A delivery implementation may use a newest-first retransmission buffer to put recent sends at the front while preserving the same contiguous outstanding sequence numbers."
+}

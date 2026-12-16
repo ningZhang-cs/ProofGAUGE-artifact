@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__spec__unbounded_log__LogRangeNoNodeId_append_other__event_03",
+  "task": "NO__spec__unbounded_log__LogRangeNoNodeId_append_other",
+  "task_file": "NO__spec__unbounded_log__LogRangeNoNodeId_append_other.rs",
+  "title": "Allow empty reversed intervals",
+  "intent": "Allow append reasoning when the supplied lower bound lies beyond the old tail, treating the corresponding interval as empty.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The extended range remains node-free even when the lower bound exceeds the old upper bound.",
+  "affected_items": [
+    "LogRangeNoNodeId_append_other"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers computing clipped or empty ranges may naturally produce an inverted interval."
+}

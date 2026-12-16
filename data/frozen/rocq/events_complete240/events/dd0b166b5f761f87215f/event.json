@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Hierarchy__IN_Big_small__event_01",
+  "task_id": "zfc__Hierarchy__IN_Big_small",
+  "title": "Characterize membership in Big",
+  "intent": "Extend the membership contract to characterize Big in both directions.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Membership in Big holds exactly when a small extensional representative exists.",
+  "changed_symbols": [
+    "IN_Big_small"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need an if-and-only-if membership API for rewriting and constructing members."
+}

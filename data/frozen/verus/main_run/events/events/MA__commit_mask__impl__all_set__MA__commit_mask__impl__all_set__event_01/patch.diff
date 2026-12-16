@@ -1,0 +1,16 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -67,8 +67,12 @@
+ 		unimplemented!()
+ 	}
+ 
++    pub closed spec fn word(&self, k: int) -> usize { self.mask[k] }
++
+     pub fn all_set(&self, other: &CommitMask) -> (res: bool)
+-        ensures res == other@.subset_of(self@)
++        ensures
++            res == other@.subset_of(self@),
++            res == (forall|k: int| 0 <= k < 8 ==> self.word(k) & other.word(k) == other.word(k))
+     {
+         let mut i = 0;
+         while i < 8

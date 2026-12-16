@@ -1,0 +1,14 @@
+{
+  "event_id": "OS__process_manager__container_tree__in_child_imply_in_subtree__event_01",
+  "task": "OS__process_manager__container_tree__in_child_imply_in_subtree",
+  "task_file": "OS__process_manager__container_tree__in_child_imply_in_subtree.rs",
+  "title": "Expose the child link facts",
+  "intent": "Strengthen the child-to-subtree lemma to also return the child permission, parent link, and depth relation.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A listed child belongs to the subtree and has the expected registered parent and depth.",
+  "affected_items": [
+    "in_child_imply_in_subtree"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers traversing the tree need the link facts without reopening internal invariants."
+}

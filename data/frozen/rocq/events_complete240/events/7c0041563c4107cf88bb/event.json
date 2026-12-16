@@ -1,0 +1,13 @@
+{
+  "event_id": "dblib__src__Environments__defined_implies_below_length__event_01",
+  "task_id": "dblib__src__Environments__defined_implies_below_length",
+  "title": "Expose the tight environment bound",
+  "intent": "Strengthen the lookup contract to return the actual environment bound as well as the caller-provided bound.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A successful lookup is below both the concrete length and any supplied upper bound.",
+  "changed_symbols": [
+    "defined_implies_below_length"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need the tight bound to index the actual backing list, even when a looser bound is available."
+}

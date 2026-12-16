@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -124,6 +124,8 @@
+ Qed.
+ 
+ 
+-Theorem Omega_EQ_Union : EQ Omega (Union Omega).
++Theorem Omega_EQ_Union :
++  EQ Omega (Union Omega) /\
++  forall E : Ens, IN E Omega <-> IN E (Union Omega).
+ Proof.
+ Admitted.

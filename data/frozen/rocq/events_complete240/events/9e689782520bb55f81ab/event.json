@@ -1,0 +1,15 @@
+{
+  "event_id": "zfc__Cartesian__Couple_inj_right__event_03",
+  "task_id": "zfc__Cartesian__Couple_inj_right",
+  "title": "Handle absent right components",
+  "intent": "Support optional right components by interpreting an absent component as the empty set, and recover the normalized value from pair equality.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Equal pairs with optional right components have equal normalized right values, including when either input is absent.",
+  "changed_symbols": [
+    "right_or_empty",
+    "Couple_optional",
+    "Couple_inj_right"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Optional fields arise when importing partial records, and the empty set gives a defined default."
+}

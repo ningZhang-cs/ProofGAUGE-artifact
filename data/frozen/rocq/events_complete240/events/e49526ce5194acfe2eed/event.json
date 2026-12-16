@@ -1,0 +1,13 @@
+{
+  "event_id": "coqeal__refinements__trivial_seq__size_seqE__event_01",
+  "task_id": "coqeal__refinements__trivial_seq__size_seqE",
+  "title": "Expose the append size contract",
+  "intent": "Strengthen the size refinement theorem to expose how sizes compose over concatenation.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The refined size agrees with MathComp size and the size of an append is the sum of its parts.",
+  "changed_symbols": [
+    "size_seqE"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients that concatenate sequences need a compositional size guarantee."
+}

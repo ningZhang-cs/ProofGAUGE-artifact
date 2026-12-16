@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -288,7 +288,6 @@
+ 
+ Lemma Permutation_map_ex_aux :
+   forall (A B : Set) (f : A -> B) l1 l2 l3,
+-    Permutation l1 l2 ->
+-    l1 = map f l3 -> exists l4, Permutation l4 l3 /\ l2 = map f l4.
+-Proof.
+-Admitted.
++    Permutation l1 l2 -> l1 = rev (map f l3) ->
++    exists l4, Permutation l4 l3 /\ l2 = rev (map f l4).
++Proof. Admitted.

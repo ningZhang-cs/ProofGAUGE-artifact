@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__verus_extra__lemma_seq_fold_left_append_len_int_le__event_04",
+  "task": "IR__verus_extra__lemma_seq_fold_left_append_len_int_le",
+  "task_file": "IR__verus_extra__lemma_seq_fold_left_append_len_int_le.rs",
+  "title": "Fold precomputed lengths",
+  "intent": "Change the fold input mapping to return nonnegative lengths directly instead of materialized sequences.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The length fold remains nonnegative and each valid prefix fold is bounded by the full fold.",
+  "affected_items": [
+    "lemma_seq_fold_left_append_len_int_le"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers may cache lengths without retaining the mapped sequences."
+}

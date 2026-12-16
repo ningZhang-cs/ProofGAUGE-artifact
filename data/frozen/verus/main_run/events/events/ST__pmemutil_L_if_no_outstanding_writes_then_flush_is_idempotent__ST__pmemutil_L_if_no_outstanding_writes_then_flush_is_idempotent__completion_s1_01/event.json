@@ -1,0 +1,19 @@
+{
+  "event_id": "ST__pmemutil_L_if_no_outstanding_writes_then_flush_is_idempotent__completion_s1_01",
+  "task": "ST__pmemutil_L_if_no_outstanding_writes_then_flush_is_idempotent",
+  "task_file": "ST__pmemutil_L_if_no_outstanding_writes_then_flush_is_idempotent.rs",
+  "title": "Represent region views with an indexed map",
+  "intent": "Replace the sequence of persistent-memory regions with a map keyed by region index and an explicit region count. Update the flush idempotence proof for sparse maps while preserving entries outside the active range.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Flushing maps each present region in the active index range to its flushed view, preserves all other map entries and the count, and leaves the whole view unchanged when those active regions have no outstanding writes.",
+  "affected_items": [
+    "PersistentMemoryRegionsView",
+    "PersistentMemoryRegionsView::len",
+    "PersistentMemoryRegionsView::spec_index",
+    "PersistentMemoryRegionsView::flush",
+    "PersistentMemoryRegionsView::no_outstanding_writes",
+    "lemma_if_no_outstanding_writes_then_flush_is_idempotent"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An indexed map permits sparse region storage and an explicit logical count while retaining the existing indexed region interface."
+}

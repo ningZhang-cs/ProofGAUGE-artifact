@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__always_tla_forall_apply__event_01",
+  "task": "AL__always_tla_forall_apply",
+  "task_file": "AL__always_tla_forall_apply.rs",
+  "title": "Expose all pointwise always guarantees",
+  "intent": "Strengthen the rule to also expose a universally quantified family of always guarantees.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The original selected guarantee and the entire pointwise family follow from the premise.",
+  "affected_items": [
+    "always_tla_forall_apply"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need to instantiate several members of a temporal invariant without repeating the distribution argument."
+}

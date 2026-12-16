@@ -1,0 +1,14 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Q_to_R__Z_to_Q_to_R_IZR__event_02",
+  "task_id": "qarith_stern_brocot__theories__Q_to_R__Z_to_Q_to_R_IZR",
+  "title": "Embed integer magnitudes",
+  "intent": "Add a magnitude conversion that maps negative inputs to their absolute value before embedding.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The conversion returns the absolute value of the integer real embedding for every input.",
+  "changed_symbols": [
+    "Z_to_Q_magnitude",
+    "Z_to_Q_to_R_IZR"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Applications often normalize signed quantities to magnitudes before computing with them."
+}

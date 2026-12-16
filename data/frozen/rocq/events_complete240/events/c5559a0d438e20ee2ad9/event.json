@@ -1,0 +1,13 @@
+{
+  "event_id": "ext_lib__theories__Data__Prop__impl_iff__event_01",
+  "task_id": "ext_lib__theories__Data__Prop__impl_iff",
+  "title": "Separate directional transport obligations",
+  "intent": "Allow clients to establish the two directions of implication congruence with separate, context-sensitive transport obligations.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The implication equivalence follows from backward transport of antecedents for the forward direction and forward transport for the reverse direction, with corresponding consequent transport.",
+  "changed_symbols": [
+    "impl_iff"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients may have direction-specific refinement lemmas without a global equivalence for consequents."
+}

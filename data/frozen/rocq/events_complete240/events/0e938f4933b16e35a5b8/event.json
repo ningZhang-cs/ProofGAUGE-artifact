@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__stateDec__eqConstrStateTrans__event_02",
+  "task_id": "stalmarck__theories__Algorithm__stateDec__eqConstrStateTrans",
+  "title": "Compose after optional constraint insertion",
+  "intent": "Add a guarded state update for conditionally enabled constraints and establish composition and insertion behavior.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Existing chains remain composable after either update, and an enabled constraint is present in the resulting relation.",
+  "changed_symbols": [
+    "addConstraintIf",
+    "eqConstrStateTrans"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A configurable solver may enable or skip a constraint while preserving existing equivalences."
+}

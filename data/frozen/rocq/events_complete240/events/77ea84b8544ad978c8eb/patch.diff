@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -125,6 +125,12 @@
+ unfold Sing in |- *; auto with zfc.
+ Qed.
+ 
+-Theorem IN_Sing_EQ : forall E E' : Ens, IN E (Sing E') -> EQ E E'.
++Require Import Coq.Vectors.Fin.
++
++Definition BoundedSing (n : nat) (E : Ens) : Ens :=
++  sup (Fin.t n) (fun _ => E).
++
++Theorem IN_Sing_EQ : forall n E E',
++  IN E (BoundedSing n E') <-> n <> 0 /\ EQ E E'.
+ Proof.
+ Admitted.

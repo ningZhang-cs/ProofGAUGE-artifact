@@ -1,0 +1,9 @@
+arm,method,coverage,regret_recovery,accuracy,accuracy_random_fallback,selected_cost,source
+verus,Validated feature-view,1.000,0.414,0.656,0.656,11.461,feature-diagnostics:full_atomic_v2
+verus,Direct agent,0.652,0.542,0.725,0.646,11.066,agent-self-estimation:agent_choice
+verus,Minute estimate,0.654,0.543,0.726,0.647,11.063,agent-self-estimation:agent_minutes
+verus,PLE-line estimate,0.654,0.541,0.726,0.647,11.069,agent-self-estimation:agent_lines
+rocq,Validated feature-view,1.000,0.365,0.658,0.658,10.203,feature-diagnostics:size_and_layout
+rocq,Direct agent,0.419,0.386,0.803,0.627,10.152,agent-self-estimation:agent_choice
+rocq,Minute estimate,0.413,0.384,0.796,0.622,10.158,agent-self-estimation:agent_minutes
+rocq,PLE-line estimate,0.409,0.382,0.809,0.626,10.164,agent-self-estimation:agent_lines

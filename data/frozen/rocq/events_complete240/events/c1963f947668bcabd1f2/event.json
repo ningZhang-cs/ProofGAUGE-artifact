@@ -1,0 +1,13 @@
+{
+  "event_id": "reglang__theories__dfa__regular_quotR__event_01",
+  "task_id": "reglang__theories__dfa__regular_quotR",
+  "title": "Accept a suffix reachability decision directly",
+  "intent": "Generalize quotient closure to suffix languages with a state-wise reachability decision, without requiring a regular suffix language.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A DFA for the left language and decisions for suffix reachability construct the quotient DFA.",
+  "changed_symbols": [
+    "regular_quotR"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients benefit from an explicit, usable automata interface as language-processing requirements evolve."
+}

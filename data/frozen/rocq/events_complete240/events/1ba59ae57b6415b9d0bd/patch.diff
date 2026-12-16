@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -181,6 +181,5 @@
+ Qed.
+ 
+ Lemma countable_img {X Y : Type} (f : X -> Y) (S : Ensemble X) :
+-  Countable S -> Countable (Im S f).
+-Proof.
+-Admitted.
++  injective f -> (Countable S <-> Countable (Im S f)).
++Proof. Admitted.

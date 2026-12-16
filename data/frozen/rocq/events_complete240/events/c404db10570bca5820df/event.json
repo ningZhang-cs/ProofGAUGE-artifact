@@ -1,0 +1,14 @@
+{
+  "event_id": "poltac__NAux__Nlt_mult_0__event_04",
+  "task_id": "poltac__NAux__Nlt_mult_0",
+  "title": "Represent positive factors directly",
+  "intent": "Accept positive binary numbers as factors and expose their product as an N.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The product constructed from two positive representations is strictly positive.",
+  "changed_symbols": [
+    "N_positive_product",
+    "Nlt_mult_0"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Encoding nonzero factors with positive removes repeated proof arguments at callers and preserves the N result interface."
+}

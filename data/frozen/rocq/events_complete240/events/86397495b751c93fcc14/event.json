@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__restrictState__restrictStateInZeroL__event_01",
+  "task_id": "stalmarck__theories__Algorithm__restrictState__restrictStateInZeroL",
+  "title": "Track both endpoints of restricted equations",
+  "intent": "Strengthen the restriction membership contract to report both variables of each stored equation.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Both endpoint values belong to the requested list when it contains zero.",
+  "changed_symbols": [
+    "restrictStateInZeroL"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers need both sides of every equation to validate a restricted state."
+}

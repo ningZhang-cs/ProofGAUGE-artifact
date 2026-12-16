@@ -1,0 +1,16 @@
+{
+  "event_id": "OS__allocator__page_allocator_spec_impl__impl1__free_pages_are_not_mapped__completion_s1_02",
+  "task": "OS__allocator__page_allocator_spec_impl__impl1__free_pages_are_not_mapped",
+  "task_file": "OS__allocator__page_allocator_spec_impl__impl1__free_pages_are_not_mapped.rs",
+  "title": "Clamp out-of-range page indices",
+  "intent": "Make page pointer to index conversion total by returning index zero when the page number is out of range, and guarantee free pages use their real index.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "All pointers can be converted safely; in-range page numbers are preserved and out-of-range page numbers map to zero. Free 4 KiB pages remain unmapped, have valid aligned pointers, and convert to their actual page number.",
+  "affected_items": [
+    "spec_page_ptr2page_index",
+    "page_ptr2page_index",
+    "free_pages_are_not_mapped"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A defensive index conversion can handle arbitrary addresses at an allocator boundary without producing an out-of-bounds index."
+}

@@ -1,0 +1,13 @@
+{
+  "event_id": "dblib__src__Environments__agree_insert__event_01",
+  "task_id": "dblib__src__Environments__agree_insert",
+  "title": "Insert independently supplied equal entries",
+  "intent": "Accept independently supplied optional entries with an explicit equality premise.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Inserting equal entries into agreeing environments preserves agreement through the extended bound.",
+  "changed_symbols": [
+    "agree_insert"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers may compute equal inserted entries independently."
+}

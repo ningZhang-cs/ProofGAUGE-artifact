@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__host_impl_v__impl2__deliver_packet_seq__event_02",
+  "task": "IR__host_impl_v__impl2__deliver_packet_seq",
+  "task_file": "IR__host_impl_v__impl2__deliver_packet_seq.rs",
+  "title": "Allow delivery batches to be disabled",
+  "intent": "Add a switch that sends an empty batch when delivery is disabled.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A disabled call sends no packets; an enabled call preserves normal delivery.",
+  "affected_items": [
+    "HostState::deliver_packet_seq"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A caller may disable a delivery batch while keeping the network client usable."
+}

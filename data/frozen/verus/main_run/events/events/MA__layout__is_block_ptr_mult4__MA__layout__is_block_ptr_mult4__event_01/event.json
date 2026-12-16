@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__layout__is_block_ptr_mult4__event_01",
+  "task": "MA__layout__is_block_ptr_mult4",
+  "task_file": "MA__layout__is_block_ptr_mult4.rs",
+  "title": "Expose word alignment and block identity",
+  "intent": "Strengthen the alignment lemma so callers can also recover word alignment and the address associated with the block identifier.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every valid block pointer is eight-byte aligned and equals its block start, in addition to being four-byte aligned.",
+  "affected_items": [
+    "is_block_ptr_mult4"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers often need the exact block address and machine-word alignment when accessing allocator metadata."
+}

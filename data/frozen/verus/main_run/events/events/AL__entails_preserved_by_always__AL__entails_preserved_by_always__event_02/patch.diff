@@ -1,0 +1,39 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -48,8 +48,18 @@
+ }
+ 
+ 
++// The executable step is shared with the temporal next-position specification.
++pub open spec fn next_offset(i: nat) -> nat { i + 1 }
++
++pub fn advance_offset(i: u64) -> (next: u64)
++    requires i < u64::MAX,
++    ensures next as nat == next_offset(i as nat),
++{
++    i + 1
++}
++
+ pub open spec fn always<T>(temp_pred: TempPred<T>) -> TempPred<T> {
+-    TempPred::new(|ex: Execution<T>| forall |i: nat| #[trigger] temp_pred.satisfied_by(ex.suffix(i)))
++    TempPred::new(|ex: Execution<T>| forall |i: nat| #[trigger] temp_pred.satisfied_by(ex.suffix(next_offset(i))))
+ }
+ 
+ pub open spec fn valid<T>(temp_pred: TempPred<T>) -> bool {
+@@ -61,7 +71,7 @@
+ 	#[verifier::external_body]
+ proof fn always_unfold<T>(ex: Execution<T>, p: TempPred<T>)
+     requires always(p).satisfied_by(ex),
+-    ensures forall |i: nat| p.satisfied_by(#[trigger] ex.suffix(i)),
++    ensures forall |i: nat| p.satisfied_by(#[trigger] ex.suffix(next_offset(i))),
+ 	{
+ 		unimplemented!()
+ 	}
+@@ -80,6 +90,7 @@
+     requires p.entails(q),
+     ensures always(p).entails(always(q)),
+ {
++    // Proof must be repaired for this evolution.
+ }
+ 
+ 

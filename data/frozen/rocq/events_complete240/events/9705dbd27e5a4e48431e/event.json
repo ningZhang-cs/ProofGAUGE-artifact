@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__CountableTypes__countable_img__event_03",
+  "task_id": "zorns_lemma__CountableTypes__countable_img",
+  "title": "Count an image with a fallback",
+  "intent": "Allow an image to include a fallback value, including when the source set is empty.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Adding one fallback value to the image of a countable set preserves countability.",
+  "changed_symbols": [
+    "countable_img",
+    "ImageWithFallback"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A client needs a precise image-countability result matching the evolved API and its edge cases."
+}

@@ -1,0 +1,15 @@
+{
+  "event_id": "zfc__Sets__INC_tran__event_04",
+  "task_id": "zfc__Sets__INC_tran",
+  "title": "Compose index-based inclusion witnesses",
+  "intent": "Expose inclusion as direct witnesses between the indices of set constructors and prove transitivity for that representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Composing two index-based inclusion witnesses yields an index-based inclusion witness for the endpoints.",
+  "changed_symbols": [
+    "INC_indices",
+    "INC_indices_spec",
+    "INC_tran"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Constructor-index witnesses can expose the information needed to compose inclusions directly."
+}

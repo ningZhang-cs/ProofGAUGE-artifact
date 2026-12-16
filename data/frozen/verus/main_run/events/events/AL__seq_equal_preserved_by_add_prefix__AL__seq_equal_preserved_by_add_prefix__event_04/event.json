@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__seq_equal_preserved_by_add_prefix__event_04",
+  "task": "AL__seq_equal_preserved_by_add_prefix",
+  "task_file": "AL__seq_equal_preserved_by_add_prefix.rs",
+  "title": "Represent prefixed equality pointwise",
+  "intent": "Express equality of the prefixed sequences through a length-and-elements predicate and update the lemma to use that representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Payload equality is equivalent to pointwise equality of the two prefixed sequences.",
+  "affected_items": [
+    "pointwise_equal",
+    "seq_equal_preserved_by_add_prefix"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A pointwise representation can be shared with index-based consumers of sequence comparisons."
+}

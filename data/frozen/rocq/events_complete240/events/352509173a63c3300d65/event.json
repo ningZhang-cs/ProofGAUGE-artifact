@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__RAux__Rplus_neg_compat_l__event_01",
+  "task_id": "poltac__RAux__Rplus_neg_compat_l",
+  "title": "Expose cancellation as a two-way contract",
+  "intent": "Strengthen the translation inequality API to characterize inequality in both directions. Clients can now recover inequality of the original operands from inequality of their translations.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For any real translation, translated operands are unequal exactly when the original operands are unequal.",
+  "changed_symbols": [
+    "Rplus_neg_compat_l"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Cancellation APIs commonly expose both preservation and reflection so callers can reason in either direction."
+}

@@ -1,0 +1,34 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -5,6 +5,22 @@
+ verus!{
+ 
+ // File: defs.rs
++// Cursor positions count skipped states; the next observation is strictly later.
++pub open spec fn next_index(index: nat, skipped: nat) -> nat {
++    index + skipped + 1
++}
++
++pub fn advance_cursor(index: u64, skipped: u64) -> (result: Option<u64>)
++    ensures
++        result.is_some() ==> result.unwrap() as nat == next_index(index as nat, skipped as nat),
++        result.is_none() ==> next_index(index as nat, skipped as nat) > u64::MAX as nat,
++{
++    match index.checked_add(skipped) {
++        Some(sum) => sum.checked_add(1),
++        None => None,
++    }
++}
++
+ pub struct Execution<T> {
+     pub nat_to_state: spec_fn(nat) -> T,
+ }
+@@ -13,7 +29,7 @@
+ 
+     pub open spec fn suffix(self, pos: nat) -> Self {
+         Execution {
+-            nat_to_state: |i: nat| (self.nat_to_state)(i + pos),
++            nat_to_state: |i: nat| (self.nat_to_state)(next_index(i, pos)),
+         }
+     }
+ 

@@ -1,0 +1,17 @@
+{
+  "event_id": "dblib__src__DemoLambda__substitution__event_02",
+  "task_id": "dblib__src__DemoLambda__substitution",
+  "title": "Add unit values to the language",
+  "intent": "Extend the language with a unit value and type, and preserve substitution for the extended syntax.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Substitution traverses the unit value as a constant and preserves typing.",
+  "changed_symbols": [
+    "term",
+    "traverse_term",
+    "ty",
+    "j",
+    "substitution"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A language or client API can evolve while its metatheory must continue to establish type-safe substitution."
+}

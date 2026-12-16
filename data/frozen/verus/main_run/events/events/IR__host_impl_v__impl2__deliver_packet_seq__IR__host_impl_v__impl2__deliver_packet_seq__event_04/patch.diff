@@ -1,0 +1,40 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -103,11 +103,11 @@
+     packets.map_values(|packet: CPacket| abstractify_cpacket_to_lsht_packet(packet))
+ }
+ 
+-pub open spec fn abstractify_seq_of_cpackets_to_set_of_sht_packets(cps: Seq<CPacket>) -> Set<Packet>
++pub open spec fn abstractify_seq_of_cpackets_to_seq_of_sht_packets(cps: Seq<CPacket>) -> Seq<Packet>
+     recommends
+         cpacket_seq_is_abstractable(cps),
+ {
+-    cps.map_values(|cp: CPacket| cp@).to_set()
++    cps.map_values(|cp: CPacket| cp@)
+ }
+ 
+ pub trait Marshalable: Sized {
+@@ -654,11 +654,11 @@
+     Packet { dst: lp.dst, src: lp.src, msg: lp.msg }
+ }
+ 
+-pub open spec fn extract_packets_from_lsht_packets(seq_packets: Seq<LSHTPacket>) -> Set<Packet> {
+-    seq_packets.map_values(|lp: LSHTPacket| extract_packet_from_lsht_packet(lp)).to_set()
++pub open spec fn extract_packets_from_lsht_packets(seq_packets: Seq<LSHTPacket>) -> Seq<Packet> {
++    seq_packets.map_values(|lp: LSHTPacket| extract_packet_from_lsht_packet(lp))
+ }
+ 
+-pub open spec fn extract_packets_from_abstract_ios(ios: AbstractIos) -> Set<Packet> {
++pub open spec fn extract_packets_from_abstract_ios(ios: AbstractIos) -> Seq<Packet> {
+     extract_packets_from_lsht_packets(extract_sent_packets_from_ios(ios))
+ }
+ 
+@@ -802,7 +802,7 @@
+                         &&& ios == map_sent_packet_seq_to_ios(packets@)
+                         &&& abstractify_outbound_packets_to_seq_of_lsht_packets(packets@)
+                             == extract_sent_packets_from_ios(ios)
+-                        &&& abstractify_seq_of_cpackets_to_set_of_sht_packets(packets@)
++                        &&& abstractify_seq_of_cpackets_to_seq_of_sht_packets(packets@)
+                             == extract_packets_from_abstract_ios(ios)
+                         &&& no_invalid_sends(ios)
+                         &&& raw_io_consistent_with_spec_io(net_events, ios)

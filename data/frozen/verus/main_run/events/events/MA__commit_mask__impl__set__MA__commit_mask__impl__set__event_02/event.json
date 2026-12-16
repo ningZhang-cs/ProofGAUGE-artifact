@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__impl__set__event_02",
+  "task": "MA__commit_mask__impl__set",
+  "task_file": "MA__commit_mask__impl__set.rs",
+  "title": "Skip writes for empty incoming words",
+  "intent": "Avoid updating a destination word when the corresponding incoming word is zero. Preserve the union result.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Zero incoming words leave their destination untouched; all other words are merged.",
+  "affected_items": [
+    "CommitMask::set"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Sparse masks can avoid redundant writes and associated cache traffic."
+}

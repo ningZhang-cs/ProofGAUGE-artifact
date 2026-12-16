@@ -1,0 +1,10 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -28,6 +28,7 @@
+ proof fn seq_to_set_rec_is_finite<A>(seq: Seq<A>)
+     ensures
+         seq_to_set_rec(seq).finite(),
++        seq_to_set_rec(seq).len() <= seq.len(),
+ {
+ }
+ 

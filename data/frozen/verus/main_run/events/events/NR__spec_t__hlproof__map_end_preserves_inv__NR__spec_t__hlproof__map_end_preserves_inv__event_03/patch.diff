@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -54,7 +54,9 @@
+ }
+ 
+ pub open spec fn overlap(region1: MemRegion, region2: MemRegion) -> bool {
+-    if region1.base <= region2.base {
++    if region1.size == 0 || region2.size == 0 {
++        false
++    } else if region1.base <= region2.base {
+         region1.base == region2.base || region2.base < region1.base + region1.size
+     } else {
+         region1.base < region2.base + region2.size

@@ -1,0 +1,15 @@
+{
+  "event_id": "huffman__theories__WeightTree__ordered_sum_leaves_eq__event_04",
+  "task_id": "huffman__theories__WeightTree__ordered_sum_leaves_eq",
+  "title": "Store weights alongside trees",
+  "intent": "Represent inventory entries as cached weight and tree pairs; require each cache to match the tree weight. Sorted permuted entries must have identical cached weight sequences.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Valid cached entries in permuted sorted inventories produce equal cached weights.",
+  "changed_symbols": [
+    "cached_sum_order",
+    "cache_valid",
+    "ordered_sum_leaves_eq"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Caching computed weights avoids repeated tree traversals in a priority queue."
+}

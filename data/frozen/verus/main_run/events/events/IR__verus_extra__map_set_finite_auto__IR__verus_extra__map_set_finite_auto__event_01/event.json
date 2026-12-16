@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__verus_extra__map_set_finite_auto__event_01",
+  "task": "IR__verus_extra__map_set_finite_auto",
+  "task_file": "IR__verus_extra__map_set_finite_auto.rs",
+  "title": "Guarantee finite combined images",
+  "intent": "Strengthen the image finiteness contract to cover the union of images under two mappings.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every finite source set has finite individual and combined images.",
+  "affected_items": [
+    "map_set_finite_auto"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often combine results from two transformations before using a finite-set operation."
+}

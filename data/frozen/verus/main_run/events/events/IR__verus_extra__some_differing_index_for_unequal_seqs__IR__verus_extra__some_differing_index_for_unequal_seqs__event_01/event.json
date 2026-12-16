@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__verus_extra__some_differing_index_for_unequal_seqs__event_01",
+  "task": "IR__verus_extra__some_differing_index_for_unequal_seqs",
+  "task_file": "IR__verus_extra__some_differing_index_for_unequal_seqs.rs",
+  "title": "Return the earliest differing index",
+  "intent": "Strengthen the witness contract to return the first mismatch, so all preceding elements agree.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The returned index is in range, differs, and every earlier position matches.",
+  "affected_items": [
+    "some_differing_index_for_unequal_seqs"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Consumers can use a first mismatch to report a stable location and reuse the matching prefix."
+}

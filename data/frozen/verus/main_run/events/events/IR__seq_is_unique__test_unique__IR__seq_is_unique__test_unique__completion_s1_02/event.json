@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__seq_is_unique__test_unique__completion_s1_02",
+  "task": "IR__seq_is_unique__test_unique",
+  "task_file": "IR__seq_is_unique__test_unique.rs",
+  "title": "Define uniqueness using earlier-prefix membership",
+  "intent": "Express sequence uniqueness by requiring each element to be absent from the preceding prefix. Preserve the endpoint uniqueness check under this representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "seq_is_unique holds exactly when no element occurs in the prefix preceding its position; test_unique retains its existing behavior.",
+  "affected_items": [
+    "seq_is_unique",
+    "test_unique"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A prefix-based representation supports incremental reasoning and reuse with sequence membership operations."
+}

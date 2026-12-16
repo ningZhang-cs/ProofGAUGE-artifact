@@ -1,0 +1,14 @@
+{
+  "event_id": "graph_theory__theories__core__helly__ltn_subn__event_04",
+  "task_id": "graph_theory__theories__core__helly__ltn_subn",
+  "title": "Bundle subtraction operands",
+  "intent": "Package the current amount and deduction as a pair, and state the bound in terms of the remaining amount.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For any pair whose first component is below m, its remaining amount is below m.",
+  "changed_symbols": [
+    "remaining",
+    "ltn_subn"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A counter API can pass its amount and pending deduction together as a single state value."
+}

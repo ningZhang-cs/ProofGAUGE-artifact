@@ -1,0 +1,17 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_after_list_pods_to_reconcile_idle__event_03",
+  "task": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_after_list_pods_to_reconcile_idle",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_after_list_pods_to_reconcile_idle.rs",
+  "title": "Recognize completion at zero replicas",
+  "intent": "Record the empty scale-to-zero outcome as its own terminal state and include it in the termination proof.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "An empty pod list with zero desired replicas completes in ZeroReplicasDone and reaches idle.",
+  "affected_items": [
+    "reconcile_core",
+    "reconcile_done",
+    "VReplicaSetRecStepView",
+    "lemma_from_after_list_pods_to_reconcile_idle"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Scale-to-zero is a common operational boundary that merits explicit tracking."
+}

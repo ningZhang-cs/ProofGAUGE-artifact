@@ -1,0 +1,15 @@
+{
+  "event_id": "zfc__Hierarchy__IN_Big_small__event_02",
+  "task_id": "zfc__Hierarchy__IN_Big_small",
+  "title": "Enumerate powersets in Big",
+  "intent": "Extend Big with explicit powerset entries while preserving its small-representative guarantee.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Every original or powerset entry of Big has an extensionally equal small representative.",
+  "changed_symbols": [
+    "Big",
+    "Big_is_big",
+    "IN_Big_small"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An enumeration may expose commonly used operations directly while retaining its invariant."
+}

@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -321,6 +321,8 @@
+             #[trigger] self.inv(),
+             #[trigger] self.interp_aux(i).contains_pair(va, pte),
+         ensures
++            exists|j: nat| i <= j < self.entries.len()
++                && #[trigger] self.interp_of_entry(j).contains_pair(va, pte),
+             self.entry_base(i) <= va < self.upper_vaddr(),
+             self.entry_base(i) < va + self.interp_aux(i)[va].frame.size <= self.upper_vaddr(),
+     {

@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__spec_entails_tla_forall__event_03",
+  "task": "AL__spec_entails_tla_forall",
+  "task_file": "AL__spec_entails_tla_forall.rs",
+  "title": "Require a fallback for an empty selection",
+  "intent": "Support filtered families of temporal predicates, using a fallback predicate when no indices are selected.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Every selected predicate holds, and the fallback holds when the selection is empty.",
+  "affected_items": [
+    "selected_forall_or_fallback",
+    "spec_entails_tla_forall"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An empty configuration needs an explicit safe default rather than a vacuous guarantee."
+}

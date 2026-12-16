@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__tla_forall_not_equality__event_03",
+  "task": "AL__tla_forall_not_equality",
+  "task_file": "AL__tla_forall_not_equality.rs",
+  "title": "Support empty bounded quantification",
+  "intent": "Apply the quantifier-negation rule to the half-open range of natural indices below a supplied limit, including a zero limit.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The bounded universal of negations equals the negation of the bounded existential, and the universal is valid when the bound is zero.",
+  "affected_items": [
+    "tla_forall_not_equality"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Finite domains can be empty, particularly when no participants or samples have been configured."
+}

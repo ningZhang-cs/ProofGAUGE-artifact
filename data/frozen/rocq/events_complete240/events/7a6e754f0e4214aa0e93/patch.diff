@@ -1,0 +1,26 @@
+--- base_task.v
++++ changed_task.v
+@@ -83,7 +83,7 @@
+ (** ** Language-Theoretic Interpretation *)
+ 
+ Section Language.
+-  Variables (char : finType).
++  Context (char : finType).
+ 
+   Definition I_of n (v : seq (n.-tuple bool)) : valuation :=
+     fun X => [seq i <- iota 0 (size v) | nth false (nth [tuple of nseq n false] v i) X].
+@@ -501,6 +501,11 @@
+ 
+ (** Propositional Connectives *)
+ 
+-Lemma satNNPP I s : ~ ~ I |= s -> I |= s.
+-Proof.
+-Admitted.
++Definition normalize_nn s :=
++  match s with
++  | Imp (Imp t FF) FF => t
++  | _ => s
++  end.
++
++Lemma satNNPP I s : ~ ~ I |= s -> I |= normalize_nn s.
++Proof. Admitted.

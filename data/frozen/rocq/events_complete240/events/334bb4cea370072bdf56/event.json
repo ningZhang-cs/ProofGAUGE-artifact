@@ -1,0 +1,14 @@
+{
+  "event_id": "buchberger__theories__Dickson__zRV_WR__event_02",
+  "task_id": "buchberger__theories__Dickson__zRV_WR",
+  "title": "Add an executable zero-variable divisibility check",
+  "intent": "Expose a Boolean check for zero-variable divisibility and certify that its successful result agrees with mdiv.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The Boolean relation is well-related and the check returns true exactly for divisible pairs.",
+  "changed_symbols": [
+    "zdivb",
+    "zRV_WR"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Executable comparisons are useful to algorithms that need to test divisibility and prove the result correct."
+}

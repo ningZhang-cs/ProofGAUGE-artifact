@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__marshal_v__impl1__lemma_serialization_is_not_a_prefix_of__event_01",
+  "task": "IR__marshal_v__impl1__lemma_serialization_is_not_a_prefix_of",
+  "task_file": "IR__marshal_v__impl1__lemma_serialization_is_not_a_prefix_of.rs",
+  "title": "Specify encoding equality for equal views",
+  "intent": "Extend the comparison contract to cover equal views as well as unequal views.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Equal views serialize identically; unequal views retain the non-prefix guarantee.",
+  "affected_items": [
+    "Marshalable::lemma_serialization_is_not_a_prefix_of",
+    "usize::lemma_serialization_is_not_a_prefix_of"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers need one comparison contract for both equal and unequal records."
+}

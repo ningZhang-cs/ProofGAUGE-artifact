@@ -1,0 +1,20 @@
+--- base_task.v
++++ changed_task.v
+@@ -78,7 +78,14 @@
+ 
+ 
+ 
++Definition right_or_empty (value : option Ens) : Ens :=
++  match value with Some v => v | None => Vide end.
++
++Definition Couple_optional (left : Ens) (right : option Ens) : Ens :=
++  Couple left (right_or_empty right).
++
+ Theorem Couple_inj_right :
+- forall A A' B B' : Ens, EQ (Couple A A') (Couple B B') -> EQ A' B'.
+-Proof.
+-Admitted.
++ forall A B : Ens, forall r s : option Ens,
++ EQ (Couple_optional A r) (Couple_optional B s) ->
++ EQ (right_or_empty r) (right_or_empty s).
++Proof. Admitted.

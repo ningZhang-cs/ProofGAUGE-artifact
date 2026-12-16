@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -464,10 +464,9 @@
+ Lemma traverse_traverse_var:
+   forall `{Var V, Traverse V V, Traverse V T},
+   @TraverseFunctorial V _ T _ ->
+-  @TraverseRelative V T _ -> (* TraverseExtensional *)
++  @TraverseRelative V T _ ->
+   @TraverseIdentifiesVar V _ _ ->
+-  forall f g t l,
+-  traverse g l (traverse_var f l t) =
+-  traverse (fun l x => g l (f l x)) l t.
+-Proof.
+-Admitted.
++  forall f g h t l,
++  (forall depth x, h depth x = g depth (f depth x)) ->
++  traverse g l (traverse_var f l t) = traverse h l t.
++Proof. Admitted.

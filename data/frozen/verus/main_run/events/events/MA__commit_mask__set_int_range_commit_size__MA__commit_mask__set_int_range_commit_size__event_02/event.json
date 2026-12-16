@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__commit_mask__set_int_range_commit_size__event_02",
+  "task": "MA__commit_mask__set_int_range_commit_size",
+  "task_file": "MA__commit_mask__set_int_range_commit_size.rs",
+  "title": "Construct a mask with the first block committed",
+  "intent": "Add a constructor that commits the first block immediately and guarantees its byte range is covered.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The new executable constructor returns a mask covering the first commit-sized byte range.",
+  "affected_items": [
+    "CommitMask::new_first",
+    "set_int_range_commit_size"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An allocator may need a ready-to-use mask with its first block committed."
+}

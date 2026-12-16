@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__pigeonhole__pigeonhole_missing_idx_implies_double_helper__event_01",
+  "task": "MA__pigeonhole__pigeonhole_missing_idx_implies_double_helper",
+  "task_file": "MA__pigeonhole__pigeonhole_missing_idx_implies_double_helper.rs",
+  "title": "Return the later duplicate index",
+  "intent": "Strengthen the result contract so the returned index has an earlier equal-valued index.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The returned duplicate has a strictly smaller matching index.",
+  "affected_items": [
+    "pigeonhole_missing_idx_implies_double_helper"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Ordered witnesses support callers that process indices chronologically."
+}

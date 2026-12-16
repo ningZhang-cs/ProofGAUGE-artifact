@@ -1,0 +1,18 @@
+{
+  "event_id": "AL__entails_and_temp__event_02",
+  "task": "AL__entails_and_temp",
+  "task_file": "AL__entails_and_temp.rs",
+  "title": "Require two consecutive passing samples",
+  "intent": "Update the monitor to accept only when both checks pass at the current and next sample; update the temporal conjunction rule accordingly.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable monitor and temporal conjunction both require all four observations, and the rule requires entailment of the next observations.",
+  "affected_items": [
+    "monitor_two_samples",
+    "both_samples",
+    "next_execution",
+    "TempPred::and",
+    "entails_and_temp"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A two-sample confirmation filters transient successes in a runtime monitor."
+}

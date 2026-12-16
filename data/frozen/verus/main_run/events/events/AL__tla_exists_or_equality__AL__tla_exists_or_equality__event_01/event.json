@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__tla_exists_or_equality__event_01",
+  "task": "AL__tla_exists_or_equality",
+  "task_file": "AL__tla_exists_or_equality.rs",
+  "title": "Add conjunction distribution",
+  "intent": "Extend the distribution rule to also cover conjunction with a witness-independent temporal predicate.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Both disjunction and conjunction distribute over the temporal existential.",
+  "affected_items": [
+    "TempPred::and",
+    "tla_exists_or_equality"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need both standard factoring laws when simplifying temporal formulas."
+}

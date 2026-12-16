@@ -1,0 +1,14 @@
+{
+  "event_id": "NR__impl_u__indexing__lemma_entry_base_from_index__event_01",
+  "task": "NR__impl_u__indexing__lemma_entry_base_from_index",
+  "task_file": "NR__impl_u__indexing__lemma_entry_base_from_index.rs",
+  "title": "Guarantee separation from preceding entries",
+  "intent": "Guarantee that every earlier entry ends at or before the current entry starts.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For each earlier index its next-entry base does not exceed the current entry base.",
+  "affected_items": [
+    "lemma_entry_base_from_index"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Memory range clients need direct non-overlap guarantees for earlier entries."
+}

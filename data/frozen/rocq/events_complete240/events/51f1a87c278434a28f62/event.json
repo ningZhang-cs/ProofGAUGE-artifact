@@ -1,0 +1,13 @@
+{
+  "event_id": "buchberger__theories__Dickson__monO_n0__event_01",
+  "task_id": "buchberger__theories__Dickson__monO_n0",
+  "title": "Expose uniqueness of zero-dimensional monomials",
+  "intent": "Strengthen the zero-dimensional contract to compare any two monomials directly.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Any two monomials in dimension zero are equal.",
+  "changed_symbols": [
+    "monO_n0"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need a direct uniqueness contract when comparing independently constructed monomials."
+}

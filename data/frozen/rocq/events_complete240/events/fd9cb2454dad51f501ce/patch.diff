@@ -1,0 +1,22 @@
+--- base_task.v
++++ changed_task.v
+@@ -54,7 +54,15 @@
+ Global Instance id_morphism `{Setoid A} : Setoid_Morphism (@id A).
+ Proof. firstorder. Qed.
+ 
+-Lemma compose_setoid_morphism `{Equiv A} `{Equiv B} `{Equiv C} (f : A → B) (g : B → C) :
+-  Setoid_Morphism f → Setoid_Morphism g → Setoid_Morphism (g ∘ f).
+-Proof.
+-Admitted.
++Record bundled_morphism (A B : Type) `{Equiv A} `{Equiv B} := {
++  bundled_map : A → B;
++  bundled_map_morphism : Setoid_Morphism bundled_map
++}.
++
++Arguments bundled_map {A B _ _} _ _.
++Arguments bundled_map_morphism {A B _ _} _.
++
++Lemma compose_setoid_morphism `{Equiv A} `{Equiv B} `{Equiv C}
++  (f : bundled_morphism A B) (g : bundled_morphism B C) :
++  { h : bundled_morphism A C | bundled_map h = (bundled_map g ∘ bundled_map f) }.
++Proof. Admitted.

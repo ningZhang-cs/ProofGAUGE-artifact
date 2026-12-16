@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__bin_size_result__event_02",
+  "task": "MA__bin_sizes__bin_size_result",
+  "task_file": "MA__bin_sizes__bin_size_result.rs",
+  "title": "Return the rounded allocation request",
+  "intent": "Expose the word-rounded size as an executable result and retain the selected-bin capacity guarantee.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The function returns the smallest multiple of eight at least as large as the request, and the selected bin covers it.",
+  "affected_items": [
+    "bin_size_result"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Allocation code needs the rounded byte count at runtime rather than only a proof about the input."
+}

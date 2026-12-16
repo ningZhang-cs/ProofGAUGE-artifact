@@ -1,0 +1,15 @@
+{
+  "event_id": "zorns_lemma__FiniteTypes__True_finite__event_02",
+  "task_id": "zorns_lemma__FiniteTypes__True_finite",
+  "title": "Specify singleton encoding and decoding",
+  "intent": "Add a boolean wire encoding for True and specify successful decoding and rejection of the unused boolean value.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "True is finite, its encoding decodes successfully, and false is rejected.",
+  "changed_symbols": [
+    "encode_true",
+    "decode_true",
+    "True_finite"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A serialization layer needs a checked decoding behavior alongside the finiteness property."
+}

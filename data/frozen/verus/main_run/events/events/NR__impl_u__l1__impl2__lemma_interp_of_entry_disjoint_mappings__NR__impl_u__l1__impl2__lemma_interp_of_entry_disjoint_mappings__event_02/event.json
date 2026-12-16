@@ -1,0 +1,15 @@
+{
+  "event_id": "NR__impl_u__l1__impl2__lemma_interp_of_entry_disjoint_mappings__event_02",
+  "task": "NR__impl_u__l1__impl2__lemma_interp_of_entry_disjoint_mappings",
+  "task_file": "NR__impl_u__l1__impl2__lemma_interp_of_entry_disjoint_mappings.rs",
+  "title": "Sort entry indices for executable callers",
+  "intent": "Provide an executable ordering operation for distinct entry indices, with a disjointness guarantee for the ordered result.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Provide an executable ordering operation for distinct entry indices, with a disjointness guarantee for the ordered result.",
+  "affected_items": [
+    "Directory::ordered_entry_indices",
+    "Directory::lemma_interp_of_entry_disjoint_mappings"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Directory walkers often receive entry indices in arbitrary order and need a canonical pair."
+}

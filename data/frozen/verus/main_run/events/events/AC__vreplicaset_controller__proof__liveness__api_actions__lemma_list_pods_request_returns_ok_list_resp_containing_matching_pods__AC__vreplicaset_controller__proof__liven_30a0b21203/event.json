@@ -1,0 +1,15 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__api_actions__lemma_list_pods_request_returns_ok_list_resp_containing_matching_pods__event_01",
+  "task": "AC__vreplicaset_controller__proof__liveness__api_actions__lemma_list_pods_request_returns_ok_list_resp_containing_matching_pods",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__api_actions__lemma_list_pods_request_returns_ok_list_resp_containing_matching_pods.rs",
+  "title": "Expose the stored identity of each listed pod",
+  "intent": "Require every returned pod to be present in the resulting store at its object reference.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The list response certifies that each returned object is stored under its own key.",
+  "affected_items": [
+    "resp_msg_is_ok_list_resp_containing_matching_pods",
+    "lemma_list_pods_request_returns_ok_list_resp_containing_matching_pods"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Consumers can safely correlate a listed pod with later key-based operations."
+}

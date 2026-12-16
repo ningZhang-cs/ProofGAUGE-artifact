@@ -1,0 +1,33 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -52,8 +52,15 @@
+     TempPred::new(|ex: Execution<T>| forall |i: nat| #[trigger] temp_pred.satisfied_by(ex.suffix(i)))
+ }
+ 
+-pub open spec fn tla_forall<T, A>(a_to_temp_pred: spec_fn(A) -> TempPred<T>) -> TempPred<T> {
+-    TempPred::new(|ex: Execution<T>| forall |a: A| #[trigger] a_to_temp_pred(a).satisfied_by(ex))
++#[verifier(reject_recursive_types(T))]
++#[verifier(reject_recursive_types(A))]
++pub struct PredFamily<T, A> {
++    pub contains: spec_fn(A) -> bool,
++    pub at: spec_fn(A) -> TempPred<T>,
++}
++
++pub open spec fn tla_forall<T, A>(family: PredFamily<T, A>) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| forall |a: A| (family.contains)(a) ==> #[trigger] (family.at)(a).satisfied_by(ex))
+ }
+ 
+ pub open spec fn valid<T>(temp_pred: TempPred<T>) -> bool {
+@@ -80,9 +87,9 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn always_tla_forall_apply<T, A>(spec: TempPred<T>, a_to_p: spec_fn(A) -> TempPred<T>, a: A)
+-    requires spec.entails(always(tla_forall(a_to_p))),
+-    ensures spec.entails(always(a_to_p(a))),
++pub proof fn always_tla_forall_apply<T, A>(spec: TempPred<T>, family: PredFamily<T, A>, a: A)
++    requires (family.contains)(a), spec.entails(always(tla_forall(family))),
++    ensures spec.entails(always((family.at)(a))),
+ {
+ }
+ 

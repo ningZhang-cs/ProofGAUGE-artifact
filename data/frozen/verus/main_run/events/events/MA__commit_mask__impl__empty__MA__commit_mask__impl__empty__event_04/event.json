@@ -1,0 +1,17 @@
+{
+  "event_id": "MA__commit_mask__impl__empty__event_04",
+  "task": "MA__commit_mask__impl__empty",
+  "task_file": "MA__commit_mask__impl__empty.rs",
+  "title": "Split mask storage into two banks",
+  "intent": "Store the eight logical mask words in separate low and high banks while preserving the existing 512-bit view.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The word lookup maps indices 0–3 to the low bank and 4–7 to the high bank, and empty still returns an empty set.",
+  "affected_items": [
+    "CommitMask::word",
+    "CommitMask::view",
+    "CommitMask::lemma_view",
+    "CommitMask::empty"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Split banks can match a platform layout or separate frequently accessed low and high ranges."
+}

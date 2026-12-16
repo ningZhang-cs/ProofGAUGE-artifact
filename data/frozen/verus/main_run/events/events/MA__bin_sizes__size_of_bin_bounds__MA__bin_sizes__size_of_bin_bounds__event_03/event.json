@@ -1,0 +1,16 @@
+{
+  "event_id": "MA__bin_sizes__size_of_bin_bounds__event_03",
+  "task": "MA__bin_sizes__size_of_bin_bounds",
+  "task_file": "MA__bin_sizes__size_of_bin_bounds.rs",
+  "title": "Support the zero sentinel bin",
+  "intent": "Allow index zero as a sentinel bin and assign it the minimum pointer-sized bound. The general bounds lemma must also cover this index.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Indices 0 through 73 are valid, and the new index 0 has size 8 and satisfies the same lower bound.",
+  "affected_items": [
+    "valid_bin_idx",
+    "size_of_bin",
+    "size_of_bin_bounds"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Allocators often reserve index zero for an empty or sentinel class while retaining a nonzero conservative size."
+}

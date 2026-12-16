@@ -1,0 +1,20 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -86,12 +86,13 @@
+    }
+ }
+ 
+-proof fn result_sbin(size_start:int, size_end:int)
++fn result_sbin(size_start:i64, size_end:i64) -> (has_sizes: bool)
+     ensures
+-        check_sbin(size_start, size_end) ==>
+-            (forall |size| size_start <= size < size_end ==>
+-                 property_sbin(size)),
++        has_sizes == (size_start < size_end),
++        check_sbin(size_start as int, size_end as int) ==>
++            (forall |size: int| size_start as int <= size < size_end as int ==> property_sbin(size)),
+ {
++    size_start < size_end
+ }
+ 
+ }

@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__entails_trans__event_01",
+  "task": "AL__entails_trans",
+  "task_file": "AL__entails_trans.rs",
+  "title": "Expose intermediate and final consequences",
+  "intent": "Extend transitive entailment to expose both consequences for a supplied execution.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For every supplied execution satisfying the source, both the intermediate and final predicates hold, in addition to transitive entailment.",
+  "affected_items": [
+    "entails_trans"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers often need the intermediate result as well as the final temporal consequence."
+}

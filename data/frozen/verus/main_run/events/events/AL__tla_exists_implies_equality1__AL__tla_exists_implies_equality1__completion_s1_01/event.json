@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__tla_exists_implies_equality1__completion_s1_01",
+  "task": "AL__tla_exists_implies_equality1",
+  "task_file": "AL__tla_exists_implies_equality1.rs",
+  "title": "Propagate a common consequence through existential witnesses",
+  "intent": "Extend the existential implication rule to also establish a common consequence of every witness predicate. Require each witness predicate to entail that consequence.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The original equality holds, and the existential predicate entails the supplied common consequence.",
+  "affected_items": [
+    "tla_exists_implies_equality1"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need to carry an invariant or safety consequence through a witness-based temporal argument."
+}

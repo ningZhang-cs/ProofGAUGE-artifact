@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__PowerBinomial__power_div_binomial__event_02",
+  "task_id": "bertrand__theories__PowerBinomial__power_div_binomial",
+  "title": "Use an inclusive exponent budget",
+  "intent": "Change the executable summation to accept the highest exponent directly, including its zero index.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For a positive budget, the inclusive computation returns the valuation under the corresponding power bound.",
+  "changed_symbols": [
+    "power_div_binomial",
+    "central_valuation_budget"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients need a stable, useful formulation as the arithmetic interface evolves."
+}

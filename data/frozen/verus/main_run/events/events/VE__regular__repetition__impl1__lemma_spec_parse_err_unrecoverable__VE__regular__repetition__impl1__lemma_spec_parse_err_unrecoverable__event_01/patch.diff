@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -67,6 +67,8 @@
+                 s,
+                 n2,
+             ) is None,
++            self.spec_parse_helper(s, n1) is None ==> forall|n: usize|
++                n1 <= n ==> #[trigger] self.spec_parse_helper(s, n) is None,
+     {
+     }
+ 

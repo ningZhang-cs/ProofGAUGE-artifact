@@ -1,0 +1,17 @@
+{
+  "event_id": "poltac__Zex__pols_test5__event_04",
+  "task_id": "poltac__Zex__pols_test5",
+  "title": "Group balance inputs in a record",
+  "intent": "Represent the three integer inputs as a named balance record and expose the balance equation through its fields.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The rearranged equation follows from the original balance equation for every balance record.",
+  "changed_symbols": [
+    "balance_inputs",
+    "balance_x",
+    "balance_y",
+    "balance_z",
+    "pols_test5"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A named record keeps related inputs together as an interface grows."
+}

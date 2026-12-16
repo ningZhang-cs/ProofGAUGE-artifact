@@ -1,0 +1,14 @@
+{
+  "event_id": "poltac__Rex__pols_test1__event_02",
+  "task_id": "poltac__Rex__pols_test1",
+  "title": "Expose a saturated ordering margin",
+  "intent": "Introduce a nonnegative ordering margin and characterize when it is positive.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The saturated difference max(0, y - x) is positive exactly when x is strictly below y.",
+  "changed_symbols": [
+    "ordering_margin",
+    "pols_test1"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers often need a nonnegative distance to an ordering threshold rather than a comparison alone."
+}

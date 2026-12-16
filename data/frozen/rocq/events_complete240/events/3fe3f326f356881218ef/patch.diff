@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -42,7 +42,7 @@
+ #[global]
+ Hint Extern 3 (PropHolds (_ ≠ _)) => eapply @apart_ne : typeclass_instances.
+ 
+-Lemma projected_strong_setoid `{StrongSetoid B} `{Equiv A} `{Apart A} (f: A → B)
+-  (eq_correct : ∀ x y, x = y ↔ f x = f y) (apart_correct : ∀ x y, x ≶ y ↔ f x ≶ f y) : StrongSetoid A.
+-Proof.
+-Admitted.
++Lemma projected_strong_setoid `{StrongSetoid B} `{StrongSetoid C} `{Equiv A} `{Apart A} (f: A → B) (g: A → C)
++  (eq_correct : ∀ x y, x = y ↔ f x = f y ∧ g x = g y)
++  (apart_correct : ∀ x y, x ≶ y ↔ f x ≶ f y ∨ g x ≶ g y) : StrongSetoid A.
++Proof. Admitted.

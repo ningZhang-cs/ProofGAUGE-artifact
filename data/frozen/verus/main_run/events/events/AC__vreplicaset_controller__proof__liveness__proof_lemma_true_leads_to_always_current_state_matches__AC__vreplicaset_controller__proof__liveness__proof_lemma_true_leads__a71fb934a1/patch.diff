@@ -1,0 +1,34 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -4376,7 +4376,7 @@
+ // File: controllers/vreplicaset_controller/proof/liveness/resource_match.rs
+ #[verifier::external_body]
+ pub proof fn lemma_from_diff_and_init_to_current_state_matches(
+-    vrs: VReplicaSetView, spec: TempPred<ClusterState>, cluster: Cluster, controller_id: int, diff: int
++    vrs: VReplicaSetView, spec: TempPred<ClusterState>, cluster: Cluster, controller_id: int, actual: nat, desired: int
+ )
+     requires
+         spec.entails(always(lift_action(cluster.next()))),
+@@ -4409,7 +4409,7 @@
+             lift_state(
+                 |s: ClusterState| {
+                     &&& no_pending_req_at_vrs_step_with_vrs(vrs, controller_id, VReplicaSetRecStepView::Init)(s)
+-                    &&& num_diff_pods_is(vrs, diff)(s)
++                    &&& pod_counts_are(vrs, actual, desired)(s)
+                 }
+             ).leads_to(lift_state(
+                 |s: ClusterState| {
+@@ -5191,10 +5191,10 @@
+     }
+ }
+ 
+-pub open spec fn num_diff_pods_is(vrs: VReplicaSetView, diff: int) -> StatePred<ClusterState> {
++pub open spec fn pod_counts_are(vrs: VReplicaSetView, actual: nat, desired: int) -> StatePred<ClusterState> {
+     |s: ClusterState| {
+-        let pods = matching_pods(vrs, s.resources());
+-        &&& pods.len() - vrs.spec.replicas.unwrap_or(0) == diff
++        &&& matching_pods(vrs, s.resources()).len() == actual
++        &&& vrs.spec.replicas.unwrap_or(0) == desired
+     }
+ }
+ 

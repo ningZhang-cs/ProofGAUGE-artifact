@@ -1,0 +1,13 @@
+{
+  "event_id": "dblib__src__DemoImplicitSystemF__term_substitution__event_04",
+  "task_id": "dblib__src__DemoImplicitSystemF__term_substitution",
+  "title": "Use split contexts for substitution",
+  "intent": "Represent the binding position with an explicit prefix and suffix of the typing context.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Substitution at the prefix length removes the intervening binding and preserves typing.",
+  "changed_symbols": [
+    "term_substitution"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Context zippers expose the binding position directly to clients that manipulate environment segments."
+}

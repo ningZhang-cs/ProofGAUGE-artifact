@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__exec__utils__rids_match_pop__event_01",
+  "task": "NO__exec__utils__rids_match_pop",
+  "task_file": "NO__exec__utils__rids_match_pop.rs",
+  "title": "Expose the empty match and length bound",
+  "intent": "Strengthen the pop lemma to expose that an empty input range has an empty ID range and that a match cannot contain more IDs than input entries.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Matched ranges have an empty ID range for empty input and the ID range is no longer than the input range.",
+  "affected_items": [
+    "rids_match_pop"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers need explicit range-size facts for safe indexing and capacity planning."
+}

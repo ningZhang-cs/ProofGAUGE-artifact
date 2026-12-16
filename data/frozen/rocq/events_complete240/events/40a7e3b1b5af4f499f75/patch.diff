@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -212,7 +212,6 @@
+ 
+ End Bij.
+ 
+-Lemma fresh_bij (T : finType) (E : {fset nat}) (f : bij T E) e (He : e \notin E) : 
+-  bij (option T) (e |` E).
+-Proof.
+-Admitted.
++Lemma fresh_bij (T : finType) (E : {fset nat}) (f : bij T E) e (He : e \notin E) :
++  bij (e |` E) (option T).
++Proof. Admitted.

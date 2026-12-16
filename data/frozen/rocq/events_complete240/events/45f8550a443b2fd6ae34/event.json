@@ -1,0 +1,13 @@
+{
+  "event_id": "dblib__src__DemoImplicitSystemF__type_preservation__event_01",
+  "task_id": "dblib__src__DemoImplicitSystemF__type_preservation",
+  "title": "Preservation with a nondecreasing index",
+  "intent": "Strengthen preservation so the resulting derivation index is at least the original index.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every reduction preserves the type at some index no smaller than the input index.",
+  "changed_symbols": [
+    "type_preservation"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients that track resource or derivation bounds can require monotone output indices."
+}

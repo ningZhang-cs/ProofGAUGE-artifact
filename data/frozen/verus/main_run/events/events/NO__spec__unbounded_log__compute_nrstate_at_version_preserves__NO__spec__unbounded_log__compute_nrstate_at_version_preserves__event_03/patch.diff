@@ -1,0 +1,34 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -48,15 +48,17 @@
+     log: Map<LogIdx, LogEntry<DT>>,
+     version: LogIdx,
+ ) -> DT::View
+-    recommends
+-        forall|i| 0 <= i < version ==> log.contains_key(i),
+     decreases version,
+ {
+     if version == 0 {
+         DT::init_spec()
+     } else {
+         let ver = (version - 1) as nat;
+-        DT::dispatch_mut_spec(compute_nrstate_at_version(log, ver), log[ver].op).0
++        if log.contains_key(ver) {
++            DT::dispatch_mut_spec(compute_nrstate_at_version(log, ver), log[ver].op).0
++        } else {
++            compute_nrstate_at_version(log, ver)
++        }
+     }
+ }
+ 
+@@ -66,8 +68,8 @@
+     version: LogIdx,
+ )
+     requires
+-        forall|i| 0 <= i < version ==> a.contains_key(i),
+-        forall|i| 0 <= i < version ==> a[i] == b[i],
++        forall|i| 0 <= i < version ==> a.contains_key(i) == b.contains_key(i),
++        forall|i| 0 <= i < version && a.contains_key(i) ==> a[i].op == b[i].op,
+     ensures
+         compute_nrstate_at_version(a, version) == compute_nrstate_at_version(b, version),
+ {

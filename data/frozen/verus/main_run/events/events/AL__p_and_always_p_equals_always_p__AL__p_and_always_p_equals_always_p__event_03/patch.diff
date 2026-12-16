@@ -1,0 +1,25 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -61,6 +61,11 @@
+ }
+ 
+ 
++// Inclusive bounded always includes the current state even at horizon zero.
++pub open spec fn always_through<T>(p: TempPred<T>, horizon: nat) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| forall |i: nat| i <= horizon ==> #[trigger] p.satisfied_by(ex.suffix(i)))
++}
++
+ // File: rules.rs
+ 	#[verifier::external_body]
+ proof fn always_to_current<T>(ex: Execution<T>, p: TempPred<T>)
+@@ -80,8 +85,9 @@
+ 		unimplemented!()
+ 	}
+ 
+-proof fn p_and_always_p_equals_always_p<T>(p: TempPred<T>)
++proof fn p_and_always_p_equals_always_p<T>(p: TempPred<T>, horizon: nat)
+     ensures p.and(always(p)) == always(p),
++        p.and(always_through(p, horizon)) == always_through(p, horizon),
+ {
+ }
+ 

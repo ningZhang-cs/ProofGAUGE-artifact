@@ -1,0 +1,16 @@
+{
+  "event_id": "NO__spec__utils__seq_to_set_is_finite__completion_s1_01",
+  "task": "NO__spec__utils__seq_to_set_is_finite",
+  "task_file": "NO__spec__utils__seq_to_set_is_finite.rs",
+  "title": "Represent sequence sets recursively",
+  "intent": "Use the recursive insertion-based set representation as the public sequence-to-set model. Preserve the client-facing membership characterization alongside finiteness.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The set produced for a sequence is finite and contains exactly the elements occurring in that sequence, including for empty sequences and duplicates.",
+  "affected_items": [
+    "seq_to_set",
+    "seq_to_set_rec",
+    "seq_to_set_is_finite"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A shared recursive model makes sequence-to-set specifications compatible with proofs that build sets incrementally, while callers still need the original membership meaning."
+}

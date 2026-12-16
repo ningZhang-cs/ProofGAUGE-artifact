@@ -1,0 +1,27 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -91,8 +91,22 @@
+ 		unimplemented!()
+ 	}
+ 
+-proof fn tla_forall_implies_equality1<T, A>(a_to_p: spec_fn(A) -> TempPred<T>, q: TempPred<T>)
+-    ensures tla_forall(|a: A| a_to_p(a).implies(q)) == tla_exists(a_to_p).implies(q),
++pub open spec fn guarded_implies_value(p: bool, q: bool, enabled: bool) -> bool {
++    !enabled || (p ==> q)
++}
++
++pub open spec fn guarded_implies<T>(p: TempPred<T>, q: TempPred<T>, enabled: bool) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| guarded_implies_value(p.satisfied_by(ex), q.satisfied_by(ex), enabled))
++}
++
++pub fn check_guarded_implies(p: bool, q: bool, enabled: bool) -> (result: bool)
++    ensures result == guarded_implies_value(p, q, enabled)
++{
++    if enabled { !p || q } else { true }
++}
++
++proof fn tla_forall_implies_equality1<T, A>(a_to_p: spec_fn(A) -> TempPred<T>, q: TempPred<T>, enabled: bool)
++    ensures tla_forall(|a: A| guarded_implies(a_to_p(a), q, enabled)) == guarded_implies(tla_exists(a_to_p), q, enabled),
+ {
+ }
+ 

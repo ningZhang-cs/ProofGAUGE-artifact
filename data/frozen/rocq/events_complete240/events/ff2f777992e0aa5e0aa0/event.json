@@ -1,0 +1,14 @@
+{
+  "event_id": "buchberger__theories__ListProps__map_in__event_03",
+  "task_id": "buchberger__theories__ListProps__map_in",
+  "title": "Map a fallback for empty inputs",
+  "intent": "Support pipelines that require a nonempty output by mapping a fallback input when the source list is empty.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A mapped output comes from the source list or, when that list is empty, from the fallback.",
+  "changed_symbols": [
+    "map_with_fallback",
+    "map_in"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A fallback makes an empty upstream result usable in consumers that require at least one output."
+}

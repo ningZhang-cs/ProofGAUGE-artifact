@@ -1,0 +1,14 @@
+{
+  "event_id": "graph_theory__theories__core__minor__minor_map_comp__event_02",
+  "task_id": "graph_theory__theories__core__minor__minor_map_comp",
+  "title": "Compose partial maps with a fallback",
+  "intent": "Allow partial-map composition to route an undefined first step through a configurable fallback intermediate vertex. Prove correctness when the fallback is discarded by the second map.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The function evaluates the fallback when the first map is undefined, and remains a minor map when that fallback maps to None.",
+  "changed_symbols": [
+    "minor_map_comp",
+    "compose_minor_maps"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Algorithms may supply a default intermediate value while requiring unused vertices to remain unassigned in valid minor models."
+}

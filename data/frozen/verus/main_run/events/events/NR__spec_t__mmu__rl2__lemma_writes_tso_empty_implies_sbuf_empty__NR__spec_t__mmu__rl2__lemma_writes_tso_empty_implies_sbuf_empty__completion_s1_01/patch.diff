@@ -1,0 +1,16 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -255,10 +255,11 @@
+ broadcast proof fn lemma_writes_tso_empty_implies_sbuf_empty(pre: State, c: Constants, core: Core)
+     requires
+         pre.inv_sbuf_facts(c),
+-        pre.writes.tso === set![],
+         #[trigger] c.valid_core(core),
+     ensures
+-        #[trigger] pre.sbuf[core] === seq![]
++        forall|i: int| 0 <= i < pre.sbuf[core].len()
++            ==> #[trigger] pre.writes.tso.contains(pre.sbuf[core][i].0),
++        pre.writes.tso === set![] ==> #[trigger] pre.sbuf[core] === seq![]
+ {
+ }
+ 

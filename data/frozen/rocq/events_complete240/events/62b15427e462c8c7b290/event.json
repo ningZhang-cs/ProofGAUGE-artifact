@@ -1,0 +1,14 @@
+{
+  "event_id": "ext_lib__theories__Data__SumN__asNth__event_01",
+  "task_id": "ext_lib__theories__Data__SumN__asNth",
+  "title": "Projection succeeds at equal indices",
+  "intent": "Generalize the successful projection contract to accept separately supplied indices and an equality proof.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For equal indices the projection returns a value.",
+  "changed_symbols": [
+    "asNth'",
+    "asNth'_get_lookup"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients of a typed heterogeneous union need a stable interface as their data and error-handling requirements evolve."
+}

@@ -1,0 +1,15 @@
+{
+  "event_id": "NO__spec__cyclicbuffer__log_entry_alive_wrap_around_helper__event_02",
+  "task": "NO__spec__cyclicbuffer__log_entry_alive_wrap_around_helper",
+  "task_file": "NO__spec__cyclicbuffer__log_entry_alive_wrap_around_helper.rs",
+  "title": "Advance a dead window with machine indices",
+  "intent": "Add an executable operation that advances a closed window by one log capacity, and update the helper to transfer its inclusive high endpoint while requiring the result to fit in usize.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The operation returns the shifted endpoints without overflow and all entries in the returned closed window are dead.",
+  "affected_items": [
+    "log_entry_alive_wrap_around_helper",
+    "advance_dead_window"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A consumer advancing a ring-buffer cursor needs checked machine-sized endpoints and the existing dead-entry guarantee."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Constructive__Paire_sound_leftC__event_02",
+  "task_id": "zfc__Constructive__Paire_sound_leftC",
+  "title": "Conditional second member",
+  "intent": "Add a constructor that can omit the second member and preserve left-member congruence in either mode.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The flag selects a pair or a singleton of the left member; both modes respect constructive equality.",
+  "changed_symbols": [
+    "Paire_if_right",
+    "Paire_sound_leftC"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A feature flag can make a previously mandatory member optional."
+}

@@ -1,0 +1,17 @@
+{
+  "event_id": "IR__marshal_v__impl3__lemma_serialization_is_not_a_prefix_of__completion_s1_01",
+  "task": "IR__marshal_v__impl3__lemma_serialization_is_not_a_prefix_of",
+  "task_file": "IR__marshal_v__impl3__lemma_serialization_is_not_a_prefix_of.rs",
+  "title": "Add a format marker to option headers",
+  "intent": "Add a format marker before the option discriminant and provide an executable encoder for the new header. Update the option serialization proof to preserve prefix freedom under the new wire format.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Option headers are two bytes: [0, 0] for None and [0, 1] for Some, with the Some payload immediately following; unequal options retain prefix-free serializations.",
+  "affected_items": [
+    "option_header",
+    "Option<T>::is_marshalable",
+    "Option<T>::ghost_serialize",
+    "Option<T>::lemma_serialization_is_not_a_prefix_of"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A wire format can reserve a marker byte for protocol versioning while retaining a distinct option tag, requiring the encoder and prefix-freedom argument to agree on the new header."
+}

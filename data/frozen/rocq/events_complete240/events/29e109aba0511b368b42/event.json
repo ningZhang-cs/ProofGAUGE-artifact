@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__unionState__unionStatePEq__event_02",
+  "task_id": "stalmarck__theories__Algorithm__unionState__unionStatePEq",
+  "title": "Use concatenation as the executable union",
+  "intent": "Introduce a concrete union operation that concatenates equation lists and prove it respects semantic equality.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Concatenating semantically equivalent inputs yields semantically equivalent states.",
+  "changed_symbols": [
+    "unionState",
+    "unionStatePEq"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A concrete list implementation makes union executable while retaining the existing semantic equality."
+}

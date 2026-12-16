@@ -1,0 +1,15 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qpositive_order__Qpositive_le_mult__event_04",
+  "task_id": "qarith_stern_brocot__theories__Qpositive_order__Qpositive_le_mult",
+  "title": "Accept fraction-form multipliers",
+  "intent": "Accept the multiplying factor as a numerator and denominator pair of positive integers, converting it at the multiplication boundary.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Scaling by a positive fraction represented as a pair preserves the ordering of positive rationals.",
+  "changed_symbols": [
+    "Qpositive_le_mult",
+    "fraction_factor",
+    "fraction_value"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A numerator-denominator API can preserve the input representation at the boundary while reusing the existing canonical rational arithmetic."
+}

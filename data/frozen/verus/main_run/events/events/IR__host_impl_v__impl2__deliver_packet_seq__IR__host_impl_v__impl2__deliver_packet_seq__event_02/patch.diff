@@ -1,0 +1,36 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -780,7 +780,7 @@
+ }
+ 
+ impl HostState {
+-    pub fn deliver_packet_seq(&self, netc: &mut NetClient, packets: &Vec<CPacket>) -> (rc: (
++    pub fn deliver_packet_seq(&self, netc: &mut NetClient, packets: &Vec<CPacket>, enabled: bool) -> (rc: (
+         bool,
+         Ghost<Seq<NetEvent>>,
+         Ghost<Seq<LSHTIo>>,
+@@ -799,10 +799,10 @@
+                         &&& all_ios_are_sends(ios)
+                         &&& (forall|i: int|
+                             0 <= i && i < net_events.len() ==> net_events[i] is Send)
+-                        &&& ios == map_sent_packet_seq_to_ios(packets@)
+-                        &&& abstractify_outbound_packets_to_seq_of_lsht_packets(packets@)
++                        &&& ios == map_sent_packet_seq_to_ios(if enabled { packets@ } else { Seq::empty() })
++                        &&& abstractify_outbound_packets_to_seq_of_lsht_packets(if enabled { packets@ } else { Seq::empty() })
+                             == extract_sent_packets_from_ios(ios)
+-                        &&& abstractify_seq_of_cpackets_to_set_of_sht_packets(packets@)
++                        &&& abstractify_seq_of_cpackets_to_set_of_sht_packets(if enabled { packets@ } else { Seq::empty() })
+                             == extract_packets_from_abstract_ios(ios)
+                         &&& no_invalid_sends(ios)
+                         &&& raw_io_consistent_with_spec_io(net_events, ios)
+@@ -812,7 +812,9 @@
+                 }
+             }),
+     {
+-        let (ok, Ghost(send_packet_seq_ghost0)) = send_packet_seq(packets, netc);
++        let empty_packets: Vec<CPacket> = Vec::new();
++        let selected = if enabled { packets } else { &empty_packets };
++        let (ok, Ghost(send_packet_seq_ghost0)) = send_packet_seq(selected, netc);
+         if !ok {
+             let ghost ret_ghost0: Seq<NetEvent> = arbitrary(); // TODO - replace with correct value
+             let ghost ret_ghost1: Seq<LSHTIo> = arbitrary(); // TODO - replace with correct value

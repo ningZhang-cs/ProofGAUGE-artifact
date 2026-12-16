@@ -1,0 +1,13 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qquadratic__Qquadratic_11__event_01",
+  "task_id": "qarith_stern_brocot__theories__Qquadratic__Qquadratic_11",
+  "title": "Make the positive-case contract bidirectional",
+  "intent": "Expose both construction and extraction of the positive-positive denominator condition.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For positive inputs, the general and specialized denominator conditions are equivalent.",
+  "changed_symbols": [
+    "Qquadratic_11"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A caller-facing denominator interface must evolve as rational arithmetic support and coefficient handling change."
+}

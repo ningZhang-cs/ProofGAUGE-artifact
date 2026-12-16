@@ -1,0 +1,14 @@
+{
+  "event_id": "buchberger__theories__Bar__monExistsL1__event_04",
+  "task_id": "buchberger__theories__Bar__monExistsL1",
+  "title": "Store existence as an explicit witness",
+  "intent": "Replace the recursive search evidence with a dependent pair carrying the matching element and its membership proof.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The append lemma constructs the new witness representation from suffix evidence.",
+  "changed_symbols": [
+    "ExistsL",
+    "monExistsL1"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A dependent witness gives callers direct access to the matching element and membership evidence."
+}

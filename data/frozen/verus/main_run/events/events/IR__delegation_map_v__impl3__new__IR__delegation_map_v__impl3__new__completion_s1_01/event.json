@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__delegation_map_v__impl3__new__completion_s1_01",
+  "task": "IR__delegation_map_v__impl3__new",
+  "task_file": "IR__delegation_map_v__impl3__new.rs",
+  "title": "Initialize a delegation map with its first entry",
+  "intent": "Require a new delegation map to start with a supplied key and endpoint, so callers can construct a valid map with its initial delegation in one step. Update the constructor contract and implementation to represent exactly that one entry.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The constructor accepts a key and endpoint, returns a valid strictly ordered map, and its abstract map contains exactly the supplied key mapped to the supplied endpoint.",
+  "affected_items": [
+    "StrictlyOrderedMap::new"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A delegation map often needs an initial owner or route at creation; specifying that initial entry makes it available to callers immediately and prevents an intermediate empty state."
+}

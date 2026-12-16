@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__bin_size_result__event_03",
+  "task": "MA__bin_sizes__bin_size_result",
+  "task_file": "MA__bin_sizes__bin_size_result.rs",
+  "title": "Support the first huge-bin requests",
+  "intent": "Extend the result guarantee to requests immediately above the medium-word ceiling, through the finite huge-bin sentinel.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Requests from 4194305 through 4194312 use the huge bin and fit its sentinel bound; the existing medium guarantee remains.",
+  "affected_items": [
+    "bin_size_result"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "The huge-bin sentinel is a natural boundary used when sizes transition out of ordinary bins."
+}

@@ -1,0 +1,16 @@
+{
+  "event_id": "math_classes__interfaces__additional_operations__shiftl_spec_from_int_pow__event_04",
+  "task_id": "math_classes__interfaces__additional_operations__shiftl_spec_from_int_pow",
+  "title": "Represent powers of two as a factor sequence",
+  "intent": "Refactor the shift specification to accept a separately represented power-of-two factor sequence and its laws.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Any proper factor sequence starting at one and advancing by multiplication by two defines a valid shift; integer powers provide such a sequence when two is nonzero.",
+  "changed_symbols": [
+    "ShiftFactorSpec",
+    "int_pow_shift_factor",
+    "int_pow_shift_factor_spec",
+    "shiftl_spec_from_int_pow"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Separating a cached or computed factor sequence from the shift operation enables alternative representations."
+}

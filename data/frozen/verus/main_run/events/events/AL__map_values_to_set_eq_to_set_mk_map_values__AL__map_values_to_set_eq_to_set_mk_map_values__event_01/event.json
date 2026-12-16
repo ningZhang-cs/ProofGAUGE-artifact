@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__map_values_to_set_eq_to_set_mk_map_values__event_01",
+  "task": "AL__map_values_to_set_eq_to_set_mk_map_values",
+  "task_file": "AL__map_values_to_set_eq_to_set_mk_map_values.rs",
+  "title": "Expose index witnesses for mapped values",
+  "intent": "Strengthen the lemma so clients can relate each mapped value directly to an input index.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Membership in the mapped values is equivalent to the existence of a matching input index.",
+  "affected_items": [
+    "map_values_to_set_eq_to_set_mk_map_values"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need a concrete occurrence, including when multiple input elements map to the same value."
+}

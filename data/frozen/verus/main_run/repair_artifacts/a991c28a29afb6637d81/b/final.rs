@@ -1,0 +1,247 @@
+use vstd::prelude::*;
+verus! {
+
+pub open spec fn const_persistence_chunk_size() -> int {
+    8
+}
+
+pub struct PersistentMemoryByte {
+    pub state_at_last_flush: u8,
+    pub outstanding_write: Option<u8>,
+}
+
+impl PersistentMemoryByte {
+    pub open spec fn flush_byte(self) -> u8 {
+        match self.outstanding_write {
+            None => self.state_at_last_flush,
+            Some(b) => b,
+        }
+    }
+}
+
+pub struct PersistentMemoryRegionView {
+    pub last_flushed: Seq<u8>,
+    pub outstanding: Seq<Option<u8>>,
+}
+
+impl PersistentMemoryRegionView {
+    pub open spec fn len(self) -> nat {
+        self.last_flushed.len()
+    }
+
+    pub open spec fn byte_at(self, addr: int) -> PersistentMemoryByte {
+        PersistentMemoryByte {
+            state_at_last_flush: self.last_flushed[addr],
+            outstanding_write: self.outstanding[addr],
+        }
+    }
+
+    pub open spec fn chunk_corresponds_ignoring_outstanding_writes(
+        self,
+        chunk: int,
+        bytes: Seq<u8>,
+    ) -> bool {
+        forall|addr: int|
+            {
+                &&& 0 <= addr < self.len()
+                &&& addr / const_persistence_chunk_size() == chunk
+            } ==> #[trigger] bytes[addr] == self.byte_at(addr).state_at_last_flush
+    }
+
+    pub open spec fn chunk_corresponds_after_flush(self, chunk: int, bytes: Seq<u8>) -> bool {
+        forall|addr: int|
+            {
+                &&& 0 <= addr < self.len()
+                &&& addr / const_persistence_chunk_size() == chunk
+            } ==> #[trigger] bytes[addr] == self.byte_at(addr).flush_byte()
+    }
+
+    pub open spec fn can_crash_as(self, bytes: Seq<u8>) -> bool {
+        &&& self.outstanding.len() == self.len()
+        &&& bytes.len() == self.len()
+        &&& forall|chunk|
+            {
+                ||| self.chunk_corresponds_ignoring_outstanding_writes(chunk, bytes)
+                ||| self.chunk_corresponds_after_flush(chunk, bytes)
+            }
+    }
+}
+
+pub struct PersistentMemoryConstants {
+    pub impervious_to_corruption: bool,
+}
+
+pub trait PersistentMemoryRegion: Sized {
+
+}
+
+pub open spec fn memories_differ_only_where_subregion_allows(
+    mem1: Seq<u8>,
+    mem2: Seq<u8>,
+    start: nat,
+    len: nat,
+    is_writable_absolute_addr_fn: spec_fn(int) -> bool,
+) -> bool
+    recommends
+        0 <= start,
+        0 <= len,
+        mem1.len() == mem2.len(),
+        start + len <= mem1.len(),
+{
+    forall|addr: int|
+        {
+            ||| 0 <= addr < start
+            ||| start + len <= addr < mem1.len()
+            ||| start <= addr < start + len && !is_writable_absolute_addr_fn(addr)
+        } ==> mem1[addr] == #[trigger] mem2[addr]
+}
+
+pub open spec fn views_differ_only_where_subregion_allows(
+    v1: PersistentMemoryRegionView,
+    v2: PersistentMemoryRegionView,
+    start: nat,
+    len: nat,
+    is_writable_absolute_addr_fn: spec_fn(int) -> bool,
+) -> bool
+    recommends
+        0 <= start,
+        0 <= len,
+        start + len <= v1.len(),
+        v1.len() == v2.len(),
+{
+    forall|addr: int|
+        {
+            ||| 0 <= addr < start
+            ||| start + len <= addr < v1.len()
+            ||| start <= addr < start + len && !is_writable_absolute_addr_fn(addr)
+        } ==> v1.byte_at(addr) == #[trigger] v2.byte_at(addr)
+}
+
+pub open spec fn condition_sufficient_to_create_wrpm_subregion<Perm>(
+    region_view: PersistentMemoryRegionView,
+    perm: &Perm,
+    start: u64,
+    len: nat,
+    is_writable_absolute_addr_fn: spec_fn(int) -> bool,
+    condition: spec_fn(Seq<u8>) -> bool,
+) -> bool where Perm: CheckPermission<Seq<u8>> {
+    &&& region_view.outstanding.len() == region_view.len()
+    &&& 0 <= len
+    &&& start + len <= region_view.len() <= u64::MAX
+    &&& forall|crash_state| region_view.can_crash_as(crash_state) ==> condition(crash_state)
+    &&& forall|crash_state| condition(crash_state) ==> perm.check_permission(crash_state)
+    &&& forall|s1: Seq<u8>, s2: Seq<u8>|
+        {
+            &&& condition(s1)
+            &&& s1.len() == s2.len() == region_view.len()
+            &&& #[trigger] memories_differ_only_where_subregion_allows(
+                s1,
+                s2,
+                start as nat,
+                len,
+                is_writable_absolute_addr_fn,
+            )
+        } ==> condition(s2)
+}
+
+pub struct WriteRestrictedPersistentMemorySubregion {
+    start_: u64,
+    len_: Ghost<nat>,
+    constants_: Ghost<PersistentMemoryConstants>,
+    initial_region_view_: Ghost<PersistentMemoryRegionView>,
+    is_writable_absolute_addr_fn_: Ghost<spec_fn(int) -> bool>,
+}
+
+pub struct PersistentMemorySubregion {
+    start_: u64,
+    len_: Ghost<nat>,
+}
+
+pub struct WritablePersistentMemorySubregion {
+    start_: u64,
+    len_: Ghost<nat>,
+    constants_: Ghost<PersistentMemoryConstants>,
+    initial_region_view_: Ghost<PersistentMemoryRegionView>,
+    is_writable_absolute_addr_fn_: Ghost<spec_fn(int) -> bool>,
+}
+
+pub trait CheckPermission<State> {
+    spec fn check_permission(&self, state: State) -> bool;
+}
+
+pub fn main() {
+}
+
+#[verifier::auto_ext_equal(assert, assert_by, ensures)]
+pub proof fn lemma_condition_sufficient_to_create_wrpm_subregion<Perm>(
+    region_view: PersistentMemoryRegionView,
+    perm: &Perm,
+    start: u64,
+    len: nat,
+    is_writable_absolute_addr_fn: spec_fn(int) -> bool,
+    condition: spec_fn(Seq<u8>) -> bool,
+) where Perm: CheckPermission<Seq<u8>>
+    requires
+        condition_sufficient_to_create_wrpm_subregion(
+            region_view,
+            perm,
+            start,
+            len,
+            is_writable_absolute_addr_fn,
+            condition,
+        ),
+    ensures
+        forall|alt_region_view: PersistentMemoryRegionView, alt_crash_state: Seq<u8>|
+            {
+                &&& #[trigger] alt_region_view.can_crash_as(alt_crash_state)
+                &&& region_view.len() == alt_region_view.len()
+                &&& views_differ_only_where_subregion_allows(
+                    region_view,
+                    alt_region_view,
+                    start as nat,
+                    len,
+                    is_writable_absolute_addr_fn,
+                )
+            } ==> perm.check_permission(alt_crash_state),
+{
+    assert forall|alt: PersistentMemoryRegionView, crash: Seq<u8>|
+        alt.can_crash_as(crash)
+        && region_view.len() == alt.len()
+        && views_differ_only_where_subregion_allows(region_view, alt, start as nat, len, is_writable_absolute_addr_fn)
+        implies perm.check_permission(crash) by {
+        let original = Seq::new(region_view.len(), |i: int|
+            if alt.chunk_corresponds_ignoring_outstanding_writes(i / const_persistence_chunk_size(), crash) {
+                region_view.byte_at(i).state_at_last_flush
+            } else {
+                region_view.byte_at(i).flush_byte()
+            });
+        assert forall|chunk: int| region_view.chunk_corresponds_ignoring_outstanding_writes(chunk, original)
+            || region_view.chunk_corresponds_after_flush(chunk, original) by {
+            if alt.chunk_corresponds_ignoring_outstanding_writes(chunk, crash) {
+                assert forall|addr: int| 0 <= addr < region_view.len() && addr / const_persistence_chunk_size() == chunk
+                    implies #[trigger] original[addr] == region_view.byte_at(addr).state_at_last_flush by { }
+            } else {
+                assert forall|addr: int| 0 <= addr < region_view.len() && addr / const_persistence_chunk_size() == chunk
+                    implies #[trigger] original[addr] == region_view.byte_at(addr).flush_byte() by { }
+            }
+        }
+        assert(region_view.can_crash_as(original));
+        assert forall|addr: int| (0 <= addr < start || start + len <= addr < region_view.len()
+            || start <= addr < start + len && !is_writable_absolute_addr_fn(addr))
+            implies original[addr] == #[trigger] crash[addr] by {
+            assert(region_view.byte_at(addr) == alt.byte_at(addr));
+            let chunk = addr / const_persistence_chunk_size();
+            if alt.chunk_corresponds_ignoring_outstanding_writes(chunk, crash) {
+                assert(crash[addr] == alt.byte_at(addr).state_at_last_flush);
+            } else {
+                assert(alt.chunk_corresponds_after_flush(chunk, crash));
+                assert(crash[addr] == alt.byte_at(addr).flush_byte());
+            }
+        }
+        assert(memories_differ_only_where_subregion_allows(original, crash, start as nat, len, is_writable_absolute_addr_fn));
+        assert(condition(original));
+        assert(condition(crash));
+    }
+}
+
+} // verus!

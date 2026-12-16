@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -463,6 +463,11 @@
+ 
+ Notation "x '=m' y" := (eqm x y) (at level 70, no associativity).
+ 
+-Lemma eqm_sym G G': G =m G' -> G' =m G.
++Record eqm_certificate (G G' : hypermap) : Prop := EqmCertificate {
++  certificate_maps : G =m G';
++  certificate_size : #|G| = #|G'|
++}.
++
++Lemma eqm_sym G G' : eqm_certificate G G' -> eqm_certificate G' G.
+ Proof.
+ Admitted.

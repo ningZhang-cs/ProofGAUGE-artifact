@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__InfiniteTypes__nat_infinite__event_04",
+  "task_id": "zorns_lemma__InfiniteTypes__nat_infinite",
+  "title": "Use unary lists for natural counts",
+  "intent": "Represent unbounded unary counts as lists of unit values and establish infinitude for the new representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The type of lists of unit values is infinite.",
+  "changed_symbols": [
+    "nat_infinite"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Unary lists are a common inductive representation for counts and their consumers need the corresponding infinitude guarantee."
+}

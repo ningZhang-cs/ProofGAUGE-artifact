@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__single_delivery_model_v__impl2__retransmit_un_acked_packets__event_01",
+  "task": "IR__single_delivery_model_v__impl2__retransmit_un_acked_packets",
+  "task_file": "IR__single_delivery_model_v__impl2__retransmit_un_acked_packets.rs",
+  "title": "Expose empty retransmission result",
+  "intent": "Specify when retransmission produces no packets.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The result is empty exactly when there are no outstanding messages.",
+  "affected_items": [
+    "CSingleDelivery::retransmit_un_acked_packets"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers can use the exact emptiness guarantee to avoid scheduling empty sends."
+}

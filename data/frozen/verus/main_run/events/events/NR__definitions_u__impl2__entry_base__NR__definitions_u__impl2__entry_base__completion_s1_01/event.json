@@ -1,0 +1,14 @@
+{
+  "event_id": "NR__definitions_u__impl2__entry_base__completion_s1_01",
+  "task": "NR__definitions_u__impl2__entry_base",
+  "task_file": "NR__definitions_u__impl2__entry_base.rs",
+  "title": "Guarantee entry addresses advance from the base",
+  "intent": "Strengthen the entry address contract so callers can rely on its position relative to the supplied base. A nonzero entry index must produce an address strictly above the base.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For every valid call, entry_base returns an address at least base; when idx is positive, the result is strictly greater than base. The existing exact address guarantee and input requirements remain in force.",
+  "affected_items": [
+    "ArchExec::entry_base"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Page table walkers and range checks need to know that indexing cannot move an entry address backwards and that a nonzero index advances it."
+}

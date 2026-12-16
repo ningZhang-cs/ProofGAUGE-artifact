@@ -1,0 +1,14 @@
+{
+  "event_id": "sudoku__theories__OrderedList__test_exact__event_02",
+  "task_id": "sudoku__theories__OrderedList__test_exact",
+  "title": "Provide a boolean equality test",
+  "intent": "Add a boolean equality operation backed by the existing comparator and specify its exact result.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The boolean operation returns true exactly for equal natural numbers.",
+  "changed_symbols": [
+    "test_equal",
+    "test_exact"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A comparator API evolves as clients need stronger guarantees and interoperable handling of values."
+}

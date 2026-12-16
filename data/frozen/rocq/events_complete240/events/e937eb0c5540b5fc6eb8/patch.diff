@@ -1,0 +1,21 @@
+--- base_task.v
++++ changed_task.v
+@@ -31,7 +31,14 @@
+   intros E. apply (injective f). now rewrite (surjective_applied f).
+ Qed.
+ 
+-Lemma bijective_cancel_inverse_left `{Equiv A} `{Equiv B} (f : A → B) `{!Inverse f} `{!Bijective f} x y :
+-  f⁻¹ x = y → x = f y.
+-Proof.
+-Admitted.
++Definition option_equiv `{Equiv A} (x y : option A) : Prop :=
++  match x, y with
++  | None, None => True
++  | Some a, Some b => a = b
++  | _, _ => False
++  end.
++
++Lemma bijective_cancel_inverse_left `{Equiv A} `{Equiv B} (f : A → B) `{!Inverse f} `{!Bijective f}
++    (x : option B) (y : option A) :
++  option_equiv (option_map (f⁻¹) x) y → option_equiv x (option_map f y).
++Proof. Admitted.

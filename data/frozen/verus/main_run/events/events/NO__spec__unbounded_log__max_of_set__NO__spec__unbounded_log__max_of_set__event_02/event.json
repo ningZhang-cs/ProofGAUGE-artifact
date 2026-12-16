@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__spec__unbounded_log__max_of_set__event_02",
+  "task": "NO__spec__unbounded_log__max_of_set",
+  "task_file": "NO__spec__unbounded_log__max_of_set.rs",
+  "title": "Compute the maximum of runtime log values",
+  "intent": "Replace the ghost-only set bound with an executable maximum for a nonempty vector of log values. The returned value must be a member and bound every entry.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For every nonempty input vector, the function executes a scan and returns its greatest value.",
+  "affected_items": [
+    "max_of_set"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A runtime log consumer needs to compute the maximum from actual stored values."
+}

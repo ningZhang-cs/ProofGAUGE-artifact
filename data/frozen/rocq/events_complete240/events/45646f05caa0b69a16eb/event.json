@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__arc__prev_iter__event_03",
+  "task_id": "graph_theory__theories__core__arc__prev_iter",
+  "title": "Report duplicate sequences explicitly",
+  "intent": "Allow callers to submit sequences with repeated entries and return an explicit duplicate-input outcome when uniqueness fails.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For endpoints in the sequence, either backward traversal reaches the destination or the sequence is not unique.",
+  "changed_symbols": [
+    "prev_iter"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers need an explicit outcome for inputs that violate a uniqueness precondition."
+}

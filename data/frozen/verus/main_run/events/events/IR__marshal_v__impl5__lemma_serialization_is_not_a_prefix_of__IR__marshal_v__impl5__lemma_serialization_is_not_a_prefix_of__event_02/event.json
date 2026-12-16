@@ -1,0 +1,18 @@
+{
+  "event_id": "IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of__event_02",
+  "task": "IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of",
+  "task_file": "IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of.rs",
+  "title": "Tag tuple encodings",
+  "intent": "Add an executable tuple header that emits the format tag and first payload byte, and put the same tag at the front of each tuple serialization. Preserve the prefix-separation guarantee.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Tuple encodings begin with byte 0xA5 and remain prefix-free for unequal views.",
+  "affected_items": [
+    "tuple_header",
+    "tuple_tag",
+    "tuple_tag_spec",
+    "(T, U)::ghost_serialize",
+    "(T, U)::lemma_serialization_is_not_a_prefix_of"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A wire format commonly reserves a discriminator for identifying composite values."
+}

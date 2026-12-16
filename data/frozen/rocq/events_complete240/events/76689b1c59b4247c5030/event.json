@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__partition__indexed_partition__event_03",
+  "task_id": "graph_theory__theories__core__partition__indexed_partition",
+  "title": "Discard empty indexed blocks",
+  "intent": "Allow selected indices to map to empty blocks by excluding those indices from the resulting family.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The nonempty selected blocks partition their cover and are injectively indexed by their remaining indices.",
+  "changed_symbols": [
+    "indexed_partition"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Finite partition clients commonly need this interface when adapting how indexed blocks are supplied or consumed."
+}

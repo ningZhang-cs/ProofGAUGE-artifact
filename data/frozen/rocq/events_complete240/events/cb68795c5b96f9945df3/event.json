@@ -1,0 +1,14 @@
+{
+  "event_id": "poltac__Zex__pols_test3__event_02",
+  "task_id": "poltac__Zex__pols_test3",
+  "title": "Apply a unit discount to the product",
+  "intent": "Change the product calculation to subtract a unit before returning it, and specify its stricter bound.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "With positive y squared, the discounted product is at most x squared minus two.",
+  "changed_symbols": [
+    "discounted_product",
+    "pols_test3"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A calculation can gain a fixed discount when downstream code needs a conservative result."
+}

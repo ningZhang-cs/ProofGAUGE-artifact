@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__commit_mask__impl__lemma_view__event_04",
+  "task": "MA__commit_mask__impl__lemma_view",
+  "task_file": "MA__commit_mask__impl__lemma_view.rs",
+  "title": "Define the view directly by index",
+  "intent": "Represent the abstract set using direct indexed membership instead of mapping word-bit pairs. Preserve the lemma connecting the view to the stored words.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The view includes exactly the in-range indices whose corresponding word bit is set.",
+  "affected_items": [
+    "CommitMask::view",
+    "CommitMask::lemma_view"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Direct membership makes the public abstraction easier for index-based clients to use."
+}

@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -126,7 +126,7 @@
+             op: log_entry.op,
+             idx: logIndexUpper,
+         }),
+-        !queue.contains(new_rid),
++        forall|i: int| queueIndex <= i < queue.len() ==> queue[i] != new_rid,
+         forall|rid| #[trigger]
+             updates.contains_key(rid) && rid != new_rid ==> new_updates.contains_key(rid)
+                 && new_updates[rid] === updates[rid],

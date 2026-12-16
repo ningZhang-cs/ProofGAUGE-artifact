@@ -1,0 +1,19 @@
+--- base_task.v
++++ changed_task.v
+@@ -140,7 +140,14 @@
+     by apply/neighborP; exists z1; exists z2; rewrite (mem_bigcup y1) ?(mem_bigcup y2).
+ Qed.
+ 
+-Lemma minor_map_comp (G H K : sgraph) (f : G -> option H) (g : H -> option K) :
+-  minor_map f -> minor_map g -> minor_map (obind g \o f).
++Record minor_map_chain (G H K : sgraph) := MinorMapChain {
++  chain_first : G -> option H;
++  chain_second : H -> option K;
++  chain_first_valid : minor_map chain_first;
++  chain_second_valid : minor_map chain_second
++}.
++
++Lemma minor_map_comp (G H K : sgraph) (c : minor_map_chain G H K) :
++  minor_map (obind (chain_second c) \o chain_first c).
+ Proof.
+ Admitted.

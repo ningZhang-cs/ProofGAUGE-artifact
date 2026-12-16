@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -15,7 +15,10 @@
+ pub proof fn map_set_finite_auto<A, B>()
+     ensures
+         forall|s: Set<A>, f: spec_fn(A) -> B| s.finite() ==> #[trigger] (s.map(f).finite()),
++        forall|s: Set<A>, f: spec_fn(A) -> B, g: spec_fn(A) -> B|
++            s.finite() ==> #[trigger] (s.map(f).union(s.map(g)).finite()),
+ {
++
+ }
+ 
+ } // verus!

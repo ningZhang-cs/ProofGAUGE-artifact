@@ -1,0 +1,17 @@
+{
+  "event_id": "AL__tla_exists_or_equality__completion_s1_01",
+  "task": "AL__tla_exists_or_equality",
+  "task_file": "AL__tla_exists_or_equality.rs",
+  "title": "Represent existential quantification with an explicit domain",
+  "intent": "Allow temporal existential predicates to quantify over a specified set of values. Update the disjunction equality and witness helpers to use that domain, supplying a member when applying the equality.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The existential predicate holds exactly when a member of the domain satisfies its predicate. For a nonempty domain, existential quantification distributes over disjunction with a predicate independent of the quantified value.",
+  "affected_items": [
+    "tla_exists",
+    "tla_exists_choose_witness",
+    "tla_exists_proved_by_witness",
+    "tla_exists_or_equality"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An explicit domain lets callers model quantification over eligible values without embedding membership tests separately in every predicate, while retaining a reusable distribution rule."
+}

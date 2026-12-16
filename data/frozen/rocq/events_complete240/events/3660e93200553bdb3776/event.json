@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__stalmarck__stalmarckGivesValidEquation__event_02",
+  "task_id": "stalmarck__theories__Algorithm__stalmarck__stalmarckGivesValidEquation",
+  "title": "Expose the executable contradiction check",
+  "intent": "Allow callers to use the decidable contradiction test as the refutation result.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A true result from the state contradiction checker implies the equation is valid.",
+  "changed_symbols": [
+    "stateContradictionCheck",
+    "stalmarckGivesValidEquation"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A boolean result connects a computed state check to its logical soundness guarantee."
+}

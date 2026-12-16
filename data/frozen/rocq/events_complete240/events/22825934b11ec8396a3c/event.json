@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__interState__interMemEqStateRz__event_02",
+  "task_id": "stalmarck__theories__Algorithm__interState__interMemEqStateRz",
+  "title": "Short-circuit a contradictory right input",
+  "intent": "Avoid constructing candidate equations when the right input is contradictory by returning the left input directly.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The optimized intersection still derives every equality common to both states.",
+  "changed_symbols": [
+    "interStateFast",
+    "interMemEqStateRz"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "State intersection clients benefit from an explicit and maintainable interface as requirements and data handling evolve."
+}

@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -323,7 +323,8 @@
+ Qed.
+ 
+ 
+-Lemma K4_of_vseparators (G : sgraph) : 
+-  3 < #|G| -> (forall S : {set G}, vseparator S -> 2 < #|S|) -> minor G K4.
++Lemma K4_of_vseparators (G : sgraph) :
++  (forall S : {set G}, vseparator S -> 2 < #|S|) ->
++  #|G| <= 3 \/ minor G K4.
+ Proof.
+ Admitted.

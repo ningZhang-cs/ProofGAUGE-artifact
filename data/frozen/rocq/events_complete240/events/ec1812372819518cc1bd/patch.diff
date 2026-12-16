@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -41,7 +41,10 @@
+ 
+ (** Arithmetic *)
+ 
+-Lemma size_induction {X : Type} (measure : X -> nat) (p : X ->Prop) :
+-  ( forall x, ( forall y, measure y < measure x -> p y) -> p x) -> forall x, p x.
+-Proof.
+-Admitted.
++Definition size_cost {X : Type} (size overhead : X -> nat) (x : X) : nat :=
++  size x + overhead x.
++
++Lemma size_induction {X : Type} (size overhead : X -> nat) (p : X -> Prop) :
++  (forall x, (forall y, size_cost size overhead y < size_cost size overhead x -> p y) -> p x) ->
++  forall x, p x.
++Proof. Admitted.

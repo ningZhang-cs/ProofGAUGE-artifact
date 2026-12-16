@@ -1,0 +1,16 @@
+{
+  "event_id": "AL__entails_trans__event_02",
+  "task": "AL__entails_trans",
+  "task_file": "AL__entails_trans.rs",
+  "title": "Add a runtime implication-chain monitor",
+  "intent": "Add a runtime check for the two links of a Boolean implication chain and guarantee that entailed temporal chains pass its specification on every execution.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The monitor rejects a violated link and accepts exactly when both links hold; transitive entailment establishes that property for every execution.",
+  "affected_items": [
+    "chain_holds",
+    "check_chain",
+    "entails_trans"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A runtime monitor can check concrete observations against the same implication chain established by the temporal proof."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__FiniteTypes__finite_inj_surj__event_01",
+  "task_id": "zorns_lemma__FiniteTypes__finite_inj_surj",
+  "title": "Return an inverse for finite injections",
+  "intent": "Strengthen the finite endomorphism contract to return an inverse with both inverse laws.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every injective endomorphism of a finite type is invertible.",
+  "changed_symbols": [
+    "finite_inj_surj",
+    "finiteT_enumerable"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Finite-domain APIs commonly evolve to support richer guarantees and domain representations used by callers."
+}

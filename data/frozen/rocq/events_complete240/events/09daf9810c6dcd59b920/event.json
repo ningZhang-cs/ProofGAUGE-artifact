@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__Rex__polf_test1__event_03",
+  "task_id": "poltac__Rex__polf_test1",
+  "title": "Support negative inputs",
+  "intent": "Extend the scaling theorem to inputs of either sign and state the appropriate inequality for each case.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Multiplication by a factor at least one moves nonnegative inputs upward and nonpositive inputs downward.",
+  "changed_symbols": [
+    "polf_test1"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers may pass signed values and need the direction of the scaling bound for both signs."
+}

@@ -1,0 +1,18 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -6,6 +6,7 @@
+     pub recvs: Seq<NetEvent>,
+     pub clocks: Seq<NetEvent>,
+     pub sends: Seq<NetEvent>,
++    pub send_count: nat,
+     #[doc = " What we were trying to make happen:"]
+     #[doc =
+     " ios may claim an event that doesn't appear in event_seq() if, say, the netc socket broke on"]
+@@ -115,6 +116,7 @@
+         res@.recvs == Seq::<NetEvent>::empty(),
+         res@.clocks == Seq::<NetEvent>::empty(),
+         res@.sends == net_events@,
++        res@.send_count == net_events@.len(),
+         res@.ios == net_events@,
+         res@.event_seq() == net_events@,
+         res@.well_typed_events(),

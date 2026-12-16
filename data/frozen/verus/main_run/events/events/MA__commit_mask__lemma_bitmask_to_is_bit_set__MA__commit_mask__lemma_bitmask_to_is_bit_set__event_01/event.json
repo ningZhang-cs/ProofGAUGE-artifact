@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__lemma_bitmask_to_is_bit_set__event_01",
+  "task": "MA__commit_mask__lemma_bitmask_to_is_bit_set",
+  "task_file": "MA__commit_mask__lemma_bitmask_to_is_bit_set.rs",
+  "title": "Characterize empty masks",
+  "intent": "Strengthen the mask lemma to say exactly when the constructed mask is zero.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The existing bit-range guarantee holds, and the mask is zero exactly when its width is zero.",
+  "affected_items": [
+    "lemma_bitmask_to_is_bit_set"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Consumers often need to distinguish an empty field from a nonempty one before allocating or updating it."
+}

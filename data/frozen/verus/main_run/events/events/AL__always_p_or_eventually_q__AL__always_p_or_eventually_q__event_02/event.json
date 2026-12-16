@@ -1,0 +1,16 @@
+{
+  "event_id": "AL__always_p_or_eventually_q__event_02",
+  "task": "AL__always_p_or_eventually_q",
+  "task_file": "AL__always_p_or_eventually_q.rs",
+  "title": "Monitor finite traces for invariant violations",
+  "intent": "Add a runtime monitor for finite Boolean traces and expose the corresponding finite-prefix guarantee in the temporal rule.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The monitor returns true exactly when every recorded value is true, and p holds throughout each finite prefix before the first q.",
+  "affected_items": [
+    "all_recorded",
+    "prefix_holds",
+    "always_p_or_eventually_q"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A runtime trace checker can consume finite observations of a temporal invariant."
+}

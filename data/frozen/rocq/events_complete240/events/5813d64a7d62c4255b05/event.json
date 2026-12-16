@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__FiniteTypes__finite_inj_surj__event_03",
+  "task_id": "zorns_lemma__FiniteTypes__finite_inj_surj",
+  "title": "Support closed finite subsets",
+  "intent": "Prove surjectivity within a decidable closed subset, including when the subset is empty.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Every element of the subset has a preimage in that subset under a locally injective closed map.",
+  "changed_symbols": [
+    "finite_inj_surj",
+    "finiteT_enumerable"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Finite-domain APIs commonly evolve to support richer guarantees and domain representations used by callers."
+}

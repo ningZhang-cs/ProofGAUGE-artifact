@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -100,7 +100,7 @@
+ 
+ pub proof fn leads_to_shortcut_temp<T>(spec: TempPred<T>, p: TempPred<T>, q: TempPred<T>, r: TempPred<T>, s: TempPred<T>)
+     requires
+-        spec.entails(p.leads_to(q.or(s))),
++        spec.entails(p.leads_to(q.or(r.or(s)))),
+         spec.entails(q.leads_to(r.or(s))),
+     ensures spec.entails(p.leads_to(r.or(s))),
+ {

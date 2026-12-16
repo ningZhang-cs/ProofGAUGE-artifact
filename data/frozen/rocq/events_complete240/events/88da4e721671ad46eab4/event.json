@@ -1,0 +1,16 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qpositive_order__Qpositive_le_mult__event_03",
+  "task_id": "qarith_stern_brocot__theories__Qpositive_order__Qpositive_le_mult",
+  "title": "Allow zero in multiplication order",
+  "intent": "Extend multiplication and ordering to nonnegative values, including zero.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Multiplication by any nonnegative factor preserves nonnegative order, including zero operands.",
+  "changed_symbols": [
+    "Qpositive_le_mult",
+    "nonnegative",
+    "nonnegative_le",
+    "nonnegative_mult"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Positive rationals omit zero, while clients handling nonnegative quantities need zero-aware arithmetic and order."
+}

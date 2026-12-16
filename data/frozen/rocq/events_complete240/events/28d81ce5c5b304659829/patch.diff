@@ -1,0 +1,19 @@
+--- a/base_task.v
++++ b/changed_task.v
+@@ -89,9 +89,13 @@
+  intro. apply_simplified (laws _ e_mult_1_r)...
+ Qed.
+ 
++Definition unit_map `{AlgebraOps theory B} (A: unit → Type)
++  (u: unit): A u → B u :=
++  match u as v return A v → B v with tt => λ _, mon_unit end.
++
+ Lemma encode_morphism_only
+   `{AlgebraOps theory A} `{∀ u, Equiv (A u)}
+   `{AlgebraOps theory B} `{∀ u, Equiv (B u)}
+-  (f: ∀ u, A u → B u) `{!Monoid_Morphism (f tt)}: HomoMorphism sig A B f.
+-Proof.
+-Admitted.
++  `{!Monoid (A tt)} `{!Monoid (B tt)}:
++  HomoMorphism sig A B (unit_map A).
++Proof. Admitted.

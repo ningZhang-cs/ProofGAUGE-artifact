@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Ordinal_theory__Vee_sound__event_01",
+  "task_id": "zfc__Ordinal_theory__Vee_sound",
+  "title": "Expose membership transport in the hierarchy contract",
+  "intent": "Strengthen the hierarchy congruence contract so clients can transport membership in both directions along extensionally equal indices.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Equal indices produce extensionally equal stages and equivalent membership for every set.",
+  "changed_symbols": [
+    "Vee_sound"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients need a direct membership transport contract when using extensional equality."
+}

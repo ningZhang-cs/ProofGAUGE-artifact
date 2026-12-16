@@ -1,0 +1,24 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -1,7 +1,6 @@
+ use vstd::prelude::*;
+ 
+-
+-fn main(){}
++fn main() {}
+ 
+ verus! {
+ 
+@@ -10,11 +9,9 @@
+ }
+ 
+ pub proof fn lemma_nat_range(lo: nat, hi: nat)
+-    requires
+-        lo <= hi,
+     ensures
+         set_nat_range(lo, hi).finite(),
+-        set_nat_range(lo, hi).len() == hi - lo,
++        set_nat_range(lo, hi).len() == if lo <= hi { (hi - lo) as nat } else { 0 },
+ {
+ }
+ 

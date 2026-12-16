@@ -1,0 +1,16 @@
+{
+  "event_id": "NO__spec__unbounded_log__get_fresh_nat_not_in__event_03",
+  "task": "NO__spec__unbounded_log__get_fresh_nat_not_in",
+  "task_file": "NO__spec__unbounded_log__get_fresh_nat_not_in.rs",
+  "title": "Support infinite node domains with finitely many queued ids",
+  "intent": "Permit a combiner map with an infinite node domain when its set of queued ids is finite.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Freshness holds for finite request and queued-id sets even when the node domain is infinite.",
+  "affected_items": [
+    "queued_id_set",
+    "get_fresh_nat",
+    "get_fresh_nat_not_in"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A total map can model an unbounded node namespace while only finitely many ids are active."
+}

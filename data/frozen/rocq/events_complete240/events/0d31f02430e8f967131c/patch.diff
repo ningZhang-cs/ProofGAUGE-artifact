@@ -1,0 +1,26 @@
+--- base_task.v
++++ changed_task.v
+@@ -803,9 +803,18 @@
+ 
+ (* attention : identical proofs for next 4 lemmata *) 
+ 
++Record Qquadratic_denominator := {
++ qden_e : Z; qden_f : Z; qden_g : Z; qden_h : Z
++}.
++
++Definition Qquadratic_denominator_nonzero (den : Qquadratic_denominator) (s1 s2 : Q) : Prop :=
++ Qquadratic_denom_nonzero (qden_e den) (qden_f den) (qden_g den) (qden_h den) s1 s2.
++
++Definition Qquadratic_denominator_sg_nonzero (den : Qquadratic_denominator) (p1 p2 : Qpositive) : Prop :=
++ Qquadratic_sg_denom_nonzero (qden_e den) (qden_f den) (qden_g den) (qden_h den) p1 p2.
++
+ Lemma Qquadratic_11 :
+- forall (e f g h : Z) (p1 p2 : Qpositive),
+- Qquadratic_denom_nonzero e f g h (Qpos p1) (Qpos p2) ->
+- Qquadratic_sg_denom_nonzero e f g h p1 p2.
+-Proof.
+-Admitted.
++ forall (den : Qquadratic_denominator) (p1 p2 : Qpositive),
++ Qquadratic_denominator_nonzero den (Qpos p1) (Qpos p2) ->
++ Qquadratic_denominator_sg_nonzero den p1 p2.
++Proof. Admitted.

@@ -1,0 +1,16 @@
+{
+  "event_id": "IR__verus_extra__lemma_seq_fold_left_sum_len_int_positive__event_02",
+  "task": "IR__verus_extra__lemma_seq_fold_left_sum_len_int_positive",
+  "task_file": "IR__verus_extra__lemma_seq_fold_left_sum_len_int_positive.rs",
+  "title": "Account for a per-entry encoding marker",
+  "intent": "Encoded entries now include a one-byte marker in addition to their payload. Update the executable size calculation and the aggregate length guarantee to include that byte for every entry.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable size is payload length plus one, and the aggregate fold is at least the initial offset plus the number of entries.",
+  "affected_items": [
+    "encoded_entry_len",
+    "encoded_len",
+    "lemma_seq_fold_left_sum_len_int_positive"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A serialization format may add a tag byte to each record and require size bounds to reflect the wire format."
+}

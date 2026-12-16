@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__verus_extra__set_map_union__event_04",
+  "task": "IR__verus_extra__set_map_union",
+  "task_file": "IR__verus_extra__set_map_union.rs",
+  "title": "Represent union through a membership predicate",
+  "intent": "Represent the source union as a set constructed from its membership predicate, and maintain the same mapped-union guarantee.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The mapped set built from the disjunction of input membership equals the union of their images.",
+  "affected_items": [
+    "set_map_union",
+    "source_union"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A predicate-based set representation is useful when composing membership conditions with other specifications."
+}

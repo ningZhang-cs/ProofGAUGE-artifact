@@ -1,0 +1,24 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -146,10 +146,9 @@
+         requires
+             layer <= 3,
+             if is_page { 0 < layer } else { layer < 3 },
+-            addr_is_zero_padded(layer as nat, address, is_page),
+-            address & MASK_ADDR == address,
++            addr_is_zero_padded(layer as nat, address & MASK_ADDR, is_page),
+         ensures
+-            ({ let e = address
++            ({ let e = (address & MASK_ADDR)
+                 | MASK_FLAG_P
+                 | if is_page && layer != 3 { MASK_L1_PG_FLAG_PS }  else { 0 }
+                 | if is_writable           { MASK_FLAG_RW }        else { 0 }
+@@ -157,7 +156,7 @@
+                 | if is_writethrough       { MASK_FLAG_PWT }       else { 0 }
+                 | if disable_cache         { MASK_FLAG_PCD }       else { 0 }
+                 | if disable_execute       { MASK_FLAG_XD }        else { 0 };
+-               &&& e & MASK_ADDR == address
++               &&& e & MASK_ADDR == (address & MASK_ADDR)
+                &&& e & MASK_FLAG_P == MASK_FLAG_P
+                &&& (e & MASK_L1_PG_FLAG_PS == MASK_L1_PG_FLAG_PS) == (is_page && layer != 3)
+                &&& (e & MASK_FLAG_RW == MASK_FLAG_RW) == is_writable

@@ -1,0 +1,144 @@
+{
+  "external_source": "CoqStoq (latest 17 compilable test repositories)",
+  "workspace": "data/frozen/rocq/workspace",
+  "workspace_scope": "Metadata manifest for all 17 CoqStoq repositories; prepare a full workspace from CoqStoq for new runs.",
+  "total_pool_tasks": 0,
+  "projects": [
+    {
+      "repo": "buchberger",
+      "logical_name": "Buchberger",
+      "rocq_root_flag": "-Q",
+      "rocq_root": "theories",
+      "workspace_load_path": "buchberger/theories",
+      "task_count": 0
+    },
+    {
+      "repo": "dblib",
+      "logical_name": "Dblib",
+      "rocq_root_flag": "-Q",
+      "rocq_root": "src",
+      "workspace_load_path": "dblib/src",
+      "task_count": 0
+    },
+    {
+      "repo": "ext-lib",
+      "logical_name": "ExtLib",
+      "rocq_root_flag": "-Q",
+      "rocq_root": "theories",
+      "workspace_load_path": "ext-lib/theories",
+      "task_count": 0
+    },
+    {
+      "repo": "fourcolor",
+      "logical_name": "fourcolor",
+      "rocq_root_flag": "-R",
+      "rocq_root": "theories",
+      "workspace_load_path": "fourcolor/theories",
+      "task_count": 0
+    },
+    {
+      "repo": "hoare-tut",
+      "logical_name": "HoareTut",
+      "rocq_root_flag": "-R",
+      "rocq_root": ".",
+      "workspace_load_path": "hoare-tut",
+      "task_count": 0
+    },
+    {
+      "repo": "huffman",
+      "logical_name": "Huffman",
+      "rocq_root_flag": "-Q",
+      "rocq_root": "theories",
+      "workspace_load_path": "huffman/theories",
+      "task_count": 0
+    },
+    {
+      "repo": "math-classes",
+      "logical_name": "MathClasses",
+      "rocq_root_flag": "-R",
+      "rocq_root": ".",
+      "workspace_load_path": "math-classes",
+      "task_count": 0
+    },
+    {
+      "repo": "poltac",
+      "logical_name": "PolTac",
+      "rocq_root_flag": "-R",
+      "rocq_root": ".",
+      "workspace_load_path": "poltac",
+      "task_count": 0
+    },
+    {
+      "repo": "reglang",
+      "logical_name": "RegLang",
+      "rocq_root_flag": "-Q",
+      "rocq_root": "theories",
+      "workspace_load_path": "reglang/theories",
+      "task_count": 0
+    },
+    {
+      "repo": "zfc",
+      "logical_name": "ZFC",
+      "rocq_root_flag": "-R",
+      "rocq_root": ".",
+      "workspace_load_path": "zfc",
+      "task_count": 0
+    },
+    {
+      "repo": "zorns-lemma",
+      "logical_name": "ZornsLemma",
+      "rocq_root_flag": "-R",
+      "rocq_root": ".",
+      "workspace_load_path": "zorns-lemma",
+      "task_count": 0
+    },
+    {
+      "repo": "bertrand",
+      "logical_name": "Bertrand",
+      "rocq_root_flag": "-Q",
+      "rocq_root": "theories",
+      "workspace_load_path": "bertrand/theories",
+      "task_count": 0
+    },
+    {
+      "repo": "coqeal",
+      "logical_name": "CoqEAL",
+      "rocq_root_flag": "-R",
+      "rocq_root": ".",
+      "workspace_load_path": "coqeal",
+      "task_count": 0
+    },
+    {
+      "repo": "graph-theory",
+      "logical_name": "GraphTheory",
+      "rocq_root_flag": "-Q",
+      "rocq_root": "theories",
+      "workspace_load_path": "graph-theory/theories",
+      "task_count": 0
+    },
+    {
+      "repo": "qarith-stern-brocot",
+      "logical_name": "QArithSternBrocot",
+      "rocq_root_flag": "-R",
+      "rocq_root": "theories",
+      "workspace_load_path": "qarith-stern-brocot/theories",
+      "task_count": 0
+    },
+    {
+      "repo": "stalmarck",
+      "logical_name": "Stalmarck",
+      "rocq_root_flag": "-Q",
+      "rocq_root": "theories",
+      "workspace_load_path": "stalmarck/theories",
+      "task_count": 0
+    },
+    {
+      "repo": "sudoku",
+      "logical_name": "Sudoku",
+      "rocq_root_flag": "-R",
+      "rocq_root": "theories",
+      "workspace_load_path": "sudoku/theories",
+      "task_count": 0
+    }
+  ]
+}

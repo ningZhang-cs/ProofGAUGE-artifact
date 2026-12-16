@@ -1,0 +1,13 @@
+{
+  "event_id": "sudoku__theories__Div__div_lt__event_03",
+  "task_id": "sudoku__theories__Div__div_lt",
+  "title": "Include the zero-divisor boundary",
+  "intent": "Extend div_lt to cover Coq natural division by zero when the requested bound is positive.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The quotient is below c either under the original strict product bound or when b is zero and c is positive.",
+  "changed_symbols": [
+    "div_lt"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A total arithmetic API may need to document and use Coq’s defined zero-divisor behavior."
+}

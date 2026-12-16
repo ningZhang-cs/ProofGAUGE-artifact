@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -1,5 +1,6 @@
+ Require Export NArith.
+ Require Import ZArith.
++Require Import Lia.
+ Require Import NatAux.
+ 
+ Open Scope N_scope.
+@@ -159,6 +160,6 @@
+ apply lt_Nlt; repeat rewrite N2Nat.id; auto.
+ Qed.
+ 
+-Theorem Nlt_mult_0 a b : 0 < a -> 0 < b -> 0 < a * b.
++Theorem Nlt_mult_0 a b : 0 < a * b <-> 0 < a /\ 0 < b.
+ Proof.
+ Admitted.

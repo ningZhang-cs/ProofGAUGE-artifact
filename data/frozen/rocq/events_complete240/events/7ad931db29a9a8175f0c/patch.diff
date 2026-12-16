@@ -1,0 +1,10 @@
+--- base_task.v
++++ changed_task.v
+@@ -342,6 +342,6 @@
+     limit_ordinal beta.
+ 
+ Lemma ord_successor_or_limit: forall alpha:Ordinal,
+-  successor_ordinal alpha \/ limit_ordinal alpha.
++  (exists beta:Ordinal, ordS beta == alpha) \/ limit_ordinal alpha.
+ Proof.
+ Admitted.

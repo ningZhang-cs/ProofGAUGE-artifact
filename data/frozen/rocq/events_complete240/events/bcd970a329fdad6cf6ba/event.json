@@ -1,0 +1,14 @@
+{
+  "event_id": "dblib__src__Environments__agree_insert__event_02",
+  "task_id": "dblib__src__Environments__agree_insert",
+  "title": "Support conditional insertion",
+  "intent": "Introduce an insertion controlled by a boolean and update its agreement law.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Enabled insertion extends agreement by one; disabled insertion preserves the environments and bound.",
+  "changed_symbols": [
+    "insert_when",
+    "agree_insert"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients may make environment extension conditional."
+}

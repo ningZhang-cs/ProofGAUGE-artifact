@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__pow2_subtracts__event_02",
+  "task": "MA__bin_sizes__pow2_subtracts",
+  "task_file": "MA__bin_sizes__pow2_subtracts.rs",
+  "title": "Provide a checked exponent gap",
+  "intent": "Return the mathematical exponent gap from the quotient lemma and add a checked executable gap operation for arbitrary u32 input pairs.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The lemma returns the ordered exponent gap and certifies the power quotient. The executable operation returns that gap for ordered inputs and None for reversed inputs.",
+  "affected_items": [
+    "checked_exponent_gap",
+    "pow2_subtracts"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Executable code often needs a checked subtraction and a proof connecting the result to size-class ratios."
+}

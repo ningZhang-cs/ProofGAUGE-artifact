@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__marshal_v__impl0__deserialize__event_01",
+  "task": "IR__marshal_v__impl0__deserialize",
+  "task_file": "IR__marshal_v__impl0__deserialize.rs",
+  "title": "Require decoding to make progress",
+  "intent": "Require every successful decode to consume at least one byte so callers can safely advance through a stream. Validate decoded bytes against their canonical re-encoding before returning success.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every successful decode returns an end offset strictly greater than its start offset.",
+  "affected_items": [
+    "Marshalable::deserialize",
+    "u64::deserialize"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Stream parsers need a progress guarantee to avoid looping forever on successful zero-length decodes."
+}

@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__Zex__pols_test5__event_03",
+  "task_id": "poltac__Zex__pols_test5",
+  "title": "Support balances with slack",
+  "intent": "Generalize the balance transfer to allow the left side to be below the right side, including equality at the boundary.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Every non-strict input balance implies the corresponding non-strict rearranged balance.",
+  "changed_symbols": [
+    "pols_test5"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A balance with unused slack naturally generalizes an exact balance."
+}

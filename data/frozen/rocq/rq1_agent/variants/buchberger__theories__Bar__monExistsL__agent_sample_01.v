@@ -1,0 +1,37 @@
+(* This code is copyrighted by its authors; it is distributed under  *)
+(* the terms of the LGPL license (see LICENSE and description files) *)
+
+From Coq Require Import List.
+
+Set Default Proof Using "Type".
+
+Definition Pred (A : Type) := A -> Prop.
+
+Definition Rel (A : Type) := A -> A -> Prop.
+
+Inductive ExistsL (A : Type) (P : Pred A) : list A -> Type :=
+  | FoundE : forall (a : A) (l : list A), P a -> ExistsL A P (a :: l)
+  | SearchE :
+      forall (a : A) (l : list A), ExistsL A P l -> ExistsL A P (a :: l).
+
+#[export] Hint Resolve FoundE SearchE : core.
+
+Lemma monExistsL1 :
+ forall (A : Type) (P : Pred A) (xs bs : list A),
+ ExistsL A P bs -> ExistsL A P (xs ++ bs).
+Proof.
+intros A P xs; elim xs; simpl in |- *; auto.
+Qed.
+
+#[export] Hint Resolve monExistsL1 : core.
+
+Lemma monExistsL :
+ forall (A : Type) (P : Pred A) (xs bs cs : list A),
+ ExistsL A P (xs ++ bs) -> ExistsL A P (xs ++ cs ++ bs).
+Proof.
+intros A P xs; induction xs as [|x xs IH]; intros bs cs H.
+- simpl in *. apply monExistsL1. exact H.
+- simpl in *. inversion H; subst.
+  + apply FoundE. assumption.
+  + apply SearchE. apply IH. assumption.
+Qed.

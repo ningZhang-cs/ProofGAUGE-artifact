@@ -1,0 +1,16 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__doTriplets__doTripletsMonotoneEx__event_04",
+  "task_id": "stalmarck__theories__Algorithm__doTriplets__doTripletsMonotoneEx",
+  "title": "Represent the worklist as a two-list queue",
+  "intent": "Replace the public flat triplet list in the monotonicity theorem with a two-list work queue. The rear list is stored in reverse order.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Monotonicity holds for propagation over the queue contents in FIFO order.",
+  "changed_symbols": [
+    "doTripletsMonotoneEx",
+    "tripletQueue",
+    "queueContents",
+    "doTripletsQueue"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A two-list queue supports efficient incremental insertion while retaining a list-based propagation semantics."
+}

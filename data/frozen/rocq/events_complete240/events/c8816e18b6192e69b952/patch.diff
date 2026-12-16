@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -417,8 +417,8 @@
+ Qed.
+ 
+ 
+-Definition Succ (E : Ens) := Comp (Power E) Ord.
++Definition Succ (E : Ens) :=
++  Comp (Power E) (fun X => exists Y, EQ X Y /\ Ord Y).
+ 
+ Lemma Ord_Succ : forall E : Ens, Ord E -> Ord (Succ E).
+-Proof.
+-Admitted.
++Proof. Admitted.

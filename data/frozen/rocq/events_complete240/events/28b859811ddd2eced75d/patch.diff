@@ -1,0 +1,16 @@
+--- a/base_task.v
++++ b/changed_task.v
+@@ -642,7 +642,9 @@
+ Lemma rev_inj (T : Type) : injective (@rev T).
+ Proof. apply: (can_inj (g := rev)). exact: revK. Qed.
+ 
+-Lemma last_mem (T : eqType) (x : T) (s : seq T) : 
+-  x \in s -> last x s \in s.
+-Proof.
+-Admitted.
++Definition last_option (T : Type) (s : seq T) : option T :=
++  ohead (rev s).
++
++Lemma last_mem (T : eqType) (s : seq T) (x : T) :
++  last_option s = Some x -> x \in s.
++Proof. Admitted.

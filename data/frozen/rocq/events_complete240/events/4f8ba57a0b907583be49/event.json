@@ -1,0 +1,15 @@
+{
+  "event_id": "buchberger__theories__Dickson__zRV_WR__event_04",
+  "task_id": "buchberger__theories__Dickson__zRV_WR",
+  "title": "Use unit for the zero-variable representation",
+  "intent": "Represent a zero-variable exponent vector by unit and define divisibility through its monomial interpretation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The divisibility relation on the compact unit representation is well-related.",
+  "changed_symbols": [
+    "zero_monomial",
+    "zero_divides",
+    "zRV_WR"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A singleton representation avoids carrying an indexed inductive value in a zero-dimensional specialization."
+}

@@ -1,0 +1,22 @@
+--- base_task.v
++++ changed_task.v
+@@ -337,11 +337,13 @@
+   now repeat econstructor.
+ Qed.
+ 
++Definition restricted_inverse_image {X Y : Type} (f : X -> Y)
++  (allowed S : Ensemble Y) : Ensemble X :=
++  inverse_image f (Intersection allowed S).
++
+ Lemma inverse_image_surjective_singleton
+-  {X Y : Type}
+-  (f : X -> Y)
+-  (T : Ensemble X) :
++  {X Y : Type} (f : X -> Y) (allowed : Ensemble Y) (T : Ensemble X) :
+   surjective f ->
+-  Included (inverse_image (inverse_image f) (Singleton T)) (Singleton (Im T f)).
+-Proof.
+-Admitted.
++  forall S, restricted_inverse_image f allowed S = T ->
++    Intersection allowed S = Im T f.
++Proof. Admitted.

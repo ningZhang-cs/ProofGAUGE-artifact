@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__Natex__pols_test2__event_04",
+  "task_id": "poltac__Natex__pols_test2",
+  "title": "Represent offsets with signed integers",
+  "intent": "Change the operands of the offset comparison from naturals to signed integers so negative offsets are representable.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For signed integer x and y, a negative y strictly decreases x when added.",
+  "changed_symbols": [
+    "pols_test2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A signed representation preserves the intended comparison while making negative offsets expressible."
+}

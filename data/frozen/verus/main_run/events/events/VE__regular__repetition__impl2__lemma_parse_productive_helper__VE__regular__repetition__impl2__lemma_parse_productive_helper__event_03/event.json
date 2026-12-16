@@ -1,0 +1,14 @@
+{
+  "event_id": "VE__regular__repetition__impl2__lemma_parse_productive_helper__event_03",
+  "task": "VE__regular__repetition__impl2__lemma_parse_productive_helper",
+  "task_file": "VE__regular__repetition__impl2__lemma_parse_productive_helper.rs",
+  "title": "Support zero repetitions without a productive inner parser",
+  "intent": "Allow the helper lemma to cover zero repetitions even when the configured count is zero or the inner parser is not productive.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Zero repetitions return an empty result without needing inner productivity; positive repetitions retain the productivity guarantee.",
+  "affected_items": [
+    "RepeatN::lemma_parse_productive_helper"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An empty repetition is useful even when the component parser cannot consume input."
+}

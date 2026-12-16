@@ -1,0 +1,26 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -76,9 +76,9 @@
+ }
+ 
+ spec fn check_sbin(size_start:int, size_end:int) -> bool
+-    decreases size_end - size_start,
++    decreases size_end - size_start + 1,
+ {
+-   if size_start >= size_end {
++   if size_start > size_end {
+        true
+    } else {
+           property_sbin(size_start)
+@@ -89,9 +89,9 @@
+ proof fn result_sbin(size_start:int, size_end:int)
+     ensures
+         check_sbin(size_start, size_end) ==>
+-            (forall |size| size_start <= size < size_end ==>
+-                 property_sbin(size)),
++            (forall |size| size_start <= size <= size_end ==> property_sbin(size)),
+ {
++
+ }
+ 
+ }

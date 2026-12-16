@@ -1,0 +1,26 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -78,19 +78,19 @@
+         decreases v,
+         via Self::spec_serialize_decreases
+     {
+-        let lo = take_low_7_bits!(v);
+-        let hi = v >> 7;
++        let lo = (v % 128) as u8;
++        let hi = v / 128;
+ 
+         if hi == 0 {
+             seq![lo]
+         } else {
+-            seq![set_high_8_bit!(lo)] + Self::spec_serialize_helper(hi)
++            seq![(lo + 128) as u8] + Self::spec_serialize_helper(hi)
+         }
+     }
+ 
+     #[via_fn]
+     proof fn spec_serialize_decreases(v: UInt) {
+-        assert(v >> 7 != 0 ==> v >> 7 < v) by (bit_vector);
++        assert(v / 128 != 0 ==> v / 128 < v);
+     }
+ 
+     proof fn lemma_serialize_last_byte_high_8_bit_not_set(&self, v: UInt)

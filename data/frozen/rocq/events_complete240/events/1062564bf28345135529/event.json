@@ -1,0 +1,14 @@
+{
+  "event_id": "graph_theory__theories__core__arc__next_iter__event_02",
+  "task_id": "graph_theory__theories__core__arc__next_iter",
+  "title": "Guard successor lookup outside the sequence",
+  "intent": "Make the successor operation leave an absent vertex unchanged while retaining reachability between members.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The guarded walk reaches every member, and a step from outside the sequence stays put.",
+  "changed_symbols": [
+    "guarded_next",
+    "next_iter"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Graph APIs commonly make absent-vertex behavior explicit and total."
+}

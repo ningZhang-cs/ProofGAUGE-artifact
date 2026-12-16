@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__p_and_always_p_equals_always_p__event_03",
+  "task": "AL__p_and_always_p_equals_always_p",
+  "task_file": "AL__p_and_always_p_equals_always_p.rs",
+  "title": "Support bounded horizons including zero",
+  "intent": "Extend the absorption law to an inclusive finite horizon, including a zero-length lookahead, while retaining the unbounded law.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For every natural horizon, current p conjoined with p at every position through that horizon equals the bounded property.",
+  "affected_items": [
+    "always_through",
+    "p_and_always_p_equals_always_p"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Bounded monitoring and model checking need a precise inclusive horizon, especially at zero."
+}

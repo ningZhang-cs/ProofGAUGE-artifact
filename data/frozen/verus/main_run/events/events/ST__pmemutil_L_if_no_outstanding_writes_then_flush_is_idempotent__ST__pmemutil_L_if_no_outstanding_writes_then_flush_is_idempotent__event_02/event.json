@@ -1,0 +1,15 @@
+{
+  "event_id": "ST__pmemutil_L_if_no_outstanding_writes_then_flush_is_idempotent__event_02",
+  "task": "ST__pmemutil_L_if_no_outstanding_writes_then_flush_is_idempotent",
+  "task_file": "ST__pmemutil_L_if_no_outstanding_writes_then_flush_is_idempotent.rs",
+  "title": "Flush individual bytes in place",
+  "intent": "Add an executable byte flush that reports whether it committed a pending write, and guarantee the committed-byte value for collections with pending writes.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The operation commits pending data and clears it; the collection specification records committed byte values even when writes are outstanding.",
+  "affected_items": [
+    "PersistentMemoryByte::flush_in_place",
+    "lemma_if_no_outstanding_writes_then_flush_is_idempotent"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A storage implementation needs an executable primitive and a specification connecting committed values to its flush model."
+}

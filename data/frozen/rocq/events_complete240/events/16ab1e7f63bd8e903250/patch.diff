@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -236,8 +236,10 @@
+   replace a1 with b1; auto with datatypes.
+ Qed.
+ 
++Definition column_product (A : Set) (l1 l2 : list A) : list (A * A) :=
++  flat_map (fun y => map (fun x => (x, y)) l1) l2.
++
+ Theorem ulist_list_prod:
+   forall (A : Set) (l1 l2 : list A),
+-    ulist l1 -> ulist l2 ->  ulist (list_prod l1 l2).
+-Proof.
+-Admitted.
++    ulist l1 -> ulist l2 -> ulist (column_product A l1 l2).
++Proof. Admitted.

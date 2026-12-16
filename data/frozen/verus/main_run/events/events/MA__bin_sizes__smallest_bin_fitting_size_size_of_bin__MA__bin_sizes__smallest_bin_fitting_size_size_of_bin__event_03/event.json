@@ -1,0 +1,17 @@
+{
+  "event_id": "MA__bin_sizes__smallest_bin_fitting_size_size_of_bin__event_03",
+  "task": "MA__bin_sizes__smallest_bin_fitting_size_size_of_bin",
+  "task_file": "MA__bin_sizes__smallest_bin_fitting_size_size_of_bin.rs",
+  "title": "Support the empty bin",
+  "intent": "Introduce bin index zero for an empty allocation and extend the mapping theorem to cover it.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Bin zero has zero capacity, a zero-byte request maps to it, and all indices from zero through the huge bin round-trip.",
+  "affected_items": [
+    "valid_bin_idx",
+    "size_of_bin",
+    "smallest_bin_fitting_size",
+    "smallest_bin_fitting_size_size_of_bin"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An empty allocation sentinel lets callers represent zero-byte requests without reserving a real allocation bin."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "fourcolor__theories__hypermap__eqm_sym__event_02",
+  "task_id": "fourcolor__theories__hypermap__eqm_sym",
+  "title": "Bound comparisons by map size",
+  "intent": "Add a size limit to the comparison API so oversized inputs are rejected before extensional equality is considered.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A size-limited comparison is symmetric, including when the guard rejects an input.",
+  "changed_symbols": [
+    "eqm_bounded",
+    "eqm_sym"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A caller processing maps under a resource budget needs deterministic rejection for oversized inputs."
+}

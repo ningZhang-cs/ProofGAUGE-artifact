@@ -1,0 +1,15 @@
+use vstd::prelude::*;
+
+fn main() {}
+
+verus!{
+
+// File: src/regular/uints.rs
+proof fn bytes_eq_view_implies_eq<const N: usize, const M: usize>(a: [u8; N], b: [u8; M], c: [u8; N])
+    ensures
+        a@ =~= b@ <==> (N == M && forall|i: int| 0 <= i < N ==> a@[i] == b@[i]),
+        a@ =~= b@ ==> (b@ =~= c@ <==> a == c),
+{
+}
+
+}

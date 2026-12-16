@@ -1,0 +1,20 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -15,7 +15,7 @@
+         32 <= MAX_PHYADDR_WIDTH <= 52,
+         ;
+ 
+-pub spec const MAX_PHYADDR_SPEC: usize = ((1usize << MAX_PHYADDR_WIDTH) - 1usize) as usize;
++pub spec const MAX_PHYADDR_SPEC: usize = (usize::MAX >> ((64usize - MAX_PHYADDR_WIDTH) as usize)) as usize;
+ 
+ #[verifier::when_used_as_spec(MAX_PHYADDR_SPEC)]
+ pub exec const MAX_PHYADDR: usize ensures MAX_PHYADDR == MAX_PHYADDR_SPEC {
+@@ -24,7 +24,7 @@
+     }
+     assert(1usize << 32 == 0x100000000) by (compute);
+     assert(forall|m:usize,n:usize|  n < m < 64 ==> 1usize << n < 1usize << m) by (bit_vector);
+-    (1usize << MAX_PHYADDR_WIDTH) - 1usize
++    usize::MAX >> ((64usize - MAX_PHYADDR_WIDTH) as usize)
+ }
+ 
+ // File: definitions_u.rs

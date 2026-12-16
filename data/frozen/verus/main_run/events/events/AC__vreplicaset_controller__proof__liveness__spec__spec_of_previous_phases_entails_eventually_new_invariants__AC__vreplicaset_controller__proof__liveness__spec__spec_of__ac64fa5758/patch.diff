@@ -1,0 +1,12 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -5518,7 +5518,8 @@
+ 
+ pub open spec fn invariants_since_phase_v(vrs: VReplicaSetView, cluster: Cluster, controller_id: int) -> TempPred<ClusterState>
+ {
+-    always(lift_state(no_other_pending_request_interferes_with_vrs_reconcile(vrs, controller_id)))
++    always(lift_state(garbage_collector_does_not_delete_vrs_pods(vrs)))
++    .and(always(lift_state(no_other_pending_request_interferes_with_vrs_reconcile(vrs, controller_id))))
+ }
+ 
+ pub open spec fn next_with_wf(cluster: Cluster, controller_id: int) -> TempPred<ClusterState> {

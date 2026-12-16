@@ -1,0 +1,14 @@
+{
+  "event_id": "VE__regular__uints__bytes_eq_view_implies_eq__completion_s1_01",
+  "task": "VE__regular__uints__bytes_eq_view_implies_eq",
+  "task_file": "VE__regular__uints__bytes_eq_view_implies_eq.rs",
+  "title": "Return a byte mismatch witness",
+  "intent": "Extend the byte-array equality lemma to provide a mismatch index when the arrays differ. Return -1 when they are equal, while preserving the existing equivalence guarantee.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The proof returns -1 for equal arrays; for unequal arrays it returns an in-bounds index at which their byte views differ. The original equivalence between array equality and view equality still holds, including for zero-length arrays.",
+  "affected_items": [
+    "bytes_eq_view_implies_eq"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers that diagnose or reason about unequal byte arrays need a concrete differing position as well as an equality fact."
+}

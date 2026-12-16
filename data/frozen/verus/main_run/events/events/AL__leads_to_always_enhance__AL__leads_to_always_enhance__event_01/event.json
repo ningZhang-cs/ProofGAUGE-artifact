@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__leads_to_always_enhance__event_01",
+  "task": "AL__leads_to_always_enhance",
+  "task_file": "AL__leads_to_always_enhance.rs",
+  "title": "Preserve the established stable property",
+  "intent": "Strengthen the result to retain q1 as well as establish q2 once stability begins.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The conclusion eventually maintains q1 and q2 together.",
+  "affected_items": [
+    "leads_to_always_enhance"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients may need to retain the original guarantee when deriving a stronger one."
+}

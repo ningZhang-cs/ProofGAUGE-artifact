@@ -1,0 +1,13 @@
+{
+  "event_id": "fourcolor__theories__cfreducible__check_reducible_in_range__event_01",
+  "task_id": "fourcolor__theories__cfreducible__check_reducible_in_range",
+  "title": "Require ranges to fit the input",
+  "intent": "Strengthen the checker contract so every reported configuration is present in the input list.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Ranges must end within the list, and each checked configuration is both a list member and reducible.",
+  "changed_symbols": [
+    "check_reducible_in_range"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers can distinguish actual input configurations from the nth default."
+}

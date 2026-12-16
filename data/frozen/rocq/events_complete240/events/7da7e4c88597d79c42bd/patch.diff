@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -272,7 +272,7 @@
+ 
+ (** A valuation function realizes a state if all its basic equations are true *)
+ Definition realizeState (f : rNat -> bool) (S : State) : Prop :=
+-  forall i j : rZ, In (i, j) S -> rZEval f i = rZEval f j.
++  Forall (fun equation => rZEval f (fst equation) = rZEval f (snd equation)) S.
+ 
+ Theorem realizeStateNil : forall f : rNat -> bool, realizeState f nil.
+ Proof.

@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__excluded__K4_free_add_edge_sep_size2__event_04",
+  "task_id": "graph_theory__theories__core__excluded__K4_free_add_edge_sep_size2",
+  "title": "Name the separator set explicitly",
+  "intent": "Accept a separately represented separator set and its equality to the endpoint pair.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "K4-freeness is preserved when the supplied smallest separator is represented by the endpoint pair.",
+  "changed_symbols": [
+    "K4_free_add_edge_sep_size2"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Algorithms often keep a named separator set alongside its endpoint representation."
+}

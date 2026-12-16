@@ -1,0 +1,14 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qquadratic__Qquadratic_11__event_02",
+  "task_id": "qarith_stern_brocot__theories__Qquadratic__Qquadratic_11",
+  "title": "Dispatch the sign of the second input",
+  "intent": "Add a sign-aware coefficient dispatch for nonzero second inputs and prove it preserves the denominator condition.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable dispatch negates the appropriate coefficients for a negative second input and retains them for a positive input.",
+  "changed_symbols": [
+    "Qquadratic_11",
+    "Qquadratic_second_coeffs"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A caller-facing denominator interface must evolve as rational arithmetic support and coefficient handling change."
+}

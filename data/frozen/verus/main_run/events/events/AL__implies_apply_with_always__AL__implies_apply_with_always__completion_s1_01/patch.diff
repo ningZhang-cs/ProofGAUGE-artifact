@@ -1,0 +1,43 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -58,13 +58,38 @@
+ 		unimplemented!()
+ 	}
+ 
+-proof fn implies_apply_with_always<T>(ex: Execution<T>, p: TempPred<T>, q: TempPred<T>)
++proof fn implies_apply_with_always<T>(ex: Execution<T>, p: TempPred<T>, q: TempPred<T>, start: nat)
+     requires
+         always(p.implies(q)).satisfied_by(ex),
+         always(p).satisfied_by(ex),
+-    ensures always(q).satisfied_by(ex),
++    ensures always(q).satisfied_by(ex.suffix(start)),
+ {
+ }
+ 
++// Advance a trace cursor only when its machine-sized position does not overflow.
++// The temporal guarantee follows the returned cursor.
++fn advance_and_apply_with_always<T>(
++    pos: usize, step: usize, Ghost(ex): Ghost<Execution<T>>,
++    Ghost(p): Ghost<TempPred<T>>, Ghost(q): Ghost<TempPred<T>>,
++) -> (result: Option<usize>)
++    requires
++        always(p.implies(q)).satisfied_by(ex),
++        always(p).satisfied_by(ex),
++    ensures
++        match result {
++            Some(next) => next as nat == pos as nat + step as nat
++                && always(q).satisfied_by(ex.suffix(next as nat)),
++            None => pos as nat + step as nat > usize::MAX as nat,
++        },
++{
++    match pos.checked_add(step) {
++        Some(next) => {
++            proof { implies_apply_with_always(ex, p, q, next as nat); }
++            Some(next)
++        },
++        None => None,
++    }
++}
++
+ 
+ }

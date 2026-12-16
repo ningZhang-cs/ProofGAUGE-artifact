@@ -1,0 +1,13 @@
+{
+  "event_id": "math_classes__implementations__peano_naturals__nat_induction__event_01",
+  "task_id": "math_classes__implementations__peano_naturals__nat_induction",
+  "title": "Support strong induction",
+  "intent": "Strengthen the induction contract so a case may use the predicate at every smaller natural number.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Proving each case from all smaller cases establishes the predicate everywhere.",
+  "changed_symbols": [
+    "nat_induction"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Recursive arguments often need access to all smaller cases."
+}

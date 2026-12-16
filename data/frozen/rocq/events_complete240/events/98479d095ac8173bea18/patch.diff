@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -9,6 +9,12 @@
+ #[global]
+ Hint Rewrite negb_orb negb_andb negb_involutive if_negb : bool_rw.
+ 
+-Lemma negb_true : forall a, negb a = true -> a = false.
+-Proof.
+-Admitted.
++Definition optional_negb (a : option bool) : bool :=
++  match a with
++  | None => true
++  | Some b => negb b
++  end.
++
++Lemma negb_true : forall a,
++  optional_negb a = true <-> a = None \/ a = Some false.
++Proof. Admitted.

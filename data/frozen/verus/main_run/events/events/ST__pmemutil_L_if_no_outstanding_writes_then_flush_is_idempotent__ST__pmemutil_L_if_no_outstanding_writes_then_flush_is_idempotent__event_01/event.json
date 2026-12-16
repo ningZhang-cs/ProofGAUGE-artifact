@@ -1,0 +1,14 @@
+{
+  "event_id": "ST__pmemutil_L_if_no_outstanding_writes_then_flush_is_idempotent__event_01",
+  "task": "ST__pmemutil_L_if_no_outstanding_writes_then_flush_is_idempotent",
+  "task_file": "ST__pmemutil_L_if_no_outstanding_writes_then_flush_is_idempotent.rs",
+  "title": "Guarantee a clean state after every flush",
+  "intent": "Make the flush lemma guarantee that a flush clears all outstanding writes, even when the input is dirty. Preserve the equality guarantee for clean inputs.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every flush yields a clean collection; clean collections are unchanged by flushing.",
+  "affected_items": [
+    "lemma_if_no_outstanding_writes_then_flush_is_idempotent"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients need a post-flush clean-state guarantee without first proving the input clean."
+}

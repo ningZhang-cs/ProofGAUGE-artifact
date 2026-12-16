@@ -1,0 +1,14 @@
+{
+  "event_id": "dblib__src__DeBruijn__lift_lift_reversed__event_02",
+  "task_id": "dblib__src__DeBruijn__lift_lift_reversed",
+  "title": "Cap the lifting width",
+  "intent": "Introduce capped lifting for clients that limit how many indices may be inserted, and adapt reversed commutation to its effective widths.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Each lift uses the minimum of its requested width and cap; commutation adjusts cutoffs by the effective widths.",
+  "changed_symbols": [
+    "capped_lift",
+    "lift_lift_reversed"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Context capacity limits are a plausible executable policy when allocating bounded binder slots, so the commutation law must track the actual inserted width."
+}

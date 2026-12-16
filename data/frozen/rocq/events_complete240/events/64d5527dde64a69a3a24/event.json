@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__bij__bij_bijective__event_01",
+  "task_id": "graph_theory__theories__core__bij__bij_bijective",
+  "title": "Expose bijectivity of both directions",
+  "intent": "Strengthen the contract to provide bijectivity of both the forward map and its stored inverse.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Both directions of every bij record are bijective.",
+  "changed_symbols": [
+    "bij_bijective"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients using the inverse direction should not have to reconstruct its bijectivity proof."
+}

@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -94,7 +94,7 @@
+ 
+ pub proof fn leads_to_apply<T>(spec: TempPred<T>, p: TempPred<T>, q: TempPred<T>)
+     requires
+-        spec.entails(p),
++        spec.entails(eventually(p)),
+         spec.entails(p.leads_to(q)),
+     ensures spec.entails(eventually(q)),
+ {

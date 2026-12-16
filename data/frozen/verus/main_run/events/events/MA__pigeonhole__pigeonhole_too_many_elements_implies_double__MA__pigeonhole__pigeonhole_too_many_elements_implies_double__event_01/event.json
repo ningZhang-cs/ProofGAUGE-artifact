@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__pigeonhole__pigeonhole_too_many_elements_implies_double__event_01",
+  "task": "MA__pigeonhole__pigeonhole_too_many_elements_implies_double",
+  "task_file": "MA__pigeonhole__pigeonhole_too_many_elements_implies_double.rs",
+  "title": "Return collision indices in ascending order",
+  "intent": "Require the duplicate witness to be ordered by index so consumers can use it directly.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The returned indices identify equal values and satisfy i < j.",
+  "affected_items": [
+    "pigeonhole_too_many_elements_implies_double"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Ordered indices simplify downstream consumers and remove ambiguity."
+}

@@ -1,0 +1,13 @@
+{
+  "event_id": "reglang__theories__misc__size_induction__event_01",
+  "task_id": "reglang__theories__misc__size_induction",
+  "title": "Induction on valid states",
+  "intent": "Restrict induction to states satisfying a caller-supplied invariant. The step may assume the invariant for each smaller state.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every valid state satisfies the property when the induction step holds over valid smaller states.",
+  "changed_symbols": [
+    "size_induction"
+  ],
+  "difficulty": "small",
+  "why_realistic": "This lets clients reason about well-formed syntax without proving claims about invalid states."
+}

@@ -1,0 +1,19 @@
+--- base_task.v
++++ changed_task.v
+@@ -112,6 +112,8 @@
+                (Iset VY (MINUS VY VX))
+                (Iset VX (MINUS VX VY)))).
+ 
++Definition gcd_sum := Iseq gcd (Iset VX (PLUS VX VY)).
++
+ (** A small technical lemma on the mathematical notion of gcd (called
+ [Zis_gcd]) *)
+ Lemma Zgcd_minus: forall a b d:Z, Zis_gcd a (b - a) d -> Zis_gcd a b d.
+@@ -165,6 +167,6 @@
+ 
+ Lemma gcd_total_proof:
+  forall x0 y0, (fun e => (VX e)=x0 /\ (VY e)=y0 /\ x0 > 0 /\ y0 > 0)
+-  |= gcd  [= fun e => (Zis_gcd x0 y0 (VX e)) =].
++  |= gcd_sum [= fun e => Zis_gcd x0 y0 (VY e) /\ VX e = (VY e + VY e)%Z =].
+ Proof.
+ Admitted.

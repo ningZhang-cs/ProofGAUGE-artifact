@@ -1,0 +1,14 @@
+{
+  "event_id": "graph_theory__theories__core__equiv__eqv_clot_iso__event_04",
+  "task_id": "graph_theory__theories__core__equiv__eqv_clot_iso",
+  "title": "Store mapped edge batches in reverse order",
+  "intent": "Switch mapped pair storage to reverse order for consumers that process the newest edge first, and preserve closure transport.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Mapping reverses the resulting edge sequence while equivalence closure remains invariant under that storage order.",
+  "changed_symbols": [
+    "eqv_clot_iso",
+    "map_pairs"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Reversing storage order supports stack-like edge processing without changing the represented undirected connectivity."
+}

@@ -1,0 +1,16 @@
+{
+  "event_id": "NO__spec__unbounded_log__compute_nrstate_at_version_preserves__event_02",
+  "task": "NO__spec__unbounded_log__compute_nrstate_at_version_preserves",
+  "task_file": "NO__spec__unbounded_log__compute_nrstate_at_version_preserves.rs",
+  "title": "Clamp reads to the available log version",
+  "intent": "Add an executable version clamp for readers and guarantee state preservation at the version it selects.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A request past the available version selects the available version; preservation holds at both the available and selected versions.",
+  "affected_items": [
+    "clamp_version_spec",
+    "clamp_version",
+    "compute_nrstate_at_version_preserves"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Readers commonly request a version newer than a replica has applied and need a safe available snapshot."
+}

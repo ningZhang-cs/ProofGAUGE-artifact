@@ -1,0 +1,22 @@
+--- base_task.v
++++ changed_task.v
+@@ -157,7 +157,15 @@
+ apply ord_le_sup.
+ Qed.
+ 
+-Lemma ord_lt_le: forall alpha beta:Ordinal,
+-  alpha < beta -> alpha <= beta.
+-Proof.
+-Admitted.
++Fixpoint ord_advance (n:nat) (alpha:Ordinal) : Ordinal :=
++  match n with
++  | O => alpha
++  | S n' => ordS (ord_advance n' alpha)
++  end.
++
++Definition ord_lt_steps (n:nat) (alpha beta:Ordinal) : Prop :=
++  ord_advance (S n) alpha <= beta.
++
++Lemma ord_lt_le: forall (n:nat) (alpha beta:Ordinal),
++  ord_lt_steps n alpha beta -> alpha <= beta.
++Proof. Admitted.

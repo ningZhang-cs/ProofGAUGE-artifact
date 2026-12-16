@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__InverseImage__inverse_image_indexed_union__event_01",
+  "task_id": "zorns_lemma__InverseImage__inverse_image_indexed_union",
+  "title": "Restrict the index set",
+  "intent": "Allow clients to select the indices contributing to a union.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The preimage of a restricted union equals the restricted union of preimages.",
+  "changed_symbols": [
+    "restricted_indexed_union",
+    "inverse_image_indexed_union"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often restrict a family to an active subset of indices."
+}

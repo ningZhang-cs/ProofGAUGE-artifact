@@ -1,0 +1,16 @@
+{
+  "event_id": "AL__spec_entails_tla_forall__event_04",
+  "task": "AL__spec_entails_tla_forall",
+  "task_file": "AL__spec_entails_tla_forall.rs",
+  "title": "Bundle a guarded temporal family",
+  "intent": "Represent a family as a guard and member function, and lift entailment of guarded members to the guarded universal predicate.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Whenever the common guard holds, the entailed universal predicate contains every family member.",
+  "affected_items": [
+    "GuardedFamily",
+    "guarded_forall",
+    "spec_entails_tla_forall"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A shared guard is naturally stored once with a family of conditional temporal properties."
+}

@@ -1,0 +1,28 @@
+--- base_task.v
++++ changed_task.v
+@@ -108,10 +108,21 @@
+ apply doTripletsTrans with (S2 := S4) (t := t); auto with stalmarck.
+ Qed.
+ 
+-(** It is monotone *)
++(** A FIFO work queue stores the rear in reverse order. *)
++Record tripletQueue : Type := TripletQueue {
++  queueFront : list triplet;
++  queueRear : list triplet
++}.
++
++Definition queueContents (q : tripletQueue) : list triplet :=
++  (queueFront q ++ rev (queueRear q))%list.
++
++Definition doTripletsQueue (S : State) (q : tripletQueue) (T : State) : Prop :=
++  doTripletsP S (queueContents q) T.
++
+ Theorem doTripletsMonotoneEx :
+- forall (S1 S2 S3 : State) (L : list triplet),
+- doTripletsP S1 L S3 ->
+- inclState S1 S2 -> exists S4 : State, doTripletsP S2 L S4 /\ inclState S3 S4.
++ forall (S1 S2 S3 : State) (q : tripletQueue),
++ doTripletsQueue S1 q S3 -> inclState S1 S2 ->
++ exists S4 : State, doTripletsQueue S2 q S4 /\ inclState S3 S4.
+ Proof.
+ Admitted.

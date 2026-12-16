@@ -1,0 +1,63 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -108,15 +108,42 @@
+     smallest_bin_fitting_size(wsize * INTPTR_SIZE) != bin_idx
+ }
+ 
+-spec fn check_idx_out_of_range_has_different_bin_size(bin_idx: int, wsize_start:int, wsize_end:int) -> bool
+-    decreases wsize_end - wsize_start,
++spec fn check_idx_out_of_range_has_different_bin_size(bin_idx: int, wsize_start: int, wsize_end: int) -> bool
++    decreases if wsize_start < wsize_end { wsize_end - wsize_start } else { 0 },
+ {
+-   if wsize_start >= wsize_end {
+-       true
+-   } else {
+-          property_idx_out_of_range_has_different_bin_size(bin_idx, wsize_start)
+-       && check_idx_out_of_range_has_different_bin_size(bin_idx, wsize_start + 1, wsize_end)
+-   }
++    if wsize_start >= wsize_end {
++        true
++    } else {
++        property_idx_out_of_range_has_different_bin_size(bin_idx, wsize_start)
++        && (wsize_start + 1 >= wsize_end || property_idx_out_of_range_has_different_bin_size(bin_idx, wsize_start + 1))
++        && check_idx_out_of_range_has_different_bin_size(bin_idx, wsize_start + 2, wsize_end)
++    }
++}
++
++// Scan the per-size results in pairs, stopping as soon as a failure is found.
++fn all_checked_sizes_pass(results: &Vec<bool>, Ghost(bin_idx): Ghost<int>, Ghost(wsize_start): Ghost<int>) -> (all_pass: bool)
++    requires forall |i: int| 0 <= i < results.len() ==>
++        results[i] == property_idx_out_of_range_has_different_bin_size(bin_idx, wsize_start + i),
++    ensures
++        all_pass == (forall |i: int| 0 <= i < results.len() ==> results[i]),
++        all_pass ==> (forall |wsize: int| wsize_start <= wsize < wsize_start + results.len() ==>
++            property_idx_out_of_range_has_different_bin_size(bin_idx, wsize)),
++{
++    let mut i: usize = 0;
++    while i < results.len()
++        invariant
++            i <= results.len(),
++            forall |j: int| 0 <= j < i ==> results[j],
++        decreases results.len() - i,
++    {
++        if !results[i] { return false; }
++        i = i + 1;
++        if i < results.len() {
++            if !results[i] { return false; }
++            i = i + 1;
++        }
++    }
++    true
+ }
+ 
+ proof fn result_idx_out_of_range_has_different_bin_size(bin_idx: int, wsize_start:int, wsize_end:int)
+@@ -124,8 +151,8 @@
+         check_idx_out_of_range_has_different_bin_size(bin_idx, wsize_start, wsize_end) ==>
+             (forall |wsize| wsize_start <= wsize < wsize_end ==>
+                  property_idx_out_of_range_has_different_bin_size(bin_idx, wsize)),
++    decreases if wsize_start < wsize_end { wsize_end - wsize_start } else { 0 },
+ {
+-
+ }
+ 
+ }

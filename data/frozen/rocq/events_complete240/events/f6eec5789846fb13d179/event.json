@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__equalBefore__supportTriplets__event_01",
+  "task_id": "stalmarck__theories__Algorithm__equalBefore__supportTriplets",
+  "title": "Preserve realization in both directions",
+  "intent": "Strengthen the transfer contract to state that agreement on the support makes realization equivalent for both valuations.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Realization of the list is equivalent under the two valuations.",
+  "changed_symbols": [
+    "supportTriplets"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need transport in either direction when replacing valuations."
+}

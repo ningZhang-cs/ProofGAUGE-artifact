@@ -1,0 +1,14 @@
+{
+  "event_id": "poltac__ZAux__Zopp_lt__event_02",
+  "task_id": "poltac__ZAux__Zopp_lt",
+  "title": "Specify executable comparison after negation",
+  "intent": "Add an executable less-than check for negated operands and specify its result using the existing integer boolean comparison.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The new boolean check returns the same result as comparing the original operands in reverse order.",
+  "changed_symbols": [
+    "negated_ltb",
+    "Zopp_lt"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A computation-oriented client needs a boolean test whose behavior agrees with the arithmetic specification."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__layout__impl__calculate_page_block_at__event_03",
+  "task": "MA__layout__impl__calculate_page_block_at",
+  "task_file": "MA__layout__impl__calculate_page_block_at.rs",
+  "title": "Support the final addressable segment",
+  "intent": "Permit a segment whose exclusive end is one past the largest machine address, provided the requested block start is representable.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Addresses in the final segment can be calculated without requiring its exclusive end to fit in usize.",
+  "affected_items": [
+    "calculate_page_block_at"
+  ],
+  "difficulty": "small",
+  "why_realistic": "The last virtual address range can have an exclusive upper bound one past the largest representable address."
+}

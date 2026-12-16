@@ -1,0 +1,13 @@
+{
+  "event_id": "ext_lib__theories__Data__Prop__impl_True_iff__event_03",
+  "task_id": "ext_lib__theories__Data__Prop__impl_True_iff",
+  "title": "Simplify an indexed family, including empty domains",
+  "intent": "Extend the simplification to a family of propositions indexed by an arbitrary type, including types with no inhabitants.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For every index type, each implication from True holds exactly when every member of the family holds, without requiring an index witness.",
+  "changed_symbols": [
+    "impl_True_iff"
+  ],
+  "difficulty": "small",
+  "why_realistic": "An indexed API should work uniformly for empty collections as well as nonempty ones, without imposing an unnecessary inhabitance assumption."
+}

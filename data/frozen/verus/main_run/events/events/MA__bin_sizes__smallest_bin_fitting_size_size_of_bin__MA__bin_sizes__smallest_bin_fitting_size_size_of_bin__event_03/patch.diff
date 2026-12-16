@@ -1,0 +1,33 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -29,7 +29,7 @@
+ pub const BIN_HUGE: u64 = 73;
+ 
+ pub open spec fn valid_bin_idx(bin_idx: int) -> bool {
+-    1 <= bin_idx <= BIN_HUGE
++    0 <= bin_idx <= BIN_HUGE
+ }
+ 
+ pub open spec fn pow2(i: int) -> nat
+@@ -46,7 +46,9 @@
+ pub open spec fn size_of_bin(bin_idx: int) -> nat
+     recommends valid_bin_idx(bin_idx)
+ {
+-    if 1 <= bin_idx <= 8 {
++    if bin_idx == 0 {
++       0
++    } else if 1 <= bin_idx <= 8 {
+        (usize::BITS / 8) as nat * (bin_idx as nat)
+     } else if bin_idx == BIN_HUGE {
+         // the "real" upper bound on this bucket is infinite
+@@ -146,7 +148,9 @@
+ pub open spec fn smallest_bin_fitting_size(size: int) -> int {
+     let bytes_per_word = (usize::BITS / 8) as int;
+     let wsize = (size + bytes_per_word - 1) / bytes_per_word;
+-    if wsize <= 1 {
++    if size == 0 {
++        0
++    } else if wsize <= 1 {
+         1
+     } else if wsize <= 8 {
+         wsize

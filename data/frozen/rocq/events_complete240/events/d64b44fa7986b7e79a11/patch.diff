@@ -1,0 +1,20 @@
+--- base_task.v
++++ changed_task.v
+@@ -123,9 +123,12 @@
+   exact H0.
+ Qed.
+ 
++Definition restricted_indexed_union {A T:Type} (S:Ensemble A)
++  (F:IndexedFamily A T) : Ensemble T :=
++  IndexedUnion (fun a:A => Intersection (F a) (fun _ => In S a)).
++
+ Lemma inverse_image_indexed_union :
+-  forall {A X Y:Type} (f:X->Y) (F:IndexedFamily A Y),
+-    inverse_image f (IndexedUnion F) =
+-    IndexedUnion (fun a:A => inverse_image f (F a)).
+-Proof.
+-Admitted.
++  forall {A X Y:Type} (f:X->Y) (S:Ensemble A) (F:IndexedFamily A Y),
++    inverse_image f (restricted_indexed_union S F) =
++    restricted_indexed_union S (fun a:A => inverse_image f (F a)).
++Proof. Admitted.

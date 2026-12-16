@@ -1,0 +1,17 @@
+{
+  "event_id": "zorns_lemma__Ordinals__ord_le_trans__event_02",
+  "task_id": "zorns_lemma__Ordinals__ord_le_trans",
+  "title": "Compose comparisons into a computed binary join",
+  "intent": "Add a binary ordinal join and adapt transitivity to produce an upper bound in that join.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "When alpha <= beta <= gamma, alpha is below the computed join of gamma and delta.",
+  "changed_symbols": [
+    "ord_join",
+    "ord_le_sup_branch",
+    "ord_le_refl_join",
+    "ord_le_join_left",
+    "ord_le_trans"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A binary join gives clients a concrete upper-bound operation for combining ordinal inputs."
+}

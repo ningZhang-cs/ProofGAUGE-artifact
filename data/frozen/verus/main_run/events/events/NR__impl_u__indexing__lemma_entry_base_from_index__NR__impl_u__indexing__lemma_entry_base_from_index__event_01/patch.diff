@@ -1,0 +1,10 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -73,6 +73,7 @@
+             0 < n && aligned(base, n) && aligned(entry_size, n) ==> #[trigger] aligned(next_entry_base_from_index(base, idx, entry_size), n),
+         aligned(base, entry_size) ==> aligned(entry_base_from_index(base, idx, entry_size), entry_size),
+         base <= entry_base_from_index(base, idx, entry_size),
++        forall|earlier: nat| earlier < idx ==> #[trigger] next_entry_base_from_index(base, earlier, entry_size) <= entry_base_from_index(base, idx, entry_size),
+ {
+ }
+ }

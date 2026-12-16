@@ -1,0 +1,14 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -716,6 +716,11 @@
+                 &&
+                 self.container_dom().contains(self.get_endpoint(e_ptr).owning_container)
+                 ,
++            forall|e_ptr: EndpointPtr|
++                #![trigger self.endpoint_dom().contains(e_ptr)]
++                self.endpoint_dom().contains(e_ptr)
++                ==> (self.get_endpoint(e_ptr).rf_counter == 0
++                    <==> self.get_endpoint(e_ptr).owning_threads@ == Set::<(ThreadPtr, EndpointIdx)>::empty()),
+             forall|e_ptr: EndpointPtr, i: int|
+                 #![trigger self.get_endpoint(e_ptr).queue@[i]]
+                 self.endpoint_dom().contains(e_ptr) && 0 <= i < self.get_endpoint(e_ptr).queue.len()

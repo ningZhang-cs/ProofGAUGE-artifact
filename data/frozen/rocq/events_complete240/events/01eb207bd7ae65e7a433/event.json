@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__arc__head_arc__event_01",
+  "task_id": "graph_theory__theories__core__arc__head_arc",
+  "title": "Expose the arc head in the contract",
+  "intent": "Strengthen the arc contract so callers can decompose the result at its starting vertex.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For distinct vertices in a unique cycle, the arc is a cons whose first element is the start.",
+  "changed_symbols": [
+    "head_arc"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need the structure of a nonempty arc to traverse it without a separate decomposition proof."
+}

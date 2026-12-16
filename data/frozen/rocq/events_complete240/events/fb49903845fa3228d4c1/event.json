@@ -1,0 +1,16 @@
+{
+  "event_id": "reglang__theories__misc__dec_iff__event_04",
+  "task_id": "reglang__theories__misc__dec_iff",
+  "title": "Package decisions as reflected Boolean tests",
+  "intent": "Replace the sum-based decision interface with a record containing a Boolean test and its reflection proof. Transport the same test across the equivalence.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The result retains the source Boolean test and proves that it reflects Q.",
+  "changed_symbols": [
+    "bool_decision",
+    "decision_test",
+    "decision_spec",
+    "dec_iff"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Boolean reflection packages executable tests together with proofs for downstream MathComp code."
+}

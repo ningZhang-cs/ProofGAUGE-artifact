@@ -1,0 +1,14 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qhomographic_Qpositive_to_Q_properties__h_sign_equal__event_02",
+  "task_id": "qarith_stern_brocot__theories__Qhomographic_Qpositive_to_Q_properties__h_sign_equal",
+  "title": "Classify zero as nonnegative",
+  "intent": "Add an executable nonnegative-sign classifier, including zero, and establish that it is independent of the denominator witness.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The classifier returns true for zero and produces the same boolean for either witness.",
+  "changed_symbols": [
+    "h_sign_nonnegative",
+    "h_sign_equal"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers frequently need a boolean predicate with a documented convention for zero."
+}

@@ -1,0 +1,36 @@
+--- base_task.v
++++ changed_task.v
+@@ -22,8 +22,7 @@
+ (*                 in the open chord context represented by bs : bit_stack.   *)
+ (*  match_count st bs et == the number of partial chromograms w satisfying    *)
+ (*                 spec_gtree st, and matchpg bs et w.                        *)
+-(*  gtree_sub t bs et == the number of partial chromograms w in the gtree t   *)
+-(*                 that match et and bs (such that matchpg bs et w).          *)
++(*  gtree_sub t bs et == the match count and a cached zero-count flag.        *)
+ (*  gtree_empty4 t <=> t is a gtree node with four empty subtrees.            *)
+ (*     gtree_pair == a monomorphic type equivalent to gtree * gtree; this is  *)
+ (*                 the return type of the restrict operation.                 *)
+@@ -162,7 +161,13 @@
+     match_count (sub_st Gpush) (Bpush1 bs) et' + sub_pop
+   end.
+ 
+-Definition gtree_sub t := match_count (gtree_mem t).
++Record gtree_sub_result := GtreeSubResult {
++  gtree_sub_count : nat;
++  gtree_sub_is_zero : bool
++}.
++
++Definition gtree_sub t bs et :=
++  let n := match_count (gtree_mem t) bs et in GtreeSubResult n (n == 0).
+ 
+ Lemma match_countP (st : spec_gtree) bs et :
+   reflect (exists2 w, st w & matchpg bs et w) (match_count st bs et != 0).
+@@ -241,6 +246,7 @@
+ Lemma gtree_mem_empty w : gtree_mem GtreeEmpty w = false.
+ Proof. by case: w. Qed.
+ 
+-Lemma gtree_sub_empty bs et : gtree_sub GtreeEmpty bs et = 0.
++Lemma gtree_sub_empty bs et :
++  gtree_sub GtreeEmpty bs et = GtreeSubResult 0 true.
+ Proof.
+ Admitted.

@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__Product__prod_nm_le__event_03",
+  "task_id": "bertrand__theories__Product__prod_nm_le",
+  "title": "Support empty products",
+  "intent": "Add a count-based product whose zero-length case is the multiplicative identity, and compare products over half-open intervals.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Products of zero factors equal one; pointwise order over a half-open interval implies product order for every count.",
+  "changed_symbols": [
+    "prod_count",
+    "prod_nm_le"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients need this product interface to match evolving interval and factor-processing requirements."
+}

@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__layout__two_mul_with_bit0__event_02",
+  "task": "MA__layout__two_mul_with_bit0",
+  "task_file": "MA__layout__two_mul_with_bit0.rs",
+  "title": "Compute a doubled unsigned quotient and remainder",
+  "intent": "Add an unsigned executable division operation that doubles both operands before computing the quotient and remainder, and extend the supporting lemma for the remainder.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Within the no-overflow bounds, the operation returns the original quotient and twice the original remainder.",
+  "affected_items": [
+    "two_mul_with_bit0",
+    "doubled_div_rem"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A runtime consumer of the scaling lemma needs a checked implementation and both components of division."
+}

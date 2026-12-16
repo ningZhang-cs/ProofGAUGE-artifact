@@ -1,0 +1,20 @@
+--- base_task.v
++++ changed_task.v
+@@ -1,5 +1,6 @@
+ Require Export NArith.
+ Require Import ZArith.
++Require Import Lia.
+ Require Import NatAux.
+ 
+ Open Scope N_scope.
+@@ -159,6 +160,9 @@
+ apply lt_Nlt; repeat rewrite N2Nat.id; auto.
+ Qed.
+ 
+-Theorem Nlt_mult_0 a b : 0 < a -> 0 < b -> 0 < a * b.
++Definition N_capped_mul (cap a b : N) : N := N.min cap (a * b).
++
++Theorem Nlt_mult_0 cap a b :
++  0 < cap -> 0 < a -> 0 < b -> 0 < N_capped_mul cap a b.
+ Proof.
+ Admitted.

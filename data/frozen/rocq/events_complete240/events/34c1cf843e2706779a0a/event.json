@@ -1,0 +1,14 @@
+{
+  "event_id": "huffman__theories__WeightTree__ordered_sum_leaves_eq__event_03",
+  "task_id": "huffman__theories__WeightTree__ordered_sum_leaves_eq",
+  "title": "Support vacant inventory slots",
+  "intent": "Allow inventories to contain vacant slots and omit them from the reported weights. Permuting slots must preserve the sorted sequence of occupied weights.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Sorted occupied weights agree even when inventories include empty slots.",
+  "changed_symbols": [
+    "slot_weights",
+    "ordered_sum_leaves_eq"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A partially filled inventory can naturally retain empty slots after removals."
+}

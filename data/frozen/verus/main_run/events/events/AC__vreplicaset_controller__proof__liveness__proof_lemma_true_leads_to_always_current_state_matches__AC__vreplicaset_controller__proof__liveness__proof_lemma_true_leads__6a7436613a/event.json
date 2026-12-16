@@ -1,0 +1,16 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__proof_lemma_true_leads_to_always_current_state_matches__event_02",
+  "task": "AC__vreplicaset_controller__proof__liveness__proof_lemma_true_leads_to_always_current_state_matches",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__proof_lemma_true_leads_to_always_current_state_matches.rs",
+  "title": "Default omitted replicas to one",
+  "intent": "Change the controller model so an omitted replica count requests one pod, and update the convergence specification to match.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A VReplicaSet without an explicit replica count converges to one matching pod.",
+  "affected_items": [
+    "reconcile_core",
+    "current_state_matches",
+    "num_diff_pods_is"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Defaulting an omitted count to one is a common controller API behavior."
+}

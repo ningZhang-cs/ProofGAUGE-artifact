@@ -1,0 +1,18 @@
+{
+  "event_id": "AL__tla_forall_always_equality__event_02",
+  "task": "AL__tla_forall_always_equality",
+  "task_file": "AL__tla_forall_always_equality.rs",
+  "title": "Start always at the next state",
+  "intent": "Change always to check future suffixes starting one step after the current state, and provide a matching executable cursor increment. Update the commutation proof for the new indexing.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The cursor advances by one and the quantifier and future-only always still commute.",
+  "affected_items": [
+    "next_index",
+    "next_position",
+    "always",
+    "always_unfold",
+    "tla_forall_always_equality"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Trace consumers commonly distinguish the current state from future states and use a cursor to step through a trace."
+}

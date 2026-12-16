@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__seq_pred_false_on_all_elements_implies_empty_filter__event_04",
+  "task": "AL__seq_pred_false_on_all_elements_implies_empty_filter",
+  "task_file": "AL__seq_pred_false_on_all_elements_implies_empty_filter.rs",
+  "title": "Express rejection by indexed flags",
+  "intent": "Represent rejection as an indexed sequence of boolean flags and relate each flag to its source element.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "If all flags are false and correspond to predicate results, the source sequence filters to empty.",
+  "affected_items": [
+    "seq_pred_false_on_all_elements_implies_empty_filter",
+    "predicate_flags_match"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Consumers often compute predicate results separately and retain them as a parallel sequence of flags."
+}

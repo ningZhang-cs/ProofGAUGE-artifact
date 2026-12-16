@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -38,6 +38,6 @@
+   intros E. now rewrite <-E, (surjective_applied f).
+ Qed.
+ 
+-Lemma bijective_applied `{Equiv A} `{Equiv B} (f : A → B) `{!Inverse f} `{!Bijective f} x: f⁻¹ (f x) = x.
+-Proof.
+-Admitted.
++Lemma bijective_applied `{Equiv A} `{Equiv B} (f : A → B) `{!Inverse f} `{!Injective f} x :
++  f (f⁻¹ (f x)) = f x → f⁻¹ (f x) = x.
++Proof. Admitted.

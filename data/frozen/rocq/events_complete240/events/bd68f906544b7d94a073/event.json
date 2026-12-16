@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Ordinal_theory__IN_Vee_Succ__event_02",
+  "task_id": "zfc__Ordinal_theory__IN_Vee_Succ",
+  "title": "Compute successor stages directly",
+  "intent": "Introduce a direct power-set successor-stage operation and use it in the membership API, including for non-ordinal inputs.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Every subset of Vee E is a member of the directly computed successor stage, without an ordinal precondition.",
+  "changed_symbols": [
+    "IN_Vee_Succ",
+    "VeeNext"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A direct successor-stage operation avoids an ordinal-only construction when evaluating arbitrary set inputs."
+}

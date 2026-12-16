@@ -1,0 +1,42 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -585,14 +585,21 @@
+             t_ptr)
+                 && self.endpoint_perms@[self.thread_perms@[t_ptr].value().blocking_endpoint_ptr.unwrap()].value().queue.get_node_ref(t_ptr) 
+                 == self.thread_perms@[t_ptr].value().endpoint_rev_ptr.unwrap()
+-        &&& forall|e_ptr: EndpointPtr, t_ptr: ThreadPtr|
+-            #![trigger self.endpoint_perms@[e_ptr].value().queue@.contains(t_ptr), ]
+-            self.endpoint_perms@.dom().contains(e_ptr) && self.endpoint_perms@[e_ptr].value().queue@.contains(t_ptr)
+-                ==> 
+-                self.thread_perms@.dom().contains(t_ptr)
+-                && self.thread_perms@[t_ptr].value().blocking_endpoint_ptr
++        &&& self.endpoint_queue_entries_wf()
++    }
++
++    #[verifier::opaque]
++    pub closed spec fn endpoint_queue_entries_wf(&self) -> bool {
++        // Describe each queued thread at its position in the FIFO.
++        forall|e_ptr: EndpointPtr, i: int|
++            #![trigger self.endpoint_perms@[e_ptr].value().queue@[i]]
++            self.endpoint_perms@.dom().contains(e_ptr)
++                && 0 <= i < self.endpoint_perms@[e_ptr].value().queue@.len()
++                ==>
++                self.thread_perms@.dom().contains(self.endpoint_perms@[e_ptr].value().queue@[i])
++                && self.thread_perms@[self.endpoint_perms@[e_ptr].value().queue@[i]].value().blocking_endpoint_ptr
+                 == Some(e_ptr)
+-                && self.thread_perms@[t_ptr].value().state
++                && self.thread_perms@[self.endpoint_perms@[e_ptr].value().queue@[i]].value().state
+                 == ThreadState::BLOCKED
+     }
+ 
+@@ -721,7 +728,9 @@
+                 self.endpoint_dom().contains(e_ptr) && 0 <= i < self.get_endpoint(e_ptr).queue.len()
+                     ==> self.thread_dom().contains(self.get_endpoint(e_ptr).queue@[i])
+                     && self.get_thread(self.get_endpoint(e_ptr).queue@[i]).state
+-                    == ThreadState::BLOCKED,
++                    == ThreadState::BLOCKED
++                    && self.get_thread(self.get_endpoint(e_ptr).queue@[i]).blocking_endpoint_ptr
++                    == Some(e_ptr),
+     {
+     }
+ 

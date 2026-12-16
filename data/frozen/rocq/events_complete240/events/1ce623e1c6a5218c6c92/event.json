@@ -1,0 +1,14 @@
+{
+  "event_id": "sudoku__theories__Div__div_lt__event_02",
+  "task_id": "sudoku__theories__Div__div_lt",
+  "title": "Bound a rounding-up division operation",
+  "intent": "Introduce ceiling division for positive divisors and adapt div_lt to bound its result on exact product boundaries.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For positive b and a at most b times c, ceiling division of a by b is below S c.",
+  "changed_symbols": [
+    "ceil_div",
+    "div_lt"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Capacity and allocation calculations often round up instead of truncating division."
+}

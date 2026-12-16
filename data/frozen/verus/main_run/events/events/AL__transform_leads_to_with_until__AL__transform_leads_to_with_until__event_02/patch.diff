@@ -1,0 +1,33 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -122,13 +122,29 @@
+ 		unimplemented!()
+ 	}
+ 
++// The runtime monitor accepts a completed right-hand goal immediately,
++// or the left-hand goal when its accompanying invariant still holds.
++pub open spec fn progress_complete_spec(q1: bool, p2: bool, q2: bool) -> bool {
++    q2 || (q1 && p2)
++}
++
++pub fn progress_complete(q1: bool, p2: bool, q2: bool) -> (done: bool)
++    ensures done == progress_complete_spec(q1, p2, q2),
++{
++    q2 || (q1 && p2)
++}
++
++pub open spec fn completion<T>(q1: TempPred<T>, p2: TempPred<T>, q2: TempPred<T>) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| progress_complete_spec(q1.satisfied_by(ex), p2.satisfied_by(ex), q2.satisfied_by(ex)))
++}
++
+ pub proof fn transform_leads_to_with_until<T>(spec: TempPred<T>, next: TempPred<T>, p1: TempPred<T>, q1: TempPred<T>, p2: TempPred<T>, q2: TempPred<T>)
+     requires
+         spec.entails(p1.leads_to(q1)),
+         spec.entails(always(p2.and(next).implies(later(p2).or(later(q2))))),
+         spec.entails(always(next)),
+     ensures
+-        spec.entails(p1.and(p2).leads_to((q1.and(p2)).or(q2))),
++        spec.entails(p1.and(p2).or(q2).leads_to(completion(q1, p2, q2))),
+ {
+ }
+ 

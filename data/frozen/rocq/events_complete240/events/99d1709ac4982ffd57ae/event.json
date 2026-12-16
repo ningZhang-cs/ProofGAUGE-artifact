@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__CountableTypes__positive_countable__event_03",
+  "task_id": "zorns_lemma__CountableTypes__positive_countable",
+  "title": "Include zero in the countable domain",
+  "intent": "Extend the countability result to an optional positive value, using None to represent the zero boundary case.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Both positive and option positive are countable, including the None case.",
+  "changed_symbols": [
+    "positive_countable"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Adding an explicit zero case is a common extension when a positive-only API is used for nonnegative values."
+}

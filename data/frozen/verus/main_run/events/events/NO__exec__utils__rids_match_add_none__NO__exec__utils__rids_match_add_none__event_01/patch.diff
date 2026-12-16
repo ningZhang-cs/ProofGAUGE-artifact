@@ -1,0 +1,18 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -45,13 +45,14 @@
+     bools_end: nat,
+     rids_start: nat,
+     rids_end: nat,
++    suffix: Seq<Option<ReqId>>,
+ )
+     requires
+         0 <= bools_start <= bools_end <= bools.len(),
+         0 <= rids_start <= rids_end <= rids.len(),
+         rids_match(bools, rids, bools_start, bools_end, rids_start, rids_end),
+     ensures
+-        rids_match(bools.push(Option::None), rids, bools_start, bools_end, rids_start, rids_end),
++        rids_match(bools + suffix, rids, bools_start, bools_end, rids_start, rids_end),
+ {
+ }
+ 

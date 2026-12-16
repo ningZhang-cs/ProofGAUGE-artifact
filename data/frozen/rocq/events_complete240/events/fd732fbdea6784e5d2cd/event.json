@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Omega__IN_Class_succ_or__event_02",
+  "task_id": "zfc__Omega__IN_Class_succ_or",
+  "title": "Include zero in every successor",
+  "intent": "Extend the successor constructor to also include the empty set, and update its membership cases.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A successor contains its predecessor, its predecessor’s members, and the empty set.",
+  "changed_symbols": [
+    "Class_succ",
+    "IN_Class_succ_or"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Adding a distinguished base element to a constructor requires updating downstream specifications."
+}

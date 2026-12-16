@@ -1,0 +1,24 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -1745,6 +1745,7 @@
+                 let controller_id = input.0;
+                 let object_key = input.1;
+                 &&& s.resources().contains_key(object_key)
++                &&& s.resources()[object_key].metadata.deletion_timestamp is None
+                 &&& self.controller_models.contains_key(controller_id)
+                 &&& object_key.kind == self.controller_models[controller_id].reconcile_model.kind
+             },
+@@ -5494,12 +5495,12 @@
+     .and(always(lift_state(Cluster::req_drop_disabled())))
+     .and(always(lift_state(Cluster::pod_monkey_disabled())))
+     .and(always(lift_state(Cluster::the_object_in_schedule_has_spec_and_uid_as(controller_id, vrs))))
++    .and(always(lift_state(vrs_in_schedule_does_not_have_deletion_timestamp(vrs, controller_id))))
+ }
+ 
+ pub open spec fn invariants_since_phase_ii(controller_id: int, vrs: VReplicaSetView) -> TempPred<ClusterState>
+ {
+     always(lift_state(Cluster::the_object_in_reconcile_has_spec_and_uid_as(controller_id, vrs)))
+-    .and(always(lift_state(vrs_in_schedule_does_not_have_deletion_timestamp(vrs, controller_id))))
+     .and(always(lift_state(Cluster::pending_req_in_flight_xor_resp_in_flight_if_has_pending_req_msg(controller_id, vrs.object_ref()))))
+ }
+ 

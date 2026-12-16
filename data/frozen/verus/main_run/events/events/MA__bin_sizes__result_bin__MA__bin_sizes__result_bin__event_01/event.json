@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__result_bin__event_01",
+  "task": "MA__bin_sizes__result_bin",
+  "task_file": "MA__bin_sizes__result_bin.rs",
+  "title": "Characterize checked ranges in both directions",
+  "intent": "Strengthen result_bin to characterize the range checker: the checker must hold exactly when all aligned sizes in the range satisfy the bin property.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For aligned starts, check_bin is equivalent to the universally quantified property over the half-open range.",
+  "affected_items": [
+    "result_bin",
+    "check_bin"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients may need to construct a checked range from known per-size guarantees, not only unpack an existing check."
+}

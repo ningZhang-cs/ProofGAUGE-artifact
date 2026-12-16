@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__commit_mask__impl__create_empty__event_03",
+  "task": "MA__commit_mask__impl__create_empty",
+  "task_file": "MA__commit_mask__impl__create_empty.rs",
+  "title": "Allow clearing a prefix of words",
+  "intent": "Add a word count to reset so callers can clear any prefix, including zero words or all eight words. Preserve the rest of the backing storage.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The requested prefix is zero and every word after it retains its original value for any count from zero through eight.",
+  "affected_items": [
+    "CommitMask::mask",
+    "CommitMask::create_empty"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A caller resetting only an active portion of a bitmap needs zero-length and full-length requests to work without special cases."
+}

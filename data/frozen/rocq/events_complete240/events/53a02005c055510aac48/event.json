@@ -1,0 +1,15 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__stateDec__eqConstrStateTrans__event_03",
+  "task_id": "stalmarck__theories__Algorithm__stateDec__eqConstrStateTrans",
+  "title": "Compose links from two state fragments",
+  "intent": "Allow chain links to come from separate state fragments, including empty fragments.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Concatenating the fragments supports the composed relation for all fragment sizes.",
+  "changed_symbols": [
+    "eqConstrStateAppendLeft",
+    "eqConstrStateAppendRight",
+    "eqConstrStateTrans"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Incremental solvers combine separately accumulated state fragments, including empty batches."
+}

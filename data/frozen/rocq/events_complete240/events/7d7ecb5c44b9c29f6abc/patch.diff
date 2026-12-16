@@ -1,0 +1,19 @@
+--- base_task.v
++++ changed_task.v
+@@ -148,11 +148,12 @@
+ apply stalmarckTrans with (S2 := S6); auto with stalmarck.
+ Qed.
+ 
+-(** We don't lose realizability of states if the triplets are realized *)
++Definition assembleStalmarckResult (initial derived : State) : State :=
++  unionState derived initial.
++
+ Theorem stalmarckRealizeStateEval :
+  forall (f : rNat -> bool) (S1 S2 : State) (L : list triplet),
+- realizeState f S1 ->
+- stalmarckP S1 L S2 ->
+- realizeTriplets f L -> f zero = true -> realizeState f S2.
++ realizeState f S1 -> stalmarckP S1 L S2 -> realizeTriplets f L ->
++ f zero = true -> realizeState f (assembleStalmarckResult S1 S2).
+ Proof.
+ Admitted.

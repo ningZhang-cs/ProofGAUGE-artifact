@@ -1,0 +1,5 @@
+data/frozen/verus/main_run/repair_artifacts/** -whitespace
+data/frozen/rocq/events_complete113/events/** -whitespace
+data/frozen/rocq/repair_complete113/trials/** -whitespace
+data/frozen/proofgauge-v1/case-studies/figure1-commit-mask/** -whitespace
+*.csv whitespace=trailing-space,space-before-tab,cr-at-eol

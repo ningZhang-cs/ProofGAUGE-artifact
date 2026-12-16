@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -172,9 +172,12 @@
+ apply inclStateEqStateComp with (S1 := interState S4 S5) (S3 := S5); auto with stalmarck.
+ Qed.
+ 
++Definition equationRefutationSeed (e : rZ * rZ) : State :=
++  addEq (fst e, rZComp (snd e)) nil.
++
+ Theorem stalmarckGivesValidEquation :
+- forall (L : list triplet) (a b : rZ) (S : State),
+- stalmarckP (addEq (a, rZComp b) nil) L S ->
+- contradictory S -> validEquation L a b.
++ forall (L : list triplet) (e : rZ * rZ) (S : State),
++ stalmarckP (equationRefutationSeed e) L S ->
++ contradictory S -> validEquation L (fst e) (snd e).
+ Proof.
+ Admitted.

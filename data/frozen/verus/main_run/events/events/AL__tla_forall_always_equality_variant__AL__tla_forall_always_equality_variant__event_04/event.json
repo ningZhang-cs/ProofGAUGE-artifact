@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__tla_forall_always_equality_variant__event_04",
+  "task": "AL__tla_forall_always_equality_variant",
+  "task_file": "AL__tla_forall_always_equality_variant.rs",
+  "title": "Represent predicate families explicitly",
+  "intent": "Replace bare index-to-predicate function arguments with named predicate-family values.",
+  "expected_behavior": "The distribution equality holds for the mappings stored in the two family values.",
+  "affected_items": [
+    "PredFamily",
+    "tla_forall_always_equality_variant"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A library may introduce a named family type to make its temporal APIs easier to extend.",
+  "change_type": "representation-refactoring"
+}

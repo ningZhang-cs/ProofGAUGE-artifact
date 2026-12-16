@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__InfiniteTypes__nat_infinite__event_02",
+  "task_id": "zorns_lemma__InfiniteTypes__nat_infinite",
+  "title": "Nonzero-stride allocation",
+  "intent": "Add a stride-based allocation sequence and establish that it produces infinitely many distinct reachable identifiers for each positive stride.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For every positive stride, the subtype of reachable allocation identifiers is infinite.",
+  "changed_symbols": [
+    "allocation_id",
+    "nat_infinite"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Identifier allocators commonly use configurable strides and must avoid exhausting their reachable namespace."
+}

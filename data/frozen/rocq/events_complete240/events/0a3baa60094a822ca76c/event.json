@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__bij__option_sum_unit__event_01",
+  "task_id": "graph_theory__theories__core__bij__option_sum_unit",
+  "title": "Expose the option encoding contract",
+  "intent": "Strengthen the result to guarantee the forward encoding of both Some and None.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The returned bijection maps Some x to inl x and None to inr tt.",
+  "changed_symbols": [
+    "option_sum_unit"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients may rely on a canonical encoding and need that behavior included in the public contract."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__zfc__IN_Paire_left__event_04",
+  "task_id": "zfc__zfc__IN_Paire_left",
+  "title": "Index pairs with a two-branch sum",
+  "intent": "Introduce a pair representation indexed by a sum of unit types and retain the left-membership guarantee for that representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The left component is a member of the sum-indexed pair.",
+  "changed_symbols": [
+    "Paire_sum",
+    "IN_Paire_left"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Changing the index type can align the pair encoding with a sum-based interface while preserving its membership guarantee."
+}

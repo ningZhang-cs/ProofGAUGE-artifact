@@ -1,0 +1,14 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_after_create_or_delete_pod_rank_zero_to_reconcile_idle__event_01",
+  "task": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_after_create_or_delete_pod_rank_zero_to_reconcile_idle",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_after_create_or_delete_pod_rank_zero_to_reconcile_idle.rs",
+  "title": "Guarantee progress across initialization and final pod operations",
+  "intent": "Expose one progress guarantee covering initialization and either rank-zero pod operation, using the existing initialization progress argument.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Initialization or either rank-zero operation leads to reconcile idle.",
+  "affected_items": [
+    "lemma_from_after_create_or_delete_pod_rank_zero_to_reconcile_idle"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A caller tracking a reconcile across phases needs one progress guarantee for initialization and the final operation."
+}

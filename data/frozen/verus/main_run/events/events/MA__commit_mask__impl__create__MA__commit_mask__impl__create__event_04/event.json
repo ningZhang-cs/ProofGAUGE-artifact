@@ -1,0 +1,17 @@
+{
+  "event_id": "MA__commit_mask__impl__create__event_04",
+  "task": "MA__commit_mask__impl__create",
+  "task_file": "MA__commit_mask__impl__create.rs",
+  "title": "Index the mask view directly by bit position",
+  "intent": "Express the logical mask as a direct set of bit positions and expose the stored words and their bit relation to clients.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The view uses quotient and remainder indexing, and each stored bit agrees with the requested interval.",
+  "affected_items": [
+    "CommitMask::mask",
+    "is_bit_set",
+    "CommitMask::view",
+    "CommitMask::create"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Direct indexing makes the logical representation convenient for clients working with bit positions."
+}

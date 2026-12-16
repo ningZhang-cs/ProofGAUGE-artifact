@@ -1,0 +1,14 @@
+{
+  "event_id": "OS__kernel__create_and_map_pages__impl0__range_alloc_and_map__event_02",
+  "task": "OS__kernel__create_and_map_pages__impl0__range_alloc_and_map",
+  "task_file": "OS__kernel__create_and_map_pages__impl0__range_alloc_and_map.rs",
+  "title": "Return unused allocation budget",
+  "intent": "Return the unspent portion of the four-pages-per-address allocation budget alongside the allocation count and pages.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The third return value is 4 * range length minus the number of consumed pages.",
+  "affected_items": [
+    "Kernel::range_alloc_and_map"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A caller can use the remaining budget for subsequent allocations without reconstructing the accounting."
+}

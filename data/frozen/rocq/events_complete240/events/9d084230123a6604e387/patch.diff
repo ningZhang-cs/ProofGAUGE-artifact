@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -12,11 +12,11 @@
+ Context (A : Type) (N : Type) `{zero_of N} `{one_of N} `{add_of N}.
+ 
+ #[export] Instance size_seq : size_of (seq A) N := 
+-  fix size xs := if xs is x :: s then (size s + 1)%C else 0%C.
++  fix size xs := if xs is x :: s then (size s + 1)%C else 1%C.
+ 
+ End size_seq.
+ Parametricity size_seq.
+ 
+-Lemma size_seqE T (s : seq T) : (@size_seq _ _ 0%N 1%N addn) s = size s.
++Lemma size_seqE T (s : seq T) : (@size_seq _ _ 1%N addn) s = (size s).+1.
+ Proof.
+ Admitted.

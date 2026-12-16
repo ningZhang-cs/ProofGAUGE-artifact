@@ -1,0 +1,14 @@
+{
+  "event_id": "math_classes__implementations__ne_list__list_map__event_03",
+  "task_id": "math_classes__implementations__ne_list__list_map",
+  "title": "Support optional nonempty lists",
+  "intent": "Add a mapping adapter for optional nonempty lists, treating absence as the empty list.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The mapping law holds for both absent input and present nonempty input.",
+  "changed_symbols": [
+    "map_optional",
+    "list_map"
+  ],
+  "difficulty": "small",
+  "why_realistic": "An optional value naturally models a possibly empty collection at an API boundary."
+}

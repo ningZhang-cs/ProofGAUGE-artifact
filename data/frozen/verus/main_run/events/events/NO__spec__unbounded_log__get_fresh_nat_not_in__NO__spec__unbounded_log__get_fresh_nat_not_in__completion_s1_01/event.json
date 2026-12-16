@@ -1,0 +1,15 @@
+{
+  "event_id": "NO__spec__unbounded_log__get_fresh_nat_not_in__completion_s1_01",
+  "task": "NO__spec__unbounded_log__get_fresh_nat_not_in",
+  "task_file": "NO__spec__unbounded_log__get_fresh_nat_not_in.rs",
+  "title": "Represent reserved request IDs as one set",
+  "intent": "Refactor fresh ID selection to choose outside a single set of reserved IDs, formed from outstanding requests and combiner queues. Expose exclusion from that combined set in the freshness lemma while retaining its existing guarantees.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For finite requests and a finite combiner domain, the chosen natural number is outside the union of request IDs and queued combiner IDs, outside the request set, and fresh for every combiner.",
+  "affected_items": [
+    "get_fresh_nat",
+    "get_fresh_nat_not_in"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A shared reserved-ID set gives callers and later allocation specifications a single representation for all IDs that cannot be reused."
+}

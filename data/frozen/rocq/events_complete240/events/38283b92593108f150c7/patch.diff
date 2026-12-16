@@ -1,0 +1,32 @@
+--- base_task.v
++++ changed_task.v
+@@ -29,8 +29,7 @@
+ 
+ Section list_op.
+ 
+-Variable A: Set.
+-Variable o: A.
++Context (A : Set) (o : A).
+ 
+ (* Take the first n elements of l *)
+ Definition take n (l : list A) := firstn n l.
+@@ -251,11 +250,12 @@
+ Arguments restrict [A].
+ Arguments mk_0 [A].
+ 
+-(* Build the list [m; m+1; ...; m+n] *)
+-Fixpoint progression (n m: nat) {struct n}: list nat :=
+-  match n with O => nil | S n1 => m :: progression n1 (S m) end.
++Require Import Lia.
+ 
+-(* A progression is a unique list *)
+-Theorem  progression_list: forall n m, ulist (progression n m).
+-Proof.
+-Admitted.
++(* Build n naturals starting at m with the given stride. *)
++Fixpoint progression (n m step: nat) {struct n}: list nat :=
++  match n with O => nil | S n1 => m :: progression n1 (m + step) step end.
++
++Theorem progression_list: forall n m step, 0 < step ->
++  ulist (progression n m step) /\ length (progression n m step) = n.
++Proof. Admitted.

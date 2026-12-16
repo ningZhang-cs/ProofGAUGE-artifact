@@ -1,0 +1,13 @@
+{
+  "event_id": "dblib__src__Environments__insert_concat__event_01",
+  "task_id": "dblib__src__Environments__insert_concat",
+  "title": "Expose the inserted slot",
+  "intent": "Strengthen the commutation contract to expose the inserted entry at its shifted index.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The commutation equality holds and lookup at the shifted insertion point returns the inserted optional entry.",
+  "changed_symbols": [
+    "insert_concat"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Environment extensions need stable insertion laws as client requirements and representations evolve."
+}

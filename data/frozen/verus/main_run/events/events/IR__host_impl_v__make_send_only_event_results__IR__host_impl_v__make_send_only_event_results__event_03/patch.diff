@@ -1,0 +1,30 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -108,15 +108,22 @@
+ 
+ type Ios = Seq<NetEvent>;
+ 
+-pub fn make_send_only_event_results(net_events: Ghost<Seq<NetEvent>>) -> (res: Ghost<EventResults>)
++pub open spec fn sends_or_empty(events: Option<Seq<NetEvent>>) -> Seq<NetEvent> {
++    match events {
++        Some(sends) => sends,
++        None => Seq::empty(),
++    }
++}
++
++pub fn make_send_only_event_results(net_events: Ghost<Option<Seq<NetEvent>>>) -> (res: Ghost<EventResults>)
+     requires
+-        forall|i: int| 0 <= i && i < net_events@.len() ==> net_events@[i] is Send,
++        forall|i: int| 0 <= i && i < sends_or_empty(net_events@).len() ==> sends_or_empty(net_events@)[i] is Send,
+     ensures
+         res@.recvs == Seq::<NetEvent>::empty(),
+         res@.clocks == Seq::<NetEvent>::empty(),
+-        res@.sends == net_events@,
+-        res@.ios == net_events@,
+-        res@.event_seq() == net_events@,
++        res@.sends == sends_or_empty(net_events@),
++        res@.ios == sends_or_empty(net_events@),
++        res@.event_seq() == sends_or_empty(net_events@),
+         res@.well_typed_events(),
+ {
+     let ghost ret_ghost0: EventResults = arbitrary(); // TODO - replace with correct value

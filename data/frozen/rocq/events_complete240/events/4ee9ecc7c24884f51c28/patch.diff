@@ -1,0 +1,50 @@
+--- base_task.v
++++ changed_task.v
+@@ -20,9 +20,10 @@
+ Inductive eq_cardinal : Cardinal -> Cardinal -> Prop :=
+   | bij_eq_cardinal: forall {X Y:Type} (f:X->Y),
+     bijective f -> eq_cardinal (cardinality X) (cardinality Y).
+-Inductive le_cardinal : Cardinal -> Cardinal -> Prop :=
+-  | inj_le_cardinal: forall {X Y:Type} (f:X->Y),
+-    injective f -> le_cardinal (cardinality X) (cardinality Y).
++Definition le_cardinal (kappa lambda:Cardinal) : Prop :=
++  match kappa, lambda with
++  | cardinality X, cardinality Y => exists f:X->Y, injective f
++  end.
+ 
+ Definition lt_cardinal (kappa lambda:Cardinal) : Prop :=
+   le_cardinal kappa lambda /\ ~ eq_cardinal kappa lambda.
+@@ -81,27 +82,17 @@
+ Lemma eq_cardinal_impl_le_cardinal: forall kappa lambda: Cardinal,
+   eq_cardinal kappa lambda -> le_cardinal kappa lambda.
+ Proof.
+-intros.
+-destruct H.
+-exists f.
+-destruct H.
+-assumption.
++intros kappa lambda H; destruct H as [X Y f [Hinj Hsurj]].
++exists f; exact Hinj.
+ Qed.
+ 
+ Lemma le_cardinal_preorder: preorder le_cardinal.
+ Proof.
+ constructor.
+-red; intro.
+-apply eq_cardinal_impl_le_cardinal.
+-apply (equiv_refl eq_cardinal_equiv).
+-red; intros.
+-destruct H.
+-inversion H0.
+-exists (fun x:X => f0 (f x)).
+-red; intros.
+-apply H.
+-apply H2.
+-assumption.
++- red; intros [X]. exists (fun x:X => x). red; auto.
++- red; intros [X] [Y] [Z] [f Hf] [g Hg].
++  exists (fun x:X => g (f x)). red; intros x y H.
++  apply Hf, Hg, H.
+ Qed.
+ 
+ Lemma le_cardinal_antisym: forall kappa lambda:Cardinal,

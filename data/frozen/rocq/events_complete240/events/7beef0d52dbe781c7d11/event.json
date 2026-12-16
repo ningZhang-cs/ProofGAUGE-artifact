@@ -1,0 +1,17 @@
+{
+  "event_id": "zfc__zfc__IN_Paire_right__event_02",
+  "task_id": "zfc__zfc__IN_Paire_right",
+  "title": "Pad pairs with the empty set",
+  "intent": "Change the pair constructor to include the empty set as a fixed padding element, and expose that behavior alongside right membership.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Each constructed pair contains its right component and the empty set.",
+  "changed_symbols": [
+    "Paire",
+    "Paire_sound_left",
+    "Paire_sound_right",
+    "IN_Paire_left",
+    "IN_Paire_right"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A set-valued encoding may add a fixed sentinel to support a downstream representation convention."
+}

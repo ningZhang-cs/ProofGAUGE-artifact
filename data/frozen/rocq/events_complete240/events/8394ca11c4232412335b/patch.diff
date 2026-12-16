@@ -1,0 +1,14 @@
+--- a/base_task.v
++++ b/changed_task.v
+@@ -92,6 +92,8 @@
+ Lemma encode_morphism_only
+   `{AlgebraOps theory A} `{∀ u, Equiv (A u)}
+   `{AlgebraOps theory B} `{∀ u, Equiv (B u)}
+-  (f: ∀ u, A u → B u) `{!Monoid_Morphism (f tt)}: HomoMorphism sig A B f.
+-Proof.
+-Admitted.
++  `{AlgebraOps theory C} `{∀ u, Equiv (C u)}
++  (f: ∀ u, A u → B u) (g: ∀ u, B u → C u)
++  `{!Monoid_Morphism (f tt)} `{!Monoid_Morphism (g tt)}:
++  HomoMorphism sig A C (λ u x, g u (f u x)).
++Proof. Admitted.

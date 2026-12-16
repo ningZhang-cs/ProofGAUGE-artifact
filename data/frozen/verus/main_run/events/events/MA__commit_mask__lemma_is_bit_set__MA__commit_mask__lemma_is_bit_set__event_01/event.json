@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__lemma_is_bit_set__event_01",
+  "task": "MA__commit_mask__lemma_is_bit_set",
+  "task_file": "MA__commit_mask__lemma_is_bit_set.rs",
+  "title": "Expose complement-bit behavior",
+  "intent": "Strengthen the bit-set lemma with a complement law for valid bit positions.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For every valid bit index, the complement has the bit set exactly when the original does not.",
+  "affected_items": [
+    "lemma_is_bit_set"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients that invert masks need a direct and reusable complement guarantee."
+}

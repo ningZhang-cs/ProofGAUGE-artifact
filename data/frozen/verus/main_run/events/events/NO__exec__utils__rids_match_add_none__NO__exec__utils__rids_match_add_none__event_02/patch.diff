@@ -1,0 +1,37 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -2,7 +2,7 @@
+ 
+ fn main() {}
+ 
+-pub type ReqId = nat;
++pub type ReqId = u64;
+ 
+ verus!{
+ 
+@@ -52,8 +52,24 @@
+         rids_match(bools, rids, bools_start, bools_end, rids_start, rids_end),
+     ensures
+         rids_match(bools.push(Option::None), rids, bools_start, bools_end, rids_start, rids_end),
++        bools_end == bools.len() ==> rids_match(bools.push(Option::None), rids, bools_start, (bools_end + 1) as nat, rids_start, rids_end),
+ {
+ }
+ 
+ 
++
++pub fn append_empty_slot(mut slots: Vec<Option<ReqId>>, rids: &Vec<ReqId>, start: usize, rid_start: usize, rid_end: usize) -> (result: Vec<Option<ReqId>>)
++    requires
++        start <= slots.len(),
++        rid_start <= rid_end <= rids.len(),
++        rids_match(slots@, rids@, start as nat, slots.len() as nat, rid_start as nat, rid_end as nat),
++    ensures
++        result@ == slots@.push(None),
++        rids_match(result@, rids@, start as nat, result.len() as nat, rid_start as nat, rid_end as nat),
++{
++    proof { rids_match_add_none(slots@, rids@, start as nat, slots.len() as nat, rid_start as nat, rid_end as nat); }
++    slots.push(None);
++    slots
+ }
++
++}
+\ No newline at end of file

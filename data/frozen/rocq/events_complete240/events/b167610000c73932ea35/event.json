@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__FiniteTypes__True_finite__event_04",
+  "task_id": "zorns_lemma__FiniteTypes__True_finite",
+  "title": "Represent finiteness with finite covers",
+  "intent": "Replace the constructor-based finite-type representation with a finite list covering every inhabitant.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "True has a finite list containing every inhabitant under the new finite-cover representation.",
+  "changed_symbols": [
+    "FiniteT",
+    "True_finite"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "List-backed finite covers are convenient for enumeration-oriented clients and permit duplicate entries."
+}

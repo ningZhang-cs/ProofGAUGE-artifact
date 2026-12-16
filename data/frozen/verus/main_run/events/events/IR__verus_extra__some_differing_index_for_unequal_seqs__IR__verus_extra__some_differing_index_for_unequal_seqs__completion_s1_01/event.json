@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__verus_extra__some_differing_index_for_unequal_seqs__completion_s1_01",
+  "task": "IR__verus_extra__some_differing_index_for_unequal_seqs",
+  "task_file": "IR__verus_extra__some_differing_index_for_unequal_seqs.rs",
+  "title": "Return a structured first-mismatch witness",
+  "intent": "Represent a sequence mismatch with its index and the common prefix preceding it. Update the proof to return this witness for the first differing position.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For unequal equal-length sequences, the result identifies an in-bounds differing position and contains the prefix shared by both sequences before that position.",
+  "affected_items": [
+    "SeqMismatch",
+    "some_differing_index_for_unequal_seqs"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A sequence comparison API can expose the common prefix with its mismatch position so downstream diagnostics can reuse the matched portion directly."
+}

@@ -1,0 +1,14 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -128,7 +128,10 @@
+ 
+ pub proof fn size_of_bin_bounds(b: int)
+     requires valid_bin_idx(b),
+-    ensures size_of_bin(b) >= INTPTR_SIZE,
++    ensures
++        size_of_bin(b) >= INTPTR_SIZE,
++        size_of_bin(b) <= 4194312,
++        size_of_bin(b) % (INTPTR_SIZE as nat) == 0,
+ {
+ }
+ 

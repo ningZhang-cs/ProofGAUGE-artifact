@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -17,7 +17,7 @@
+ #[export] Hint Resolve FoundE SearchE : core.
+ 
+ Lemma monExistsL1 :
+- forall (A : Type) (P : Pred A) (xs bs : list A),
+- ExistsL A P bs -> ExistsL A P (xs ++ bs).
+-Proof.
+-Admitted.
++ forall (A : Type) (P Q : Pred A) (xs bs : list A),
++ (forall a, P a -> Q a) ->
++ ExistsL A P bs -> ExistsL A Q (xs ++ bs).
++Proof. Admitted.

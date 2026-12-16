@@ -1,0 +1,71 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -710,6 +710,7 @@
+     Init,
+     AfterListPods,
+     AfterCreatePod(nat),
++    AfterCreatePodRetry(nat),
+     AfterDeletePod(nat),
+     Done,
+     Error,
+@@ -869,25 +870,46 @@
+ 
+ 
+ // File: controllers/vreplicaset_controller/proof/liveness/terminate.rs
++
++// A failed create is retried while work remains.
++pub open spec fn create_retry_enabled(remaining: nat) -> bool { remaining > 0 }
++
++pub enum CreateRetryDecision { Retry(u64), Stop }
++
++pub open spec fn retry_decision_step(decision: CreateRetryDecision) -> Option<VReplicaSetRecStepView> {
++    match decision {
++        CreateRetryDecision::Retry(remaining) => Some(VReplicaSetRecStepView::AfterCreatePodRetry(remaining as nat)),
++        CreateRetryDecision::Stop => None,
++    }
++}
++
++pub fn next_create_retry_step(remaining: u64) -> (decision: CreateRetryDecision)
++    ensures retry_decision_step(decision) == if create_retry_enabled(remaining as nat) {
++        Some(VReplicaSetRecStepView::AfterCreatePodRetry(remaining as nat))
++    } else { None }
++{
++    if remaining > 0 { CreateRetryDecision::Retry(remaining) } else { CreateRetryDecision::Stop }
++}
++
++pub open spec fn all_create_steps() -> spec_fn(ReconcileLocalState) -> bool {
++    unwrap_local_state_closure(|s: VReplicaSetReconcileState| s.reconcile_step.is_AfterCreatePod() || (s.reconcile_step.is_AfterCreatePodRetry() && create_retry_enabled(s.reconcile_step.get_AfterCreatePodRetry_0())))
++}
++
++pub open spec fn selected_create_step(n: nat) -> spec_fn(ReconcileLocalState) -> bool {
++    unwrap_local_state_closure(|s: VReplicaSetReconcileState| s.reconcile_step == VReplicaSetRecStepView::AfterCreatePod(n) || (create_retry_enabled(n) && s.reconcile_step == VReplicaSetRecStepView::AfterCreatePodRetry(n)))
++}
++
+ pub proof fn lemma_from_pending_req_in_flight_or_resp_in_flight_at_all_create_to_create_n(
+     spec: TempPred<ClusterState>, vrs: VReplicaSetView, cluster: Cluster, controller_id: int, n: nat
+ )
+     requires
+-        spec.entails(always(
+-            lift_state(Cluster::pending_req_in_flight_or_resp_in_flight_at_reconcile_state(
+-                controller_id,
+-                vrs.object_ref(),
+-                unwrap_local_state_closure(
+-                    |s: VReplicaSetReconcileState| s.reconcile_step.is_AfterCreatePod()
+-                )
+-            )))),
++        spec.entails(always(lift_state(Cluster::pending_req_in_flight_or_resp_in_flight_at_reconcile_state(
++            controller_id, vrs.object_ref(), all_create_steps()
++        )))),
+     ensures
+-        spec.entails(always(
+-            lift_state(Cluster::pending_req_in_flight_or_resp_in_flight_at_reconcile_state(
+-                controller_id,
+-                vrs.object_ref(),
+-                at_step_closure(VReplicaSetRecStepView::AfterCreatePod(n))
+-            )))),
++        spec.entails(always(lift_state(Cluster::pending_req_in_flight_or_resp_in_flight_at_reconcile_state(
++            controller_id, vrs.object_ref(), selected_create_step(n)
++        )))),
+ {
+ }
+ 

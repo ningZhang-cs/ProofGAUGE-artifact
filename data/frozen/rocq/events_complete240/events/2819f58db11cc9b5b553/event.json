@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__minor__minor_map_comp__event_01",
+  "task_id": "graph_theory__theories__core__minor__minor_map_comp",
+  "title": "Expose intermediate witnesses for composition",
+  "intent": "Strengthen composition to return an intermediate vertex and a source vertex for every target vertex.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The composite is a minor map and every target has a witnessed two-step preimage.",
+  "changed_symbols": [
+    "minor_map_comp"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients may need the intermediate branch set to trace a composed model."
+}

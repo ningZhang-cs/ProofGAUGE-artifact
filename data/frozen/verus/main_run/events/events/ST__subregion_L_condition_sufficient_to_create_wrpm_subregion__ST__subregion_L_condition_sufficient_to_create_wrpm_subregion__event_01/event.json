@@ -1,0 +1,14 @@
+{
+  "event_id": "ST__subregion_L_condition_sufficient_to_create_wrpm_subregion__event_01",
+  "task": "ST__subregion_L_condition_sufficient_to_create_wrpm_subregion",
+  "task_file": "ST__subregion_L_condition_sufficient_to_create_wrpm_subregion.rs",
+  "title": "Expose the crash-state condition",
+  "intent": "Strengthen the subregion lemma to guarantee that every permitted alternate crash state also satisfies the supplied condition.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Both the condition and the permission hold for every alternate crash state covered by the lemma.",
+  "affected_items": [
+    "lemma_condition_sufficient_to_create_wrpm_subregion"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers can reuse the invariant itself when composing further safety arguments."
+}

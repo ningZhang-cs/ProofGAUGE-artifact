@@ -1,0 +1,17 @@
+{
+  "event_id": "IR__host_impl_v__impl2__deliver_packet_seq__event_04",
+  "task": "IR__host_impl_v__impl2__deliver_packet_seq",
+  "task_file": "IR__host_impl_v__impl2__deliver_packet_seq.rs",
+  "title": "Preserve packet order and duplicates",
+  "intent": "Represent the abstract sent packets as a sequence rather than a set.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Successful delivery exposes every packet in order, including duplicates.",
+  "affected_items": [
+    "abstractify_seq_of_cpackets_to_seq_of_sht_packets",
+    "extract_packets_from_lsht_packets",
+    "extract_packets_from_abstract_ios",
+    "HostState::deliver_packet_seq"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Ordered packet records preserve duplicates and support precise reconciliation."
+}

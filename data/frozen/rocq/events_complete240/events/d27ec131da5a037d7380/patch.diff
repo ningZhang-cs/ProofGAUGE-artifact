@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -138,8 +138,11 @@
+ apply H'1 with (b := rZComp f); auto with stalmarck.
+ Qed.
+ 
++Record StateChain (S : State) (a b c : rZ) : Prop := {
++  chain_first : eqConstrState S a b;
++  chain_second : eqConstrState S b c
++}.
++
+ Theorem eqConstrStateTrans :
+- forall (S : State) (a b c : rZ),
+- eqConstrState S a b -> eqConstrState S b c -> eqConstrState S a c.
+-Proof.
+-Admitted.
++ forall (S : State) (a b c : rZ), StateChain S a b c -> eqConstrState S a c.
++Proof. Admitted.

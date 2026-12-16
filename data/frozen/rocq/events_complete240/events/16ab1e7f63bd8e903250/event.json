@@ -1,0 +1,14 @@
+{
+  "event_id": "sudoku__theories__UList__ulist_list_prod__event_04",
+  "task_id": "sudoku__theories__UList__ulist_list_prod",
+  "title": "Enumerate products by second component",
+  "intent": "Switch the product representation to enumerate each column in turn, keeping distinct pairs for unique inputs.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The column-major Cartesian product remains unique for unique inputs.",
+  "changed_symbols": [
+    "column_product",
+    "ulist_list_prod"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Column-oriented consumers can avoid rearranging results when enumeration order changes."
+}

@@ -1,0 +1,13 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Zaux__Zmin_cancel_Zlt__event_01",
+  "task_id": "qarith_stern_brocot__theories__Zaux__Zmin_cancel_Zlt",
+  "title": "Make negation cancellation bidirectional",
+  "intent": "Strengthen negation cancellation into an equivalence so clients can convert in either direction.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For all integers, comparing their negations strictly is equivalent to the reversed comparison.",
+  "changed_symbols": [
+    "Zmin_cancel_Zlt"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need to rewrite inequalities in both directions when normalizing signs."
+}

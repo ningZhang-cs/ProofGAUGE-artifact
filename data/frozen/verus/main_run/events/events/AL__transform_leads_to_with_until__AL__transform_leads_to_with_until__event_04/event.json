@@ -1,0 +1,16 @@
+{
+  "event_id": "AL__transform_leads_to_with_until__event_04",
+  "task": "AL__transform_leads_to_with_until",
+  "task_file": "AL__transform_leads_to_with_until.rs",
+  "title": "Represent completion and interruption separately",
+  "intent": "Represent the two until outcomes with named fields and support an already interrupted start.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The named outcome reaches completion with the invariant or interruption, including when interruption already holds at the start.",
+  "affected_items": [
+    "UntilOutcome",
+    "UntilOutcome::reached",
+    "transform_leads_to_with_until"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Named outcome cases make downstream code easier to extend while allowing callers to recognize an existing interrupt."
+}

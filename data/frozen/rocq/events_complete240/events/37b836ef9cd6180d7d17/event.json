@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__FiniteTypes__True_finite__event_01",
+  "task_id": "zorns_lemma__FiniteTypes__True_finite",
+  "title": "Expose the singleton isomorphism",
+  "intent": "Strengthen the finiteness contract to expose the canonical isomorphism between the optional empty type and True.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "True is finite, and the canonical map from option False to True is invertible.",
+  "changed_symbols": [
+    "True_finite"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers can reuse an explicit isomorphism instead of reconstructing it from an opaque finiteness proof."
+}

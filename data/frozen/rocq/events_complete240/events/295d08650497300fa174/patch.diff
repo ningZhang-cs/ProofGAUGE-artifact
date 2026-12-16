@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -99,6 +99,11 @@
+ by move/eqP: szt_0 t_ne; rewrite !addn_eq0 => /and3P[]; do 3?move/eqP/IHh->.
+ Qed.
+ 
+-Lemma ctree_max_size_proper h t : ctree_proper h t -> ctree_size t <= 3 ^ h.
++(* Capacity follows the same three-way decomposition as a node. *)
++Fixpoint ctree_capacity h :=
++  if h is h'.+1 then ctree_capacity h' + (ctree_capacity h' + ctree_capacity h')
++  else 1.
++
++Lemma ctree_max_size_proper h t : ctree_proper h t -> ctree_size t <= ctree_capacity h.
+ Proof.
+ Admitted.

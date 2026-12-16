@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Ordinal_theory__IN_Vee_Succ__event_01",
+  "task_id": "zfc__Ordinal_theory__IN_Vee_Succ",
+  "title": "Characterize successor-stage membership",
+  "intent": "Expose both the introduction and elimination directions for membership in the successor stage.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For an ordinal E, membership is equivalent to having a bounded ordinal witness.",
+  "changed_symbols": [
+    "IN_Vee_Succ"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients need a characterization that can decompose membership as well as construct it."
+}

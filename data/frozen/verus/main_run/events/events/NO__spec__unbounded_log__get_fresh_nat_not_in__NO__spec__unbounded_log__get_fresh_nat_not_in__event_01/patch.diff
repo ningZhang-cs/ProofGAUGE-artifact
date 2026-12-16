@@ -1,0 +1,36 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -105,11 +105,10 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub closed spec fn get_fresh_nat(reqs: Set<ReqId>, combiner: Map<NodeId, CombinerState>) -> nat
+-    recommends
+-        reqs.finite() && combiner.dom().finite(),
++pub closed spec fn get_fresh_nat(reqs: Set<ReqId>, combiner: Map<NodeId, CombinerState>, reserved: Set<ReqId>) -> nat
++    recommends reqs.finite() && combiner.dom().finite() && reserved.finite(),
+ {
+-    choose|n| !reqs.contains(n) && combiner_request_id_fresh(combiner, n)
++    choose|n| !reqs.contains(n) && combiner_request_id_fresh(combiner, n) && !reserved.contains(n)
+ }
+ 
+ 	#[verifier::external_body]
+@@ -122,13 +121,12 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn get_fresh_nat_not_in(reqs: Set<ReqId>, combiner: Map<NodeId, CombinerState>)
+-    requires
+-        reqs.finite(),
+-        combiner.dom().finite(),
++pub proof fn get_fresh_nat_not_in(reqs: Set<ReqId>, combiner: Map<NodeId, CombinerState>, reserved: Set<ReqId>)
++    requires reqs.finite(), combiner.dom().finite(), reserved.finite(),
+     ensures
+-        !reqs.contains(get_fresh_nat(reqs, combiner)),
+-        combiner_request_id_fresh(combiner, get_fresh_nat(reqs, combiner)),
++        !reqs.contains(get_fresh_nat(reqs, combiner, reserved)),
++        combiner_request_id_fresh(combiner, get_fresh_nat(reqs, combiner, reserved)),
++        !reserved.contains(get_fresh_nat(reqs, combiner, reserved)),
+ {
+ }
+ }

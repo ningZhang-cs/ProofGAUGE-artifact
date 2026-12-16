@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__layout__bitand_with_mask_gives_rounding__event_02",
+  "task": "MA__layout__bitand_with_mask_gives_rounding",
+  "task_file": "MA__layout__bitand_with_mask_gives_rounding.rs",
+  "title": "Return the aligned value",
+  "intent": "Turn the rounding lemma into an executable alignment operation returning the masked value with the same arithmetic guarantee.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The function computes and returns the greatest multiple of y no greater than x.",
+  "affected_items": [
+    "bitand_with_mask_gives_rounding"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An alignment primitive is useful at runtime when laying out buffers or memory regions."
+}

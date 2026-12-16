@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -432,7 +432,11 @@
+   [| apply: ctree_rotl_proper | apply: ctree_rotr_proper].
+ Qed.
+ 
+-Lemma ctree_mem_cons_rot t et :
+-  ctree_mem (ctree_cons_rot t) et = ctree_mem t (ttail et).
+-Proof.
+-Admitted.
++(* A disabled initial restriction contributes no reachable traces. *)
++Definition ctree_cons_rot_if enabled t :=
++  if enabled then ctree_cons_rot t else CtreeEmpty.
++
++Lemma ctree_mem_cons_rot enabled t e et :
++  ctree_mem (ctree_cons_rot_if enabled t) (e :: et) =
++    enabled && ctree_mem t (ttail (e :: et)).
++Proof. Admitted.

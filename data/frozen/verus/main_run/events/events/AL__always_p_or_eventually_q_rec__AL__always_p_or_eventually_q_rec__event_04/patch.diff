@@ -1,0 +1,28 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -23,12 +23,13 @@
+ #[verifier(reject_recursive_types(T))]
+ pub struct TempPred<T> {
+     pub pred: spec_fn(Execution<T>) -> bool,
++    pub offset: nat,
+ }
+ 
+ impl<T> TempPred<T> {
+ 
+     pub open spec fn satisfied_by(self, execution: Execution<T>) -> bool {
+-        (self.pred)(execution)
++        (self.pred)(execution.suffix(self.offset))
+     }
+ 
+ }
+@@ -51,7 +52,9 @@
+         forall |idx| next.satisfied_by(#[trigger] ex.suffix(idx)),
+         forall |idx| !q.satisfied_by(#[trigger] ex.suffix(idx)),
+         p.satisfied_by(ex),
+-    ensures p.satisfied_by(ex.suffix(i)),
++    ensures
++        p.satisfied_by(ex.suffix(i)),
++        (p.pred)(ex.suffix(i + p.offset)),
+ {
+ }
+ 

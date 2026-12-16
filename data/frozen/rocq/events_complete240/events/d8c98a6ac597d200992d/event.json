@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__InverseImage__inverse_image_family_union_image__event_02",
+  "task_id": "zorns_lemma__InverseImage__inverse_image_family_union_image",
+  "title": "Support selected family members",
+  "intent": "Allow callers to select family members by a predicate before taking their union.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Only selected members contribute on both sides of the preimage equality.",
+  "changed_symbols": [
+    "select_family",
+    "inverse_image_family_union_image"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Filtering members lets callers restrict a union to relevant sets."
+}

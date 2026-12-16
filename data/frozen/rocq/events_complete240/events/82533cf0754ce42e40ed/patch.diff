@@ -1,0 +1,33 @@
+--- base_task.v
++++ changed_task.v
+@@ -23,7 +23,27 @@
+ intros a l H' l2; rewrite H'; auto.
+ Qed.
+ 
++Inductive snoc_list (A : Type) : Type :=
++| SnocNil : snoc_list A
++| Snoc : snoc_list A -> A -> snoc_list A.
++
++Arguments SnocNil {A}.
++Arguments Snoc {A} _ _.
++
++Fixpoint snoc_to_list {A : Type} (l : snoc_list A) : list A :=
++  match l with
++  | SnocNil => nil
++  | Snoc xs x => snoc_to_list xs ++ (x :: nil)
++  end.
++
++Fixpoint snoc_map {A B : Type} (f : A -> B) (l : snoc_list A)
++  : snoc_list B :=
++  match l with
++  | SnocNil => SnocNil
++  | Snoc xs x => Snoc (snoc_map f xs) (f x)
++  end.
++
+ Lemma map_rev :
+- forall (A B : Type) (f : A -> B) (l : list A), map f (rev l) = rev (map f l).
+-Proof.
+-Admitted.
++ forall (A B : Type) (f : A -> B) (l : snoc_list A),
++ map f (rev (snoc_to_list l)) = rev (snoc_to_list (snoc_map f l)).
++Proof. Admitted.

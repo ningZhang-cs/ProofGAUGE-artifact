@@ -1,0 +1,16 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__helper_lemmas__vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition_action__event_04",
+  "task": "AC__vreplicaset_controller__proof__helper_lemmas__vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition_action",
+  "task_file": "AC__vreplicaset_controller__proof__helper_lemmas__vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition_action.rs",
+  "title": "Group peer relies into a state predicate",
+  "intent": "Represent all peer rely conditions as one state predicate and state the temporal equivalence in terms of that shared aggregate.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The action applies the aggregate to both endpoint states, and the lemma relates its always-state form to the always-action form.",
+  "affected_items": [
+    "all_other_vrs_relies",
+    "lifted_vrs_rely_condition_action",
+    "vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition_action"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Represent all peer rely conditions as one state predicate and state the temporal equivalence in terms of that shared aggregate."
+}

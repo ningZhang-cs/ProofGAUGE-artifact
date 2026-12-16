@@ -1,0 +1,14 @@
+{
+  "event_id": "buchberger__theories__ListProps__in_rev__event_04",
+  "task_id": "buchberger__theories__ListProps__in_rev",
+  "title": "Use an accumulator for reversal",
+  "intent": "Replace the reverse result in the membership contract with a tail-recursive accumulator helper, allowing clients to include an existing suffix.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The accumulator-based reversal contains exactly the elements of the input list or the initial accumulator.",
+  "changed_symbols": [
+    "rev_into",
+    "in_rev"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Accumulator-based reversal is a common tail-recursive representation that also supports building onto an existing suffix."
+}

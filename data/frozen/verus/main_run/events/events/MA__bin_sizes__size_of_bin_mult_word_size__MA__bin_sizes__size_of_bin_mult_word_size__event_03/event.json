@@ -1,0 +1,16 @@
+{
+  "event_id": "MA__bin_sizes__size_of_bin_mult_word_size__event_03",
+  "task": "MA__bin_sizes__size_of_bin_mult_word_size",
+  "task_file": "MA__bin_sizes__size_of_bin_mult_word_size.rs",
+  "title": "Support the empty bin index",
+  "intent": "Treat bin index zero as a valid empty-bin sentinel with size zero, and extend the alignment lemma to expose its size.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Index zero is valid and has zero bytes; all bin sizes remain multiples of a word.",
+  "affected_items": [
+    "valid_bin_idx",
+    "size_of_bin",
+    "size_of_bin_mult_word_size"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A zero-sized sentinel allows allocator metadata to represent the absence of a bin without a separate size convention."
+}

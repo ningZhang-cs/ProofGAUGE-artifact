@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__tla_forall_leads_to_equality1__event_01",
+  "task": "AL__tla_forall_leads_to_equality1",
+  "task_file": "AL__tla_forall_leads_to_equality1.rs",
+  "title": "Restrict the trigger family to enabled members",
+  "intent": "Allow callers to select which parameter values can trigger the progress obligation. Add an enabled predicate and prove the distribution law for the guarded family.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The universal and existential sides agree when only enabled parameters contribute.",
+  "affected_items": [
+    "tla_forall_leads_to_equality1"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Temporal systems commonly enable and disable individual participants."
+}

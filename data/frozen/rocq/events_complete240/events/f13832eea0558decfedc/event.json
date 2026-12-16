@@ -1,0 +1,14 @@
+{
+  "event_id": "graph_theory__theories__core__arc__prev_iter__event_04",
+  "task_id": "graph_theory__theories__core__arc__prev_iter",
+  "title": "Traverse predecessors through a reversed sequence",
+  "intent": "Store backward traversal as forward steps on the reversed sequence and retain the endpoint reachability contract.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Forward iteration on the reversed sequence reaches any member from any other member when the sequence is unique.",
+  "changed_symbols": [
+    "prev_iter",
+    "backward_step"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A shared forward traversal implementation can represent backward walks using reversed storage."
+}

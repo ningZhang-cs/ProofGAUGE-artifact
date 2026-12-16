@@ -1,0 +1,14 @@
+{
+  "event_id": "sudoku__theories__Div__div_mult_comp__event_02",
+  "task_id": "sudoku__theories__Div__div_mult_comp",
+  "title": "Use ceiling division for shifted numerators",
+  "intent": "Introduce ceiling division and adapt the shift law for callers that round quotients up.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For positive divisors, shifting a numerator by a multiple of the divisor increases its ceiling quotient by that multiple.",
+  "changed_symbols": [
+    "ceil_div",
+    "div_mult_comp"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Rounding up is useful when computing the number of fixed-size blocks required."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__Cardinals__P_neq_not_P__event_04",
+  "task_id": "zorns_lemma__Cardinals__P_neq_not_P",
+  "title": "Represent refutations with a constructor",
+  "intent": "Replace the bare function representation of negation at this interface with an explicit refutation wrapper.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "No proposition is equal to its wrapped refutation, and refutations are unpacked through their constructor.",
+  "changed_symbols": [
+    "refutation",
+    "P_neq_not_P"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An explicit constructor can make refutations available through a stable domain-specific interface."
+}

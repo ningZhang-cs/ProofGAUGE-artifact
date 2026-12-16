@@ -1,0 +1,14 @@
+{
+  "event_id": "sudoku__theories__ListOp__list_nat_eq_correct__event_04",
+  "task_id": "sudoku__theories__ListOp__list_nat_eq_correct",
+  "title": "Use decidable list equality",
+  "intent": "Implement the comparator using the standard decidable equality for lists of naturals.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The Boolean comparator retains its exact list equality contract.",
+  "changed_symbols": [
+    "list_nat_eq",
+    "list_nat_eq_correct"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A project may consolidate hand-written equality checks on standard library decision procedures."
+}

@@ -1,0 +1,20 @@
+--- base_task.v
++++ changed_task.v
+@@ -658,10 +658,12 @@
+ 
+ Hint Resolve defined_implies_below_length : lift_idx_hints.
+ 
+-(* The empty environment has zero length. *)
++(* Count slots through the environment interface rather than list operations. *)
++Definition env_size A (e : env A) : nat :=
++  fold (fun _ n => S n) e 0.
+ 
+ Lemma length_empty:
+-  forall A k,
+-  length (@empty A) <= k.
+-Proof.
+-Admitted.
++  forall A,
++  env_size (@empty A) = 0 /\
++  forall e : env A, env_size e = length e.
++Proof. Admitted.

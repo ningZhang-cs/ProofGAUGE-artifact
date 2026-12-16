@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__Zex__pols_test3__event_03",
+  "task_id": "poltac__Zex__pols_test3",
+  "title": "Include the zero-square boundary",
+  "intent": "Extend the product bound to all integer inputs, including y = 0, while retaining a characterization of strictness.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The product never exceeds x squared, and the bound is strict exactly when y is nonzero.",
+  "changed_symbols": [
+    "pols_test3"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A non-strict bound remains useful when the perturbation is zero."
+}

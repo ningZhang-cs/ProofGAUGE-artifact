@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__verus_extra__lemma_seq_fold_left_sum_len_int_positive__event_03",
+  "task": "IR__verus_extra__lemma_seq_fold_left_sum_len_int_positive",
+  "task_file": "IR__verus_extra__lemma_seq_fold_left_sum_len_int_positive.rs",
+  "title": "Support signed initial offsets",
+  "intent": "Allow callers to start the length fold at a signed offset, while retaining the nonnegative result guarantee when the offset is nonnegative.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For any integer offset the result is at least that offset; nonnegative offsets still yield nonnegative results.",
+  "affected_items": [
+    "lemma_seq_fold_left_sum_len_int_positive"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Relative positions can start below zero when measuring against a shifted origin."
+}

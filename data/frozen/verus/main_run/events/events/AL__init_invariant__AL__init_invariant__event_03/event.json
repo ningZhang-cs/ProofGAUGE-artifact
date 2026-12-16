@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__init_invariant__event_03",
+  "task": "AL__init_invariant",
+  "task_file": "AL__init_invariant.rs",
+  "title": "Allow idle transitions in invariant executions",
+  "intent": "Permit executions to repeat a state when no transition is taken, without requiring the supplied transition relation to include self-loops.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The invariant remains true across both modeled transitions and idle steps.",
+  "affected_items": [
+    "init_invariant"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Schedulers and distributed protocols can pause or stutter between meaningful transitions."
+}

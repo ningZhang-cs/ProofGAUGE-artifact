@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -237,6 +237,7 @@
+ now apply FiniteT_impl_CountableT, Finite_ens_type.
+ Qed.
+ 
+-Lemma positive_countable: CountableT positive.
+-Proof.
+-Admitted.
++Lemma positive_countable :
++  CountableT positive /\ injective Pos.to_nat /\
++  (forall p : positive, 0 < Pos.to_nat p).
++Proof. Admitted.

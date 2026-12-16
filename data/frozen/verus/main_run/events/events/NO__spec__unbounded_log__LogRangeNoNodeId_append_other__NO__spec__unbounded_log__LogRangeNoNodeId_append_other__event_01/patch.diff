@@ -1,0 +1,15 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -59,7 +59,11 @@
+         logIndexLower <= logIndexUpper,
+         log_entry.node_id != node_id,
+         LogRangeNoNodeId(log, logIndexLower, logIndexUpper, node_id),
+-        new_log === log.insert(logIndexUpper, log_entry),
++        new_log.contains_key(logIndexUpper),
++        new_log.index(logIndexUpper) == log_entry,
++        forall |i: nat| logIndexLower <= i < logIndexUpper ==>
++            (#[trigger] new_log.contains_key(i) == log.contains_key(i)
++             && (log.contains_key(i) ==> new_log.index(i) == log.index(i))),
+     ensures
+         LogRangeNoNodeId(new_log, logIndexLower, logIndexUpper + 1, node_id),
+ {

@@ -1,0 +1,44 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -86,22 +86,34 @@
+     smallest_bin_fitting_size(size_of_bin(bin_idx) as int) == bin_idx
+ }
+ 
++// Executable membership policy for the bins that can be checked.
++pub open spec fn checked_bin(bin_idx: int, start: int, end: int) -> bool {
++    start <= bin_idx < end && valid_bin_idx(bin_idx)
++}
++
++pub fn is_checked_bin(bin_idx: u64, start: u64, end: u64) -> (result: bool)
++    ensures result == checked_bin(bin_idx as int, start as int, end as int),
++{
++    start <= bin_idx && bin_idx < end && 1 <= bin_idx && bin_idx <= BIN_HUGE
++}
++
+ spec fn check_smallest_bin_fitting_size_size_of_bin(bin_idx_start:int, bin_idx_end:int) -> bool
+     decreases bin_idx_end - bin_idx_start,
+ {
+-   if bin_idx_start >= bin_idx_end {
+-       true
+-   } else {
+-          property_smallest_bin_fitting_size_size_of_bin(bin_idx_start)
+-       && check_smallest_bin_fitting_size_size_of_bin(bin_idx_start + 1, bin_idx_end)
+-   }
++    if bin_idx_start >= bin_idx_end {
++        true
++    } else {
++        (checked_bin(bin_idx_start, bin_idx_start, bin_idx_end) ==> property_smallest_bin_fitting_size_size_of_bin(bin_idx_start))
++        && check_smallest_bin_fitting_size_size_of_bin(bin_idx_start + 1, bin_idx_end)
++    }
+ }
+ 
+ proof fn result_smallest_bin_fitting_size_size_of_bin(bin_idx_start:int, bin_idx_end:int)
+     ensures
+         check_smallest_bin_fitting_size_size_of_bin(bin_idx_start, bin_idx_end) ==>
+-            (forall |bin_idx| bin_idx_start <= bin_idx < bin_idx_end ==>
++            (forall |bin_idx: int| checked_bin(bin_idx, bin_idx_start, bin_idx_end) ==>
+                  property_smallest_bin_fitting_size_size_of_bin(bin_idx)),
++    decreases bin_idx_end - bin_idx_start,
+ {
+ 
+ }

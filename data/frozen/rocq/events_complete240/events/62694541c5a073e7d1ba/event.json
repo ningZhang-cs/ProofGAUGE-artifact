@@ -1,0 +1,15 @@
+{
+  "event_id": "coqeal__theory__coherent__kerE__event_04",
+  "task_id": "coqeal__theory__coherent__kerE",
+  "title": "Package kernel dimensions with generators",
+  "intent": "Package the computed dimension and generator matrix together and state the kernel contract through that package.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The packaged generators span exactly the rows annihilating the input matrix.",
+  "changed_symbols": [
+    "kernel_package",
+    "package_kernel",
+    "kerE"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Bundling a dependent dimension with its matrix lets downstream code pass kernel results as a single value."
+}

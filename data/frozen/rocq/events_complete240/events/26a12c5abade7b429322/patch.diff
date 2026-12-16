@@ -1,0 +1,20 @@
+--- base_task.v
++++ changed_task.v
+@@ -240,10 +240,14 @@
+  auto with stalmarck.
+ Qed.
+ 
+-(** It is monotone *)
++(** Optional propagation permits a skipped triplet as well as an actual step. *)
++Inductive doTripletOptionalP (S : State) (t : triplet) : State -> Prop :=
++| doTripletSkip : doTripletOptionalP S t S
++| doTripletRun : forall result, doTripletP S t result -> doTripletOptionalP S t result.
++
+ Theorem doTripletMonotoneEx :
+  forall (S1 S2 S3 : State) (t : triplet),
+- doTripletP S1 t S3 ->
+- inclState S1 S2 -> exists S4 : State, doTripletP S2 t S4 /\ inclState S3 S4.
++ doTripletOptionalP S1 t S3 -> inclState S1 S2 ->
++ exists S4 : State, doTripletOptionalP S2 t S4 /\ inclState S3 S4.
+ Proof.
+ Admitted.

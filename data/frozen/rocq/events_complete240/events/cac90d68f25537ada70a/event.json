@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__PowerBinomial__power_div_binomial1__event_04",
+  "task_id": "bertrand__theories__PowerBinomial__power_div_binomial1",
+  "title": "Return exponent and prime-power factor together",
+  "intent": "Package the exponent and its prime-power factor as a pair and prove the factor bound through projections.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The returned pair has the original valuation as its first component, its corresponding prime power as its second component, and the second component is bounded by 2*n for positive n.",
+  "changed_symbols": [
+    "binomial_prime_power_data",
+    "power_div_binomial1"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Returning related computed values together avoids clients recomputing the valuation."
+}

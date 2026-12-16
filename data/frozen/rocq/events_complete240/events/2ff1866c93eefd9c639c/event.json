@@ -1,0 +1,15 @@
+{
+  "event_id": "hoare_tut__exgcd__Zneq_bool_false__event_04",
+  "task_id": "hoare_tut__exgcd__Zneq_bool_false",
+  "title": "Represent inequality as negated equality",
+  "intent": "Implement the NEQ expression using the standard equality Boolean and update its bridge to propositional equality.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The new negated-equality representation returns false only for equal integer operands.",
+  "changed_symbols": [
+    "Example.neq_bool",
+    "Example.eval_relOP",
+    "Zneq_bool_false"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A shared equality primitive avoids maintaining a separate comparison implementation."
+}

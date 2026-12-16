@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__layout__impl__calculate_page_block_at__event_02",
+  "task": "MA__layout__impl__calculate_page_block_at",
+  "task_file": "MA__layout__impl__calculate_page_block_at.rs",
+  "title": "Calculate the next block boundary",
+  "intent": "Return the end of the indexed block so callers can advance directly to the next block boundary. Require this boundary to fit within the segment.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The result is the page start plus (idx + 1) block sizes.",
+  "affected_items": [
+    "calculate_page_block_at"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Allocation iteration often needs the end boundary of the current block."
+}

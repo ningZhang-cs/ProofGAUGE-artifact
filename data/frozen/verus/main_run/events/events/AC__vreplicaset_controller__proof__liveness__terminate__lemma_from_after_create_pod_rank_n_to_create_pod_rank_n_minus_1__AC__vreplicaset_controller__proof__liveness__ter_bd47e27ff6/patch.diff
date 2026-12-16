@@ -1,0 +1,20 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -4445,7 +4445,7 @@
+ 
+ pub open spec fn after_create_pod_rank(controller_id: int, vrs: VReplicaSetView, diff: nat) -> StatePred<ClusterState> {
+     |s: ClusterState| {
+-        ||| at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::AfterCreatePod(diff))(s)
++        ||| diff > 0 && at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::AfterCreatePod((diff - 1) as nat))(s)
+         // There may have been an error as well.
+         ||| at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::Error)(s)
+     }
+@@ -4481,7 +4481,7 @@
+     spec: TempPred<ClusterState>, vrs: VReplicaSetView, cluster: Cluster, controller_id: int, n: nat
+ )
+     requires
+-        n > 0,
++        n > 1,
+         spec.entails(always(lift_action(cluster.next()))),
+         cluster.type_is_installed_in_cluster::<VReplicaSetView>(),
+         cluster.controller_models.contains_pair(controller_id, vrs_controller_model()),

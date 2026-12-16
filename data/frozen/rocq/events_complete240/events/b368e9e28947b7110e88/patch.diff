@@ -1,0 +1,19 @@
+--- base_task.v
++++ changed_task.v
+@@ -50,10 +50,12 @@
+   clear; intros; tauto.
+ Qed.
+ 
++Definition bool_impl (p q : bool) : bool := orb (negb p) q.
++
+ Lemma impl_iff
+-: forall P Q R S : Prop,
+-    (P <-> R) ->
+-    (P -> (Q <-> S)) ->
+-    ((P -> Q) <-> (R -> S)).
++: forall p q r s : bool,
++    (p = true <-> r = true) ->
++    (p = true -> (q = true <-> s = true)) ->
++    bool_impl p q = bool_impl r s.
+ Proof.
+ Admitted.

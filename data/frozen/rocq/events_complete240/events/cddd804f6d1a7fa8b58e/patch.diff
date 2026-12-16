@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -41,7 +41,10 @@
+ 
+ (** Arithmetic *)
+ 
+-Lemma size_induction {X : Type} (measure : X -> nat) (p : X ->Prop) :
+-  ( forall x, ( forall y, measure y < measure x -> p y) -> p x) -> forall x, p x.
+-Proof.
+-Admitted.
++Lemma size_induction {X : Type} (measure : X -> nat) (threshold : nat)
++    (p : X -> Prop) :
++  (forall x, measure x <= threshold -> p x) ->
++  (forall x, threshold < measure x ->
++    (forall y, measure y < measure x -> p y) -> p x) ->
++  forall x, p x.
++Proof. Admitted.

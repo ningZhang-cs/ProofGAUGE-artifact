@@ -1,0 +1,14 @@
+{
+  "event_id": "fourcolor__theories__cfreducible__check_reducible_in_range__event_02",
+  "task_id": "fourcolor__theories__cfreducible__check_reducible_in_range",
+  "title": "Use an executable range checker",
+  "intent": "Replace the pointwise checking premise with a boolean checker over the requested indices.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A successful executable check implies semantic reducibility throughout the half-open range.",
+  "changed_symbols": [
+    "check_range",
+    "check_reducible_in_range"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A boolean aggregate can be evaluated directly by reflection and preserves the nth default behavior."
+}

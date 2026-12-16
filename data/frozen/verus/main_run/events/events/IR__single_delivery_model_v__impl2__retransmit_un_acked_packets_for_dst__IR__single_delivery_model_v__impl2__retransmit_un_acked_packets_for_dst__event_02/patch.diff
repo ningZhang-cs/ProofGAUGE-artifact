@@ -1,0 +1,31 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -713,6 +713,7 @@
+         src: &EndPoint,
+         dst: &EndPoint,
+         packets: &mut Vec<CPacket>,
++        limit: usize,
+     )
+         requires
+             self.valid(),
+@@ -722,9 +723,10 @@
+             self.send_state@.contains_key(dst@),
+             Self::packets_are_valid_messages(old(packets)@),
+         ensures
++            packets@.len() == old(packets)@.len() + if limit < self@.send_state[dst@].un_acked.len() { limit as nat } else { self@.send_state[dst@].un_acked.len() },
+             packets@.map_values(|p: CPacket| p@).to_set() == old(packets)@.map_values(
+                 |p: CPacket| p@,
+-            ).to_set() + self@.un_acked_messages_for_dest(src@, dst@),
++            ).to_set() + self@.un_acked_messages_for_dest_up_to(src@, dst@, if limit < self@.send_state[dst@].un_acked.len() { limit as nat } else { self@.send_state[dst@].un_acked.len() }),
+             outbound_packet_seq_is_valid(packets@),
+             outbound_packet_seq_has_correct_srcs(packets@, src@),
+             Self::packets_are_valid_messages(packets@),
+@@ -732,7 +734,7 @@
+         match self.send_state.epmap.get(dst) {
+             Some(ack_state) => {
+                 let mut i = 0;
+-                while i < ack_state.un_acked.len() {
++                while i < ack_state.un_acked.len() && i < limit {
+                     let sm = &ack_state.un_acked[i];
+                     let dst = match sm {
+                         CSingleMessage::Message { dst, .. } => dst,

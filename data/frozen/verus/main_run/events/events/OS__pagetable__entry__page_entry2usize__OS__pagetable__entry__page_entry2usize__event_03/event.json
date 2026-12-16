@@ -1,0 +1,14 @@
+{
+  "event_id": "OS__pagetable__entry__page_entry2usize__event_03",
+  "task": "OS__pagetable__entry__page_entry2usize",
+  "task_file": "OS__pagetable__entry__page_entry2usize.rs",
+  "title": "Normalize unaligned and out-of-range addresses",
+  "intent": "Allow an arbitrary address input and retain only the encodable physical-address bits when constructing the entry.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "All addresses are accepted; decoding returns the address masked to the hardware address field.",
+  "affected_items": [
+    "page_entry2usize"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers may provide an address with a page offset or high metadata bits that must be discarded."
+}

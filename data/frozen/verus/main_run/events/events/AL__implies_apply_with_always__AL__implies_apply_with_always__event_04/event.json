@@ -1,0 +1,17 @@
+{
+  "event_id": "AL__implies_apply_with_always__event_04",
+  "task": "AL__implies_apply_with_always",
+  "task_file": "AL__implies_apply_with_always.rs",
+  "title": "Expose implication operands",
+  "intent": "Represent implications as named premise and conclusion fields so clients can inspect and compose rules.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Applying a persistent implication record to its persistent premise establishes its persistent conclusion.",
+  "affected_items": [
+    "TempPred::implies",
+    "Implication",
+    "Implication::as_pred",
+    "implies_apply_with_always"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Rule engines commonly retain implication operands for inspection and composition."
+}

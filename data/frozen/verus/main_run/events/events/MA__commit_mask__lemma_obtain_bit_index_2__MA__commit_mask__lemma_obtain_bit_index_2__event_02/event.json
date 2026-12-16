@@ -1,0 +1,16 @@
+{
+  "event_id": "MA__commit_mask__lemma_obtain_bit_index_2__event_02",
+  "task": "MA__commit_mask__lemma_obtain_bit_index_2",
+  "task_file": "MA__commit_mask__lemma_obtain_bit_index_2.rs",
+  "title": "Add an executable bit commit operation",
+  "intent": "Provide an executable operation that commits a bit into a mask, and select the high bit when it is available.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The selected bit changes the committed mask; the high bit is committed whenever it was clear.",
+  "affected_items": [
+    "commit_bit",
+    "committed_mask",
+    "lemma_obtain_bit_index_2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A mask manager needs an executable commit operation and gives the high-priority slot preference when it is available."
+}

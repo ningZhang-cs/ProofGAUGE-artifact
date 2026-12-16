@@ -1,0 +1,13 @@
+{
+  "event_id": "coqeal__refinements__seqmx_complements__ord_1_0__event_01",
+  "task_id": "coqeal__refinements__seqmx_complements__ord_1_0",
+  "title": "Expose the refined index in the singleton contract",
+  "intent": "Strengthen the singleton ordinal theorem to also pin down any related natural-number representation.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every ordinal in I_1 is ord0, and any natural related to it by Rord is zero.",
+  "changed_symbols": [
+    "ord_1_0"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients of a refinement lemma often need both abstract equality and the value of its concrete representation."
+}

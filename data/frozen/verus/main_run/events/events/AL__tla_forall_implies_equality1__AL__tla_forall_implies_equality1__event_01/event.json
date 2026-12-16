@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__tla_forall_implies_equality1__event_01",
+  "task": "AL__tla_forall_implies_equality1",
+  "task_file": "AL__tla_forall_implies_equality1.rs",
+  "title": "Add the constant-antecedent distribution rule",
+  "intent": "Also guarantee the dual distribution rule when the antecedent is independent of the quantified variable.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The lemma proves both distribution equalities, including for empty domains.",
+  "affected_items": [
+    "tla_forall_implies_equality1"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need both directions of implication distribution in temporal reasoning."
+}

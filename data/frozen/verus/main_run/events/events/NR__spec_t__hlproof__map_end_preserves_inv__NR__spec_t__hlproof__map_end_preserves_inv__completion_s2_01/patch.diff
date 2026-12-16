@@ -1,0 +1,15 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -138,7 +138,11 @@
+     &&& lbl matches RLbl::MapEnd { thread_id, vaddr, result }
+     &&& s2.sound == s1.sound
+     &&& c.valid_thread(thread_id)
+-    &&& s2.thread_state === s1.thread_state.insert(thread_id, ThreadState::Idle)
++    &&& s2.thread_state === if result is Err {
++        s1.thread_state
++    } else {
++        s1.thread_state.insert(thread_id, ThreadState::Idle)
++    }
+     &&& s1.thread_state[thread_id] matches ThreadState::Map { vaddr: vaddr2, pte }
+     &&& vaddr == vaddr2
+     &&& if candidate_mapping_overlaps_existing_vmem(s1.mappings, vaddr, pte) {

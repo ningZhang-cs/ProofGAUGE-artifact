@@ -1,0 +1,23 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -6,10 +6,10 @@
+ 
+ // File: spec/utils.rs
+ pub open spec fn seq_to_set<A>(seq: Seq<A>) -> Set<A> {
+-    Set::new(|a: A| seq.contains(a))
++    seq_to_set_rec(seq)
+ }
+ 
+-spec fn seq_to_set_rec<A>(seq: Seq<A>) -> Set<A>
++pub open spec fn seq_to_set_rec<A>(seq: Seq<A>) -> Set<A>
+     decreases seq.len(),
+     when seq.len() >= 0
+     via seq_to_set_rec_decreases::<A>
+@@ -45,6 +45,7 @@
+ pub proof fn seq_to_set_is_finite<A>(seq: Seq<A>)
+     ensures
+         seq_to_set(seq).finite(),
++        forall|a: A| seq_to_set(seq).contains(a) <==> seq.contains(a),
+ {
+ }
+ 

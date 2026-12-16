@@ -1,0 +1,13 @@
+{
+  "event_id": "buchberger__theories__Bar__monGRBarAux__event_01",
+  "task_id": "buchberger__theories__Bar__monGRBarAux",
+  "title": "Preserve bars when weakening the relation",
+  "intent": "Allow insertion while moving to a relation that contains the original relation.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A bar for R remains a bar after insertion under any relation S containing R.",
+  "changed_symbols": [
+    "monGRBarAux"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A client can broaden the admissible relation while extending its history."
+}

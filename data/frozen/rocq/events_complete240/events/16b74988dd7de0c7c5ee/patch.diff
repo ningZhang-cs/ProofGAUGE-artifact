@@ -1,0 +1,26 @@
+--- base_task.v
++++ changed_task.v
+@@ -379,6 +379,20 @@
+ 
+ End s.
+ 
+-Lemma eqvEcnv (X : pttdom) (x y : X) : x ≡' y <-> x ≡ y°.
+-Proof.
+-Admitted.
++Inductive label_orientation := Forward | Reversed.
++
++Definition oriented_equiv (X : pttdom) (direction : label_orientation) (x y : X) : Prop :=
++  match direction with
++  | Forward => x ≡ y
++  | Reversed => x ≡' y
++  end.
++
++Definition oriented_label (X : pttdom) (direction : label_orientation) (y : X) : X :=
++  match direction with
++  | Forward => y
++  | Reversed => y°
++  end.
++
++Lemma eqvEcnv (X : pttdom) (direction : label_orientation) (x y : X) :
++  oriented_equiv direction x y <-> x ≡ oriented_label direction y.
++Proof. Admitted.

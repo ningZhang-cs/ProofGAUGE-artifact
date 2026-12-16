@@ -1,0 +1,14 @@
+{
+  "event_id": "dblib__src__DeBruijn__subst_idx_identity__event_02",
+  "task_id": "dblib__src__DeBruijn__subst_idx_identity",
+  "title": "Preserve indices after substitution",
+  "intent": "Change index substitution to preserve indices above the replaced binder, as required by a non-contracting environment update.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "At or above k, substitution returns the replacement at k and preserves all other indices.",
+  "changed_symbols": [
+    "subst_idx",
+    "subst_idx_identity"
+  ],
+  "difficulty": "small",
+  "why_realistic": "An environment update can replace a slot without removing it or renumbering later slots."
+}

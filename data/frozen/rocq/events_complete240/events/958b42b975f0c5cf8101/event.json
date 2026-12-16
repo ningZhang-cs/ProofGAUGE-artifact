@@ -1,0 +1,14 @@
+{
+  "event_id": "reglang__theories__two_way__ord2P__event_03",
+  "task_id": "reglang__theories__two_way__ord2P",
+  "title": "Classify empty input explicitly",
+  "intent": "Expose empty input as a dedicated case covering its two markers.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "An empty input can be classified with a proof that its position is one of the markers.",
+  "changed_symbols": [
+    "ord2_spec",
+    "ord2P"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Empty words have no character positions and often need separate transition rules."
+}

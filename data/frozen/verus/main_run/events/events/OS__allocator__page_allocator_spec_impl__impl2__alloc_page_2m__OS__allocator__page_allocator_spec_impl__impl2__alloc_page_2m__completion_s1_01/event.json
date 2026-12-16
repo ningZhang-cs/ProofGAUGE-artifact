@@ -1,0 +1,16 @@
+{
+  "event_id": "OS__allocator__page_allocator_spec_impl__impl2__alloc_page_2m__completion_s1_01",
+  "task": "OS__allocator__page_allocator_spec_impl__impl2__alloc_page_2m",
+  "task_file": "OS__allocator__page_allocator_spec_impl__impl2__alloc_page_2m.rs",
+  "title": "Record freelist node for allocated 2 MiB pages",
+  "intent": "Replace the 2 MiB allocated-page set with a map that records each page’s former freelist node. Update allocation to maintain the map and its consistency with page metadata.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The public allocated-page set is the map domain. Every allocated 2 MiB page maps to its page metadata reverse pointer, and allocation records the node returned by the freelist while preserving allocator invariants.",
+  "affected_items": [
+    "PageAllocator::allocated_pages_2m",
+    "PageAllocator::allocated_pages_2m_wf",
+    "PageAllocator::alloc_page_2m"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Keeping the node associated with an allocated page supports later allocator bookkeeping and makes the relationship with existing reverse-pointer metadata explicit."
+}

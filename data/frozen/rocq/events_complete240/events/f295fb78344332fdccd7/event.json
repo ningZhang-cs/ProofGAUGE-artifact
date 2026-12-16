@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__zfc__IN_Paire_left__event_01",
+  "task_id": "zfc__zfc__IN_Paire_left",
+  "title": "Accept an extensionally equal left member",
+  "intent": "Generalize pair introduction to accept any set extensionally equal to the left component.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every set extensionally equal to the left component belongs to the pair.",
+  "changed_symbols": [
+    "IN_Paire_left"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Extensional equality is the equality notion used throughout this set encoding, so clients benefit from introducing equivalent representatives directly."
+}

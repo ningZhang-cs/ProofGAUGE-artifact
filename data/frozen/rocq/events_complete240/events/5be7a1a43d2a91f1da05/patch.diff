@@ -1,0 +1,20 @@
+--- base_task.v
++++ changed_task.v
+@@ -1599,12 +1599,9 @@
+ (* Miscellaneous lemmas, often combinations and/or special cases of the above
+    lemmas. *)
+ 
+-(* Lifts are invariant under translation. *)
+-
++(* The translated cutoff also handles indices below the origin. *)
+ Lemma translate_lift:
+-  forall w x y z,
+-  lift w x y = z ->
+-  forall k,
+-  lift w (k + x) (k + y) = k + z.
+-Proof.
+-Admitted.
++  forall w x y k,
++  lift w (k + x) y =
++  if le_gt_dec k y then k + lift w x (y - k) else y.
++Proof. Admitted.

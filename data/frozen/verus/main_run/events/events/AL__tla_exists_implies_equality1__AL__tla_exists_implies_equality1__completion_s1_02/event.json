@@ -1,0 +1,17 @@
+{
+  "event_id": "AL__tla_exists_implies_equality1__completion_s1_02",
+  "task": "AL__tla_exists_implies_equality1",
+  "task_file": "AL__tla_exists_implies_equality1.rs",
+  "title": "Support disabled guards in implication evaluation",
+  "intent": "Add a runtime implication evaluator with an enable switch and extend the temporal distribution rule to use the same guarded semantics. When the guard is disabled the evaluator returns true.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The runtime evaluator implements the guarded implication model, and the existential distribution rule holds for either enable setting.",
+  "affected_items": [
+    "evaluate_guarded_implication",
+    "guarded_implication",
+    "guarded_implies",
+    "tla_exists_implies_equality1"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A runtime monitor may enable or bypass a check based on configuration while still requiring its temporal reasoning rules to match the executable check."
+}

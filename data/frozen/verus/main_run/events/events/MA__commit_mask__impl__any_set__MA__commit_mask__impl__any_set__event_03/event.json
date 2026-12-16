@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__impl__any_set__event_03",
+  "task": "MA__commit_mask__impl__any_set",
+  "task_file": "MA__commit_mask__impl__any_set.rs",
+  "title": "Support zero-length and partial mask scans",
+  "intent": "Allow callers to query any prefix of the mask, including an empty prefix.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The query reports shared bits only in the requested number of words; zero words always returns false.",
+  "affected_items": [
+    "CommitMask::any_set"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers processing partially populated commit ranges need to avoid considering words outside the active range."
+}

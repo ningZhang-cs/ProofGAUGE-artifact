@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__true_pred_on_seq_implies_true_pred_on_filtered_seq__completion_s1_01",
+  "task": "AL__true_pred_on_seq_implies_true_pred_on_filtered_seq",
+  "task_file": "AL__true_pred_on_seq_implies_true_pred_on_filtered_seq.rs",
+  "title": "Guarantee exact filter membership and identity for all-matching inputs",
+  "intent": "Strengthen the filtering lemma so callers can rely on exactly which values survive filtering and on the sequence being unchanged when every value matches. Preserve its existing guarantee that the inherited predicate holds for the filtered sequence.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A filtered value satisfies the filter predicate; every original value satisfying it remains in the filtered sequence; and if all original values satisfy it, filtering returns the original sequence in the same order with the same multiplicities. The inherited predicate still holds for every retained value.",
+  "affected_items": [
+    "true_pred_on_seq_implies_true_pred_on_filtered_seq"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need both retention guarantees and a no-op guarantee to reason about downstream pipelines and preserve ordering and duplicates."
+}

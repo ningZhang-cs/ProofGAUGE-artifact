@@ -1,0 +1,16 @@
+{
+  "event_id": "zfc__Omega__IN_Class_succ_or__event_04",
+  "task_id": "zfc__Omega__IN_Class_succ_or",
+  "title": "Represent successor with an optional index",
+  "intent": "Replace the union-of-pairs encoding of successor with a direct indexed set, preserving its membership contract.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The direct representation contains exactly the predecessor and its members.",
+  "changed_symbols": [
+    "Class_succ",
+    "IN_Class_succ",
+    "INC_Class_succ",
+    "IN_Class_succ_or"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A direct index representation removes intermediate set constructors while retaining the public behavior."
+}

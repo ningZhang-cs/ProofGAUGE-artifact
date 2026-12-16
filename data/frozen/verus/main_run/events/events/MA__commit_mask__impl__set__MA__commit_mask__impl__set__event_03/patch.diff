@@ -1,0 +1,18 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -55,11 +55,12 @@
+ 		unimplemented!()
+ 	}
+ 
+-    pub fn set(&mut self, other: &CommitMask)
+-        ensures self@ == old(self)@.union(other@)
++    pub fn set(&mut self, other: &CommitMask, words: usize)
++        requires words <= 8
++        ensures self@ == old(self)@.union(other@.intersect(Set::new(|x: int| 0 <= x < words * 64)))
+     {
+         let mut i = 0;
+-        while i < 8
++        while i < words
+         {
+             let m = self.mask[i];
+             self.mask.set(i, m | other.mask[i]);

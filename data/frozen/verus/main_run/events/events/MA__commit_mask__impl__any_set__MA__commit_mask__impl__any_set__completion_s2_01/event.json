@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__commit_mask__impl__any_set__completion_s2_01",
+  "task": "MA__commit_mask__impl__any_set",
+  "task_file": "MA__commit_mask__impl__any_set.rs",
+  "title": "Expose a word-level overlap witness",
+  "intent": "Strengthen any_set so callers can reason about overlap at the mask-word level. Provide a specification accessor for individual words and guarantee that the result is true exactly when a corresponding pair of words intersects.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "any_set retains its set-disjointness guarantee and additionally returns true exactly when some word index from 0 through 7 has a nonzero bitwise intersection.",
+  "affected_items": [
+    "CommitMask::word_at",
+    "CommitMask::any_set"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients that summarize or partition mask operations by word need a precise word-level overlap guarantee while keeping storage private."
+}

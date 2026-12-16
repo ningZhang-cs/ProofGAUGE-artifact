@@ -1,0 +1,20 @@
+--- base_task.v
++++ changed_task.v
+@@ -25,8 +25,15 @@
+ 
+ #[export] Hint Resolve monExistsL1 : core.
+ 
++Fixpoint insert_at (A : Type) (n : nat) (cs xs : list A) : list A :=
++  match n, xs with
++  | O, _ => cs ++ xs
++  | S n', nil => cs
++  | S n', x :: xs' => x :: insert_at A n' cs xs'
++  end.
++
+ Lemma monExistsL :
+- forall (A : Type) (P : Pred A) (xs bs cs : list A),
+- ExistsL A P (xs ++ bs) -> ExistsL A P (xs ++ cs ++ bs).
++ forall (A : Type) (P : Pred A) (n : nat) (xs cs : list A),
++ ExistsL A P xs -> ExistsL A P (insert_at A n cs xs).
+ Proof.
+ Admitted.

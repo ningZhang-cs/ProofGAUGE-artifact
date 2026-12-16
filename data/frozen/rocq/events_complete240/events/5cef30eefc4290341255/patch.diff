@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -19,6 +19,7 @@
+                                          Laurent.Thery@inria.fr (2002)
+   *********************************************************************)
+ 
+-Theorem Contradict1 : forall a b : Prop, b -> (a -> ~ b) -> ~ a.
++Theorem Contradict1 : forall a b c : Prop,
++  b \/ c -> (a -> ~ b) -> (a -> ~ c) -> ~ a.
+ Proof.
+ Admitted.

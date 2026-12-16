@@ -1,0 +1,21 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -55,8 +55,8 @@
+    if size_start >= size_end {
+        true
+    } else {
+-          property_sbin_idx_smallest_sbin_fitting_size(size_start)
+-       && check_sbin_idx_smallest_sbin_fitting_size(size_start + 1, size_end)
++       check_sbin_idx_smallest_sbin_fitting_size(size_start, size_end - 1)
++       && property_sbin_idx_smallest_sbin_fitting_size(size_end - 1)
+    }
+ }
+ 
+@@ -65,6 +65,7 @@
+         check_sbin_idx_smallest_sbin_fitting_size(size_start, size_end) ==>
+             (forall |size| size_start <= size < size_end ==>
+                  property_sbin_idx_smallest_sbin_fitting_size(size)),
++    decreases size_end - size_start,
+ {
+ }
+ 

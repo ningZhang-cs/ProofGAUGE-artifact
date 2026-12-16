@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__exec__utils__rids_match_add_rid__event_01",
+  "task": "NO__exec__utils__rids_match_add_rid",
+  "task_file": "NO__exec__utils__rids_match_add_rid.rs",
+  "title": "Extend matching through a newly appended request",
+  "intent": "Guarantee that appending a request extends a match when both windows reach their sequence ends.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The old window remains matched and the two extended windows match at their new ends.",
+  "affected_items": [
+    "rids_match_add_rid"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers need to advance a fully consumed matching window as new requests arrive."
+}

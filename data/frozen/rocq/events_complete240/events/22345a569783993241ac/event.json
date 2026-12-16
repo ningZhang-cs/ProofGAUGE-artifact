@@ -1,0 +1,15 @@
+{
+  "event_id": "graph_theory__theories__core__wpgt__isubgraph_Lovasz__event_04",
+  "task_id": "graph_theory__theories__core__wpgt__isubgraph_Lovasz",
+  "title": "Accept fiberwise replica renamings",
+  "intent": "Generalize replica embeddings to explicit injective maps of ordinal fibers, allowing replicas to be reindexed.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Any injective renaming within each original vertex induces a graph embedding.",
+  "changed_symbols": [
+    "lovasz_map",
+    "lovasz_map_inj",
+    "isubgraph_Lovasz"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Replica expansion APIs need explicit, composable guarantees as clients evolve."
+}

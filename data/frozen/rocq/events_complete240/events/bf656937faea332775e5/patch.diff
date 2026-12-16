@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -264,7 +264,9 @@
+ auto with zfc.
+ Qed.
+ 
+-Lemma Ord_trans :
+- forall E : Ens, Ord E -> forall E' : Ens, IN E' E -> INC E' E.
++(* Retain E while adding all elements of its elements. *)
++Definition Ord_closure (E : Ens) : Ens := Union (Paire E (Union E)).
++
++Lemma Ord_trans : forall E : Ens, Ord E -> EQ (Ord_closure E) E.
+ Proof.
+ Admitted.

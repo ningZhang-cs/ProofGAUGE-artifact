@@ -1,0 +1,39 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -84,20 +84,32 @@
+ 		unimplemented!()
+ 	}
+ 
+-    pub fn is_full(&self) -> (b: bool)
+-    ensures b == (self@ == Set::new(|i: int| 0 <= i < COMMIT_MASK_BITS))
++    pub closed spec fn word_full(&self, k: int) -> bool {
++        0 <= k < 8 && self.mask[k] == !0usize
++    }
++
++    pub fn is_full(&self) -> (result: (bool, Option<usize>))
++    ensures
++        result.0 == (self@ == Set::new(|i: int| 0 <= i < COMMIT_MASK_BITS)),
++        result.0 <==> result.1 is None,
++        result.1 is Some ==> {
++            let k = result.1->Some_0;
++            &&& k < 8
++            &&& !self.word_full(k as int)
++            &&& forall|j: int| 0 <= j < k ==> self.word_full(j)
++        },
+     {
+ 
+         let mut i = 0;
+         while i < 8
+         {
+             if self.mask[i] != (!0usize) {
+-                return false;
++                return (false, Some(i));
+             }
+             i = i + 1;
+         }
+ 
+-        return true;
++        return (true, None);
+     }
+ }
+ 

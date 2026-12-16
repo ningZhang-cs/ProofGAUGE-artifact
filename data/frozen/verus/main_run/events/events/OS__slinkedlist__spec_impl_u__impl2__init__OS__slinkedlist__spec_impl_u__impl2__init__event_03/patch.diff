@@ -1,0 +1,18 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -203,7 +203,6 @@
+ 
+     pub closed spec fn wf(&self) -> bool {
+         &&& N <= i32::MAX
+-        &&& N > 2
+         &&& self.array_wf()
+         &&& self.free_list_len + self.value_list_len == N
+         &&& self.value_list_wf()
+@@ -222,7 +221,6 @@
+ 
+     pub fn init(&mut self)
+         requires
+-            N > 2,
+             N < SLLIndex::MAX,
+             old(self).array_wf(),
+         ensures

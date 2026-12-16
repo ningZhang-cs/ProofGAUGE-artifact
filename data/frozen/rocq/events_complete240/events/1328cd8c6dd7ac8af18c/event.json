@@ -1,0 +1,13 @@
+{
+  "event_id": "sudoku__theories__Div__mod_mult_comp__event_01",
+  "task_id": "sudoku__theories__Div__mod_mult_comp",
+  "title": "Expose the remainder bound",
+  "intent": "Strengthen the modular-shift contract to return the preserved remainder and its strict bound.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For a positive modulus, the shifted remainder equals the original remainder and is less than the modulus.",
+  "changed_symbols": [
+    "mod_mult_comp"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need both the remainder identity and its range to index bounded data."
+}

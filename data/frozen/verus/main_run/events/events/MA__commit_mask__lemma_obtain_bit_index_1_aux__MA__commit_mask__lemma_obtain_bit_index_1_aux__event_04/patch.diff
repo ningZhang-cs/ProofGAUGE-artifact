@@ -1,0 +1,35 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -1,20 +1,13 @@
+ use vstd::prelude::*;
+ 
+-
+ fn main() {}
+ 
+ verus! {
+ 
++// A bit is represented by the low bit of the value shifted to its position.
+ #[verifier::opaque]
+-spec fn is_bit_set(a: usize, b: usize) -> bool {
+-    a & (1usize << b) == (1usize << b)
+-}
+-
+-#[allow(unused_macros)]
+-macro_rules! is_bit_set {
+-    ($a:expr, $b:expr) => {
+-        $a & (1u64 << $b) == (1u64 << $b)
+-    }
++spec fn is_bit_set(a: u64, b: u64) -> bool {
++    (a >> b) & 1u64 == 1u64
+ }
+ 
+ proof fn lemma_obtain_bit_index_1_aux(a: u64, hi: u64) -> (i: u64)
+@@ -24,7 +17,7 @@
+         a >> hi == 0,
+     ensures
+         i < hi,
+-        is_bit_set!(a, i),
++        is_bit_set(a, i),
+ {
+     proof_from_false() // TODO: replace with appropriate return value
+ }

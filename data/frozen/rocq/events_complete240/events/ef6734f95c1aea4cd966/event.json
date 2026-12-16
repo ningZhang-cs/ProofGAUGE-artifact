@@ -1,0 +1,13 @@
+{
+  "event_id": "sudoku__theories__Permutation__Permutation_map_ex_aux__event_01",
+  "task_id": "sudoku__theories__Permutation__Permutation_map_ex_aux",
+  "title": "Strengthen the recovered witness contract",
+  "intent": "Expose the recovered list length and preservation of duplicate-freedom alongside the permutation witness.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A recovered source list maps to the requested output, has the original length, and is duplicate-free whenever the input is.",
+  "changed_symbols": [
+    "Permutation_map_ex_aux"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers often need explicit size and uniqueness guarantees to use a recovered list safely."
+}

@@ -1,0 +1,13 @@
+{
+  "event_id": "ext_lib__theories__Data__Fin__fin_case__event_03",
+  "task_id": "ext_lib__theories__Data__Fin__fin_case",
+  "title": "Classify indices at every bound",
+  "intent": "Generalize the case theorem to all bounds, including the empty finite type.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The theorem handles bound zero by asserting impossibility and retains the zero-or-successor classification at successor bounds.",
+  "changed_symbols": [
+    "fin_case"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Generic clients naturally quantify over arbitrary bounds and need the empty case covered."
+}

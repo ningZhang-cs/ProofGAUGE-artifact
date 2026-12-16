@@ -1,0 +1,25 @@
+--- a/base_task.rs
++++ b/changed_task.rs
+@@ -34,11 +34,21 @@
+ }
+ 
+ 
++pub open spec fn serialize_items<C: SecureSpecCombinator>(inner: C, vs: Seq<C::Type>) -> Seq<u8>
++    decreases vs.len()
++{
++    if vs.len() == 0 {
++        Seq::empty()
++    } else {
++        inner.spec_serialize(vs[0]) + serialize_items(inner, vs.subrange(1, vs.len() as int))
++    }
++}
++
+ impl<C: SecureSpecCombinator> SpecCombinator for RepeatN<C> {
+     type Type = Seq<C::Type>;
+ 
+     open spec fn spec_serialize(&self, vs: Self::Type) -> Seq<u8> {
+-        vs.fold_left(Seq::empty(), |acc: Seq<u8>, v| acc + self.0.spec_serialize(v))
++        serialize_items(self.0, vs)
+     }
+ 
+ }

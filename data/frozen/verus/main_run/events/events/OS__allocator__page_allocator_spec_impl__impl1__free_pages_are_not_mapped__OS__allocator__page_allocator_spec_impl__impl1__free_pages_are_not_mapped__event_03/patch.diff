@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -534,7 +534,9 @@
+             forall|page_ptr: PagePtr|
+                 #![trigger self.free_pages_4k().contains(page_ptr)]
+                 #![trigger self.page_is_mapped(page_ptr)]
+-                self.free_pages_4k().contains(page_ptr) ==> self.page_is_mapped(page_ptr) == false,
++                (self.free_pages_4k().contains(page_ptr)
++                    || self.free_pages_2m@.contains(page_ptr)
++                    || self.free_pages_1g@.contains(page_ptr)) ==> self.page_is_mapped(page_ptr) == false,
+     {
+     }
+ 

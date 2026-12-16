@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__single_delivery_state_v__impl1__insert__event_02",
+  "task": "IR__single_delivery_state_v__impl1__insert",
+  "task_file": "IR__single_delivery_state_v__impl1__insert.rs",
+  "title": "Normalize an uninitialized sequence number",
+  "intent": "Store sequence number one when an insert receives zero.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Inserting zero records one; all other sequence numbers are stored unchanged.",
+  "affected_items": [
+    "CTombstoneTable::insert"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A receiver may reserve zero and normalize legacy senders to the first valid sequence number."
+}

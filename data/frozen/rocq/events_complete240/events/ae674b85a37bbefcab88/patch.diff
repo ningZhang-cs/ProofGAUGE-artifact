@@ -1,0 +1,20 @@
+--- base_task.v
++++ changed_task.v
+@@ -136,12 +136,9 @@
+  intros [[] | C]...
+ Qed.
+ 
+-Fixpoint map {A B} (f: A → B) (l: L A): L B :=
+-  match l with
+-  | one x => one (f x)
+-  | cons h t => cons (f h) (map f t)
+-  end.
++Definition map {A B} (f: A → B) (l: L A): L B :=
++  from_list (f (head l)) (List.map f (tail l)).
+ 
+-Lemma list_map {A B} (f: A → B) (l: L A): to_list (map f l) = List.map f (to_list l).
+-Proof.
+-Admitted.
++Lemma list_map {A B} (f: A → B) (l: L A):
++  to_list (map f l) = List.map f (to_list l).
++Proof. Admitted.

@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__tla_forall_implies_equality2__event_02",
+  "task": "AL__tla_forall_implies_equality2",
+  "task_file": "AL__tla_forall_implies_equality2.rs",
+  "title": "Evaluate the Boolean-indexed rule",
+  "intent": "Support executable evaluation of the distributed implication for a two-case Boolean index and expose its finite expansion.",
+  "expected_behavior": "The evaluator returns the conjunction of both implications, and the temporal theorem connects that result to Boolean universal quantification.",
+  "affected_items": [
+    "tla_forall_implies_equality2",
+    "eval_forall_implies"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A finite Boolean domain can be evaluated directly when monitoring a two-case temporal property.",
+  "change_type": "exec-behavior-evolution"
+}

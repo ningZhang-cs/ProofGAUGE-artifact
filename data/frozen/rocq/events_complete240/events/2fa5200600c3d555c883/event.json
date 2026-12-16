@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__stateDec__eqConstrStateRef__event_01",
+  "task_id": "stalmarck__theories__Algorithm__stateDec__eqConstrStateRef",
+  "title": "Prove reflexivity for equal literals and their complements",
+  "intent": "Strengthen the reflexivity contract to accept propositionally equal endpoints and also return the complemented equality.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For equal endpoints, both the original literals and their complements are related in every state.",
+  "changed_symbols": [
+    "eqConstrStateRef"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need both an equality and its complemented form from the same specification."
+}

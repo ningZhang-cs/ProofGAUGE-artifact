@@ -1,0 +1,25 @@
+--- base_task.v
++++ changed_task.v
+@@ -83,7 +83,7 @@
+ (** ** Language-Theoretic Interpretation *)
+ 
+ Section Language.
+-  Variables (char : finType).
++  Context (char : finType).
+ 
+   Definition I_of n (v : seq (n.-tuple bool)) : valuation :=
+     fun X => [seq i <- iota 0 (size v) | nth false (nth [tuple of nseq n false] v i) X].
+@@ -611,7 +611,9 @@
+  (at level 41, F at level 41, i at level 0,
+  format "'[' \and_ ( i  \in  A ) '/ '  F ']'").
+ 
+-Lemma sat_orI (T:eqType) (s : seq T) x F I :
+-  x \in s -> I |= F x -> I |= \or_(i <- s) F i.
+-Proof.
+-Admitted.
++Definition guarded_or (T : eqType) (s : seq T) (enabled : pred T) F :=
++  \or_(i <- [seq x <- s | enabled x]) F i.
++
++Lemma sat_orI (T:eqType) (s : seq T) x (enabled : pred T) F I :
++  x \in s -> enabled x -> I |= F x -> I |= guarded_or s enabled F.
++Proof. Admitted.

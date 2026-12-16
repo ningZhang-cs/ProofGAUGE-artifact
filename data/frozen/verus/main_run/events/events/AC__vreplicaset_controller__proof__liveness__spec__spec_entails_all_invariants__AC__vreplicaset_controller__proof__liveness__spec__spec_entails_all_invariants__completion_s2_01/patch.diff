@@ -1,0 +1,25 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -2470,6 +2470,7 @@
+             if v_replica_set.metadata.deletion_timestamp.is_some() {
+                 let state_prime = VReplicaSetReconcileState {
+                     reconcile_step: VReplicaSetRecStepView::Done,
++                    filtered_pods: None,
+                     ..state
+                 };
+                 (state_prime, None)
+@@ -5046,11 +5047,9 @@
+     .and(always(tla_forall(|vrs: VReplicaSetView| lift_state(Cluster::pending_req_in_flight_or_resp_in_flight_at_reconcile_state(controller_id, vrs.object_ref(), unwrap_local_state_closure(
+         |s: VReplicaSetReconcileState| s.reconcile_step.is_AfterDeletePod()
+     ))))))
+-    .and(always(lift_state(Cluster::no_pending_req_msg_at_reconcile_state(
+-        controller_id,
+-        vrs.object_ref(),
+-        cluster.reconcile_model(controller_id).done
+-    ))))
++    .and(always(tla_forall(|key: ObjectRef| lift_state(Cluster::no_pending_req_msg_at_reconcile_state(
++        controller_id, key, cluster.reconcile_model(controller_id).done
++    )))))
+     .and(always(lift_state(Cluster::no_pending_req_msg_at_reconcile_state(
+         controller_id,
+         vrs.object_ref(),

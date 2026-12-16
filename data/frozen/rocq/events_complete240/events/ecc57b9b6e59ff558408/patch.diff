@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -44,6 +44,13 @@
+ Qed.
+ 
+ 
+-Lemma Qle_Zero_Qminus: forall x y: Q,  Zero <= y-x -> x <= y.
++Definition Qnonnegativeb (q : Q) : bool :=
++  match q with
++  | Qneg _ => false
++  | _ => true
++  end.
++
++Lemma Qle_Zero_Qminus: forall x y : Q,
++  Qnonnegativeb (y-x) = true <-> x <= y.
+ Proof.
+ Admitted.

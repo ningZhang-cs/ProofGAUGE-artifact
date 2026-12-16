@@ -1,0 +1,15 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Q_denumerable__Q_is_denumerable__event_01",
+  "task_id": "qarith_stern_brocot__theories__Q_denumerable__Q_is_denumerable",
+  "title": "Expose the zero-preserving rational enumeration",
+  "intent": "Strengthen the denumerability contract to expose the existing encoding and decoding functions, including their behavior at zero.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The declared maps are mutual inverses and encode and decode zero as index zero.",
+  "changed_symbols": [
+    "Q_is_denumerable",
+    "Q_encode",
+    "Q_decode"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need stable, explicit encoding operations and a designated zero index."
+}

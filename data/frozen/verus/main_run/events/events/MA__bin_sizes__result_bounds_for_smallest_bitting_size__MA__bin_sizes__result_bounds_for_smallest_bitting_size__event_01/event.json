@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__result_bounds_for_smallest_bitting_size__event_01",
+  "task": "MA__bin_sizes__result_bounds_for_smallest_bitting_size",
+  "task_file": "MA__bin_sizes__result_bounds_for_smallest_bitting_size.rs",
+  "title": "Characterize successful range checks",
+  "intent": "Strengthen the range-check lemma to characterize success in both directions.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A range check succeeds exactly when every size in the half-open interval satisfies the bounds.",
+  "affected_items": [
+    "result_bounds_for_smallest_bitting_size"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers need to construct successful checks from individually established bounds."
+}

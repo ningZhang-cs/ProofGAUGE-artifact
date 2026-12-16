@@ -1,0 +1,14 @@
+{
+  "event_id": "math_classes__theory__jections__bijective_cancel_inverse_left__event_03",
+  "task_id": "math_classes__theory__jections__bijective_cancel_inverse_left",
+  "title": "Support optional inverse results",
+  "intent": "Lift inverse cancellation to optional inputs and outputs, including the missing-value case.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Matching absent values are supported, and matching present values satisfy forward cancellation.",
+  "changed_symbols": [
+    "bijective_cancel_inverse_left",
+    "option_equiv"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Optional results are common at API boundaries where decoding may have no input."
+}

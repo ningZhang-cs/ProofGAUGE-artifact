@@ -1,0 +1,38 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -40,12 +40,13 @@
+ 
+ #[verifier::ext_equal]
+ pub struct PersistentMemoryRegionsView {
+-    pub regions: Seq<PersistentMemoryRegionView>,
++    pub regions: Map<int, PersistentMemoryRegionView>,
++    pub region_count: nat,
+ }
+ 
+ impl PersistentMemoryRegionsView {
+     pub open spec fn len(self) -> nat {
+-        self.regions.len()
++        self.region_count
+     }
+ 
+     pub open spec fn spec_index(self, i: int) -> PersistentMemoryRegionView {
+@@ -53,11 +54,17 @@
+     }
+ 
+     pub open spec fn flush(self) -> Self {
+-        Self { regions: self.regions.map(|_pos, pm: PersistentMemoryRegionView| pm.flush()) }
++        Self {
++            regions: Map::new(
++                |i: int| self.regions.dom().contains(i),
++                |i: int| if 0 <= i < self.len() { self.regions[i].flush() } else { self.regions[i] },
++            ),
++            region_count: self.region_count,
++        }
+     }
+ 
+     pub open spec fn no_outstanding_writes(self) -> bool {
+-        forall|i: int| #![auto] 0 <= i < self.len() ==> self[i].no_outstanding_writes()
++        forall|i: int| #![auto] 0 <= i < self.len() && self.regions.dom().contains(i) ==> self[i].no_outstanding_writes()
+     }
+ }
+ 

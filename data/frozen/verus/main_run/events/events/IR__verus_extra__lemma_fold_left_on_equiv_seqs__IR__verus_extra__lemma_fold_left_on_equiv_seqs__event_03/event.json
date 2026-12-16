@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__verus_extra__lemma_fold_left_on_equiv_seqs__event_03",
+  "task": "IR__verus_extra__lemma_fold_left_on_equiv_seqs",
+  "task_file": "IR__verus_extra__lemma_fold_left_on_equiv_seqs.rs",
+  "title": "Compare folds over a shared prefix",
+  "intent": "Allow inputs with different lengths when their first n elements correspond, including the empty prefix.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For every valid prefix length n, folding the two prefixes from the same initial state gives the same result.",
+  "affected_items": [
+    "lemma_fold_left_on_equiv_seqs"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers commonly compare only the available common prefix of streams or buffers."
+}

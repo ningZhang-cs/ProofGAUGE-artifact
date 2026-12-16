@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__tla_exists_or_equality__event_03",
+  "task": "AL__tla_exists_or_equality",
+  "task_file": "AL__tla_exists_or_equality.rs",
+  "title": "Support empty bounded witness ranges",
+  "intent": "Restrict witnesses to a finite prefix and handle the empty prefix correctly when factoring out the fallback.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For a zero limit both sides are false; for a positive limit the fallback can supply a witness.",
+  "affected_items": [
+    "tla_exists_below",
+    "tla_exists_or_equality"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Bounded model checks and finite instance ranges must handle configurations with no instances."
+}

@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -44,7 +44,11 @@
+ Lemma or_True_iff : forall P, (P \/ True) <-> True.
+ Proof. intuition. Qed.
+ 
+-(** Implication **)
+-Lemma impl_True_iff : forall (P : Prop), (True -> P) <-> P.
++(** Implication: requirements can be disabled by configuration. **)
++Definition guarded_requirement (enabled : bool) (P : Prop) : Prop :=
++  if enabled then P else True.
++
++Lemma impl_True_iff : forall (enabled : bool) (P : Prop),
++    (True -> guarded_requirement enabled P) <-> (enabled = true -> P).
+ Proof.
+ Admitted.

@@ -1,0 +1,37 @@
+--- base_task.v
++++ changed_task.v
+@@ -240,7 +240,32 @@
+ 
+ Definition ord_eq n := (inj_eq (@ord_inj n)).
+ 
+-Lemma isubgraph_Lovasz (G : sgraph) (m' m : G -> nat) : 
++Definition lovasz_widen (G : sgraph) (m' m : G -> nat)
++    (le_m : forall x, m' x <= m x) (u : Lovasz m') : Lovasz m :=
++  match u with existT x i => existT _ x (widen_ord (le_m x) i) end.
++
++Lemma lovasz_widen_inj (G : sgraph) (m' m : G -> nat)
++    (le_m : forall x, m' x <= m x) : injective (lovasz_widen le_m).
++Proof.
++move=> [x i] [y j] /= E.
++have xy : x = y := congr1 (@tag _ _) E; subst y.
++apply: eq_sigT => /=. apply: val_inj.
++move/eqP: E; rewrite -tag_eqE /tag_eq /= eqxx tagged_asE /=.
++by move/eqP => Eij; exact: (congr1 (fun z : 'I_(m x) => nat_of_ord z) Eij).
++Qed.
++
++Lemma lovasz_widen_embedding (G : sgraph) (m' m : G -> nat) :
+   (forall x, m' x <= m x) -> Lovasz m' ⇀ Lovasz m.
+ Proof.
+-Admitted.
++move=> le_m; apply: (@ISubgraph (Lovasz m') (Lovasz m) (lovasz_widen le_m)).
++- exact: lovasz_widen_inj.
++- move=> u v; change (LovaszRel (lovasz_widen le_m u) (lovasz_widen le_m v) = LovaszRel u v).
++  rewrite /LovaszRel (inj_eq (@lovasz_widen_inj G m' m le_m)).
++  by case: u => x i; case: v => y j.
++
++Defined.
++
++Lemma isubgraph_Lovasz (G : sgraph) (m' m : G -> nat) :
++  forall le_m : forall x, m' x <= m x,
++  exists i : Lovasz m' ⇀ Lovasz m, forall u, tag (i u) = tag u.
++Proof. Admitted.

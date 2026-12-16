@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -169,9 +169,9 @@
+ auto with zfc.
+ Qed.
+ 
++Definition VeeNext (E : Ens) : Ens := Power (Vee E).
++
+ Lemma IN_Vee_Succ :
+- forall E X : Ens,
+- Ord E ->
+- forall Y : Ens, Ord Y -> INC Y E -> INC X (Vee Y) -> IN X (Vee (Succ E)).
++ forall E X : Ens, INC X (Vee E) -> IN X (VeeNext E).
+ Proof.
+ Admitted.

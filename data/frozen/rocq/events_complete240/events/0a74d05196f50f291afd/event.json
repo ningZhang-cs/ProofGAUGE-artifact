@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__Raux__INR_power__event_02",
+  "task_id": "bertrand__theories__Raux__INR_power",
+  "title": "Compute powers with a positive exponent",
+  "intent": "Introduce a positive-exponent power routine whose index zero represents the first power, and update the conversion theorem for its result.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The routine computes the real power with exponent one greater than its index, including when the base is zero.",
+  "changed_symbols": [
+    "positive_power",
+    "INR_power"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A positive-exponent API avoids passing or checking a zero exponent in callers that always need at least one factor."
+}

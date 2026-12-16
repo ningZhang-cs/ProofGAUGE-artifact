@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -149,6 +149,13 @@
+ unfold INC in |- *; auto with zfc.
+ Qed.
+ 
+-Theorem INC_tran : forall E E' E'' : Ens, INC E E' -> INC E' E'' -> INC E E''.
++Fixpoint INC_chain (E : Ens) (steps : list Ens) (F : Ens) : Prop :=
++  match steps with
++  | nil => EQ E F
++  | cons next rest => INC E next /\ INC_chain next rest F
++  end.
++
++Theorem INC_tran : forall steps E F,
++  INC_chain E steps F -> INC E F.
+ Proof.
+ Admitted.

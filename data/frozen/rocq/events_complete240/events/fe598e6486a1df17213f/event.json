@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__Cardinals__P_neq_not_P__event_03",
+  "task_id": "zorns_lemma__Cardinals__P_neq_not_P",
+  "title": "Support absent indices in predicate negation",
+  "intent": "Extend the exclusion to predicates selected by an optional index, using an explicit fallback proposition when the index is absent.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For both present and absent indices, the selected proposition differs from its negation.",
+  "changed_symbols": [
+    "selected_prop",
+    "P_neq_not_P"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Optional lookup keys require a defined fallback when a selected predicate has no index."
+}

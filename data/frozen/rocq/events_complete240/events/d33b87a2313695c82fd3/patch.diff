@@ -1,0 +1,22 @@
+--- base_task.v
++++ changed_task.v
+@@ -20,6 +20,16 @@
+ 
+ 
+ 
+-Lemma Vee_sound : forall E1 E2 : Ens, EQ E1 E2 -> EQ (Vee E1) (Vee E2).
+-Proof.
+-Admitted.
++Definition optional_EQ (x y : option Ens) : Prop :=
++  match x, y with
++  | None, None => True
++  | Some E, Some E' => EQ E E'
++  | _, _ => False
++  end.
++
++Definition Vee_optional (x : option Ens) : Ens :=
++  match x with None => Vide | Some E => Vee E end.
++
++Lemma Vee_sound : forall x y : option Ens, optional_EQ x y ->
++  EQ (Vee_optional x) (Vee_optional y).
++Proof. Admitted.

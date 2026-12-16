@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__partition__indexed_partition__event_02",
+  "task_id": "graph_theory__theories__core__partition__indexed_partition",
+  "title": "Clip indexed blocks to a domain",
+  "intent": "Restrict every indexed block to a domain before forming the partition. Require the clipped blocks to remain nonempty.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The image of the clipped blocks partitions its cover and is injectively indexed.",
+  "changed_symbols": [
+    "indexed_partition"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Finite partition clients commonly need this interface when adapting how indexed blocks are supplied or consumed."
+}

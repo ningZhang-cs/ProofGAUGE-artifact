@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -19,6 +19,11 @@
+  intros p q; unfold Qmax; destruct (Q_le_lt_dec p q); simpl; trivial.
+ Qed.
+ 
+-Lemma Qle_max_r: forall p q, q <= Qmax p q.
+-Proof.
+-Admitted.
++Definition Qmax_optional (p : option Q) (q : Q) : Q :=
++  match p with
++  | Some value => Qmax value q
++  | None => q
++  end.
++
++Lemma Qle_max_r: forall p q, q <= Qmax_optional p q.
++Proof. Admitted.

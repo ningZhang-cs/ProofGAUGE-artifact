@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__mul_ordering__event_03",
+  "task": "MA__bin_sizes__mul_ordering",
+  "task_file": "MA__bin_sizes__mul_ordering.rs",
+  "title": "Support a unit multiplier",
+  "intent": "Allow a multiplier of one and specify the resulting equality alongside the strict ordering for larger multipliers.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For positive x and y, the product is at least x; it equals x when y is one and exceeds x when y exceeds one.",
+  "affected_items": [
+    "mul_ordering"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A one-bin multiplier is a common degenerate configuration and should be supported without special client-side handling."
+}

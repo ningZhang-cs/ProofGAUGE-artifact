@@ -1,0 +1,15 @@
+{
+  "event_id": "NR__spec_t__hlproof__map_end_preserves_inv__completion_s2_01",
+  "task": "NR__spec_t__hlproof__map_end_preserves_inv",
+  "task_file": "NR__spec_t__hlproof__map_end_preserves_inv.rs",
+  "title": "Retain failed map requests for retry",
+  "intent": "When a map completion fails because the virtual region overlaps an existing mapping, keep the request pending so the thread can retry after the conflict is resolved. Successful completions should still mark the thread idle.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A failed MapEnd leaves the thread state and mappings unchanged; a successful MapEnd installs the mapping and returns the thread to Idle. Both outcomes preserve the invariant.",
+  "affected_items": [
+    "step_MapEnd",
+    "map_end_preserves_inv"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A mapping service may retain a failed request while an overlapping mapping is removed, avoiding the need for the caller to reconstruct the request before retrying."
+}

@@ -1,0 +1,15 @@
+{
+  "event_id": "ext_lib__theories__Core__Decision__decide_decideP__event_04",
+  "task_id": "ext_lib__theories__Core__Decision__decide_decideP",
+  "title": "Use a named decision representation",
+  "intent": "Replace the generic sumbool returned by decideP with a named Decision type and adapt its branch correspondence.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The named constructors retain proof evidence and select the same branch as decide.",
+  "changed_symbols": [
+    "Decision",
+    "decideP",
+    "decide_decideP"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Named constructors give a library a domain-specific decision API with retained proof evidence."
+}

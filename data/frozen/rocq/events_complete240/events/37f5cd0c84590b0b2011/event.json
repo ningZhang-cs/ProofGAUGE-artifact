@@ -1,0 +1,13 @@
+{
+  "event_id": "math_classes__varieties__semirings__decode_morphism_and_ops__event_01",
+  "task_id": "math_classes__varieties__semirings__decode_morphism_and_ops",
+  "title": "Round-trip morphism contract",
+  "intent": "Characterize algebra homomorphisms exactly by the semiring morphism on the single carrier.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A family is an algebra homomorphism if and only if its carrier map is a semiring morphism.",
+  "changed_symbols": [
+    "decode_morphism_and_ops"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need both views of a morphism to interoperate across APIs."
+}

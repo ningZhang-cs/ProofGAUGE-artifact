@@ -1,0 +1,44 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -188,6 +188,7 @@
+     constants_: Ghost<PersistentMemoryConstants>,
+     initial_region_view_: Ghost<PersistentMemoryRegionView>,
+     is_writable_absolute_addr_fn_: Ghost<spec_fn(int) -> bool>,
++    condition_: Ghost<spec_fn(Seq<u8>) -> bool>,
+ }
+ 
+ impl WriteRestrictedPersistentMemorySubregion {
+@@ -211,6 +212,10 @@
+         self.is_writable_absolute_addr_fn_@
+     }
+ 
++    pub closed spec fn condition(self) -> spec_fn(Seq<u8>) -> bool {
++        self.condition_@
++    }
++
+     pub closed spec fn initial_subregion_view(self) -> PersistentMemoryRegionView {
+         get_subregion_view(self.initial_region_view(), self.start(), self.len())
+     }
+@@ -292,6 +297,7 @@
+             result.len() == len,
+             result.initial_region_view() == wrpm@,
+             result.is_writable_absolute_addr_fn() == is_writable_absolute_addr_fn,
++            result.condition() == condition,
+             result.view(wrpm) == result.initial_subregion_view(),
+             result.view(wrpm) == get_subregion_view(wrpm@, start as nat, len),
+     {
+@@ -299,12 +305,14 @@
+         let ghost self_ghost1: PersistentMemoryConstants = arbitrary(); // TODO - replace with correct value
+         let ghost self_ghost2: PersistentMemoryRegionView = arbitrary(); // TODO - replace with correct value
+         let ghost self_ghost3: spec_fn(int) -> bool = arbitrary(); // TODO - replace with correct value
++        let ghost self_ghost4: spec_fn(Seq<u8>) -> bool = arbitrary();
+         let result = Self {
+             start_: start,
+             len_: Ghost(self_ghost0),
+             constants_: Ghost(self_ghost1),
+             initial_region_view_: Ghost(self_ghost2),
+             is_writable_absolute_addr_fn_: Ghost(self_ghost3),
++            condition_: Ghost(self_ghost4),
+         };
+         result
+     }

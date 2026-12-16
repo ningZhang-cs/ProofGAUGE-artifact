@@ -1,0 +1,38 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -7,6 +7,17 @@
+ 
+ verus!{
+ 
++// Request ID zero is reserved for control messages, and is not tracked as work.
++pub open spec fn request_id_is_tracked(rid: ReqId) -> bool {
++    rid > 0
++}
++
++pub fn is_tracked_request(rid: u64) -> (result: bool)
++    ensures result == request_id_is_tracked(rid as nat)
++{
++    rid != 0
++}
++
+ // File: spec/utils.rs
+ pub open spec fn seq_to_set<A>(seq: Seq<A>) -> Set<A> {
+     Set::new(|a: A| seq.contains(a))
+@@ -67,7 +78,7 @@
+         } else {
+             let node_id = combiners.dom().choose();
+             let req_ids = combiner_request_ids(combiners.remove(node_id));
+-            req_ids + seq_to_set(combiners[node_id].queued_ops())
++            req_ids + Set::new(|rid: ReqId| request_id_is_tracked(rid) && combiners[node_id].queued_ops().contains(rid))
+         }
+     } else {
+         arbitrary()
+@@ -78,7 +89,7 @@
+     combiners: Map<NodeId, CombinerState>,
+     rid: ReqId,
+ ) -> bool {
+-    forall|n| (#[trigger] combiners.contains_key(n)) ==> !combiners[n].queued_ops().contains(rid)
++    forall|n| (#[trigger] combiners.contains_key(n)) ==> (request_id_is_tracked(rid) ==> !combiners[n].queued_ops().contains(rid))
+ }
+ 
+ pub proof fn combiner_request_ids_not_contains(combiners: Map<NodeId, CombinerState>, rid: ReqId)

@@ -1,0 +1,7 @@
+{
+  "event_id": "plus_zero_strengthen",
+  "task_id": "plus_zero_right",
+  "intent": "Strengthen the statement by requiring the proof to expose a reusable anchor for n + 0 = n before a future arithmetic simplification.",
+  "changed_symbols": ["plus", "0", "n"],
+  "expected_repair_signal": "The explicit variant should expose more local anchors, while the automated variant is shorter but more opaque."
+}

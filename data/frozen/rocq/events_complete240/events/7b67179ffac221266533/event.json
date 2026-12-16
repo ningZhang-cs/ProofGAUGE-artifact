@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__Partition__bertrand_fun_aux_correct__event_02",
+  "task_id": "bertrand__theories__Partition__bertrand_fun_aux_correct",
+  "title": "Search from the upper endpoint",
+  "intent": "Change the search to inspect the interval in descending order and specify the resulting last prime.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The result is the largest prime in the inclusive interval, or zero if none exists.",
+  "changed_symbols": [
+    "bertrand_fun_aux",
+    "bertrand_fun_aux_correct"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Applications may need the closest prime below an upper limit."
+}

@@ -1,0 +1,16 @@
+{
+  "event_id": "graph_theory__theories__core__wpgt__isubgraph_Lovasz__event_02",
+  "task_id": "graph_theory__theories__core__wpgt__isubgraph_Lovasz",
+  "title": "Append existing replicas after new replicas",
+  "intent": "Change the replica expansion API to place the existing replicas after a newly allocated prefix at each vertex.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The embedding maps index j to k x + j in the expanded fiber.",
+  "changed_symbols": [
+    "lovasz_map",
+    "lovasz_map_inj",
+    "lovasz_map_embedding",
+    "isubgraph_Lovasz"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Replica expansion APIs need explicit, composable guarantees as clients evolve."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "dblib__src__Environments__length_empty__event_02",
+  "task_id": "dblib__src__Environments__length_empty",
+  "title": "Reset an environment",
+  "intent": "Add a reset operation that discards all slots and specify its length and lookup behavior.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Resetting any environment produces zero slots and no defined lookup.",
+  "changed_symbols": [
+    "reset",
+    "length_empty"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A reusable reset operation gives clients a way to discard an existing context without retaining stale slots."
+}

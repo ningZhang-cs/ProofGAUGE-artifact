@@ -1,0 +1,36 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -29,10 +29,19 @@
+ 
+ pub struct CommitMask {
+     mask: [usize; 8],     // size = COMMIT_MASK_FIELD_COUNT
++    committed_count: usize, // number of committed entries
+ }
+ 
+ impl CommitMask{
+ 
++    pub closed spec fn count(&self) -> usize { self.committed_count }
++
++    pub fn committed_count(&self) -> (count: usize)
++        ensures count == self.count()
++    {
++        self.committed_count
++    }
++
+     pub closed spec fn view(&self) -> Set<int> {
+         Set::new(|t: (int, usize)|
+                  0 <= t.0 < 8 && t.1 < 64
+@@ -58,9 +67,11 @@
+ 	}
+ 
+     pub fn empty() -> (cm: CommitMask)
+-        ensures cm@ == Set::<int>::empty()
++        ensures
++            cm@ == Set::<int>::empty(),
++            cm.count() == 0,
+     {
+-        let res = CommitMask { mask: [ 0, 0, 0, 0, 0, 0, 0, 0 ] };
++        let res = CommitMask { mask: [ 0, 0, 0, 0, 0, 0, 0, 0 ], committed_count: 0 };
+         res
+     }
+ }

@@ -1,0 +1,16 @@
+{
+  "event_id": "AL__eventually_propagate_backwards__event_02",
+  "task": "AL__eventually_propagate_backwards",
+  "task_file": "AL__eventually_propagate_backwards.rs",
+  "title": "Advance a cursor by one instant",
+  "intent": "Add a checked cursor advance and adapt backward propagation to the preceding instant.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Advancing a cursor yields its next instant unless the cursor is at the maximum; eventuality propagates back one instant.",
+  "affected_items": [
+    "next_instant",
+    "advance_cursor",
+    "eventually_propagate_backwards"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A discrete execution cursor needs overflow-safe advancement and a matching temporal rule."
+}

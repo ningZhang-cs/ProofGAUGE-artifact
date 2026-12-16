@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__PolAux__Nplus_lt_compat_l__event_01",
+  "task_id": "poltac__PolAux__Nplus_lt_compat_l",
+  "title": "Expose order cancellation for translated values",
+  "intent": "Strengthen the translation lemma to characterize strict order in both directions.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For every offset, comparing translated values is equivalent to comparing the original values.",
+  "changed_symbols": [
+    "Nplus_lt_compat_l"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients normalizing arithmetic comparisons need both preservation and cancellation."
+}

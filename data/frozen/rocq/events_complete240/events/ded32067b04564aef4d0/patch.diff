@@ -1,0 +1,21 @@
+--- base_task.v
++++ changed_task.v
+@@ -39,6 +39,15 @@
+   * rewrite Hj Hj2. apply/eqP. apply/ord_inj. by rewrite lift0.
+ Qed.
+ 
+-Lemma ord2P0 n : ord2P (@ord0 n.+1) = Ord20 (eqxx _).
+-Proof.
+-Admitted.
++(* A compact region code for clients that do not need dependent evidence. *)
++Definition ord2_region n (m : 'I_n.+2) : nat :=
++  match ord2P m with
++  | Ord20 _ => 0
++  | Ord2M _ => 1
++  | Ord2C _ _ => 2
++  end.
++
++Lemma ord2P0 n :
++  ord2P (@ord0 n.+1) = Ord20 (eqxx _) /\
++  ord2_region (@ord0 n.+1) = 0.
++Proof. Admitted.

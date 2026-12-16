@@ -1,0 +1,13 @@
+{
+  "event_id": "ext_lib__theories__Data__Prop__exists_iff__event_03",
+  "task_id": "ext_lib__theories__Data__Prop__exists_iff",
+  "title": "Handle absent optional witnesses",
+  "intent": "Support predicates on optional witnesses, including the absent case. Relate an optional witness to either an accepted absence or an ordinary present witness.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The existential over options is equivalent to acceptance of None or existence of an accepted Some value.",
+  "changed_symbols": [
+    "exists_iff"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Optional values arise when callers need to represent missing witnesses explicitly."
+}

@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Omega__Omega_EQ_Union__event_01",
+  "task_id": "zfc__Omega__Omega_EQ_Union",
+  "title": "Expose the membership characterization",
+  "intent": "Strengthen the union theorem to also characterize membership in the union for every set.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The equality and both directions of the membership equivalence hold.",
+  "changed_symbols": [
+    "Omega_EQ_Union"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need a pointwise membership contract alongside extensional equality."
+}

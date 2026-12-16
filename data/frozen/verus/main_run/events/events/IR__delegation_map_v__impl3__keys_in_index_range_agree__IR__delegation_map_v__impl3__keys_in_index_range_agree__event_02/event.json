@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__delegation_map_v__impl3__keys_in_index_range_agree__event_02",
+  "task": "IR__delegation_map_v__impl3__keys_in_index_range_agree",
+  "task_file": "IR__delegation_map_v__impl3__keys_in_index_range_agree.rs",
+  "title": "Return an explicit disagreement flag",
+  "intent": "Change the second result to indicate whether any value in the range differs from the requested endpoint.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The second flag is true exactly when at least one indexed map value differs.",
+  "affected_items": [
+    "StrictlyOrderedMap::keys_in_index_range_agree"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A caller can consume a direct disagreement signal instead of interpreting the previous last-only flag."
+}

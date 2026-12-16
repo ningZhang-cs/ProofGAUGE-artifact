@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -237,6 +237,8 @@
+ now apply FiniteT_impl_CountableT, Finite_ens_type.
+ Qed.
+ 
+-Lemma positive_countable: CountableT positive.
+-Proof.
+-Admitted.
++Definition positive_index (p : positive) : nat := Nat.pred (Pos.to_nat p).
++
++Lemma positive_countable :
++  CountableT positive /\ bijective positive_index.
++Proof. Admitted.

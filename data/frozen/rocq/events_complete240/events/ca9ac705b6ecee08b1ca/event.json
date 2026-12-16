@@ -1,0 +1,13 @@
+{
+  "event_id": "sudoku__theories__Div__mod_mult_comp__event_03",
+  "task_id": "sudoku__theories__Div__mod_mult_comp",
+  "title": "Support a zero modulus",
+  "intent": "Remove the positive-modulus restriction and specify the result at zero using Coq natural-number modulo semantics.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The original remainder law holds for positive moduli; at modulus zero both sides equal n.",
+  "changed_symbols": [
+    "mod_mult_comp"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Natural-number modulo has a defined zero case, so callers can avoid splitting on the divisor."
+}

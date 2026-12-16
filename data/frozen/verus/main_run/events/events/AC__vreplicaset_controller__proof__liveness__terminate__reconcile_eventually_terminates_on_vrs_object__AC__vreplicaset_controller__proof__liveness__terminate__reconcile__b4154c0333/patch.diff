@@ -1,0 +1,46 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -4515,17 +4515,17 @@
+     )
+ }
+ 
+-pub open spec fn after_create_pod_rank(controller_id: int, vrs: VReplicaSetView, diff: nat) -> StatePred<ClusterState> {
++pub open spec fn after_create_pod_rank(controller_id: int, vrs: VReplicaSetView, diff: int) -> StatePred<ClusterState> {
+     |s: ClusterState| {
+-        ||| at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::AfterCreatePod(diff))(s)
++        ||| at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::AfterCreatePod(diff as nat))(s) && diff >= 0
+         // There may have been an error as well.
+         ||| at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::Error)(s)
+     }
+ }
+ 
+-pub open spec fn after_delete_pod_rank(controller_id: int, vrs: VReplicaSetView, diff: nat) -> StatePred<ClusterState> {
++pub open spec fn after_delete_pod_rank(controller_id: int, vrs: VReplicaSetView, diff: int) -> StatePred<ClusterState> {
+     |s: ClusterState| {
+-        ||| at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::AfterDeletePod(diff))(s)
++        ||| at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::AfterDeletePod(diff as nat))(s) && diff >= 0
+         // There may have been an error as well.
+         ||| at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::Error)(s)
+     }
+@@ -4620,8 +4620,8 @@
+                 )
+             )))),
+     ensures
+-        spec.entails(lift_state(after_create_pod_rank(controller_id, vrs, n))
+-            .leads_to(lift_state(after_create_pod_rank(controller_id, vrs, (n - 1) as nat)))),
++        spec.entails(lift_state(after_create_pod_rank(controller_id, vrs, n as int))
++            .leads_to(lift_state(after_create_pod_rank(controller_id, vrs, (n - 1) as int)))),
+ 	{
+ 		unimplemented!()
+ 	}
+@@ -4660,8 +4660,8 @@
+                 )
+             )))),
+     ensures
+-        spec.entails(lift_state(after_delete_pod_rank(controller_id, vrs, n))
+-            .leads_to(lift_state(after_delete_pod_rank(controller_id, vrs, (n - 1) as nat)))),
++        spec.entails(lift_state(after_delete_pod_rank(controller_id, vrs, n as int))
++            .leads_to(lift_state(after_delete_pod_rank(controller_id, vrs, (n - 1) as int)))),
+ 	{
+ 		unimplemented!()
+ 	}

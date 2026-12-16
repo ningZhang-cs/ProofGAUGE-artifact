@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__leads_to_apply__event_02",
+  "task": "AL__leads_to_apply",
+  "task_file": "AL__leads_to_apply.rs",
+  "title": "Select which temporal milestone to check",
+  "intent": "Make the application rule executable and return the requested milestone selection. Its contract must justify eventual occurrence of whichever milestone is selected.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The returned flag matches the requested milestone and the corresponding predicate eventually holds.",
+  "affected_items": [
+    "leads_to_apply"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A runtime monitor may choose between tracking the initial milestone and the eventual outcome."
+}

@@ -1,0 +1,30 @@
+--- a/base_task.rs
++++ b/changed_task.rs
+@@ -38,7 +38,7 @@
+     type Type = Seq<C::Type>;
+ 
+     open spec fn spec_serialize(&self, vs: Self::Type) -> Seq<u8> {
+-        vs.fold_left(Seq::empty(), |acc: Seq<u8>, v| acc + self.0.spec_serialize(v))
++        vs.fold_left(Seq::empty(), |acc: Seq<u8>, v| acc + (seq![0u8] + self.0.spec_serialize(v)))
+     }
+ 
+ }
+@@ -70,10 +70,17 @@
+ 
+ impl<C: SecureSpecCombinator> Repeat<C> {
+ 
++    /// Emit the framing tag used before every repeated value.
++    pub fn write_tag(&self, out: &mut Vec<u8>)
++        ensures out@ == old(out)@ + seq![0u8]
++    {
++        out.push(0u8);
++    }
++
+     #[verusfmt::skip]
+     proof fn lemma_serialize_add(&self, v: C::Type, vs: Seq<C::Type>)
+         ensures
+-            self.spec_serialize(seq![v] + vs) == self.0.spec_serialize(v) + self.spec_serialize(vs)
++            self.spec_serialize(seq![v] + vs) == seq![0u8] + self.0.spec_serialize(v) + self.spec_serialize(vs)
+     {
+     }
+ 

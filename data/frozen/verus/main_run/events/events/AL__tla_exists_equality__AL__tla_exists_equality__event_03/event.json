@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__tla_exists_equality__event_03",
+  "task": "AL__tla_exists_equality",
+  "task_file": "AL__tla_exists_equality.rs",
+  "title": "Support empty bounded witness domains",
+  "intent": "Restrict witness enumeration to indices below a supplied limit, including zero.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Lifting a bounded state existential equals a temporal existential over bounded witnesses, including when the bound is zero.",
+  "affected_items": [
+    "tla_exists_equality"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Finite instance sets can be empty, so the rule must cover zero as well as positive bounds."
+}

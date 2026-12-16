@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__PowerBinomial__power_div_binomial__event_03",
+  "task_id": "bertrand__theories__PowerBinomial__power_div_binomial",
+  "title": "Support the empty central binomial",
+  "intent": "Remove the positivity requirement on n so that the central binomial at zero is covered.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The same valuation formula holds when n is zero. ",
+  "changed_symbols": [
+    "power_div_binomial"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients need a stable, useful formulation as the arithmetic interface evolves."
+}

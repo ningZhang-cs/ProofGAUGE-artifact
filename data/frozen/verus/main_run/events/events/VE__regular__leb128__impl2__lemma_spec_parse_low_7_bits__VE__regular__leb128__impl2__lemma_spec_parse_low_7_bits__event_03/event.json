@@ -1,0 +1,15 @@
+{
+  "event_id": "VE__regular__leb128__impl2__lemma_spec_parse_low_7_bits__event_03",
+  "task": "VE__regular__leb128__impl2__lemma_spec_parse_low_7_bits",
+  "task_file": "VE__regular__leb128__impl2__lemma_spec_parse_low_7_bits.rs",
+  "title": "Accept an empty encoding as zero",
+  "intent": "Allow an empty input to encode zero and extend the parsing lemma to cover it.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Empty input succeeds with zero bytes consumed and value zero; nonempty successes retain their low payload bits.",
+  "affected_items": [
+    "UnsignedLEB128::spec_parse",
+    "UnsignedLEB128::lemma_spec_parse_low_7_bits"
+  ],
+  "difficulty": "small",
+  "why_realistic": "An optional integer field can represent its default value using an empty buffer."
+}

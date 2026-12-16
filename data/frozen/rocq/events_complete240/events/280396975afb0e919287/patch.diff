@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -54,6 +54,11 @@
+ #[export] Hint Resolve eqConstrStateNil eqConstrStateTail eqConstrStateComp1
+   eqConstrStateComp2 eqConstrStateComp3 eqConstrStateComp4 eqConstrStateContr : stalmarck.
+ 
+-Theorem eqConstrStateRef : forall (a : rZ) (S : State), eqConstrState S a a.
+-Proof.
+-Admitted.
++(** Do not allocate an entry for an equation already true by reflexivity. *)
++Definition addNontrivialEq (p : rZ * rZ) (S : State) : State :=
++  if rZDec (fst p) (snd p) then S else p :: S.
++
++Theorem eqConstrStateRef : forall (a : rZ) (p : rZ * rZ) (S : State),
++  eqConstrState (addNontrivialEq p S) a a /\
++  (fst p = snd p -> addNontrivialEq p S = S).
++Proof. Admitted.

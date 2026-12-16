@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__strengthen_next__event_03",
+  "task": "AL__strengthen_next",
+  "task_file": "AL__strengthen_next.rs",
+  "title": "Support finite transition prefixes including zero steps",
+  "intent": "Allow the strengthening rule to operate over a finite prefix, including an empty prefix, without requiring facts beyond that prefix.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For every natural-number step count, including zero, the combined action holds at each step strictly before the bound.",
+  "affected_items": [
+    "always_before",
+    "strengthen_next"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Bounded model checking and finite execution logs need rules that handle empty traces and do not assume an infinite verified prefix."
+}

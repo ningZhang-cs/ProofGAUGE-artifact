@@ -1,0 +1,10 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -82,6 +82,7 @@
+         usize2user(ret) == page_entry.perm.user,
+         usize2pa(ret) == page_entry.addr,
+         usize2page_entry_perm(ret) =~= page_entry.perm,
++        ret & 0x7fff_0000_0000_0f78usize == 0,
+ {
+     let mut ret: usize = page_entry.addr;
+ 

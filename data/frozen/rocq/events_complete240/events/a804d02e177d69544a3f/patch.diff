@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -338,10 +338,8 @@
+ Qed.
+ 
+ Lemma inverse_image_surjective_singleton
+-  {X Y : Type}
+-  (f : X -> Y)
+-  (T : Ensemble X) :
++  {X Y : Type} (f : X -> Y) (T : Ensemble X) :
+   surjective f ->
+-  Included (inverse_image (inverse_image f) (Singleton T)) (Singleton (Im T f)).
+-Proof.
+-Admitted.
++  (inverse_image (inverse_image f) (Singleton T) = Singleton (Im T f) <->
++   inverse_image f (Im T f) = T).
++Proof. Admitted.

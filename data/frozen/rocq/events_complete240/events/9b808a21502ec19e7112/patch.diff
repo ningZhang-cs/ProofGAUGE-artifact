@@ -1,0 +1,40 @@
+--- base_task.v
++++ changed_task.v
+@@ -61,15 +61,15 @@
+   | MINUS => Zminus
+  end.
+ 
+-(** I consider only three comparison operators [EQ], [NEQ] and
+-[LE]. Their meaning is given by [eval_relOP] below *)
+-Inductive relOP: Type := EQ | NEQ | LE.
++(** I consider comparison operators [EQ], [NEQ], [LE], and the loop guard [ACTIVE]. Their meaning is given by [eval_relOP] below *)
++Inductive relOP: Type := EQ | NEQ | LE | ACTIVE.
+ 
+ Definition eval_relOP: relOP -> Z -> Z -> bool :=
+  fun op => match op with
+   | EQ => Zeq_bool
+   | NEQ => Zneq_bool
+   | LE => Zle_bool
++  | ACTIVE => fun x y => (negb (Z.eqb x y) && negb (Z.eqb x 0) && negb (Z.eqb y 0))%bool
+  end.
+ 
+ (** Here is the abstract syntax of expressions. The semantics is given
+@@ -107,13 +107,12 @@
+ 
+ (** ** A [gcd] computation in this language *)
+ Definition gcd :=
+-  (Iwhile (NEQ VX VY)
++  (Iwhile (ACTIVE VX VY)
+           (Iif (LE VX VY)
+                (Iset VY (MINUS VY VX))
+                (Iset VX (MINUS VX VY)))).
+ 
+-(** A small technical lemma on the mathematical notion of gcd (called
+-[Zis_gcd]) *)
+-Lemma Zgcd_minus: forall a b d:Z, Zis_gcd a (b - a) d -> Zis_gcd a b d.
+-Proof.
+-Admitted.
++(** Preservation of the gcd across the updated subtraction step. *)
++Lemma Zgcd_minus: forall a b d:Z,
++  Zis_gcd a (if (Z.eqb a 0 || Z.eqb b 0)%bool then b else b - a) d -> Zis_gcd a b d.
++Proof. Admitted.

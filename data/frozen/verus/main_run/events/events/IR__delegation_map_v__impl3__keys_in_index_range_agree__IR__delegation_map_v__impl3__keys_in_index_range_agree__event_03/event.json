@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__delegation_map_v__impl3__keys_in_index_range_agree__event_03",
+  "task": "IR__delegation_map_v__impl3__keys_in_index_range_agree",
+  "task_file": "IR__delegation_map_v__impl3__keys_in_index_range_agree.rs",
+  "title": "Support empty half-open ranges",
+  "intent": "Accept half-open index ranges, including empty ranges and ranges ending at the map length. Keep the last-only mismatch meaning for nonempty disagreement.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Empty ranges agree; nonempty ranges are checked through the existing inclusive helper.",
+  "affected_items": [
+    "StrictlyOrderedMap::keys_in_index_range_agree"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Half-open ranges compose naturally with vector lengths and allow empty slices."
+}

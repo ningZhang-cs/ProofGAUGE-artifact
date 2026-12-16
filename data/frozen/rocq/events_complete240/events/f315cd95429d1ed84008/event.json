@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__NatAux__mult_lt_compat_l__event_01",
+  "task_id": "poltac__NatAux__mult_lt_compat_l",
+  "title": "Characterize strict scaling",
+  "intent": "Strengthen the scaling contract to characterize exactly when multiplication produces a strict inequality.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The scaled values are strictly ordered exactly when the inputs are strictly ordered and the multiplier is positive.",
+  "changed_symbols": [
+    "mult_lt_compat_l"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients can use the reverse implication to recover preconditions from an observed scaled inequality."
+}

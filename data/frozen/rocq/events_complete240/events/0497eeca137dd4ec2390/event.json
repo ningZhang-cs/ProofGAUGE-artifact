@@ -1,0 +1,14 @@
+{
+  "event_id": "reglang__theories__wmso__sat_orI__event_03",
+  "task_id": "reglang__theories__wmso__sat_orI",
+  "title": "Supply a default for an empty disjunction",
+  "intent": "Allow callers to provide a fallback formula for an empty sequence of alternatives.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The fallback establishes satisfaction for an empty sequence, while a satisfying member establishes it for a nonempty sequence.",
+  "changed_symbols": [
+    "or_with_default",
+    "sat_orI"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers aggregating alternatives may need an explicit fallback when none are available."
+}

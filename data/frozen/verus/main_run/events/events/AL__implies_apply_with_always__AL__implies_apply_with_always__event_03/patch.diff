@@ -1,0 +1,22 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -58,11 +58,15 @@
+ 		unimplemented!()
+ 	}
+ 
+-proof fn implies_apply_with_always<T>(ex: Execution<T>, p: TempPred<T>, q: TempPred<T>)
++pub open spec fn always_before<T>(temp_pred: TempPred<T>, end: nat) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| forall |i: nat| i < end ==> #[trigger] temp_pred.satisfied_by(ex.suffix(i)))
++}
++
++proof fn implies_apply_with_always<T>(ex: Execution<T>, p: TempPred<T>, q: TempPred<T>, end: nat)
+     requires
+-        always(p.implies(q)).satisfied_by(ex),
+-        always(p).satisfied_by(ex),
+-    ensures always(q).satisfied_by(ex),
++        always_before(p.implies(q), end).satisfied_by(ex),
++        always_before(p, end).satisfied_by(ex),
++    ensures always_before(q, end).satisfied_by(ex),
+ {
+ }
+ 

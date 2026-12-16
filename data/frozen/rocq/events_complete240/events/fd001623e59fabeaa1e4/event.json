@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Sets__EQ_INC__event_04",
+  "task_id": "zfc__Sets__EQ_INC",
+  "title": "Represent inclusion with indexed witnesses",
+  "intent": "Refactor inclusion to store a matching target index for every source index, and adapt EQ_INC to the new representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Extensional equality supplies the indexed witnesses needed for inclusion.",
+  "changed_symbols": [
+    "INC",
+    "EQ_INC"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Indexed witnesses let consumers work directly with the underlying set presentation without unpacking general membership."
+}

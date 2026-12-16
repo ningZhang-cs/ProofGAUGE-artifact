@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__commit_mask__impl__lemma_view__event_02",
+  "task": "MA__commit_mask__impl__lemma_view",
+  "task_file": "MA__commit_mask__impl__lemma_view.rs",
+  "title": "Add checked membership lookup",
+  "intent": "Provide an executable membership query that returns false for indices outside the mask and agrees with the abstract view. Strengthen the view lemma with its bounds.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The lookup reports exactly whether the index belongs to the view, including out-of-range inputs.",
+  "affected_items": [
+    "CommitMask::contains",
+    "CommitMask::lemma_view"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers need a safe way to query committed positions without manually decoding words."
+}

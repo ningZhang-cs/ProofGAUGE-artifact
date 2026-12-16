@@ -1,0 +1,17 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -78,9 +78,12 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn leads_to_self_temp<T>(p: TempPred<T>)
+-    ensures valid(p.leads_to(p)),
++pub fn leads_to_self_temp<T>(p: Ghost<TempPred<T>>, cursor: u64) -> (next: u64)
++    ensures
++        valid(p@.leads_to(p@)),
++        next as int == if cursor == u64::MAX { cursor as int } else { cursor as int + 1 },
+ {
++    if cursor == u64::MAX { cursor } else { cursor + 1 }
+ }
+ 
+ 

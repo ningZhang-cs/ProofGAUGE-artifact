@@ -1,0 +1,10 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -3708,6 +3708,7 @@
+     &&& objects_to_pods(resp_objs).unwrap().no_duplicates()
+     &&& resp_objs.no_duplicates()
+     &&& resp_obj_keys.no_duplicates()
++    &&& forall |obj| resp_objs.contains(obj) ==> s.resources().contains_key(#[trigger] obj.object_ref()) && s.resources()[obj.object_ref()] == obj
+     &&& forall |obj| resp_objs.contains(obj) ==> #[trigger] PodView::unmarshal(obj) is Ok
+     &&& forall |obj| resp_objs.contains(obj) ==> #[trigger] PodView::unmarshal(obj).unwrap().metadata.namespace is Some
+     &&& forall |obj| resp_objs.contains(obj) ==> #[trigger] PodView::unmarshal(obj).unwrap().metadata.namespace == vrs.metadata.namespace

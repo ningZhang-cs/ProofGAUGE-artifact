@@ -1,0 +1,15 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -72,8 +72,10 @@
+ 		unimplemented!()
+ 	}
+ 
+-proof fn tla_exists_equality<T, A>(f: spec_fn(A, T) -> bool)
+-    ensures lift_state(|t| exists |a| #[trigger] f(a, t)) == tla_exists(|a| lift_state(|t| f(a, t))),
++proof fn tla_exists_equality<T>(f: spec_fn(nat, T) -> bool, limit: nat, ex: Execution<T>)
++    ensures lift_state(|t| exists |a: nat| a < limit && #[trigger] f(a, t))
++        == tla_exists(|a: nat| lift_state(|t| a < limit && f(a, t))),
++        limit == 0 ==> !tla_exists(|a: nat| lift_state(|t| a < limit && f(a, t))).satisfied_by(ex),
+ {
+ }
+ 

@@ -1,0 +1,10 @@
+--- base_task.v
++++ changed_task.v
+@@ -164,6 +164,6 @@
+ simpl in |- *; auto.
+ Qed.
+ 
+-Theorem monO_n0 : forall m : mon 0, m = n_0.
++Theorem monO_n0 : forall m n : mon 0, m = n.
+ Proof.
+ Admitted.

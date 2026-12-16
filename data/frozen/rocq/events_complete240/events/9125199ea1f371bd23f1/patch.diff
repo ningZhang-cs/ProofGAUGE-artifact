@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -38,7 +38,7 @@
+ Qed.
+ 
+ Theorem pols_test5 x y z :
+-  x + y * (y + z) = 2 * z ->
++  x + y * (y + z) = 2 * z <->
+   2 * x + y * (y + z) = (x + z) + z.
+ Proof.
+ Admitted.

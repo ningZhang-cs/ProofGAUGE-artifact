@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__FiniteTypes__inj_finite__event_02",
+  "task_id": "zorns_lemma__FiniteTypes__inj_finite",
+  "title": "Handle a partial lookup",
+  "intent": "Allow the map to fail with None and prove that its successful inputs form a finite type when successful outputs uniquely identify inputs.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The subtype of inputs for which the partial function succeeds is finite.",
+  "changed_symbols": [
+    "inj_finite"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need this domain or interface when reusing finiteness results in larger developments."
+}

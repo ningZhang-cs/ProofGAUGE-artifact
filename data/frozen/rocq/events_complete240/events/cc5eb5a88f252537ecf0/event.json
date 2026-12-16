@@ -1,0 +1,14 @@
+{
+  "event_id": "graph_theory__theories__core__bij__option_sum_unit__event_04",
+  "task_id": "graph_theory__theories__core__bij__option_sum_unit",
+  "title": "Use a named optional-value representation",
+  "intent": "Replace the generic sum encoding with a dedicated tagged representation for optional values.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The bijection relates option A to the new named constructors for missing and present values.",
+  "changed_symbols": [
+    "optional_view",
+    "option_sum_unit"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A domain-specific tagged type gives clients meaningful constructors and isolates them from generic sum layout."
+}

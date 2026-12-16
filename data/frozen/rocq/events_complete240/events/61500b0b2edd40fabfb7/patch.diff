@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -497,10 +497,8 @@
+ reflexivity.
+ Qed.
+ 
+-Lemma inj_finite: forall (X Y:Type) (f:X->Y),
++Theorem inj_finite: forall (X Y:Type) (f:X->Y),
+   FiniteT Y -> injective f ->
+-  (forall y:Y, (exists x:X, f x = y) \/
+-               (~ exists x:X, f x = y)) ->
+-  FiniteT X.
+-Proof.
+-Admitted.
++  (forall y:Y, (exists x:X, f x = y) \/ (~ exists x:X, f x = y)) ->
++  Finite _ (@Full_set X).
++Proof. Admitted.

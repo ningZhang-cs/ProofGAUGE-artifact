@@ -1,0 +1,15 @@
+{
+  "event_id": "bertrand__theories__Div__divides_pdiv__event_04",
+  "task_id": "bertrand__theories__Div__divides_pdiv",
+  "title": "Return a named division result",
+  "intent": "Expose division results through a record with named quotient and remainder fields, and migrate the divisibility guarantee to that representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The remainder field of the named division result is zero for a divisible dividend and positive divisor.",
+  "changed_symbols": [
+    "division_result",
+    "pdiv_result",
+    "divides_pdiv"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Division APIs evolve as clients require clearer contracts, edge-case handling, or structured results."
+}

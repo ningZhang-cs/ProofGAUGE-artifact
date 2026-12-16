@@ -1,0 +1,16 @@
+{
+  "event_id": "hoare_tut__exgcd__gcd_partial_proof__event_04",
+  "task_id": "hoare_tut__exgcd__gcd_partial_proof",
+  "title": "Name the environment fields",
+  "intent": "Replace the pair-based environment with a record whose fields name the two registers.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Reads, updates, and the gcd correctness theorem work with the named-field environment.",
+  "changed_symbols": [
+    "Example.Env",
+    "Example.upd",
+    "Example.get",
+    "gcd_partial_proof"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Named fields make the register representation easier to extend without relying on tuple positions."
+}

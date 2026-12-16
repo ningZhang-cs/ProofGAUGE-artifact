@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__CountableTypes__countable_img__event_04",
+  "task_id": "zorns_lemma__CountableTypes__countable_img",
+  "title": "Represent images using existential membership",
+  "intent": "Replace the inductive image representation with an existential membership predicate.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The existentially represented image of a countable set is countable.",
+  "changed_symbols": [
+    "countable_img",
+    "ImageExists"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A client needs a precise image-countability result matching the evolved API and its edge cases."
+}

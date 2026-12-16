@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__map_values_weaknes_no_duplicates__event_02",
+  "task": "AL__map_values_weaknes_no_duplicates",
+  "task_file": "AL__map_values_weaknes_no_duplicates.rs",
+  "title": "Check derived keys at runtime",
+  "intent": "Add a runtime check for duplicate decimal last digits and establish source uniqueness on success.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The checker returns true exactly when all last digits are distinct, and a successful result guarantees distinct inputs.",
+  "affected_items": [
+    "map_values_weakens_no_duplicates",
+    "distinct_last_digits"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Applications often validate uniqueness of normalized keys before accepting records."
+}

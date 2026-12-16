@@ -1,0 +1,17 @@
+--- a/base_task.v
++++ b/changed_task.v
+@@ -39,6 +39,7 @@
+   | FoundG :
+       forall (a : A) (l : list A),
+       ExistsL A (fun x : A => R x a) l -> GoodR A R (a :: l)
++  | FoundSelf : forall (a : A) (l : list A), R a a -> GoodR A R (a :: l)
+   | SearchG : forall (a : A) (l : list A), GoodR A R l -> GoodR A R (a :: l).
+ 
+ #[export] Hint Resolve FoundG SearchG : core.
+@@ -55,5 +56,4 @@
+ Lemma monGoodR :
+  forall (A : Type) (R : Rel A) (xs bs cs : list A),
+   GoodR A R (xs ++ bs) -> GoodR A R (xs ++ cs ++ bs).
+-Proof.
+-Admitted.
++Proof. Admitted.

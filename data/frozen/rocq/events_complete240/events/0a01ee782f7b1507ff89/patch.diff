@@ -1,0 +1,19 @@
+--- base_task.v
++++ changed_task.v
+@@ -195,11 +195,13 @@
+ 
+ (* Type preservation. *)
+ 
++
+ Lemma term_weakening:
+   forall E t T,
+   j E t T ->
+   forall x U E',
+   insert x U E = E' ->
+-  j E' (shift x t) T.
+-Proof.
+-Admitted.
++  j E' (shift x t) T /\
++  lookup x E' = Some U /\
++  (forall y, lookup (shift x y) E' = lookup y E).
++Proof. Admitted.

@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -280,6 +280,6 @@
+   LiftLift ->
+   forall wk k ws s t,
+   k >= s + ws ->
++  s <= k - ws /\
+   lift wk k (lift ws s t) = lift ws s (lift wk (k - ws) t).
+-Proof.
+-Admitted.
++Proof. Admitted.

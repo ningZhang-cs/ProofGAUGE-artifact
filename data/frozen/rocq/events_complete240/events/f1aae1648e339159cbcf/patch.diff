@@ -1,0 +1,23 @@
+--- base_task.v
++++ changed_task.v
+@@ -115,9 +115,15 @@
+ Qed.
+ 
+ (** It is monotone *)
++(** A missing result represents a run that has not been started. *)
++Definition stalmarckOptionalP (input : State) (L : list triplet) (result : option State) : Prop :=
++ match result with Some output => stalmarckP input L output | None => True end.
++
++Definition stalmarckOptionalBound (input : State) (result : option State) (output : State) : Prop :=
++ match result with Some prior => inclState prior output | None => inclState input output end.
++
+ Theorem stalmarckMonotoneEx :
+- forall (S1 S2 S3 : State) (L : list triplet),
+- stalmarckP S1 L S3 ->
+- inclState S1 S2 -> exists S4 : State, stalmarckP S2 L S4 /\ inclState S3 S4.
+-Proof.
+-Admitted.
++ forall (S1 S2 : State) (L : list triplet) (prior : option State),
++ stalmarckOptionalP S1 L prior -> inclState S1 S2 ->
++ exists S4 : State, stalmarckP S2 L S4 /\ stalmarckOptionalBound S1 prior S4.
++Proof. Admitted.

@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -259,6 +259,9 @@
+ 
+ (* The axioms of the pair *)
+ 
+-Theorem IN_Paire_left : forall E E' : Ens, IN E (Paire E E').
+-Proof.
+-Admitted.
++Definition Paire_optional (enabled : bool) (E E' : Ens) : Ens :=
++  if enabled then Paire E E' else Paire E' E'.
++
++Theorem IN_Paire_left : forall enabled E E',
++  IN E (Paire_optional enabled E E') <-> enabled = true \/ EQ E E'.
++Proof. Admitted.

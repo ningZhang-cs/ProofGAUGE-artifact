@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__seq_pred_false_on_all_elements_implies_empty_filter__event_01",
+  "task": "AL__seq_pred_false_on_all_elements_implies_empty_filter",
+  "task_file": "AL__seq_pred_false_on_all_elements_implies_empty_filter.rs",
+  "title": "Guarantee empty filtered prefixes",
+  "intent": "Strengthen the rejection lemma to guarantee that filtering every prefix also produces an empty sequence.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every prefix of a sequence whose elements all fail the predicate filters to empty.",
+  "affected_items": [
+    "seq_pred_false_on_all_elements_implies_empty_filter"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers processing prefixes need the same guarantee as callers processing the full sequence."
+}

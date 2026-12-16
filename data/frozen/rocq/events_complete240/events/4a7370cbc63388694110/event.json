@@ -1,0 +1,15 @@
+{
+  "event_id": "sudoku__theories__ListOp__list_nat_eq_correct__event_02",
+  "task_id": "sudoku__theories__ListOp__list_nat_eq_correct",
+  "title": "Ignore unfilled cells during comparison",
+  "intent": "Compare the sequences of filled cells, ignoring zero-valued placeholders.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The result decides equality after all zero cells are removed.",
+  "changed_symbols": [
+    "list_nat_eq_raw",
+    "list_nat_eq",
+    "list_nat_eq_correct"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Sudoku rows can contain zero placeholders for cells that have not been filled."
+}

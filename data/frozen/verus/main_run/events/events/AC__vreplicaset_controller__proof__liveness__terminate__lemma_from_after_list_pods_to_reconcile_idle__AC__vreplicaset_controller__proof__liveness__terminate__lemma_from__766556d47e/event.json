@@ -1,0 +1,15 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_after_list_pods_to_reconcile_idle__event_04",
+  "task": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_after_list_pods_to_reconcile_idle",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_after_list_pods_to_reconcile_idle.rs",
+  "title": "Require decoded reconcile states in step predicates",
+  "intent": "Represent membership in a reconcile step using a successfully decoded local state and adapt termination reasoning to that representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A local state matches a step only if decoding succeeds and its decoded step matches.",
+  "affected_items": [
+    "at_step_state_pred",
+    "lemma_from_after_list_pods_to_reconcile_idle"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A decoder-backed predicate avoids classifying malformed stored local states."
+}

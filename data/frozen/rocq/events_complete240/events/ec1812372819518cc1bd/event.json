@@ -1,0 +1,14 @@
+{
+  "event_id": "reglang__theories__misc__size_induction__event_02",
+  "task_id": "reglang__theories__misc__size_induction",
+  "title": "Include per-state overhead in the size cost",
+  "intent": "Use the sum of structural size and state-dependent overhead as the induction cost. Update the induction principle to compare that cost.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A recursive dependency is smaller when its structural size plus overhead is strictly smaller, even if structural size alone is not.",
+  "changed_symbols": [
+    "size_induction",
+    "size_cost"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Resource-aware traversals often count both payload size and administrative work when justifying recursive processing."
+}

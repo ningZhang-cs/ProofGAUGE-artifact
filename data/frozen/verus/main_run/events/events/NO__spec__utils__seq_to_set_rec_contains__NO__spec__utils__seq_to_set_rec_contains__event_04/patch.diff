@@ -1,0 +1,20 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -13,7 +13,7 @@
+     if seq.len() == 0 {
+         Set::empty()
+     } else {
+-        seq_to_set_rec(seq.drop_last()).insert(seq.last())
++        seq_to_set_rec(seq.subrange(1, seq.len() as int)).insert(seq[0])
+     }
+ }
+ 
+@@ -21,7 +21,7 @@
+ proof fn seq_to_set_rec_decreases<A>(seq: Seq<A>) {
+     if seq.len() == 0 {
+     } else {
+-        assert(seq.drop_last().len() < seq.len());  // INCOMPLETENESS weird incompleteness again
++        assert(seq.subrange(1, seq.len() as int).len() < seq.len());  // INCOMPLETENESS weird incompleteness again
+     }
+ }
+ 

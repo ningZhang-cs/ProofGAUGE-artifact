@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__Rex__polr_test2__event_01",
+  "task_id": "poltac__Rex__polr_test2",
+  "title": "Expose a lower bound on the scaled gap",
+  "intent": "Strengthen the result to include a certified lower bound on the difference between the two sides.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For a negative scale, the difference is at least the positive quantity obtained by scaling the original gap.",
+  "changed_symbols": [
+    "polr_test2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Downstream numerical proofs often need an explicit bound on a computed margin."
+}

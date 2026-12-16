@@ -1,0 +1,18 @@
+{
+  "event_id": "AL__wf1_variant_temp__event_04",
+  "task": "AL__wf1_variant_temp",
+  "task_file": "AL__wf1_variant_temp.rs",
+  "title": "Wrap execution state streams",
+  "intent": "Represent the state mapping through a reusable StateStream wrapper and update temporal proofs to use the new field.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Suffixes and liveness retain their meaning with the wrapped state stream.",
+  "affected_items": [
+    "StateStream",
+    "Execution",
+    "Execution::suffix",
+    "execution_equality",
+    "wf1_variant_temp"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A stream wrapper gives the execution representation a clear extension point for stream-specific operations."
+}

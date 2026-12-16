@@ -1,0 +1,30 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -544,7 +544,7 @@
+                             &&& 0 <= i < count
+                             &&& self.send_state[dst].un_acked[i] is Message
+                             &&& p.msg == self.send_state[dst].un_acked[i]
+-                            &&& p.dst == p.msg.arrow_Message_dst()
++                            &&& p.dst == dst
+                         }
+                 },
+         )
+@@ -569,7 +569,8 @@
+         recommends
+             dsts.subset_of(self.send_state.dom()),
+     {
+-        flatten_sets(dsts.map(|dst: AbstractEndPoint| self.un_acked_messages_for_dest(src, dst)))
++        Set::new(|p: Packet| exists|dst: AbstractEndPoint|
++            dsts.contains(dst) && #[trigger] self.un_acked_messages_for_dest(src, dst).contains(p))
+     }
+ 
+     pub open spec fn un_acked_messages(self, src: AbstractEndPoint) -> Set<Packet> {
+@@ -808,6 +809,8 @@
+             outbound_packet_seq_has_correct_srcs(packets@, src@),
+             self@.un_acked_messages(src@) == packets@.map_values(|p: CPacket| p@).to_set(),
+             Self::packets_are_valid_messages(packets@),
++            forall|i: int| 0 <= i < packets@.len() ==>
++                self.send_state@.contains_key(#[trigger] packets@[i].dst@),
+     {
+         let mut packets = Vec::new();
+         let dests = self.send_state.epmap.keys();

@@ -1,0 +1,13 @@
+{
+  "event_id": "dblib__src__Environments__concat_app__event_03",
+  "task_id": "dblib__src__Environments__concat_app",
+  "title": "Split concatenation at any index",
+  "intent": "Allow a binding batch to be processed in two parts at any natural-number split index, including indices past its end.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Processing firstn n bindings and then the remaining bindings equals processing the whole batch, even when n exceeds its length.",
+  "changed_symbols": [
+    "concat_app"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Batch processing commonly splits work at an arbitrary cursor, including past the end of a short batch."
+}

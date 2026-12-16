@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -92,7 +92,9 @@
+ 	}
+ 
+ proof fn tla_forall_implies_equality1<T, A>(a_to_p: spec_fn(A) -> TempPred<T>, q: TempPred<T>)
+-    ensures tla_forall(|a: A| a_to_p(a).implies(q)) == tla_exists(a_to_p).implies(q),
++    ensures
++        tla_forall(|a: A| a_to_p(a).implies(q)) == tla_exists(a_to_p).implies(q),
++        tla_forall(|a: A| q.implies(a_to_p(a))) == q.implies(tla_forall(a_to_p)),
+ {
+ }
+ 

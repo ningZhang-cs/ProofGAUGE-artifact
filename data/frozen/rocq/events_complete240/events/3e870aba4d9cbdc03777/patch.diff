@@ -1,0 +1,20 @@
+--- base_task.v
++++ changed_task.v
+@@ -115,9 +115,13 @@
+ Qed.
+ 
+ (** It is monotone *)
++(** Named proof package used by clients of monotone simulation. *)
++Inductive monotoneCertificate (input : State) (L : list triplet) (prior : State) : Prop :=
++ | buildMonotoneCertificate : forall output : State,
++     stalmarckP input L output -> inclState prior output ->
++     monotoneCertificate input L prior.
++
+ Theorem stalmarckMonotoneEx :
+  forall (S1 S2 S3 : State) (L : list triplet),
+- stalmarckP S1 L S3 ->
+- inclState S1 S2 -> exists S4 : State, stalmarckP S2 L S4 /\ inclState S3 S4.
+-Proof.
+-Admitted.
++ stalmarckP S1 L S3 -> inclState S1 S2 -> monotoneCertificate S2 L S3.
++Proof. Admitted.

@@ -1,0 +1,20 @@
+--- a/base_task.rs
++++ b/changed_task.rs
+@@ -16,9 +16,15 @@
+     ensures s.contains(e),
+ { unimplemented!() }
+ 
++// Finite sets are enumerated normally; infinite sets have no finite enumeration.
++pub open spec fn finite_set_to_seq_or_empty<A>(s: Set<A>) -> Seq<A> {
++    if s.finite() { s.to_seq() } else { Seq::empty() }
++}
++
+ pub proof fn finite_set_to_seq_contains_all_set_elements<A>(s: Set<A>)
+-    requires s.finite(),
+-    ensures forall |e: A| #[trigger] s.contains(e) <==> #[trigger] s.to_seq().contains(e)
++    ensures forall |e: A| #[trigger] finite_set_to_seq_or_empty(s).contains(e)
++        <==> (s.finite() && s.contains(e)),
++        !s.finite() ==> finite_set_to_seq_or_empty(s) == Seq::<A>::empty(),
+ {
+ }
+ 

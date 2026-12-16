@@ -1,0 +1,61 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -705,11 +705,16 @@
+ 
+ 
+ // File: controllers/vreplicaset_controller/trusted/step.rs
++pub struct CreateProgress {
++    pub remaining: nat,
++    pub total: nat,
++}
++
+ #[is_variant]
+ pub enum VReplicaSetRecStepView {
+     Init,
+     AfterListPods,
+-    AfterCreatePod(nat),
++    AfterCreatePod(CreateProgress),
+     AfterDeletePod(nat),
+     Done,
+     Error,
+@@ -869,25 +874,26 @@
+ 
+ 
+ // File: controllers/vreplicaset_controller/proof/liveness/terminate.rs
++
++pub open spec fn all_create_steps() -> spec_fn(ReconcileLocalState) -> bool {
++    unwrap_local_state_closure(|s: VReplicaSetReconcileState| s.reconcile_step.is_AfterCreatePod())
++}
++
++pub open spec fn selected_create_step(n: nat) -> spec_fn(ReconcileLocalState) -> bool {
++    unwrap_local_state_closure(|s: VReplicaSetReconcileState| s.reconcile_step.is_AfterCreatePod() && s.reconcile_step.get_AfterCreatePod_0().remaining == n)
++}
++
+ pub proof fn lemma_from_pending_req_in_flight_or_resp_in_flight_at_all_create_to_create_n(
+     spec: TempPred<ClusterState>, vrs: VReplicaSetView, cluster: Cluster, controller_id: int, n: nat
+ )
+     requires
+-        spec.entails(always(
+-            lift_state(Cluster::pending_req_in_flight_or_resp_in_flight_at_reconcile_state(
+-                controller_id,
+-                vrs.object_ref(),
+-                unwrap_local_state_closure(
+-                    |s: VReplicaSetReconcileState| s.reconcile_step.is_AfterCreatePod()
+-                )
+-            )))),
++        spec.entails(always(lift_state(Cluster::pending_req_in_flight_or_resp_in_flight_at_reconcile_state(
++            controller_id, vrs.object_ref(), all_create_steps()
++        )))),
+     ensures
+-        spec.entails(always(
+-            lift_state(Cluster::pending_req_in_flight_or_resp_in_flight_at_reconcile_state(
+-                controller_id,
+-                vrs.object_ref(),
+-                at_step_closure(VReplicaSetRecStepView::AfterCreatePod(n))
+-            )))),
++        spec.entails(always(lift_state(Cluster::pending_req_in_flight_or_resp_in_flight_at_reconcile_state(
++            controller_id, vrs.object_ref(), selected_create_step(n)
++        )))),
+ {
+ }
+ 

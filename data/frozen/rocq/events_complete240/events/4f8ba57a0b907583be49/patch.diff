@@ -1,0 +1,36 @@
+--- base_task.v
++++ changed_task.v
+@@ -33,12 +33,12 @@
+   (x y : A * B) := R (fst x) (fst y) /\ S (snd x) (snd y).
+ 
+ Section Dickson.
+-Variable A B : Type.
+-Variable lt : Rel A.
+-Variable R : Rel B.
+-Variable wfgt : well_founded lt.
+-Variable declt : DecRel A lt.
+-Variable wR : WR B R.
++Context (A B : Type).
++Context (lt : Rel A).
++Context (R : Rel B).
++Context (wfgt : well_founded lt).
++Context (declt : DecRel A lt).
++Context (wR : WR B R).
+ 
+ Definition leq (a b : A) := ~ lt b a.
+ 
+@@ -170,6 +170,11 @@
+ apply jjProp1; auto.
+ Qed.
+ 
+-Lemma zRV_WR : WR (mon 0) (mdiv 0).
+-Proof.
+-Admitted.
++Definition zero_monomial (u : unit) : mon 0 :=
++  match u with tt => n_0 end.
++
++Definition zero_divides (x y : unit) : Prop :=
++  mdiv 0 (zero_monomial x) (zero_monomial y).
++
++Lemma zRV_WR : WR unit zero_divides.
++Proof. Admitted.

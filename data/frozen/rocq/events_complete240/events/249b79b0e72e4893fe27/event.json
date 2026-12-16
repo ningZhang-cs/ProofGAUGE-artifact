@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__InverseImage__inverse_image_indexed_union__event_04",
+  "task_id": "zorns_lemma__InverseImage__inverse_image_indexed_union",
+  "title": "Represent indexed unions by witnesses",
+  "intent": "Expose indexed union membership directly as an existential witness for predicate-based set APIs.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The preimage of the existentially represented union equals the existential union of preimages.",
+  "changed_symbols": [
+    "witnessed_union",
+    "inverse_image_indexed_union"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Predicate-based interfaces commonly represent indexed unions using existential witnesses."
+}

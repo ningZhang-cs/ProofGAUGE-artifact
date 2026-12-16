@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -44,7 +44,7 @@
+ Lemma or_True_iff : forall P, (P \/ True) <-> True.
+ Proof. intuition. Qed.
+ 
+-(** Implication **)
+-Lemma impl_True_iff : forall (P : Prop), (True -> P) <-> P.
++(** Implication: simplify an implication from an inhabited premise. **)
++Lemma impl_True_iff : forall P Q : Prop, Q -> ((Q -> P) <-> P).
+ Proof.
+ Admitted.

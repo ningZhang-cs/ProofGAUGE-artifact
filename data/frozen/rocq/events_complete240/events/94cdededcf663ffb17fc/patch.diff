@@ -1,0 +1,10 @@
+--- base_task.v
++++ changed_task.v
+@@ -78,6 +78,6 @@
+ Qed.
+ 
+ Lemma ord_le_trans: forall alpha beta gamma:Ordinal,
+-  alpha <= beta -> beta <= gamma -> alpha <= gamma.
++  alpha <= beta -> beta == gamma -> alpha <= gamma /\ gamma <= beta.
+ Proof.
+ Admitted.

@@ -1,0 +1,25 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -23,9 +23,20 @@
+ -----
+ */
+ 
+-proof fn leading_zeros_monotonic(w:u64)
++pub open spec fn bin_width_spec(w: u64) -> int {
++    64 - u64_leading_zeros(w)
++}
++
++fn bin_width(w: u64) -> (width: u32)
++    ensures width as int == bin_width_spec(w),
++{
++    64 - w.leading_zeros()
++}
++
++proof fn leading_zeros_monotonic(w: u64)
+     ensures
+-       forall |x:u64| x < w ==> u64_leading_zeros(w) <= u64_leading_zeros(x),
++        forall |x: u64| x < w ==> u64_leading_zeros(w) <= u64_leading_zeros(x),
++        forall |x: u64| x < w ==> 0 <= #[trigger] bin_width_spec(x) <= bin_width_spec(w),
+ {
+ }
+ 

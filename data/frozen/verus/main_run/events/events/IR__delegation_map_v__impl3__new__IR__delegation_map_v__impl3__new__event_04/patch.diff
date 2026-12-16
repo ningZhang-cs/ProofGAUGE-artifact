@@ -1,0 +1,32 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -60,6 +60,7 @@
+ struct StrictlyOrderedMap<K: KeyTrait + VerusClone> {
+     keys: StrictlyOrderedVec<K>,
+     vals: Vec<ID>,
++    count: usize,
+     m: Ghost<Map<K, ID>>,
+ }
+ 
+@@ -79,18 +80,20 @@
+     pub closed spec fn valid(self) -> bool {
+         &&& self.keys.valid()
+         &&& self.keys@.len() == self.vals.len()
++        &&& self.count == self.vals.len()
+         &&& self.map_valid()
+     }
+ 
+     fn new() -> (s: Self)
+         ensures
+             s.valid(),
++            s.count == 0,
+             s@ == Map::<K, ID>::empty(),
+     {
+         let keys = StrictlyOrderedVec::new();
+         let ghost m_ghost: Map<K, ID> = arbitrary(); // TODO - replace with correct value
+         let m = Ghost(m_ghost);
+-        let ret = StrictlyOrderedMap { keys, vals: Vec::new(), m };
++        let ret = StrictlyOrderedMap { keys, vals: Vec::new(), count: 0, m };
+         ret
+     }
+ }

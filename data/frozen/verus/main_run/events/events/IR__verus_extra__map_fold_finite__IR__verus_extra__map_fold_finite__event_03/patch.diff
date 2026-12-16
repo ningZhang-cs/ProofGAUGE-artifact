@@ -1,0 +1,21 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -20,17 +20,14 @@
+ }
+ 
+ spec fn map_fold<A, B>(s: Set<A>, f: spec_fn(A) -> B) -> Set<B>
+-    recommends
+-        s.finite(),
+ {
+     set_fold(s, Set::empty(), |s1: Set<B>, a: A| s1.insert(f(a)))
+ }
+ 
+ proof fn map_fold_finite<A, B>(s: Set<A>, f: spec_fn(A) -> B)
+-    requires
+-        s.finite(),
+     ensures
+         map_fold(s, f).finite(),
++        !s.finite() ==> map_fold(s, f) == Set::<B>::empty(),
+ {
+ }
+ 

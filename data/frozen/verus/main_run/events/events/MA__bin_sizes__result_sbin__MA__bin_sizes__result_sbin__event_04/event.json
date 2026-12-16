@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__result_sbin__event_04",
+  "task": "MA__bin_sizes__result_sbin",
+  "task_file": "MA__bin_sizes__result_sbin.rs",
+  "title": "Consume the range from the upper end",
+  "intent": "Represent the recursive range check by removing the last size on each step, retaining the same half-open range semantics.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The recursive check visits the upper endpoint minus one first and still implies the property for every size in the range.",
+  "affected_items": [
+    "check_sbin",
+    "result_sbin"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A reverse traversal supports implementations that naturally consume the high end of a range."
+}

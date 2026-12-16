@@ -1,0 +1,20 @@
+--- base_task.v
++++ changed_task.v
+@@ -19,14 +19,13 @@
+                                          Laurent.Thery@inria.fr (2002)
+   *********************************************************************)
+ 
+-From Coq Require Import Arith.
++From Coq Require Import Arith Lia.
+ 
+-(**  	Factorial*)
+- 
++(* The input is a zero-based index: factorial n is (n + 1)!. *)
+ Fixpoint factorial (n : nat) : nat :=
+   match n with
+   | O => 1
+-  | S n' => n * factorial n'
++  | S n' => S (S n') * factorial n'
+   end.
+ 
+ Theorem lt_factorial_O : forall n : nat, 0 < factorial n.

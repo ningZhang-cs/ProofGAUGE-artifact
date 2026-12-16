@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__single_delivery_state_v__impl1__insert__event_03",
+  "task": "IR__single_delivery_state_v__impl1__insert",
+  "task_file": "IR__single_delivery_state_v__impl1__insert.rs",
+  "title": "Reject oversized endpoint addresses",
+  "intent": "Allow insert to handle invalid endpoint addresses by returning false without changing the table.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Valid addresses are inserted and return true; oversized addresses leave the table unchanged and return false.",
+  "affected_items": [
+    "CTombstoneTable::insert"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Untrusted network input can contain oversized endpoint identifiers and should be rejected without a precondition."
+}

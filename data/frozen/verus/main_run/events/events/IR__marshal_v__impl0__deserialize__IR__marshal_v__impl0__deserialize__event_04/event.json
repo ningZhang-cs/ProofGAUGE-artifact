@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__marshal_v__impl0__deserialize__event_04",
+  "task": "IR__marshal_v__impl0__deserialize",
+  "task_file": "IR__marshal_v__impl0__deserialize.rs",
+  "title": "Add a trailing integer format marker",
+  "intent": "Change the integer wire representation to include a zero marker after its eight little-endian bytes. Validate decoded bytes against their canonical re-encoding before returning success.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A u64 encoding consists of eight little-endian bytes followed by a zero marker, which the decoder validates.",
+  "affected_items": [
+    "u64::ghost_serialize",
+    "u64::deserialize"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A format marker supports framing and future protocol versioning."
+}

@@ -1,0 +1,15 @@
+{
+  "event_id": "math_classes__implementations__ne_list__list_map__event_02",
+  "task_id": "math_classes__implementations__ne_list__list_map",
+  "title": "Append a mapped sentinel",
+  "intent": "Extend mapping with a final copy of the mapped first element, and update its list-level contract.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The converted result is the mapped input followed by the mapped original head.",
+  "changed_symbols": [
+    "map_elements",
+    "map",
+    "list_map"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A consumer may require a terminating marker derived from the first input element."
+}

@@ -1,0 +1,34 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -108,19 +108,23 @@
+ 
+ type Ios = Seq<NetEvent>;
+ 
+-pub fn make_send_only_event_results(net_events: Ghost<Seq<NetEvent>>) -> (res: Ghost<EventResults>)
++pub fn make_send_only_event_results(
++    net_events: Ghost<Seq<NetEvent>>, send_count: usize,
++) -> (res: (Ghost<EventResults>, usize))
+     requires
+         forall|i: int| 0 <= i && i < net_events@.len() ==> net_events@[i] is Send,
++        send_count as nat == net_events@.len(),
+     ensures
+-        res@.recvs == Seq::<NetEvent>::empty(),
+-        res@.clocks == Seq::<NetEvent>::empty(),
+-        res@.sends == net_events@,
+-        res@.ios == net_events@,
+-        res@.event_seq() == net_events@,
+-        res@.well_typed_events(),
++        res.0@.recvs == Seq::<NetEvent>::empty(),
++        res.0@.clocks == Seq::<NetEvent>::empty(),
++        res.0@.sends == net_events@,
++        res.0@.ios == net_events@,
++        res.0@.event_seq() == net_events@,
++        res.0@.well_typed_events(),
++        res.1 as nat == net_events@.len(),
+ {
+     let ghost ret_ghost0: EventResults = arbitrary(); // TODO - replace with correct value
+-    Ghost(ret_ghost0)
++    (Ghost(ret_ghost0), send_count)
+ }
+ 
+ } // verus!

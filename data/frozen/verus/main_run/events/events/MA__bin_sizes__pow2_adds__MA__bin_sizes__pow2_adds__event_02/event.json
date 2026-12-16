@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__pow2_adds__event_02",
+  "task": "MA__bin_sizes__pow2_adds",
+  "task_file": "MA__bin_sizes__pow2_adds.rs",
+  "title": "Compute a checked product of powers",
+  "intent": "Provide an executable checked calculation for the product of two powers of two, reporting overflow.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A successful result equals the specified product; an overflow result means that the product exceeds u64::MAX.",
+  "affected_items": [
+    "pow2_product",
+    "pow2_adds"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A size-class implementation needs a machine-integer result and must detect overflow."
+}

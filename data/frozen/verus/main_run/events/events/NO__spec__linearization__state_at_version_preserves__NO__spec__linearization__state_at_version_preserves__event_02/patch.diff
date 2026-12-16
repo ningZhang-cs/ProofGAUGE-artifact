@@ -1,0 +1,35 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -53,20 +53,31 @@
+ 
+ 
+ 
++// Append a two-entry batch in log order.
++pub fn append_two<T>(log: &mut Vec<T>, first: T, second: T)
++    ensures
++        log@ == old(log)@.push(first).push(second),
++{
++    log.push(first);
++    log.push(second);
++}
++
+ // File: spec/linearization.rs
+ 
+ proof fn state_at_version_preserves<DT: Dispatch>(
+     a: Seq<DT::WriteOperation>,
+     b: Seq<DT::WriteOperation>,
+     x: DT::WriteOperation,
++    y: DT::WriteOperation,
+     i: LogIdx,
+ )
+     requires
+-        b == a.push(x),
++        b == a.push(x).push(y),
+         i <= a.len(),
+         i <= b.len(),
+     ensures
+         compute_nrstate_at_version::<DT>(a, i) == compute_nrstate_at_version::<DT>(b, i),
++    decreases i,
+ {
+ }
+ 

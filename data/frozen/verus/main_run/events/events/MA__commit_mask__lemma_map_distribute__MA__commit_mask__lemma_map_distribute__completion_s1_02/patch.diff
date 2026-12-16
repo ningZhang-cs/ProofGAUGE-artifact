@@ -1,0 +1,22 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -1,13 +1,15 @@
+ use vstd::prelude::*;
+ 
+-
+ fn main() {}
+ 
+-
+ verus! {
+ 
+-proof fn lemma_map_distribute<S,T>(s1: Set<S>, s2: Set<S>, f: spec_fn(S) -> T)
+-    ensures s1.union(s2).map(f) == s1.map(f).union(s2.map(f))
++// The second batch may be absent, which is treated as an empty set.
++proof fn lemma_map_distribute<S,T>(s1: Set<S>, s2: Option<Set<S>>, f: spec_fn(S) -> T)
++    ensures
++        s1.union(match s2 { Some(batch) => batch, None => Set::empty() }).map(f)
++            == s1.map(f).union(match s2 { Some(batch) => batch.map(f), None => Set::empty() }),
++        Set::<S>::empty().map(f) == Set::<T>::empty()
+ {
+ }
+ 

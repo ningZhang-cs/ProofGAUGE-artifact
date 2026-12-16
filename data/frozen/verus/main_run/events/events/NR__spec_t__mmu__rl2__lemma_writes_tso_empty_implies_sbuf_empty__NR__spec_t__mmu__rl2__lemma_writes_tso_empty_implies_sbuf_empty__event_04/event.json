@@ -1,0 +1,16 @@
+{
+  "event_id": "NR__spec_t__mmu__rl2__lemma_writes_tso_empty_implies_sbuf_empty__event_04",
+  "task": "NR__spec_t__mmu__rl2__lemma_writes_tso_empty_implies_sbuf_empty",
+  "task_file": "NR__spec_t__mmu__rl2__lemma_writes_tso_empty_implies_sbuf_empty.rs",
+  "title": "Represent tracked TSO writes as a map",
+  "intent": "Represent tracked write addresses as keys in a map, leaving room for per-address metadata, and adapt the invariant and drain lemma.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "An empty TSO map domain implies empty store buffers for valid cores.",
+  "affected_items": [
+    "Writes",
+    "writer_sbuf_subset_tso_writes",
+    "lemma_writes_tso_empty_implies_sbuf_empty"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Tracking per-address metadata later requires a map while retaining the existing drain guarantee."
+}

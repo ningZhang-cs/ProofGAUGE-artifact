@@ -1,0 +1,20 @@
+--- base_task.v
++++ changed_task.v
+@@ -197,7 +197,14 @@
+ rewrite H4; simpl in |- *; ring.
+ Qed.
+ 
++Record division_result : Type := {
++  quotient : nat;
++  remainder : nat
++}.
++
++Definition pdiv_result (m n : nat) : division_result :=
++  let '(q, r) := pdiv m n in {| quotient := q; remainder := r |}.
++
+ Theorem divides_pdiv :
+- forall p q : nat, 0 < q -> divides q p -> snd (pdiv p q) = 0.
+-Proof.
+-Admitted.
++ forall p q : nat, 0 < q -> divides q p -> remainder (pdiv_result p q) = 0.
++Proof. Admitted.

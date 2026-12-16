@@ -1,0 +1,13 @@
+{
+  "event_id": "buchberger__theories__ListProps__rev_in__event_04",
+  "task_id": "buchberger__theories__ListProps__rev_in",
+  "title": "Use indexed membership witnesses",
+  "intent": "Represent list membership by an nth_error index witness in the reverse membership interface.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "An indexed witness in the reversed list yields an indexed witness in the original list.",
+  "changed_symbols": [
+    "rev_in"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Index-based witnesses integrate membership claims with consumers that access elements by position."
+}

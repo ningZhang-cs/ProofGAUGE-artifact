@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__doTriplets__doTripletsIncl__event_01",
+  "task_id": "stalmarck__theories__Algorithm__doTriplets__doTripletsIncl",
+  "title": "Expose the accumulated equations",
+  "intent": "Strengthen the propagation contract to return both state inclusion and a witness for the accumulated equations.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every propagation preserves the initial state and its result is equivalent to a union of the initial state with some accumulated state.",
+  "changed_symbols": [
+    "doTripletsIncl"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need a compositional witness of the equations accumulated during propagation."
+}

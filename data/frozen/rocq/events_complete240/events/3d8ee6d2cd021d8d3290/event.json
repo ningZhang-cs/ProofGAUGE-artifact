@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__cp_minor__link_rel_sep2__event_04",
+  "task_id": "graph_theory__theories__core__cp_minor__link_rel_sep2",
+  "title": "Accept separators as vertex sequences",
+  "intent": "Allow callers to provide a separator as a sequence, interpreting repeated vertices only once.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Any separating sequence for linked vertices in a connected graph contains at least two distinct vertices.",
+  "changed_symbols": [
+    "link_rel_sep2"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients commonly store candidate vertex collections as sequences, possibly with duplicates."
+}

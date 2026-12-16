@@ -1,0 +1,13 @@
+{
+  "event_id": "ext_lib__theories__Data__Prop__exists_iff__event_02",
+  "task_id": "ext_lib__theories__Data__Prop__exists_iff",
+  "title": "Preserve successful finite searches",
+  "intent": "Lift predicate equivalence to the result of executable list searches. Agreement is required only for elements actually searched.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The two boolean searches return true under exactly the same conditions.",
+  "changed_symbols": [
+    "exists_iff"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Finite collections often replace unrestricted existential specifications in executable checks."
+}

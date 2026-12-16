@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -4803,7 +4803,7 @@
+     ensures
+         valid(stable(assumption_and_invariants_of_all_phases(vrs, cluster, controller_id))),
+         valid(stable(invariants(vrs, cluster, controller_id))),
+-        forall |i: nat| 0 <= i <= 5 ==> valid(stable(#[trigger] spec_before_phase_n(i, vrs, cluster, controller_id))),
++        forall |i: nat| 0 <= i <= 6 ==> valid(stable(#[trigger] spec_before_phase_n(i, vrs, cluster, controller_id))),
+ {
+ }
+ 

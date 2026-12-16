@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Sets__EQ_INC__event_02",
+  "task_id": "zfc__Sets__EQ_INC",
+  "title": "Preserve inclusion when inserting an element",
+  "intent": "Add insertion of a common element and update EQ_INC to describe the resulting sets.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Inserting the same element into extensionally equal sets yields inclusion from the first result to the second.",
+  "changed_symbols": [
+    "Insert",
+    "EQ_INC"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An insertion operation is a common extension of a set API, and callers need its behavior under extensional equality."
+}

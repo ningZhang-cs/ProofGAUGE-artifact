@@ -1,0 +1,91 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -2094,6 +2094,11 @@
+ }
+ 
+ 
++// The page batch groups the ordered page list in the public ghost result.
++pub struct AllocatedPageBatch {
++    pub pages: Seq<PagePtr>,
++}
++
+ // File: kernel/create_and_map_pages.rs
+ impl Kernel {
+ 
+@@ -2223,7 +2228,7 @@
+ 
+     pub fn range_alloc_and_map(&mut self, target_proc_ptr: ProcPtr, va_range: &VaRange4K) -> (ret: (
+         usize,
+-        Ghost<Seq<PagePtr>>,
++        Ghost<AllocatedPageBatch>,
+     ))
+         requires
+             old(self).wf(),
+@@ -2281,25 +2286,25 @@
+                 0 <= j < va_range.len ==> self.get_address_space(target_proc_ptr).dom().contains(
+                     va_range@[j as int],
+                 ),
+-            ret.1@.len() == va_range.len,
++            ret.1@.pages.len() == va_range.len,
+             forall|j: usize|
+                 #![auto]
+                 0 <= j < va_range.len ==> self.get_address_space(
+                     target_proc_ptr,
+-                )[va_range@[j as int]].addr == ret.1@[j as int],
++                )[va_range@[j as int]].addr == ret.1@.pages[j as int],
+             forall|p: PagePtr|
+                 #![trigger self.page_alloc.page_is_mapped(p)]
+-                ret.1@.contains(p) == false ==> self.page_alloc.page_is_mapped(p) == old(
++                ret.1@.pages.contains(p) == false ==> self.page_alloc.page_is_mapped(p) == old(
+                     self,
+                 ).page_alloc.page_is_mapped(p),
+-            va_range.len == ret.1@.len(),
++            va_range.len == ret.1@.pages.len(),
+             forall|j: usize|
+                 #![auto]
+-                0 <= j < va_range.len ==> old(self).page_alloc.page_is_mapped(ret.1@[j as int])
++                0 <= j < va_range.len ==> old(self).page_alloc.page_is_mapped(ret.1@.pages[j as int])
+                     == false,
+             forall|j: usize|
+                 #![auto]
+-                0 <= j < va_range.len ==> self.page_alloc.page_is_mapped(ret.1@[j as int]) == true,
++                0 <= j < va_range.len ==> self.page_alloc.page_is_mapped(ret.1@.pages[j as int]) == true,
+             self.get_num_of_free_pages() == old(self).get_num_of_free_pages() - ret.0,
+             old(self).get_container_quota(
+                 self.get_proc(target_proc_ptr).owning_container,
+@@ -2330,7 +2335,7 @@
+                 va_range@.contains(va) ==> self.get_address_space(target_proc_ptr).dom().contains(
+                     va,
+                 ),
+-            self.page_mapping@.dom() == old(self).page_mapping@.dom() + ret.1@.to_set(),
++            self.page_mapping@.dom() == old(self).page_mapping@.dom() + ret.1@.pages.to_set(),
+             forall|page_ptr: PagePtr|
+                 #![trigger self.page_mapping@[page_ptr]]
+                 old(self).page_mapping@.dom().contains(page_ptr) ==> old(
+@@ -2338,7 +2343,7 @@
+                 ).page_mapping@[page_ptr] == self.page_mapping@[page_ptr],
+             forall|i: usize|
+                 #![auto]
+-                0 <= i < va_range.len ==> self.page_mapping@[ret.1@[i as int]]
++                0 <= i < va_range.len ==> self.page_mapping@[ret.1@.pages[i as int]]
+                     == Set::empty().insert((target_proc_ptr, va_range@[i as int])),
+             forall|va: VAddr|
+                 #![auto]
+@@ -2348,7 +2353,7 @@
+                 #![auto]
+                 0 <= i < va_range.len ==> self.get_address_space(
+                     target_proc_ptr,
+-                )[va_range@[i as int]].addr == ret.1@[i as int],
++                )[va_range@[i as int]].addr == ret.1@.pages[i as int],
+             self.get_container(old(self).get_proc(target_proc_ptr).owning_container).owned_procs
+                 =~= old(self).get_container(
+                 old(self).get_proc(target_proc_ptr).owning_container,
+@@ -2380,7 +2385,7 @@
+ 
+             num_page = num_page + num;
+         }
+-        (num_page, page_diff)
++        (num_page, Ghost(AllocatedPageBatch { pages: page_diff@ }))
+     }
+ 
+ }

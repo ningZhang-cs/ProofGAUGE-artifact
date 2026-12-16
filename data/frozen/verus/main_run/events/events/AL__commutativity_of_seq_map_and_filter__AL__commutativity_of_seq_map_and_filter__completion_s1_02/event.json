@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__commutativity_of_seq_map_and_filter__completion_s1_02",
+  "task": "AL__commutativity_of_seq_map_and_filter",
+  "task_file": "AL__commutativity_of_seq_map_and_filter.rs",
+  "title": "Add an increment-and-filter operation",
+  "intent": "Provide an executable operation that increments a value and retains it only when the incremented value is within the cutoff. Expose a non-expansion guarantee from the generic commutativity lemma for callers.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For an input below the u64 maximum, the operation returns the incremented value when it is at most the cutoff, otherwise None; its output corresponds to filtering before incrementing and has at most one element.",
+  "affected_items": [
+    "commutativity_of_seq_map_and_filter",
+    "increment_and_filter"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A caller processing an optional mapped value needs an executable operation and a bound on how many values filtering can produce."
+}

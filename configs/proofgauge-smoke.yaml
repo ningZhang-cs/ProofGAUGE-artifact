@@ -1,0 +1,26 @@
+name: proofgauge-smoke
+output_dir: ../runs/smoke
+
+agent:
+  type: codex-cli
+  model: gpt-6.1-terra
+  reasoning_effort: high
+  label: codex-gpt61terra
+
+stages:
+  - id: verus-smoke
+    ecosystem: verus
+    command: smoke
+    options:
+      source_dataset: benchmarks/verusage-maintainability-sampled-100
+      smoke_dataset: benchmarks/verusage-smoke-3
+      samples: 2
+      parallel: 1
+      task_timeout: 300
+      event_timeout: 300
+      repair_timeout: 300
+      verus_timeout: 90
+
+  - id: rocq-smoke
+    ecosystem: rocq
+    command: smoke

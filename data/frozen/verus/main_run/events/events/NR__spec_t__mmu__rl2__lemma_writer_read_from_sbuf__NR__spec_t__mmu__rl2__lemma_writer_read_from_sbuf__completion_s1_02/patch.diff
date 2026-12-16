@@ -1,0 +1,45 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -183,7 +183,19 @@
+ }
+ 
+ // File: spec_t/mmu/pt_mem.rs
++pub open spec fn mask_pt_read_spec(value: usize, mask: usize) -> usize {
++    value & mask
++}
++
++#[verifier::when_used_as_spec(mask_pt_read_spec)]
++pub fn mask_pt_read(value: usize, mask: usize) -> (result: usize)
++    ensures result == mask_pt_read_spec(value, mask)
++{
++    value & mask
++}
++
+ pub struct PTMem {
++    pub read_mask: usize,
+     pub mem: Map<usize, usize>,
+     pub pml4: usize,
+ }
+@@ -194,11 +206,12 @@
+         PTMem {
+             mem: self.mem.insert(addr, value),
+             pml4: self.pml4,
++            read_mask: self.read_mask,
+         }
+     }
+ 
+     pub open spec fn read(self, addr: usize) -> usize {
+-        self.mem[addr]
++        mask_pt_read_spec(self.mem[addr], self.read_mask)
+     }
+ 
+     pub open spec fn write_seq(self, writes: Seq<(usize, usize)>) -> Self {
+@@ -335,7 +348,7 @@
+         #[trigger] state.inv_sbuf_facts(c),
+         0 <= i < state.writer_sbuf().len(),
+     ensures
+-        state.writer_mem().read(state.writer_sbuf()[i].0) == (#[trigger] state.writer_sbuf()[i]).1
++        state.writer_mem().read(state.writer_sbuf()[i].0) == mask_pt_read_spec((#[trigger] state.writer_sbuf()[i]).1, state.pt_mem.read_mask)
+ {
+ }
+ 

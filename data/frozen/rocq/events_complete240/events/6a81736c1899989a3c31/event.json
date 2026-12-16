@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__state__realizeStateNil__event_01",
+  "task_id": "stalmarck__theories__Algorithm__state__realizeStateNil",
+  "title": "Expose the empty-state append contract",
+  "intent": "Strengthen the empty-state theorem to describe realization when an empty prefix is appended to any state.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every valuation realizes the empty state, and adding an empty prefix preserves realization.",
+  "changed_symbols": [
+    "realizeStateNil"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients combining state fragments need an explicit identity law for the empty fragment."
+}

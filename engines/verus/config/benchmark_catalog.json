@@ -1,0 +1,12 @@
+{
+  "benchmarks/verusage-maintainability-full-849": {
+    "status": "active",
+    "role": "paper",
+    "description": "849 VeruSAGE-Bench tasks for Verus proof maintainability."
+  },
+  "benchmarks/verusage-maintainability-sampled-100": {
+    "status": "active",
+    "role": "smoke",
+    "description": "100 VeruSAGE-Bench tasks for Verus proof maintainability."
+  }
+}

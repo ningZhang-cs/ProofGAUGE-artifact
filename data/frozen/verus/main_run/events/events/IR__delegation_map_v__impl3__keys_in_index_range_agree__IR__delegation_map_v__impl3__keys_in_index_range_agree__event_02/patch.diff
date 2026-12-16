@@ -1,0 +1,18 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -110,12 +110,10 @@
+             0 <= lo <= hi < self.keys@.len(),
+         ensures
+             ret.0 == forall|i| #![auto] lo <= i <= hi ==> self@[self.keys@[i]]@ == v@,
+-            !ret.0 ==> (ret.1 == (self@[self.keys@[hi as int]]@ != v@ && (forall|i|
+-                #![auto]
+-                lo <= i < hi ==> self@[self.keys@[i]]@ == v@))),
++            ret.1 == exists|i| #![auto] lo <= i <= hi && self@[self.keys@[i]]@ != v@,
+     {
+-        let (agree, almost) = self.values_agree(lo, hi, v);
+-        let ret = (agree, almost);
++        let (agree, _almost) = self.values_agree(lo, hi, v);
++        let ret = (agree, !agree);
+         ret
+     }
+ }

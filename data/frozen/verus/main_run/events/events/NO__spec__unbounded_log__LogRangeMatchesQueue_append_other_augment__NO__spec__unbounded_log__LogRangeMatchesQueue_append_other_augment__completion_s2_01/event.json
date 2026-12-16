@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__spec__unbounded_log__LogRangeMatchesQueue_append_other_augment__completion_s2_01",
+  "task": "NO__spec__unbounded_log__LogRangeMatchesQueue_append_other_augment",
+  "task_file": "NO__spec__unbounded_log__LogRangeMatchesQueue_append_other_augment.rs",
+  "title": "Require preservation of the original matched range",
+  "intent": "Ensure that augmenting updates for a remote log entry also preserves the match over the original log range. Keep the existing extended-range guarantee.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Both the original range and the range extended by the remote entry match the queue under the updated request map.",
+  "affected_items": [
+    "LogRangeMatchesQueue_append_other_augment"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients may retain the pre-append log snapshot while adopting the augmented request map."
+}

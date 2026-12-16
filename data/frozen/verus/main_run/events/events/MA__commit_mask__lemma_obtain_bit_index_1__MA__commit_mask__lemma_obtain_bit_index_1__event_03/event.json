@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__lemma_obtain_bit_index_1__event_03",
+  "task": "MA__commit_mask__lemma_obtain_bit_index_1",
+  "task_file": "MA__commit_mask__lemma_obtain_bit_index_1.rs",
+  "title": "Handle an empty mask with a sentinel",
+  "intent": "Allow an empty mask and reserve index 64 to report that no bit is set.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Zero returns 64; nonzero masks return a valid set-bit index below 64.",
+  "affected_items": [
+    "lemma_obtain_bit_index_1"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers processing optional masks should not need a separate proof of non-emptiness."
+}

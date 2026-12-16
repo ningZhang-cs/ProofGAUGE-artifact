@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__tla_forall_implies_equality2__event_03",
+  "task": "AL__tla_forall_implies_equality2",
+  "task_file": "AL__tla_forall_implies_equality2.rs",
+  "title": "Support empty and filtered quantifier domains",
+  "intent": "Allow the implication distribution rule to range over an arbitrary selected subset, including an empty subset.",
+  "expected_behavior": "Only included indices constrain the property; an empty selection is vacuously true.",
+  "affected_items": [
+    "tla_forall_implies_equality2"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Temporal checks often apply to a dynamically selected set of participants, which may be empty.",
+  "change_type": "boundary-case-support"
+}

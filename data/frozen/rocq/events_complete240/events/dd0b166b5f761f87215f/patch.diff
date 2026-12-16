@@ -1,0 +1,10 @@
+--- base_task.v
++++ changed_task.v
+@@ -113,6 +113,6 @@
+ Qed.
+ 
+ Theorem IN_Big_small :
+- forall E : Ens, IN E Big -> EXType' _ (fun E' : Ens' => EQ E (inj E')).
++ forall E : Ens, IN E Big <-> EXType' _ (fun E' : Ens' => EQ E (inj E')).
+ Proof.
+ Admitted.

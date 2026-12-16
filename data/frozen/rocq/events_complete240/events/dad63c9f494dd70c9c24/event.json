@@ -1,0 +1,13 @@
+{
+  "event_id": "fourcolor__theories__gtree__gtree_sub_empty__event_01",
+  "task_id": "fourcolor__theories__gtree__gtree_sub_empty",
+  "title": "Generalize empty counts to semantically empty trees",
+  "intent": "Strengthen the empty-count contract so callers can use it for any tree whose membership predicate accepts no chromogram.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every semantically empty tree has match count zero for every stack and trace.",
+  "changed_symbols": [
+    "gtree_sub_empty"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Tree operations can preserve semantic emptiness without normalizing to the empty constructor."
+}

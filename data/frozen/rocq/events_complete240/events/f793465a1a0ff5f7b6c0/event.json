@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__equalBefore__equalBeforerZEval__event_02",
+  "task_id": "stalmarck__theories__Algorithm__equalBefore__equalBeforerZEval",
+  "title": "Evaluate out-of-range literals with a default",
+  "intent": "Add bounded signed-literal evaluation that uses a shared fallback outside the agreed prefix.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Two functions agreeing below n give equal bounded evaluations for every literal, including out-of-range literals.",
+  "changed_symbols": [
+    "boundedRZEval",
+    "equalBeforerZEval"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A bounded evaluator can safely process arbitrary input literals using a configured default."
+}

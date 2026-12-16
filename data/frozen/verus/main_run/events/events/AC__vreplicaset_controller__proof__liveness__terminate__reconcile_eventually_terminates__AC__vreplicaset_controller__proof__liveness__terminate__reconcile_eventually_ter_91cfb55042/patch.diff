@@ -1,0 +1,14 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -4465,6 +4465,11 @@
+         spec.entails(tla_forall(|key: ObjectRef| 
+             true_pred().leads_to(lift_state(|s: ClusterState| !s.ongoing_reconciles(controller_id).contains_key(key)))
+         )),
++        spec.entails(tla_forall(|vrs: VReplicaSetView|
++            true_pred().leads_to(lift_state(|s: ClusterState|
++                !s.ongoing_reconciles(controller_id).contains_key(vrs.object_ref())
++                && Cluster::every_in_flight_msg_has_unique_id()(s)))
++        )),
+ {
+ }
+ 

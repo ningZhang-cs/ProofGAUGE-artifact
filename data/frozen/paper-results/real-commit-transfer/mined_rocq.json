@@ -1,0 +1,1287 @@
+{
+  "funnel": {
+    "scanned_commits": 2635,
+    "v_file_snapshots": 3189,
+    "localized_proof_plus_surface": 765,
+    "parent_and_child_verified": 44,
+    "broke_parent_proof": 16
+  },
+  "commits": [
+    {
+      "commit_id": "rocq__ext-lib__4f715f05__eq_sym_eq",
+      "arm": "rocq",
+      "repo": "ext-lib",
+      "sha": "4f715f056a11046ade48931f94252ceb3b795c4c",
+      "date": "2016-04-14",
+      "subject": "Changed some Qeds to Defined for equality proofs",
+      "rel_path": "theories/Data/Eq.v",
+      "theorem_name": "eq_sym_eq",
+      "stmt_changed": false,
+      "broke_parent_proof": false,
+      "coqc_args": [
+        "-Q",
+        "<coqstoq_workspace>/ext-lib/theories",
+        "ExtLib"
+      ],
+      "project": {
+        "repo": "ext-lib",
+        "logical_name": "ExtLib",
+        "rocq_root_flag": "-Q",
+        "rocq_root": "theories",
+        "workspace_load_path": "ext-lib/theories",
+        "task_count": 69
+      },
+      "parent_stmt": "Lemma eq_sym_eq\n: forall T (a b : T) (pf : a = b) (F : T -> Type) val,\n    match eq_sym pf in _ = x return F x with\n      | eq_refl => val\n    end =\n    match pf in _ = x return F x -> F a with\n      | eq_refl => fun x => x\n    end val.",
+      "child_stmt": "Lemma eq_sym_eq\n: forall T (a b : T) (pf : a = b) (F : T -> Type) val,\n    match eq_sym pf in _ = x return F x with\n      | eq_refl => val\n    end =\n    match pf in _ = x return F x -> F a with\n      | eq_refl => fun x => x\n    end val.",
+      "parent_proof_lines": 3,
+      "child_proof_lines": 3
+    },
+    {
+      "commit_id": "rocq__ext-lib__9b4e8183__get_put_neq",
+      "arm": "rocq",
+      "repo": "ext-lib",
+      "sha": "9b4e8183c592c230d2bdd13a809874eacd1be7ac",
+      "date": "2015-12-16",
+      "subject": "adding vector_map and vector_dec.",
+      "rel_path": "theories/Data/Vector.v",
+      "theorem_name": "get_put_neq",
+      "stmt_changed": false,
+      "broke_parent_proof": false,
+      "coqc_args": [
+        "-Q",
+        "<coqstoq_workspace>/ext-lib/theories",
+        "ExtLib"
+      ],
+      "project": {
+        "repo": "ext-lib",
+        "logical_name": "ExtLib",
+        "rocq_root_flag": "-Q",
+        "rocq_root": "theories",
+        "workspace_load_path": "ext-lib/theories",
+        "task_count": 69
+      },
+      "parent_stmt": "Theorem get_put_neq : forall {n} (v : vector n) (f f' : fin n) val,\n                          f <> f' ->\n                          get f (put f' val v) = get f v.",
+      "child_stmt": "Theorem get_put_neq : forall {n} (v : vector n) (f f' : fin n) val,\n                          f <> f' ->\n                          get f (put f' val v) = get f v.",
+      "parent_proof_lines": 13,
+      "child_proof_lines": 13
+    },
+    {
+      "commit_id": "rocq__ext-lib__5828f484__wf_rightTrans",
+      "arm": "rocq",
+      "repo": "ext-lib",
+      "sha": "5828f484d873de2c3fbd5258fc8dccaadeb64b53",
+      "date": "2013-11-17",
+      "subject": "well-foundedness of leftTrans.",
+      "rel_path": "theories/Recur/Relation.v",
+      "theorem_name": "wf_rightTrans",
+      "stmt_changed": false,
+      "broke_parent_proof": false,
+      "coqc_args": [
+        "-Q",
+        "<coqstoq_workspace>/ext-lib/theories",
+        "ExtLib"
+      ],
+      "project": {
+        "repo": "ext-lib",
+        "logical_name": "ExtLib",
+        "rocq_root_flag": "-Q",
+        "rocq_root": "theories",
+        "workspace_load_path": "ext-lib/theories",
+        "task_count": 69
+      },
+      "parent_stmt": "Theorem wf_rightTrans : well_founded (rightTrans R).",
+      "child_stmt": "Theorem wf_rightTrans : well_founded (rightTrans R).",
+      "parent_proof_lines": 12,
+      "child_proof_lines": 12
+    },
+    {
+      "commit_id": "rocq__ext-lib__c117b8fe__rel_dec_eq_true",
+      "arm": "rocq",
+      "repo": "ext-lib",
+      "sha": "c117b8fed93746e5b4c7e57c719ffc7bc6b3bca2",
+      "date": "2013-10-25",
+      "subject": "unfolding hints for rel_dec + symmetry lemma",
+      "rel_path": "theories/Core/RelDec.v",
+      "theorem_name": "rel_dec_eq_true",
+      "stmt_changed": true,
+      "broke_parent_proof": false,
+      "coqc_args": [
+        "-Q",
+        "<coqstoq_workspace>/ext-lib/theories",
+        "ExtLib"
+      ],
+      "project": {
+        "repo": "ext-lib",
+        "logical_name": "ExtLib",
+        "rocq_root_flag": "-Q",
+        "rocq_root": "theories",
+        "workspace_load_path": "ext-lib/theories",
+        "task_count": 69
+      },
+      "parent_stmt": "Theorem rel_dec_eq_true : forall T (eqt : T -> T -> Prop) (r : RelDec eqt) (rc : RelDec_Correct r) x y,\n  eqt x y -> rel_dec x y = true.",
+      "child_stmt": "Theorem rel_dec_eq_true : forall x y,\n    eqt x y -> rel_dec x y = true.",
+      "parent_proof_lines": 3,
+      "child_proof_lines": 3
+    },
+    {
+      "commit_id": "rocq__ext-lib__273efc62__UIP_refl",
+      "arm": "rocq",
+      "repo": "ext-lib",
+      "sha": "273efc62fb6e04f68a9b7420515fbb9f58617209",
+      "date": "2013-05-20",
+      "subject": "don't import EquivDec",
+      "rel_path": "theories/Structures/EqDep.v",
+      "theorem_name": "UIP_refl",
+      "stmt_changed": false,
+      "broke_parent_proof": true,
+      "coqc_args": [
+        "-Q",
+        "<coqstoq_workspace>/ext-lib/theories",
+        "ExtLib"
+      ],
+      "project": {
+        "repo": "ext-lib",
+        "logical_name": "ExtLib",
+        "rocq_root_flag": "-Q",
+        "rocq_root": "theories",
+        "workspace_load_path": "ext-lib/theories",
+        "task_count": 69
+      },
+      "parent_stmt": "Theorem UIP_refl : forall {x : A} (p1 : x = x), p1 = refl_equal _.",
+      "child_stmt": "Theorem UIP_refl : forall {x : A} (p1 : x = x), p1 = refl_equal _.",
+      "parent_proof_lines": 3,
+      "child_proof_lines": 3
+    },
+    {
+      "commit_id": "rocq__ext-lib__e22b4d7a__UIP_refl",
+      "arm": "rocq",
+      "repo": "ext-lib",
+      "sha": "e22b4d7a1a78c4f2b40cb8f676c4107b1b6c9dd2",
+      "date": "2013-05-20",
+      "subject": "don't include EquivDec because it overrides the notation <>",
+      "rel_path": "theories/Structures/EqDep.v",
+      "theorem_name": "UIP_refl",
+      "stmt_changed": false,
+      "broke_parent_proof": true,
+      "coqc_args": [
+        "-Q",
+        "<coqstoq_workspace>/ext-lib/theories",
+        "ExtLib"
+      ],
+      "project": {
+        "repo": "ext-lib",
+        "logical_name": "ExtLib",
+        "rocq_root_flag": "-Q",
+        "rocq_root": "theories",
+        "workspace_load_path": "ext-lib/theories",
+        "task_count": 69
+      },
+      "parent_stmt": "Theorem UIP_refl : forall {x : A} (p1 : x = x), p1 = refl_equal _.",
+      "child_stmt": "Theorem UIP_refl : forall {x : A} (p1 : x = x), p1 = refl_equal _.",
+      "parent_proof_lines": 3,
+      "child_proof_lines": 3
+    },
+    {
+      "commit_id": "rocq__ext-lib__94212362__wf_R_list_len",
+      "arm": "rocq",
+      "repo": "ext-lib",
+      "sha": "94212362ffe187e21ed3abb12aad7cec6e99bfed",
+      "date": "2012-09-15",
+      "subject": "Adding HList.",
+      "rel_path": "theories/Rec/GenRec.v",
+      "theorem_name": "wf_R_list_len",
+      "stmt_changed": false,
+      "broke_parent_proof": true,
+      "coqc_args": [
+        "-Q",
+        "<coqstoq_workspace>/ext-lib/theories",
+        "ExtLib"
+      ],
+      "project": {
+        "repo": "ext-lib",
+        "logical_name": "ExtLib",
+        "rocq_root_flag": "-Q",
+        "rocq_root": "theories",
+        "workspace_load_path": "ext-lib/theories",
+        "task_count": 69
+      },
+      "parent_stmt": "Theorem wf_R_list_len T : well_founded (@R_list_len T).",
+      "child_stmt": "Theorem wf_R_list_len T : well_founded (@R_list_len T).",
+      "parent_proof_lines": 17,
+      "child_proof_lines": 17
+    },
+    {
+      "commit_id": "rocq__fourcolor__dc057d4e__exists_adjbox",
+      "arm": "rocq",
+      "repo": "fourcolor",
+      "sha": "dc057d4e43c711958614c5f84dd813bca9250a17",
+      "date": "2018-12-06",
+      "subject": "Remove trailing prenex let",
+      "rel_path": "theories/discretize.v",
+      "theorem_name": "exists_adjbox",
+      "stmt_changed": false,
+      "broke_parent_proof": true,
+      "coqc_args": [
+        "-R",
+        "<coqstoq_workspace>/fourcolor/theories",
+        "fourcolor"
+      ],
+      "project": {
+        "repo": "fourcolor",
+        "logical_name": "fourcolor",
+        "rocq_root_flag": "-R",
+        "rocq_root": "theories",
+        "workspace_load_path": "fourcolor/theories",
+        "task_count": 44
+      },
+      "parent_stmt": "Lemma exists_adjbox :\n  exists ab,\n    [/\\ ab_proper ab, exists s, forall e i, ab_mr_proper (s, ab e) e i\n      & forall e, mr_adj e -> gr_proper (ab e)].",
+      "child_stmt": "Lemma exists_adjbox :\n  exists ab,\n    [/\\ ab_proper ab, exists s, forall e i, ab_mr_proper (s, ab e) e i\n      & forall e, mr_adj e -> gr_proper (ab e)].",
+      "parent_proof_lines": 88,
+      "child_proof_lines": 88
+    },
+    {
+      "commit_id": "rocq__huffman__ac6a4ff7__encode_app",
+      "arm": "rocq",
+      "repo": "huffman",
+      "sha": "ac6a4ff79967c4f48d9d68044ee9504c09c603f7",
+      "date": "2023-07-08",
+      "subject": "fix list-related deprecations",
+      "rel_path": "theories/Code.v",
+      "theorem_name": "encode_app",
+      "stmt_changed": false,
+      "broke_parent_proof": false,
+      "coqc_args": [
+        "-Q",
+        "<coqstoq_workspace>/huffman/theories",
+        "Huffman"
+      ],
+      "project": {
+        "repo": "huffman",
+        "logical_name": "Huffman",
+        "rocq_root_flag": "-Q",
+        "rocq_root": "theories",
+        "workspace_load_path": "huffman/theories",
+        "task_count": 4
+      },
+      "parent_stmt": "Theorem encode_app :\n forall l1 l2 c, encode c (l1 ++ l2) = encode c l1 ++ encode c l2.",
+      "child_stmt": "Theorem encode_app :\n forall l1 l2 c, encode c (l1 ++ l2) = encode c l1 ++ encode c l2.",
+      "parent_proof_lines": 5,
+      "child_proof_lines": 5
+    },
+    {
+      "commit_id": "rocq__huffman__ac6a4ff7__height_pred_disj_larger_aux",
+      "arm": "rocq",
+      "repo": "huffman",
+      "sha": "ac6a4ff79967c4f48d9d68044ee9504c09c603f7",
+      "date": "2023-07-08",
+      "subject": "fix list-related deprecations",
+      "rel_path": "theories/HeightPred.v",
+      "theorem_name": "height_pred_disj_larger_aux",
+      "stmt_changed": false,
+      "broke_parent_proof": false,
+      "coqc_args": [
+        "-Q",
+        "<coqstoq_workspace>/huffman/theories",
+        "Huffman"
+      ],
+      "project": {
+        "repo": "huffman",
+        "logical_name": "Huffman",
+        "rocq_root_flag": "-Q",
+        "rocq_root": "theories",
+        "workspace_load_path": "huffman/theories",
+        "task_count": 4
+      },
+      "parent_stmt": "Lemma height_pred_disj_larger_aux :\n  forall (n : nat) (ln : list nat) (t : btree A) (l : list (btree A)),\n  height_pred n ln l t ->\n  forall ln1 ln2 a,\n  ln = ln1 ++ a :: ln2 ->\n  (forall n1 : nat, In n1 ln1 -> n1 < a) ->\n  (forall n1 : nat, In n1 ln2 -> n1 <= a) ->\n  (exists ln3, ln2 = a :: ln3) \\/ ln = n :: [] /\\ l = t :: [].",
+      "child_stmt": "Lemma height_pred_disj_larger_aux :\n  forall (n : nat) (ln : list nat) (t : btree A) (l : list (btree A)),\n  height_pred n ln l t ->\n  forall ln1 ln2 a,\n  ln = ln1 ++ a :: ln2 ->\n  (forall n1 : nat, In n1 ln1 -> n1 < a) ->\n  (forall n1 : nat, In n1 ln2 -> n1 <= a) ->\n  (exists ln3, ln2 = a :: ln3) \\/ ln = n :: [] /\\ l = t :: [].",
+      "parent_proof_lines": 49,
+      "child_proof_lines": 49
+    },
+    {
+      "commit_id": "rocq__huffman__ac6a4ff7__prod2list_reorder",
+      "arm": "rocq",
+      "repo": "huffman",
+      "sha": "ac6a4ff79967c4f48d9d68044ee9504c09c603f7",
+      "date": "2023-07-08",
+      "subject": "fix list-related deprecations",
+      "rel_path": "theories/Prod2List.v",
+      "theorem_name": "prod2list_reorder",
+      "stmt_changed": false,
+      "broke_parent_proof": false,
+      "coqc_args": [
+        "-Q",
+        "<coqstoq_workspace>/huffman/theories",
+        "Huffman"
+      ],
+      "project": {
+        "repo": "huffman",
+        "logical_name": "Huffman",
+        "rocq_root_flag": "-Q",
+        "rocq_root": "theories",
+        "workspace_load_path": "huffman/theories",
+        "task_count": 4
+      },
+      "parent_stmt": "Theorem prod2list_reorder :\n forall a b b1 l1 l2 l3 l4 l5,\n length l1 = length l3 ->\n length l2 = length l4 ->\n (forall b, In b l1 -> b <= a) ->\n (forall b, In b l2 -> b <= a) ->\n Permutation (l3 ++ b :: l4) (b1 :: l5) ->\n ordered (sum_order f) (b1 :: l5) ->\n exists l6,\n   (exists l7,\n      length l1 = length l6 /\\\n      length l2 = length l7 /\\\n      Permutation (b1 :: l5) (l6 ++ b1 :: l7) /\\\n      prod2list (l1 ++ a :: l2) (l6 ++ b1 :: l7) <=\n      prod2list (l1 ++ a :: l2) (l3 ++ b :: l4)).",
+      "child_stmt": "Theorem prod2list_reorder :\n forall a b b1 l1 l2 l3 l4 l5,\n length l1 = length l3 ->\n length l2 = length l4 ->\n (forall b, In b l1 -> b <= a) ->\n (forall b, In b l2 -> b <= a) ->\n Permutation (l3 ++ b :: l4) (b1 :: l5) ->\n ordered (sum_order f) (b1 :: l5) ->\n exists l6,\n   (exists l7,\n      length l1 = length l6 /\\\n      length l2 = length l7 /\\\n      Permutation (b1 :: l5) (l6 ++ b1 :: l7) /\\\n      prod2list (l1 ++ a :: l2) (l6 ++ b1 :: l7) <=\n      prod2list (l1 ++ a :: l2) (l3 ++ b :: l4)).",
+      "parent_proof_lines": 58,
+      "child_proof_lines": 58
+    },
+    {
+      "commit_id": "rocq__huffman__90653b1f__in_ex_app",
+      "arm": "rocq",
+      "repo": "huffman",
+      "sha": "90653b1f22e98ad1d369272a38c2e1061c88b9fc",
+      "date": "2022-10-15",
+      "subject": "prove some auxiliary lemmas more directly using stdlib",
+      "rel_path": "theories/AuxLib.v",
+      "theorem_name": "in_ex_app",
+      "stmt_changed": false,
+      "broke_parent_proof": false,
+      "coqc_args": [
+        "-Q",
+        "<coqstoq_workspace>/huffman/theories",
+        "Huffman"
+      ],
+      "project": {
+        "repo": "huffman",
+        "logical_name": "Huffman",
+        "rocq_root_flag": "-Q",
+        "rocq_root": "theories",
+        "workspace_load_path": "huffman/theories",
+        "task_count": 4
+      },
+      "parent_stmt": "Theorem in_ex_app :\n forall (a : A) (l : list A),\n In a l -> exists l1 : list A, (exists l2 : list A, l = l1 ++ a :: l2).",
+      "child_stmt": "Theorem in_ex_app :\n forall (a : A) (l : list A),\n In a l -> exists l1 : list A, (exists l2 : list A, l = l1 ++ a :: l2).",
+      "parent_proof_lines": 10,
+      "child_proof_lines": 3
+    },
+    {
+      "commit_id": "rocq__math-classes__4e3e7a6c__zero_sum",
+      "arm": "rocq",
+      "repo": "math-classes",
+      "sha": "4e3e7a6cbd087f205d659bcad8699e085019bcc6",
+      "date": "2023-10-16",
+      "subject": "Remove deprecated files in Coq.Arith",
+      "rel_path": "theory/naturals.v",
+      "theorem_name": "zero_sum",
+      "stmt_changed": false,
+      "broke_parent_proof": false,
+      "coqc_args": [
+        "-R",
+        "<coqstoq_workspace>/math-classes",
+        "MathClasses"
+      ],
+      "project": {
+        "repo": "math-classes",
+        "logical_name": "MathClasses",
+        "rocq_root_flag": "-R",
+        "rocq_root": ".",
+        "workspace_load_path": "math-classes",
+        "task_count": 36
+      },
+      "parent_stmt": "Lemma zero_sum (x y : N) : x + y = 0 \u2192 x = 0 \u2227 y = 0.",
+      "child_stmt": "Lemma zero_sum (x y : N) : x + y = 0 \u2192 x = 0 \u2227 y = 0.",
+      "parent_proof_lines": 4,
+      "child_proof_lines": 4
+    },
+    {
+      "commit_id": "rocq__math-classes__2f6d4dab__rationals_decompose_le",
+      "arm": "rocq",
+      "repo": "math-classes",
+      "sha": "2f6d4dabeab21223155aa960c72a0907f9ffb66c",
+      "date": "2017-11-19",
+      "subject": "Adapting to interpretation of (x:T) now activating scope for T if any.",
+      "rel_path": "orders/rationals.v",
+      "theorem_name": "rationals_decompose_le",
+      "stmt_changed": false,
+      "broke_parent_proof": false,
+      "coqc_args": [
+        "-R",
+        "<coqstoq_workspace>/math-classes",
+        "MathClasses"
+      ],
+      "project": {
+        "repo": "math-classes",
+        "logical_name": "MathClasses",
+        "rocq_root_flag": "-R",
+        "rocq_root": ".",
+        "workspace_load_path": "math-classes",
+        "task_count": 36
+      },
+      "parent_stmt": "Lemma rationals_decompose_le (x y: Q) :\n    x \u2264 y \u2192 \u2203 num, \u2203 den, den \u2260 0 \u2227 y = x + n_to_sr num * / n_to_sr den.",
+      "child_stmt": "Lemma rationals_decompose_le (x y: Q) :\n    x \u2264 y \u2192 \u2203 num, \u2203 den, den \u2260 0 \u2227 y = x + n_to_sr num * / n_to_sr den.",
+      "parent_proof_lines": 8,
+      "child_proof_lines": 8
+    },
+    {
+      "commit_id": "rocq__math-classes__c2605a43__nat_int_to_semiring",
+      "arm": "rocq",
+      "repo": "math-classes",
+      "sha": "c2605a43536b3376e4a993ea743c3618a8083932",
+      "date": "2017-11-19",
+      "subject": "Adapting to interpretation of (x:T) now activating scope for T if any.",
+      "rel_path": "orders/nat_int.v",
+      "theorem_name": "nat_int_to_semiring",
+      "stmt_changed": false,
+      "broke_parent_proof": false,
+      "coqc_args": [
+        "-R",
+        "<coqstoq_workspace>/math-classes",
+        "MathClasses"
+      ],
+      "project": {
+        "repo": "math-classes",
+        "logical_name": "MathClasses",
+        "rocq_root_flag": "-R",
+        "rocq_root": ".",
+        "workspace_load_path": "math-classes",
+        "task_count": 36
+      },
+      "parent_stmt": "Lemma nat_int_to_semiring x : \u2203 z, x = naturals_to_semiring nat R z \u2228 x + naturals_to_semiring nat R z = 0.",
+      "child_stmt": "Lemma nat_int_to_semiring x : \u2203 z, x = naturals_to_semiring nat R z \u2228 x + naturals_to_semiring nat R z = 0.",
+      "parent_proof_lines": 20,
+      "child_proof_lines": 20
+    },
+    {
+      "commit_id": "rocq__math-classes__20995196__preserves_negate",
+      "arm": "rocq",
+      "repo": "math-classes",
+      "sha": "20995196896f0a0bb1caa6dcbf88e2da3f8d0e29",
+      "date": "2021-06-08",
+      "subject": "reduced the cost of the group tactic.",
+      "rel_path": "theory/groups.v",
+      "theorem_name": "preserves_negate",
+      "stmt_changed": false,
+      "broke_parent_proof": true,
+      "coqc_args": [
+        "-R",
+        "<coqstoq_workspace>/math-classes",
+        "MathClasses"
+      ],
+      "project": {
+        "repo": "math-classes",
+        "logical_name": "MathClasses",
+        "rocq_root_flag": "-R",
+        "rocq_root": ".",
+        "workspace_load_path": "math-classes",
+        "task_count": 36
+      },
+      "parent_stmt": "Lemma preserves_negate x : f (-x) = -f x.",
+      "child_stmt": "Lemma preserves_negate x : f (-x) = -f x.",
+      "parent_proof_lines": 5,
+      "child_proof_lines": 6
+    },
+    {
+      "commit_id": "rocq__math-classes__fabbf8a2__negate_sg_op_distr",
+      "arm": "rocq",
+      "repo": "math-classes",
+      "sha": "fabbf8a2ba7c5fcfcc1bd614004a6d2e90df8343",
+      "date": "2021-06-03",
+      "subject": "added group tactic and used it to automate a lot of the group theory proofs.",
+      "rel_path": "theory/groups.v",
+      "theorem_name": "negate_sg_op_distr",
+      "stmt_changed": false,
+      "broke_parent_proof": false,
+      "coqc_args": [
+        "-R",
+        "<coqstoq_workspace>/math-classes",
+        "MathClasses"
+      ],
+      "project": {
+        "repo": "math-classes",
+        "logical_name": "MathClasses",
+        "rocq_root_flag": "-R",
+        "rocq_root": ".",
+        "workspace_load_path": "math-classes",
+        "task_count": 36
+      },
+      "parent_stmt": "Lemma negate_sg_op_distr `{!AbGroup G} x y: -(x & y) = -x & -y.",
+      "child_stmt": "Lemma negate_sg_op_distr `{!AbGroup G} x y: -(x & y) = -x & -y.",
+      "parent_proof_lines": 12,
+      "child_proof_lines": 1
+    },
+    {
+      "commit_id": "rocq__math-classes__c6078a14__Str_nth_everyOther",
+      "arm": "rocq",
+      "repo": "math-classes",
+      "sha": "c6078a14f866558f5c0a106f27d35b8317119a06",
+      "date": "2019-09-17",
+      "subject": "Fix w.r.t. coq/coq#10764.",
+      "rel_path": "theory/series.v",
+      "theorem_name": "Str_nth_everyOther",
+      "stmt_changed": false,
+      "broke_parent_proof": false,
+      "coqc_args": [
+        "-R",
+        "<coqstoq_workspace>/math-classes",
+        "MathClasses"
+      ],
+      "project": {
+        "repo": "math-classes",
+        "logical_name": "MathClasses",
+        "rocq_root_flag": "-R",
+        "rocq_root": ".",
+        "workspace_load_path": "math-classes",
+        "task_count": 36
+      },
+      "parent_stmt": "Lemma Str_nth_everyOther (n : nat) (s : \u221eA) : Str_nth n (everyOther s) = Str_nth (2 * n) s.",
+      "child_stmt": "Lemma Str_nth_everyOther (n : nat) (s : \u221eA) : Str_nth n (everyOther s) = Str_nth (2 * n) s.",
+      "parent_proof_lines": 5,
+      "child_proof_lines": 5
+    },
+    {
+      "commit_id": "rocq__math-classes__6536d52b__fold_map",
+      "arm": "rocq",
+      "repo": "math-classes",
+      "sha": "6536d52b9f9b734d51c0fae72d7cf9b02c2a71d8",
+      "date": "2011-11-24",
+      "subject": "Some cleanups.",
+      "rel_path": "src/theory/sequences.v",
+      "theorem_name": "fold_map",
+      "stmt_changed": false,
+      "broke_parent_proof": false,
+      "coqc_args": [
+        "-R",
+        "<coqstoq_workspace>/math-classes",
+        "MathClasses"
+      ],
+      "project": {
+        "repo": "math-classes",
+        "logical_name": "MathClasses",
+        "rocq_root_flag": "-R",
+        "rocq_root": ".",
+        "workspace_load_path": "math-classes",
+        "task_count": 36
+      },
+      "parent_stmt": "Lemma fold_map `{Setoid A} `{Monoid B} (f: A \u2192 B) `{!Setoid_Morphism f} :\n    extend f (free:=sq) = fold sq \u2218 fmap (v:=A) (w:=B) sq f. (* Remove (v:=A) (w:=B) *)",
+      "child_stmt": "Lemma fold_map `{Setoid A} `{Monoid B} (f: A \u2192 B) `{!Setoid_Morphism f} :\n    extend f (free:=sq) = fold sq \u2218 fmap (v:=A) (w:=B) sq f. (* Remove (v:=A) (w:=B) *)",
+      "parent_proof_lines": 13,
+      "child_proof_lines": 13
+    },
+    {
+      "commit_id": "rocq__math-classes__eb3154bb__Str_nth_positives_help",
+      "arm": "rocq",
+      "repo": "math-classes",
+      "sha": "eb3154bbd9ba4e2a99dac0a497d6271212b12353",
+      "date": "2011-11-24",
+      "subject": "Introduce some useful stream functions and notations.",
+      "rel_path": "src/theory/series.v",
+      "theorem_name": "Str_nth_positives_help",
+      "stmt_changed": false,
+      "broke_parent_proof": false,
+      "coqc_args": [
+        "-R",
+        "<coqstoq_workspace>/math-classes",
+        "MathClasses"
+      ],
+      "project": {
+        "repo": "math-classes",
+        "logical_name": "MathClasses",
+        "rocq_root_flag": "-R",
+        "rocq_root": ".",
+        "workspace_load_path": "math-classes",
+        "task_count": 36
+      },
+      "parent_stmt": "Lemma Str_nth_positives_help (n : nat) (x : A) :\n    Str_nth n (positives_help x) = x + naturals_to_semiring nat A n.",
+      "child_stmt": "Lemma Str_nth_positives_help (n : nat) (x : A) :\n    Str_nth n (positives_help x) = x + naturals_to_semiring nat A n.",
+      "parent_proof_lines": 6,
+      "child_proof_lines": 1
+    },
+    {
+      "commit_id": "rocq__poltac__e40fc529__Nmult_le_compat_l",
+      "arm": "rocq",
+      "repo": "poltac",
+      "sha": "e40fc529d167b55b42b32a217b67b859b36dc676",
+      "date": "2023-02-20",
+      "subject": "Remove deprecated Phase 2",
+      "rel_path": "NAux.v",
+      "theorem_name": "Nmult_le_compat_l",
+      "stmt_changed": false,
+      "broke_parent_proof": false,
+      "coqc_args": [
+        "-R",
+        "<coqstoq_workspace>/poltac",
+        "PolTac"
+      ],
+      "project": {
+        "repo": "poltac",
+        "logical_name": "PolTac",
+        "rocq_root_flag": "-R",
+        "rocq_root": ".",
+        "workspace_load_path": "poltac",
+        "task_count": 80
+      },
+      "parent_stmt": "Theorem Nmult_le_compat_l n m p : n <= m -> p * n <= p * m.",
+      "child_stmt": "Theorem Nmult_le_compat_l n m p : n <= m -> p * n <= p * m.",
+      "parent_proof_lines": 4,
+      "child_proof_lines": 4
+    },
+    {
+      "commit_id": "rocq__poltac__1bf58c2c__pols_test4",
+      "arm": "rocq",
+      "repo": "poltac",
+      "sha": "1bf58c2c81bbac5d062d4dbfc04336b38455171b",
+      "date": "2019-05-17",
+      "subject": "[Nat|N|Z|R]ex.v",
+      "rel_path": "Natex.v",
+      "theorem_name": "pols_test4",
+      "stmt_changed": true,
+      "broke_parent_proof": true,
+      "coqc_args": [
+        "-R",
+        "<coqstoq_workspace>/poltac",
+        "PolTac"
+      ],
+      "project": {
+        "repo": "poltac",
+        "logical_name": "PolTac",
+        "rocq_root_flag": "-R",
+        "rocq_root": ".",
+        "workspace_load_path": "poltac",
+        "task_count": 80
+      },
+      "parent_stmt": "Theorem pols_test4:",
+      "child_stmt": "Theorem pols_test4 x y z :\n  x + y * (y + z) = 2 * z ->\n  2 * x + y * (y + z) = x + z + z.",
+      "parent_proof_lines": 6,
+      "child_proof_lines": 5
+    },
+    {
+      "commit_id": "rocq__poltac__1bf58c2c__pols_test4",
+      "arm": "rocq",
+      "repo": "poltac",
+      "sha": "1bf58c2c81bbac5d062d4dbfc04336b38455171b",
+      "date": "2019-05-17",
+      "subject": "[Nat|N|Z|R]ex.v",
+      "rel_path": "Nex.v",
+      "theorem_name": "pols_test4",
+      "stmt_changed": true,
+      "broke_parent_proof": true,
+      "coqc_args": [
+        "-R",
+        "<coqstoq_workspace>/poltac",
+        "PolTac"
+      ],
+      "project": {
+        "repo": "poltac",
+        "logical_name": "PolTac",
+        "rocq_root_flag": "-R",
+        "rocq_root": ".",
+        "workspace_load_path": "poltac",
+        "task_count": 80
+      },
+      "parent_stmt": "Theorem pols_test4:",
+      "child_stmt": "Theorem pols_test4 x y z :\n  x + y * (y + z) = 2 * z ->\n  2 * x + y * (y + z) = x + z + z.",
+      "parent_proof_lines": 6,
+      "child_proof_lines": 5
+    },
+    {
+      "commit_id": "rocq__poltac__1bf58c2c__pols_test4",
+      "arm": "rocq",
+      "repo": "poltac",
+      "sha": "1bf58c2c81bbac5d062d4dbfc04336b38455171b",
+      "date": "2019-05-17",
+      "subject": "[Nat|N|Z|R]ex.v",
+      "rel_path": "Zex.v",
+      "theorem_name": "pols_test4",
+      "stmt_changed": true,
+      "broke_parent_proof": true,
+      "coqc_args": [
+        "-R",
+        "<coqstoq_workspace>/poltac",
+        "PolTac"
+      ],
+      "project": {
+        "repo": "poltac",
+        "logical_name": "PolTac",
+        "rocq_root_flag": "-R",
+        "rocq_root": ".",
+        "workspace_load_path": "poltac",
+        "task_count": 80
+      },
+      "parent_stmt": "Theorem pols_test4:",
+      "child_stmt": "Theorem pols_test4 x y :\n  x * x < y * y ->\n  (x + y) * (x + y) < 2 * (x * y + y * y).",
+      "parent_proof_lines": 6,
+      "child_proof_lines": 5
+    },
+    {
+      "commit_id": "rocq__poltac__844d22e1__plus_neg_compat_l",
+      "arm": "rocq",
+      "repo": "poltac",
+      "sha": "844d22e1ea82d18a98331fd21578b3bcd7df5d7b",
+      "date": "2019-05-17",
+      "subject": "PolAux.v Pol[S|F|R]Base.v",
+      "rel_path": "PolAux.v",
+      "theorem_name": "plus_neg_compat_l",
+      "stmt_changed": false,
+      "broke_parent_proof": false,
+      "coqc_args": [
+        "-R",
+        "<coqstoq_workspace>/poltac",
+        "PolTac"
+      ],
+      "project": {
+        "repo": "poltac",
+        "logical_name": "PolTac",
+        "rocq_root_flag": "-R",
+        "rocq_root": ".",
+        "workspace_load_path": "poltac",
+        "task_count": 80
+      },
+      "parent_stmt": "Theorem plus_neg_compat_l: forall a b c, b <> c -> a + b <> a + c.",
+      "child_stmt": "Theorem plus_neg_compat_l: forall a b c, b <> c -> a + b <> a + c.",
+      "parent_proof_lines": 3,
+      "child_proof_lines": 1
+    },
+    {
+      "commit_id": "rocq__poltac__89a039bd__mult_lt_compat_rev_l2",
+      "arm": "rocq",
+      "repo": "poltac",
+      "sha": "89a039bd4b80a7e8b3e757e6854e4f019dede2cc",
+      "date": "2019-05-17",
+      "subject": "[Nat|N|Z|R]Aux.v",
+      "rel_path": "NatAux.v",
+      "theorem_name": "mult_lt_compat_rev_l2",
+      "stmt_changed": false,
+      "broke_parent_proof": false,
+      "coqc_args": [
+        "-R",
+        "<coqstoq_workspace>/poltac",
+        "PolTac"
+      ],
+      "project": {
+        "repo": "poltac",
+        "logical_name": "PolTac",
+        "rocq_root_flag": "-R",
+        "rocq_root": ".",
+        "workspace_load_path": "poltac",
+        "task_count": 80
+      },
+      "parent_stmt": "Theorem mult_lt_compat_rev_l2: forall n m p : nat, p * n < p * m -> n < m.",
+      "child_stmt": "Theorem mult_lt_compat_rev_l2: forall n m p : nat, p * n < p * m -> n < m.",
+      "parent_proof_lines": 4,
+      "child_proof_lines": 5
+    },
+    {
+      "commit_id": "rocq__poltac__89a039bd__Rle_sign_neg_neg_rev",
+      "arm": "rocq",
+      "repo": "poltac",
+      "sha": "89a039bd4b80a7e8b3e757e6854e4f019dede2cc",
+      "date": "2019-05-17",
+      "subject": "[Nat|N|Z|R]Aux.v",
+      "rel_path": "RAux.v",
+      "theorem_name": "Rle_sign_neg_neg_rev",
+      "stmt_changed": false,
+      "broke_parent_proof": false,
+      "coqc_args": [
+        "-R",
+        "<coqstoq_workspace>/poltac",
+        "PolTac"
+      ],
+      "project": {
+        "repo": "poltac",
+        "logical_name": "PolTac",
+        "rocq_root_flag": "-R",
+        "rocq_root": ".",
+        "workspace_load_path": "poltac",
+        "task_count": 80
+      },
+      "parent_stmt": "Theorem Rle_sign_neg_neg_rev x y : x < 0 -> 0 <= x * y -> y <= 0.",
+      "child_stmt": "Theorem Rle_sign_neg_neg_rev x y : x < 0 -> 0 <= x * y -> y <= 0.",
+      "parent_proof_lines": 5,
+      "child_proof_lines": 5
+    },
+    {
+      "commit_id": "rocq__poltac__6e7b72fe__lt_Nlt",
+      "arm": "rocq",
+      "repo": "poltac",
+      "sha": "6e7b72fec6adede96ce37b570920eb5f1812502f",
+      "date": "2018-05-24",
+      "subject": "Remove duplicate theorems",
+      "rel_path": "NAux.v",
+      "theorem_name": "lt_Nlt",
+      "stmt_changed": true,
+      "broke_parent_proof": true,
+      "coqc_args": [
+        "-R",
+        "<coqstoq_workspace>/poltac",
+        "PolTac"
+      ],
+      "project": {
+        "repo": "poltac",
+        "logical_name": "PolTac",
+        "rocq_root_flag": "-R",
+        "rocq_root": ".",
+        "workspace_load_path": "poltac",
+        "task_count": 80
+      },
+      "parent_stmt": "Theorem lt_Nlt: forall n m, N_of_nat n < N_of_nat m -> (n < m)%nat.",
+      "child_stmt": "Theorem lt_Nlt: forall n m, N.of_nat n < N.of_nat m -> (n < m)%nat.",
+      "parent_proof_lines": 5,
+      "child_proof_lines": 5
+    },
+    {
+      "commit_id": "rocq__reglang__bc1161b0__dfa_quotP",
+      "arm": "rocq",
+      "repo": "reglang",
+      "sha": "bc1161b05884c7d69588f6211c948d08992b3a50",
+      "date": "2023-11-08",
+      "subject": "clearer hypothesis of right-quotient dfa proof (#65)",
+      "rel_path": "theories/dfa.v",
+      "theorem_name": "dfa_quotP",
+      "stmt_changed": false,
+      "broke_parent_proof": true,
+      "coqc_args": [
+        "-Q",
+        "<coqstoq_workspace>/reglang/theories",
+        "RegLang"
+      ],
+      "project": {
+        "repo": "reglang",
+        "logical_name": "RegLang",
+        "rocq_root_flag": "-Q",
+        "rocq_root": "theories",
+        "workspace_load_path": "reglang/theories",
+        "task_count": 39
+      },
+      "parent_stmt": "Lemma dfa_quotP x : reflect (quotR x) (x \\in dfa_lang dfa_quot).",
+      "child_stmt": "Lemma dfa_quotP x : reflect (quotR x) (x \\in dfa_lang dfa_quot).",
+      "parent_proof_lines": 7,
+      "child_proof_lines": 7
+    },
+    {
+      "commit_id": "rocq__reglang__8aa06ae3__re_imageP",
+      "arm": "rocq",
+      "repo": "reglang",
+      "sha": "8aa06ae3604852ee67b7316c8a2bef7f2e754e49",
+      "date": "2023-08-03",
+      "subject": "Switch back to Dune-Coq 0.3, fix duplicate-clear warning (#60)",
+      "rel_path": "theories/regexp.v",
+      "theorem_name": "re_imageP",
+      "stmt_changed": false,
+      "broke_parent_proof": false,
+      "coqc_args": [
+        "-Q",
+        "<coqstoq_workspace>/reglang/theories",
+        "RegLang"
+      ],
+      "project": {
+        "repo": "reglang",
+        "logical_name": "RegLang",
+        "rocq_root_flag": "-Q",
+        "rocq_root": "theories",
+        "workspace_load_path": "reglang/theories",
+        "task_count": 39
+      },
+      "parent_stmt": "Lemma re_imageP e v : reflect (image h (re_lang e) v) (v \\in re_image e).",
+      "child_stmt": "Lemma re_imageP e v : reflect (image h (re_lang e) v) (v \\in re_image e).",
+      "parent_proof_lines": 30,
+      "child_proof_lines": 30
+    },
+    {
+      "commit_id": "rocq__reglang__aa1aae34__starP",
+      "arm": "rocq",
+      "repo": "reglang",
+      "sha": "aa1aae348543ba269d1b0f2b6b00a32a6b140bf2",
+      "date": "2022-01-06",
+      "subject": "consistent variable names in languages.v",
+      "rel_path": "theories/languages.v",
+      "theorem_name": "starP",
+      "stmt_changed": true,
+      "broke_parent_proof": false,
+      "coqc_args": [
+        "-Q",
+        "<coqstoq_workspace>/reglang/theories",
+        "RegLang"
+      ],
+      "project": {
+        "repo": "reglang",
+        "logical_name": "RegLang",
+        "rocq_root_flag": "-Q",
+        "rocq_root": "theories",
+        "workspace_load_path": "reglang/theories",
+        "task_count": 39
+      },
+      "parent_stmt": "Lemma starP : forall {L v},\n  reflect (exists2 vv, all [predD L & eps] vv & v = flatten vv) (v \\in star L).",
+      "child_stmt": "Lemma starP : forall {l v},\n  reflect (exists2 vv, all [predD l & eps] vv & v = flatten vv) (v \\in star l).",
+      "parent_proof_lines": 12,
+      "child_proof_lines": 12
+    },
+    {
+      "commit_id": "rocq__bertrand__9734c19a__prime_2",
+      "arm": "rocq",
+      "repo": "bertrand",
+      "sha": "9734c19ae224ed2d7f9fbf8179d5d79080152434",
+      "date": "2022-12-21",
+      "subject": "define even_double",
+      "rel_path": "theories/Partition.v",
+      "theorem_name": "prime_2",
+      "stmt_changed": false,
+      "broke_parent_proof": false,
+      "coqc_args": [
+        "-Q",
+        "<coqstoq_workspace>/bertrand/theories",
+        "Bertrand"
+      ],
+      "project": {
+        "repo": "bertrand",
+        "logical_name": "Bertrand",
+        "rocq_root_flag": "-Q",
+        "rocq_root": "theories",
+        "workspace_load_path": "bertrand/theories",
+        "task_count": 80
+      },
+      "parent_stmt": "Theorem prime_2 : forall p : nat, prime p -> p = 2 \\/ Nat.Odd p.",
+      "child_stmt": "Theorem prime_2 : forall p : nat, prime p -> p = 2 \\/ Nat.Odd p.",
+      "parent_proof_lines": 9,
+      "child_proof_lines": 9
+    },
+    {
+      "commit_id": "rocq__bertrand__dc8e659f__prime_2",
+      "arm": "rocq",
+      "repo": "bertrand",
+      "sha": "dc8e659f1024e554a5a44d09701c9f6f6d9f69b0",
+      "date": "2022-12-21",
+      "subject": "no warning in Partition",
+      "rel_path": "theories/Partition.v",
+      "theorem_name": "prime_2",
+      "stmt_changed": true,
+      "broke_parent_proof": true,
+      "coqc_args": [
+        "-Q",
+        "<coqstoq_workspace>/bertrand/theories",
+        "Bertrand"
+      ],
+      "project": {
+        "repo": "bertrand",
+        "logical_name": "Bertrand",
+        "rocq_root_flag": "-Q",
+        "rocq_root": "theories",
+        "workspace_load_path": "bertrand/theories",
+        "task_count": 80
+      },
+      "parent_stmt": "Theorem prime_2 : forall p : nat, prime p -> p = 2 \\/ odd p.",
+      "child_stmt": "Theorem prime_2 : forall p : nat, prime p -> p = 2 \\/ Nat.Odd p.",
+      "parent_proof_lines": 8,
+      "child_proof_lines": 9
+    },
+    {
+      "commit_id": "rocq__bertrand__93190431__binomial_comp",
+      "arm": "rocq",
+      "repo": "bertrand",
+      "sha": "93190431766a72d264c7054c32f23bf1e3c1def5",
+      "date": "2022-12-21",
+      "subject": "remove warning in Binomial",
+      "rel_path": "theories/Binomial.v",
+      "theorem_name": "binomial_comp",
+      "stmt_changed": false,
+      "broke_parent_proof": false,
+      "coqc_args": [
+        "-Q",
+        "<coqstoq_workspace>/bertrand/theories",
+        "Bertrand"
+      ],
+      "project": {
+        "repo": "bertrand",
+        "logical_name": "Bertrand",
+        "rocq_root_flag": "-Q",
+        "rocq_root": "theories",
+        "workspace_load_path": "bertrand/theories",
+        "task_count": 80
+      },
+      "parent_stmt": "Theorem binomial_comp :\n forall n m : nat, binomial (n + m) n = binomial (n + m) m.",
+      "child_stmt": "Theorem binomial_comp :\n forall n m : nat, binomial (n + m) n = binomial (n + m) m.",
+      "parent_proof_lines": 10,
+      "child_proof_lines": 10
+    },
+    {
+      "commit_id": "rocq__coqeal__9fab8fcd__refine_M_hrel_fold",
+      "arm": "rocq",
+      "repo": "coqeal",
+      "sha": "9fab8fcd41370592fa5fe3b405c052eeb9b03771",
+      "date": "2024-01-24",
+      "subject": "Remove universe constraints",
+      "rel_path": "refinements/multipoly.v",
+      "theorem_name": "refine_M_hrel_fold",
+      "stmt_changed": false,
+      "broke_parent_proof": false,
+      "coqc_args": [
+        "-R",
+        "<coqstoq_workspace>/coqeal",
+        "CoqEAL"
+      ],
+      "project": {
+        "repo": "coqeal",
+        "logical_name": "CoqEAL",
+        "rocq_root_flag": "-R",
+        "rocq_root": ".",
+        "workspace_load_path": "coqeal",
+        "task_count": 6
+      },
+      "parent_stmt": "Lemma refine_M_hrel_fold :\n  refines\n    ((eq ==> rAC ==> M_hrel ==> M_hrel) ==> M_hrel ==> M_hrel ==> M_hrel)\n    (@M.fold A _) (@M.fold C _).",
+      "child_stmt": "Lemma refine_M_hrel_fold :\n  refines\n    ((eq ==> rAC ==> M_hrel ==> M_hrel) ==> M_hrel ==> M_hrel ==> M_hrel)\n    (@M.fold A _) (@M.fold C _).",
+      "parent_proof_lines": 19,
+      "child_proof_lines": 21
+    },
+    {
+      "commit_id": "rocq__coqeal__001f39b6__Z2int_le",
+      "arm": "rocq",
+      "repo": "coqeal",
+      "sha": "001f39b64059d2d6fa02db0e80d3b34899eef4f9",
+      "date": "2023-06-08",
+      "subject": "Fix deprecations from MathComp 1.17",
+      "rel_path": "refinements/binrat.v",
+      "theorem_name": "Z2int_le",
+      "stmt_changed": false,
+      "broke_parent_proof": false,
+      "coqc_args": [
+        "-R",
+        "<coqstoq_workspace>/coqeal",
+        "CoqEAL"
+      ],
+      "project": {
+        "repo": "coqeal",
+        "logical_name": "CoqEAL",
+        "rocq_root_flag": "-R",
+        "rocq_root": ".",
+        "workspace_load_path": "coqeal",
+        "task_count": 6
+      },
+      "parent_stmt": "Lemma Z2int_le x y : (Z2int x <= Z2int y)%R <-> Z.le x y.",
+      "child_stmt": "Lemma Z2int_le x y : (Z2int x <= Z2int y)%R <-> Z.le x y.",
+      "parent_proof_lines": 21,
+      "child_proof_lines": 21
+    },
+    {
+      "commit_id": "rocq__coqeal__30d578a8__refines_option",
+      "arm": "rocq",
+      "repo": "coqeal",
+      "sha": "30d578a80a2f75b00f13989e037c056c63f3abdc",
+      "date": "2017-05-17",
+      "subject": "Improve refines_option (use only 1 refines predicate, with hrespectful arrows).",
+      "rel_path": "refinements/refinements.v",
+      "theorem_name": "refines_option",
+      "stmt_changed": true,
+      "broke_parent_proof": true,
+      "coqc_args": [
+        "-R",
+        "<coqstoq_workspace>/coqeal",
+        "CoqEAL"
+      ],
+      "project": {
+        "repo": "coqeal",
+        "logical_name": "CoqEAL",
+        "rocq_root_flag": "-R",
+        "rocq_root": ".",
+        "workspace_load_path": "coqeal",
+        "task_count": 6
+      },
+      "parent_stmt": "Lemma refines_option\n  (A B : Type) (o1 o2 : option A) (b1 b2 : B) (f1 f2 : A -> B)\n  (rA : A -> A -> Type) (rB : B -> B -> Type) :\n  refines (option_R rA) o1 o2 ->\n  refines (rA ==> rB) f1 f2 ->\n  refines rB b1 b2 ->\n  refines rB (oapp f1 b1 o1) (oapp f2 b2 o2).",
+      "child_stmt": "Lemma refines_option\n  (A B : Type) (rA : A -> A -> Type) (rB : B -> B -> Type) :\n  refines ((rA ==> rB) ==> rB ==> option_R rA ==> rB) (@oapp _ _) (@oapp _ _).",
+      "parent_proof_lines": 12,
+      "child_proof_lines": 8
+    },
+    {
+      "commit_id": "rocq__coqeal__7fd63bd5__to_natE",
+      "arm": "rocq",
+      "repo": "coqeal",
+      "sha": "7fd63bd56922d14e0ed4d2d2c0a4d92bd9564802",
+      "date": "2016-04-08",
+      "subject": "Clean up",
+      "rel_path": "refinements/binnat.v",
+      "theorem_name": "to_natE",
+      "stmt_changed": false,
+      "broke_parent_proof": false,
+      "coqc_args": [
+        "-R",
+        "<coqstoq_workspace>/coqeal",
+        "CoqEAL"
+      ],
+      "project": {
+        "repo": "coqeal",
+        "logical_name": "CoqEAL",
+        "rocq_root_flag": "-R",
+        "rocq_root": ".",
+        "workspace_load_path": "coqeal",
+        "task_count": 6
+      },
+      "parent_stmt": "Lemma to_natE : forall (p : positive), Pos.to_nat p = nat_of_pos p.",
+      "child_stmt": "Lemma to_natE : forall (p : positive), Pos.to_nat p = nat_of_pos p.",
+      "parent_proof_lines": 3,
+      "child_proof_lines": 4
+    },
+    {
+      "commit_id": "rocq__graph-theory__c4438881__fresh_bij",
+      "arm": "rocq",
+      "repo": "graph-theory",
+      "sha": "c443888102e0bd733bea40b140543931b920a2bc",
+      "date": "2024-06-26",
+      "subject": "avoid opaqueness of have in Coq 8.20 and later for transparent definitions",
+      "rel_path": "theories/core/finmap_plus.v",
+      "theorem_name": "fresh_bij",
+      "stmt_changed": false,
+      "broke_parent_proof": false,
+      "coqc_args": [
+        "-Q",
+        "<coqstoq_workspace>/graph-theory/theories",
+        "GraphTheory"
+      ],
+      "project": {
+        "repo": "graph-theory",
+        "logical_name": "GraphTheory",
+        "rocq_root_flag": "-Q",
+        "rocq_root": "theories",
+        "workspace_load_path": "graph-theory/theories",
+        "task_count": 46
+      },
+      "parent_stmt": "Lemma fresh_bij (T : finType) (E : {fset nat}) (f : bij T E) e (He : e \\notin E) : \n  bij (option T) (e |` E).",
+      "child_stmt": "Lemma fresh_bij (T : finType) (E : {fset nat}) (f : bij T E) e (He : e \\notin E) : \n  bij (option T) (e |` E).",
+      "parent_proof_lines": 16,
+      "child_proof_lines": 16
+    },
+    {
+      "commit_id": "rocq__graph-theory__c4438881__induced_isubgraph",
+      "arm": "rocq",
+      "repo": "graph-theory",
+      "sha": "c443888102e0bd733bea40b140543931b920a2bc",
+      "date": "2024-06-26",
+      "subject": "avoid opaqueness of have in Coq 8.20 and later for transparent definitions",
+      "rel_path": "theories/core/sgraph.v",
+      "theorem_name": "induced_isubgraph",
+      "stmt_changed": false,
+      "broke_parent_proof": false,
+      "coqc_args": [
+        "-Q",
+        "<coqstoq_workspace>/graph-theory/theories",
+        "GraphTheory"
+      ],
+      "project": {
+        "repo": "graph-theory",
+        "logical_name": "GraphTheory",
+        "rocq_root_flag": "-Q",
+        "rocq_root": "theories",
+        "workspace_load_path": "graph-theory/theories",
+        "task_count": 46
+      },
+      "parent_stmt": "Lemma induced_isubgraph (G : sgraph) (A : {set G}) : induced A \u21c0 G.",
+      "child_stmt": "Lemma induced_isubgraph (G : sgraph) (A : {set G}) : induced A \u21c0 G.",
+      "parent_proof_lines": 5,
+      "child_proof_lines": 5
+    },
+    {
+      "commit_id": "rocq__graph-theory__86cd0780__bigID",
+      "arm": "rocq",
+      "repo": "graph-theory",
+      "sha": "86cd07806e24dbb14cde4fc4ebeed3220ebbd269",
+      "date": "2020-02-13",
+      "subject": "separate bigop theories for (commutative) monoids",
+      "rel_path": "theories/bigop_plus.v",
+      "theorem_name": "bigID",
+      "stmt_changed": false,
+      "broke_parent_proof": true,
+      "coqc_args": [
+        "-Q",
+        "<coqstoq_workspace>/graph-theory/theories",
+        "GraphTheory"
+      ],
+      "project": {
+        "repo": "graph-theory",
+        "logical_name": "GraphTheory",
+        "rocq_root_flag": "-Q",
+        "rocq_root": "theories",
+        "workspace_load_path": "graph-theory/theories",
+        "task_count": 46
+      },
+      "parent_stmt": "Lemma bigID (I:eqType) r (a P : pred I) (F : I -> X) :\n  \\big[*%M/1]_(i <- r | P i) F i \u2261\n  (\\big[*%M/1]_(i <- r | P i && a i) F i) \u2297 \\big[*%M/1]_(i <- r | P i && ~~ a i) F i.",
+      "child_stmt": "Lemma bigID (I:eqType) r (a P : pred I) (F : I -> X) :\n  \\big[*%M/1]_(i <- r | P i) F i \u2261\n  (\\big[*%M/1]_(i <- r | P i && a i) F i) \u2297 \\big[*%M/1]_(i <- r | P i && ~~ a i) F i.",
+      "parent_proof_lines": 4,
+      "child_proof_lines": 4
+    },
+    {
+      "commit_id": "rocq__graph-theory__209b7b22__F_rec_narrow",
+      "arm": "rocq",
+      "repo": "graph-theory",
+      "sha": "209b7b220e84efdfe028175c44536f5829a14159",
+      "date": "2017-07-07",
+      "subject": "progress on the extraction function",
+      "rel_path": "coq/bounded.v",
+      "theorem_name": "F_rec_narrow",
+      "stmt_changed": true,
+      "broke_parent_proof": true,
+      "coqc_args": [
+        "-Q",
+        "<coqstoq_workspace>/graph-theory/theories",
+        "GraphTheory"
+      ],
+      "project": {
+        "repo": "graph-theory",
+        "logical_name": "GraphTheory",
+        "rocq_root_flag": "-Q",
+        "rocq_root": "theories",
+        "workspace_load_path": "graph-theory/theories",
+        "task_count": 46
+      },
+      "parent_stmt": "Lemma F_rec_narrow m n x : \n    measure x < n -> n <= m -> F_rec m x = F_rec n x.",
+      "child_stmt": "Lemma F_rec_narrow m n x : \n    P x -> measure x < n -> n <= m -> F_rec m x = F_rec n x.",
+      "parent_proof_lines": 4,
+      "child_proof_lines": 4
+    },
+    {
+      "commit_id": "rocq__qarith-stern-brocot__25a17fc0__odd_pred2n",
+      "arm": "rocq",
+      "repo": "qarith-stern-brocot",
+      "sha": "25a17fc0e57b4cf31e773630da6e8571ba411890",
+      "date": "2023-10-15",
+      "subject": "fix Arith-related deprecations, notably for even-odd",
+      "rel_path": "theories/Q_denumerable.v",
+      "theorem_name": "odd_pred2n",
+      "stmt_changed": true,
+      "broke_parent_proof": true,
+      "coqc_args": [
+        "-R",
+        "<coqstoq_workspace>/qarith-stern-brocot/theories",
+        "QArithSternBrocot"
+      ],
+      "project": {
+        "repo": "qarith-stern-brocot",
+        "logical_name": "QArithSternBrocot",
+        "rocq_root_flag": "-R",
+        "rocq_root": "theories",
+        "workspace_load_path": "qarith-stern-brocot/theories",
+        "task_count": 80
+      },
+      "parent_stmt": "Lemma odd_pred2n: forall n : nat, Even.odd n -> {p : nat | n = pred (Nat.double p)}.",
+      "child_stmt": "Lemma odd_pred2n: forall n : nat, Nat.Odd_alt n -> {p : nat | n = pred (Nat.double p)}.",
+      "parent_proof_lines": 10,
+      "child_proof_lines": 11
+    },
+    {
+      "commit_id": "rocq__sudoku__9bfd7e8d__length_list_prod",
+      "arm": "rocq",
+      "repo": "sudoku",
+      "sha": "9bfd7e8da989ceb949c3dbaa78755de491962087",
+      "date": "2021-08-18",
+      "subject": "Remove length_app alias for stdlib app_length",
+      "rel_path": "ListAux.v",
+      "theorem_name": "length_list_prod",
+      "stmt_changed": false,
+      "broke_parent_proof": true,
+      "coqc_args": [
+        "-R",
+        "<coqstoq_workspace>/sudoku/theories",
+        "Sudoku"
+      ],
+      "project": {
+        "repo": "sudoku",
+        "logical_name": "Sudoku",
+        "rocq_root_flag": "-R",
+        "rocq_root": "theories",
+        "workspace_load_path": "sudoku/theories",
+        "task_count": 24
+      },
+      "parent_stmt": "Theorem length_list_prod:\n forall (A : Set) (l1 l2 : list A),\n  length (list_prod l1 l2) = length l1 * length l2.",
+      "child_stmt": "Theorem length_list_prod:\n forall (A : Set) (l1 l2 : list A),\n  length (list_prod l1 l2) = length l1 * length l2.",
+      "parent_proof_lines": 4,
+      "child_proof_lines": 4
+    }
+  ]
+}

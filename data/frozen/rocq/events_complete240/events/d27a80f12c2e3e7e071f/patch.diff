@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -65,6 +65,8 @@
+ (* Reduction semantics. *)
+ 
+ Inductive red : term -> term -> Prop :=
++  | RedContextTAppBoth: forall a a' b b',
++      red a a' -> red b b' -> red (TApp a b) (TApp a' b')
+   | RedBeta:
+       forall t1 t2,
+       red (TApp (TAbs t1) t2)

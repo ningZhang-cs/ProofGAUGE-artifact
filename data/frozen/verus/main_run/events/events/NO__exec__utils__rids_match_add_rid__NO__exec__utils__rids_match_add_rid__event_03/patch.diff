@@ -1,0 +1,22 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -44,7 +44,7 @@
+     bools_end: nat,
+     rids_start: nat,
+     rids_end: nat,
+-    rid: ReqId,
++    rid: Option<ReqId>,
+ )
+     requires
+         0 <= bools_start <= bools_end <= bools.len(),
+@@ -52,8 +52,8 @@
+         rids_match(bools, rids, bools_start, bools_end, rids_start, rids_end),
+     ensures
+         rids_match(
+-            bools.push(Option::Some(rid)),
+-            rids.push(rid),
++            bools.push(rid),
++            if rid.is_Some() { rids.push(rid.get_Some_0()) } else { rids },
+             bools_start,
+             bools_end,
+             rids_start,

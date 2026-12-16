@@ -1,0 +1,20 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -43,12 +43,13 @@
+    }
+ }
+ 
+-proof fn result_sbin_bounds(size_start:int, size_end:int)
++fn result_sbin_bounds(size_start:u64, size_end:u64, size:u64) -> (in_range:bool)
+     ensures
+-        check_sbin_bounds(size_start, size_end) ==>
+-            (forall |size| size_start <= size < size_end ==>
+-                 property_sbin_bounds(size)),
++        in_range == (size_start <= size && size < size_end),
++        check_sbin_bounds(size_start as int, size_end as int) && in_range ==>
++            property_sbin_bounds(size as int),
+ {
++    size_start <= size && size < size_end
+ }
+ 
+ }

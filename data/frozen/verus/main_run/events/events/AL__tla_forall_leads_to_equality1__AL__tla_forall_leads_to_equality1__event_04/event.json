@@ -1,0 +1,16 @@
+{
+  "event_id": "AL__tla_forall_leads_to_equality1__event_04",
+  "task": "AL__tla_forall_leads_to_equality1",
+  "task_file": "AL__tla_forall_leads_to_equality1.rs",
+  "title": "Represent progress through a disjunctive temporal combinator",
+  "intent": "Express the leads-to operator through a reusable unless combinator with a disjunctive predicate representation. Repair the distribution proof for the new representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The distribution theorem remains valid when leads-to uses the disjunctive unless representation.",
+  "affected_items": [
+    "TempPred::unless",
+    "TempPred::leads_to",
+    "tla_forall_leads_to_equality1"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A shared unless combinator gives temporal clients a reusable disjunctive predicate representation."
+}

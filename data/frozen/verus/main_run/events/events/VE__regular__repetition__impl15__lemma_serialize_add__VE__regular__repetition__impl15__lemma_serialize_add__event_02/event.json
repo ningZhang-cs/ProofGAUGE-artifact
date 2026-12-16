@@ -1,0 +1,16 @@
+{
+  "event_id": "VE__regular__repetition__impl15__lemma_serialize_add__event_02",
+  "task": "VE__regular__repetition__impl15__lemma_serialize_add",
+  "task_file": "VE__regular__repetition__impl15__lemma_serialize_add.rs",
+  "title": "Prefix each repeated value with a framing tag",
+  "intent": "Emit a zero framing tag before each repeated value and update the serialization decomposition accordingly.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable tag writer appends a zero byte and the specification and lemma include one tag per value.",
+  "affected_items": [
+    "RepeatN::spec_serialize",
+    "Repeat::write_tag",
+    "Repeat::lemma_serialize_add"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A framing tag lets a downstream decoder identify each repeated item."
+}

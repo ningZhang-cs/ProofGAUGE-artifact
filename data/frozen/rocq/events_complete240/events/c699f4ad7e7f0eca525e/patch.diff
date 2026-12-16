@@ -1,0 +1,19 @@
+--- base_task.v
++++ changed_task.v
+@@ -116,7 +116,7 @@
+ (* The singleton set  *)
+ (* Note that we could define it directly using the base type Un *)
+ 
+-Definition Sing (E : Ens) := Paire E E.
++Definition Sing (E : Ens) := Paire E Vide.
+ 
+ 
+ (* The axioms  *)
+@@ -125,6 +125,6 @@
+ unfold Sing in |- *; auto with zfc.
+ Qed.
+ 
+-Theorem IN_Sing_EQ : forall E E' : Ens, IN E (Sing E') -> EQ E E'.
++Theorem IN_Sing_EQ : forall E E' : Ens, IN E (Sing E') <-> EQ E E' \/ EQ E Vide.
+ Proof.
+ Admitted.

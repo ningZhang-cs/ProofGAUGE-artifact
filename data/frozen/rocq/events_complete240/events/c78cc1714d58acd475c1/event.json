@@ -1,0 +1,14 @@
+{
+  "event_id": "buchberger__theories__Dickson__monO_n0__event_03",
+  "task_id": "buchberger__theories__Dickson__monO_n0",
+  "title": "Support zero exponents in every dimension",
+  "intent": "Extend the zero-dimensional uniqueness result to monomials of any dimension whose exponents are all zero.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Every all-zero exponent monomial equals the canonical zero monomial of its dimension, including dimension zero.",
+  "changed_symbols": [
+    "zero_exponents",
+    "monO_n0"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Algorithms operating over arbitrary variable counts need a uniform characterization of the all-zero exponent vector."
+}

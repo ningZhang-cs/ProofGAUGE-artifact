@@ -1,0 +1,15 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__terminate__reconcile_eventually_terminates__event_03",
+  "task": "AC__vreplicaset_controller__proof__liveness__terminate__reconcile_eventually_terminates",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__terminate__reconcile_eventually_terminates.rs",
+  "title": "Support shared controllers with other resource kinds",
+  "intent": "Allow other resource kinds to reconcile under the controller when their own termination is guaranteed.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Termination holds for all keys without requiring all ongoing reconciles to have the VReplicaSet kind.",
+  "affected_items": [
+    "termination_for_key",
+    "reconcile_eventually_terminates"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Controller deployments evolve and their liveness guarantees must track the resulting operational requirements."
+}

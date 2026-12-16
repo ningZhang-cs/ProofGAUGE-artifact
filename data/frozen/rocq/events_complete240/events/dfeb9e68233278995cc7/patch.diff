@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -314,6 +314,6 @@
+ apply H1; trivial.
+ Qed.
+ 
+-Lemma ord_lt_irrefl: forall alpha:Ordinal, ~(alpha < alpha).
+-Proof.
+-Admitted.
++Lemma ord_lt_irrefl: forall alpha beta:Ordinal,
++  alpha < beta -> ~ (beta < alpha).
++Proof. Admitted.

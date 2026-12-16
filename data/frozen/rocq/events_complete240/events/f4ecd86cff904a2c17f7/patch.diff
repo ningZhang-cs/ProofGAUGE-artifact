@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -20,6 +20,12 @@
+ 
+ 
+ 
+-Lemma Vee_sound : forall E1 E2 : Ens, EQ E1 E2 -> EQ (Vee E1) (Vee E2).
+-Proof.
+-Admitted.
++Definition Vee_layers (E : Ens) : Ens :=
++  match E with
++  | sup A f => sup A (fun a => Power (Vee (f a)))
++  end.
++
++Lemma Vee_sound : forall E1 E2 : Ens, EQ E1 E2 ->
++  EQ (Vee_layers E1) (Vee_layers E2) /\
++  EQ (Union (Vee_layers E1)) (Union (Vee_layers E2)).
++Proof. Admitted.

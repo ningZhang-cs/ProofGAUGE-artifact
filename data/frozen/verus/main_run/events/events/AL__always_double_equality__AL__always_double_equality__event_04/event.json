@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__always_double_equality__event_04",
+  "task": "AL__always_double_equality",
+  "task_file": "AL__always_double_equality.rs",
+  "title": "Separate current and future obligations",
+  "intent": "Represent always as a current-state obligation plus obligations at strictly positive offsets. Preserve idempotence.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The revised always includes the current state explicitly and every later suffix, and remains idempotent.",
+  "affected_items": [
+    "always",
+    "always_double_equality"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Separating the current state from later states makes temporal definitions easier to compose with next-state rules."
+}

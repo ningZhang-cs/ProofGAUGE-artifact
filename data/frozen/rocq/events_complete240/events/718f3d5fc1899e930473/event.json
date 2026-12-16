@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Cartesian__Couple_inj_left__event_03",
+  "task_id": "zfc__Cartesian__Couple_inj_left",
+  "title": "Support omitted second components",
+  "intent": "Allow the second component to be absent, using the empty set as its default, while retaining first-component injectivity.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "First-component injectivity holds for both present and absent second components, including mixed cases.",
+  "changed_symbols": [
+    "Couple",
+    "Couple_inj_left"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Optional fields occur when pair-based records represent incomplete input."
+}

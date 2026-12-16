@@ -1,0 +1,14 @@
+{
+  "event_id": "NR__impl_u__l2_impl__impl0__lemma_new_entry_addr_mask_is_address__event_01",
+  "task": "NR__impl_u__l2_impl__impl0__lemma_new_entry_addr_mask_is_address",
+  "task_file": "NR__impl_u__l2_impl__impl0__lemma_new_entry_addr_mask_is_address.rs",
+  "title": "Guarantee software-available bits start clear",
+  "intent": "Guarantee that the three software-available low bits start clear in a newly created entry.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The constructed entry has bits 9 through 11 clear, ready for software to assign later.",
+  "affected_items": [
+    "PDE::lemma_new_entry_addr_mask_is_address"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Entry consumers may reserve software-defined bits for later state tracking."
+}

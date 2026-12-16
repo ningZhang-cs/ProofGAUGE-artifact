@@ -1,0 +1,41 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -238,28 +238,25 @@
+         self.value_list_len = 0;
+ 
+         self.free_list = Ghost(Seq::empty());
+-        self.free_list_head = -1;
+-        self.free_list_tail = -1;
++        self.free_list_head = 0;
++        self.free_list_tail = (N - 1) as SLLIndex;
+         self.free_list_len = 0;
+ 
+         for i in 0..N
+         {
+             self.free_list_len = self.free_list_len + 1;
++            self.free_list = Ghost(self.free_list@.push(i as SLLIndex));
+             if i == 0 {
+-                self.free_list_head = 0;
+-                self.free_list_tail = 0;
+-                self.free_list = Ghost(Seq::empty().push(0));
+-                self.set_prev(0 as SLLIndex, -1);
+-                self.set_next(0 as SLLIndex, -1);
+-                self.set_value(0 as SLLIndex, None);
++                self.set_prev(i as SLLIndex, -1);
+             } else {
+-                self.free_list = Ghost(self.free_list@.push(i as SLLIndex));
+-                self.set_next(self.free_list_tail, i as SLLIndex);
+-                self.set_prev(i as SLLIndex, self.free_list_tail);
++                self.set_prev(i as SLLIndex, (i - 1) as SLLIndex);
++            }
++            if i + 1 == N {
+                 self.set_next(i as SLLIndex, -1);
+-                self.set_value(i as SLLIndex, None);
+-                self.free_list_tail = i as SLLIndex;
++            } else {
++                self.set_next(i as SLLIndex, (i + 1) as SLLIndex);
+             }
++            self.set_value(i as SLLIndex, None);
+         }
+     }
+ 

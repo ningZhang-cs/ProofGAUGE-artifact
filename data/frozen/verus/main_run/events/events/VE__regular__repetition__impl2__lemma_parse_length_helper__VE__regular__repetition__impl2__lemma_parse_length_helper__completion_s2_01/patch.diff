@@ -1,0 +1,14 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -111,9 +111,10 @@
+ 
+     proof fn lemma_parse_length_helper(&self, s: Seq<u8>, n: usize)
+         requires
+-            self.requires(),
++            n == 0 || self.requires(),
+         ensures
+             self.spec_parse_helper(s, n) matches Some((m, _)) ==> 0 <= m <= s.len(),
++            n == 0 ==> self.spec_parse_helper(s, n) == Some((0int, Seq::<C::Type>::empty())),
+     {
+     }
+ 

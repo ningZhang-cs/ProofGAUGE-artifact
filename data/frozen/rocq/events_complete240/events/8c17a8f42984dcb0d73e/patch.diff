@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -37,6 +37,6 @@
+ apply Nat.lt_nge; apply mult_lt_compat_l; auto.
+ Qed.
+ 
+-Theorem mult_ge_compat_rev_l n m p : p * n >= p * m -> 0 < p -> n >= m.
+-Proof.
+-Admitted.
++Theorem mult_ge_compat_rev_l n m p : 0 < p ->
++  (p * n >= p * m <-> n >= m).
++Proof. Admitted.

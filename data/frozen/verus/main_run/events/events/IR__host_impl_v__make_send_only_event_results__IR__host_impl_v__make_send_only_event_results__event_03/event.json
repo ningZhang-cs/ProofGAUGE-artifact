@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__host_impl_v__make_send_only_event_results__event_03",
+  "task": "IR__host_impl_v__make_send_only_event_results",
+  "task_file": "IR__host_impl_v__make_send_only_event_results.rs",
+  "title": "Accept an absent send batch",
+  "intent": "Allow an absent send batch and treat it as an empty sequence when constructing send-only results.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Both None and Some containing an empty sequence yield empty results; present batches retain the send-only requirements.",
+  "affected_items": [
+    "sends_or_empty",
+    "make_send_only_event_results"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A producer may have no batch to report, and callers should not need to synthesize an empty batch."
+}

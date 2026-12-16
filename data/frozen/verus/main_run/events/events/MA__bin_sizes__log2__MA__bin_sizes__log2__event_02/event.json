@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__log2__event_02",
+  "task": "MA__bin_sizes__log2",
+  "task_file": "MA__bin_sizes__log2.rs",
+  "title": "Compute the logarithm at runtime",
+  "intent": "Make log2 an executable function that computes the floor logarithm by repeatedly halving its input.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For every nonzero u64, the executable result satisfies the power-of-two bounds and is less than the input.",
+  "affected_items": [
+    "log2"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Runtime bin sizing needs the same result previously available only to proofs."
+}

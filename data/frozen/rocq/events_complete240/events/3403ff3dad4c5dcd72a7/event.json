@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__Nex__pols_test2__event_04",
+  "task_id": "poltac__Nex__pols_test2",
+  "title": "Represent negative increments as signed integers",
+  "intent": "Move the accumulator and increment to signed integers so the existing negative-increment contract describes reachable inputs.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For signed integers, adding a negative increment strictly decreases the accumulator.",
+  "changed_symbols": [
+    "pols_test2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Systems that support both credits and debits must represent negative adjustments instead of using unsigned numbers."
+}

@@ -1,0 +1,29 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -157,7 +157,8 @@
+ 
+ impl<K: KeyTrait + VerusClone> KeyRange<K> {
+     pub open spec fn contains(self, k: K) -> bool {
+-        KeyIterator::<K>::between(self.lo, KeyIterator::<K>::new_spec(k), self.hi)
++        (self.lo.is_end_spec() || !KeyIterator::<K>::new_spec(k).lt_spec(self.lo))
++            && KeyIterator::<K>::new_spec(k).lt_spec(self.hi)
+     }
+ }
+ 
+@@ -216,11 +217,12 @@
+     requires
+         pre.valid(),
+         post.valid(),
+-        forall|ki: KeyIterator<CKey>| #[trigger]
+-            KeyIterator::between(*lo, ki, *hi) ==> post@[*ki.get()] == dst@,
+         forall|ki: KeyIterator<CKey>|
+-            !ki.is_end_spec() && !(#[trigger] KeyIterator::between(*lo, ki, *hi))
+-                ==> post@[*ki.get()] == pre@[*ki.get()],
++            (lo.is_end_spec() || !ki.lt_spec(*lo)) && ki.lt_spec(*hi)
++                ==> #[trigger] post@[*ki.get()] == dst@,
++        forall|ki: KeyIterator<CKey>|
++            !ki.is_end_spec() && !((lo.is_end_spec() || !ki.lt_spec(*lo)) && ki.lt_spec(*hi))
++                ==> #[trigger] post@[*ki.get()] == pre@[*ki.get()],
+     ensures
+         AbstractDelegationMap(post@) == AbstractDelegationMap(pre@).update(
+             KeyRange::<AbstractKey> { lo: *lo, hi: *hi },

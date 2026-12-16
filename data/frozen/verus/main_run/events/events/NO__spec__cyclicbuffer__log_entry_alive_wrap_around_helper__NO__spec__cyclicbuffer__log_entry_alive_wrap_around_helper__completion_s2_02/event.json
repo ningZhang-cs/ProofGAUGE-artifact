@@ -1,0 +1,18 @@
+{
+  "event_id": "NO__spec__cyclicbuffer__log_entry_alive_wrap_around_helper__completion_s2_02",
+  "task": "NO__spec__cyclicbuffer__log_entry_alive_wrap_around_helper",
+  "task_file": "NO__spec__cyclicbuffer__log_entry_alive_wrap_around_helper.rs",
+  "title": "Represent log positions as a base and offset",
+  "intent": "Represent positions passed to the alive-bit predicate as a logical base plus a nonnegative offset, so callers can retain their relative position.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Alive-bit lookup interprets a position using the sum of its base and offset, and the wrap-around lemma proves the shifted entries dead when expressed with zero offset.",
+  "affected_items": [
+    "LogPosition",
+    "position_index",
+    "log_entry_is_alive",
+    "add_buffersize",
+    "log_entry_alive_wrap_around_helper"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A base-plus-offset position lets callers retain relative offsets instead of eagerly flattening every logical address."
+}

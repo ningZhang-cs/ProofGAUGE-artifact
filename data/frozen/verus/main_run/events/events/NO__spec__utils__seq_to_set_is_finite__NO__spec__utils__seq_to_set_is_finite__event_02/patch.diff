@@ -1,0 +1,21 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -42,9 +42,17 @@
+         seq_to_set(seq) == seq_to_set_rec(seq),
+ { unimplemented!()}
+ 
+-pub proof fn seq_to_set_is_finite<A>(seq: Seq<A>)
++pub fn append_element<A>(v: &mut Vec<A>, x: A)
++    ensures
++        v@ == old(v)@.push(x),
++{
++    v.push(x);
++}
++
++pub proof fn seq_to_set_is_finite<A>(seq: Seq<A>, x: A)
+     ensures
+         seq_to_set(seq).finite(),
++        seq_to_set(seq.push(x)).finite(),
+ {
+ }
+ 

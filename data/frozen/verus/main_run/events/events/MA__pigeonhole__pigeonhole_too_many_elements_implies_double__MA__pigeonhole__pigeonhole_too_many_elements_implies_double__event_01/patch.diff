@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -35,7 +35,7 @@
+         forall |i: nat| (0 <= i < len + 1 <==> m.dom().contains(i)),
+         forall |i: nat| #[trigger] m.dom().contains(i) ==> 0 <= m[i] < len,
+     ensures ({ let (i, j) = r;
+-        i != j
++        i < j
+           && m.dom().contains(i)
+           && m.dom().contains(j)
+           && m[i] == m[j]

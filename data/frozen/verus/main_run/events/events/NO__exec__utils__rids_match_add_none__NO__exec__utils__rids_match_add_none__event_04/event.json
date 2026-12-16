@@ -1,0 +1,15 @@
+{
+  "event_id": "NO__exec__utils__rids_match_add_none__event_04",
+  "task": "NO__exec__utils__rids_match_add_none",
+  "task_file": "NO__exec__utils__rids_match_add_none.rs",
+  "title": "Match request ranges from the front",
+  "intent": "Express the matching relation by consuming the first slot and first request ID, and maintain the append preservation lemma.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The front-recursive matching relation still matches IDs in order and ignores empty slots.",
+  "affected_items": [
+    "rids_match",
+    "rids_match_add_none"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A forward scan aligns the specification with consumers that process requests in arrival order."
+}

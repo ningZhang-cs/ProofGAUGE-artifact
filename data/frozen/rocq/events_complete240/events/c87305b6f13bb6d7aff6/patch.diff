@@ -1,0 +1,37 @@
+--- base_task.v
++++ changed_task.v
+@@ -143,7 +143,7 @@
+ (** Relations *)
+ 
+ Section Functional.
+-  Variables (T T' : finType) (e : rel T) (e' : rel T') (f : T -> T').
++  Context (T T' : finType) (e : rel T) (e' : rel T') (f : T -> T').
+ 
+   Definition terminal x := forall y, e x y = false.
+   Definition functional := forall x y z, e x y -> e x z -> y = z.
+@@ -159,9 +159,9 @@
+       move: (fun_e _ _ _ xa xb) => ?; subst b. exact: IH q2.
+   Qed.
+ 
+-  Hypothesis f_inj : injective f.
+-  Hypothesis f_eq : forall x y, e x y = e' (f x) (f y).
+-  Hypothesis f_inv: forall x z, e' (f x) z -> exists y, z = f y. 
++  Context (f_inj : injective f).
++  Context (f_eq : forall x y, e x y = e' (f x) (f y)).
++  Context (f_inv : forall x z, e' (f x) z -> exists y, z = f y). 
+ 
+   Lemma connect_transfer x y : connect e x y = connect e' (f x) (f y).
+   Proof using f_eq f_inj f_inv.
+@@ -191,7 +191,9 @@
+   move: (H x) => [y /eqP]. eauto.
+ Qed.
+ 
++Definition finite_surjective (T T' : finType) (f : T -> T') :=
++  [forall y : T', exists x : T, f x == y].
++
+ Lemma surj_card_bij (T T' : finType) (f : T -> T') :
+-  surjective f -> #|T| = #|T'| -> bijective f.
+-Proof.
+-Admitted.
++  finite_surjective f -> #|T| = #|T'| -> bijective f.
++Proof. Admitted.

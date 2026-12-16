@@ -1,0 +1,15 @@
+{
+  "event_id": "buchberger__theories__Dickson__dicksonL__event_04",
+  "task_id": "buchberger__theories__Dickson__dicksonL",
+  "title": "Expose the product representation",
+  "intent": "Use a leading exponent paired with a tail monomial as the public representation of a successor-dimensional monomial.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The componentwise product relation is a well relation on the new pair representation.",
+  "changed_symbols": [
+    "dicksonL",
+    "split_mon",
+    "split_div"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Pair-based monomial storage makes the leading exponent and tail directly accessible."
+}

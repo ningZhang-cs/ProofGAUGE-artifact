@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__CountableTypes__countable_sum__event_02",
+  "task_id": "zorns_lemma__CountableTypes__countable_sum",
+  "title": "Specify the sum encoder",
+  "intent": "Expose a deterministic even/odd encoding for sums and prove that it is injective.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Left values encode to twice their code, right values to one more than twice their code, and the resulting map is injective.",
+  "changed_symbols": [
+    "encode_sum",
+    "countable_sum"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A stable numeric encoding lets consumers persist or compare tags and values predictably."
+}

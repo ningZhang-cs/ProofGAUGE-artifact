@@ -1,0 +1,18 @@
+{
+  "event_id": "VE__regular__repetition__impl1__lemma_spec_parse_err_unrecoverable__event_02",
+  "task": "VE__regular__repetition__impl1__lemma_spec_parse_err_unrecoverable",
+  "task_file": "VE__regular__repetition__impl1__lemma_spec_parse_err_unrecoverable.rs",
+  "title": "Cap the effective repetition count",
+  "intent": "Add an executable safety limit to the repetition count and connect early failure to the capped parse.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable effective count and specification use the smaller of the requested count and configured limit; failure before that count makes the parse fail.",
+  "affected_items": [
+    "RepeatN",
+    "effective_count",
+    "spec_effective_count",
+    "spec_parse",
+    "lemma_spec_parse_err_unrecoverable"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A configurable cap prevents a caller-supplied repetition count from requesting excessive work."
+}

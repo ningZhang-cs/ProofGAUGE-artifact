@@ -1,0 +1,15 @@
+{
+  "event_id": "VE__regular__repetition__impl15__lemma_serialize_add__event_03",
+  "task": "VE__regular__repetition__impl15__lemma_serialize_add",
+  "task_file": "VE__regular__repetition__impl15__lemma_serialize_add.rs",
+  "title": "Encode an empty repetition explicitly",
+  "intent": "Support empty repetitions as a distinct one-byte empty frame and adjust the prepend law for an empty tail.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "An empty repetition serializes to a zero byte; nonempty repetitions serialize their elements without the empty marker.",
+  "affected_items": [
+    "Repeat::spec_serialize",
+    "Repeat::lemma_serialize_add"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An explicit empty-frame marker allows an empty collection to be distinguished from no frame at all."
+}

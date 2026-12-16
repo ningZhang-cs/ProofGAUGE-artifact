@@ -1,0 +1,13 @@
+{
+  "event_id": "dblib__src__DemoExplicitSystemF__term_weakening__event_01",
+  "task_id": "dblib__src__DemoExplicitSystemF__term_weakening",
+  "title": "Preserve context lookup information",
+  "intent": "Expose both the new binding and the preservation of all previous lookups in the weakening contract.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The shifted term remains well typed, the inserted binding is accessible, and all old lookups are preserved.",
+  "changed_symbols": [
+    "term_weakening"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients of context extension often need lookup facts alongside typing."
+}

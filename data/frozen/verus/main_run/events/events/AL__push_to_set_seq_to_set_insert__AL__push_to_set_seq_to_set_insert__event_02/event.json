@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__push_to_set_seq_to_set_insert__event_02",
+  "task": "AL__push_to_set_seq_to_set_insert",
+  "task_file": "AL__push_to_set_seq_to_set_insert.rs",
+  "title": "Record each value twice",
+  "intent": "Change the insertion operation to append each value twice while preserving its set of distinct values. Provide a lemma for the new two-push behavior.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The vector gains two copies of the value and its distinct-value set gains that value once.",
+  "affected_items": [
+    "push_to_set_eq_to_set_insert",
+    "push_twice"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An append-only recorder may retain duplicate entries while tracking distinct observed values."
+}

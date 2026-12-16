@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__verus_extra__lemma_seq_fold_left_append_len_int_le__event_01",
+  "task": "IR__verus_extra__lemma_seq_fold_left_append_len_int_le",
+  "task_file": "IR__verus_extra__lemma_seq_fold_left_append_len_int_le.rs",
+  "title": "Expose offset bounds",
+  "intent": "Strengthen the fold lemma to guarantee that the whole sum and every selected prefix are at least the initial offset.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Both folds are bounded below by low, and the prefix remains bounded above by the whole fold.",
+  "affected_items": [
+    "lemma_seq_fold_left_append_len_int_le"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers tracking cumulative offsets need a lower bound on each prefix, not just nonnegativity."
+}

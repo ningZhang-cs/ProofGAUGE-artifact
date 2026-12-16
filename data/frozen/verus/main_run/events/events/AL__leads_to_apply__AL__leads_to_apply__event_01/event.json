@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__leads_to_apply__event_01",
+  "task": "AL__leads_to_apply",
+  "task_file": "AL__leads_to_apply.rs",
+  "title": "Expose eventual occurrence of the premise",
+  "intent": "Strengthen the application rule to guarantee that the premise itself eventually holds as well as the conclusion.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Any execution satisfying the specification eventually satisfies both p and q.",
+  "affected_items": [
+    "leads_to_apply"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients that monitor both stages of a temporal workflow need guarantees for each stage."
+}

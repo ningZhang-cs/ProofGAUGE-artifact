@@ -1,0 +1,6 @@
+name: proofgauge-paper-analysis
+output_dir: ../runs/proofgauge-paper-analysis
+stages:
+  - id: frozen-paper-results
+    ecosystem: paper
+    command: verify-results

@@ -1,0 +1,15 @@
+{
+  "event_id": "ext_lib__theories__Tactics__BoolTac__negb_true__event_04",
+  "task_id": "ext_lib__theories__Tactics__BoolTac__negb_true",
+  "title": "Represent binary signals with named constructors",
+  "intent": "Replace Boolean inputs and results with a dedicated binary signal type and retain the negation guarantee.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A negated signal is High only when the original signal is Low.",
+  "changed_symbols": [
+    "signal",
+    "signal_negb",
+    "negb_true"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A dedicated signal type makes domain-specific polarity explicit and prevents accidental mixing with general Boolean flags."
+}

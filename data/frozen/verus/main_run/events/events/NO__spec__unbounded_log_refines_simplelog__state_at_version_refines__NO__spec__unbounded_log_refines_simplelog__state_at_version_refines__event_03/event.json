@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__spec__unbounded_log_refines_simplelog__state_at_version_refines__event_03",
+  "task": "NO__spec__unbounded_log_refines_simplelog__state_at_version_refines",
+  "task_file": "NO__spec__unbounded_log_refines_simplelog__state_at_version_refines.rs",
+  "title": "Refine a partially populated log prefix",
+  "intent": "Allow refinement when only the queried prefix is populated and related to the simple log, including the empty prefix, even if later entries are missing.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For any in-range queried version, matching populated entries before that version suffice for state refinement.",
+  "affected_items": [
+    "state_at_version_refines"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Logs can be populated incrementally, and a historical query should not require unavailable later entries."
+}

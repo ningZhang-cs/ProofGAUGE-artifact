@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__stateDec__eqConstrStateRef__event_03",
+  "task_id": "stalmarck__theories__Algorithm__stateDec__eqConstrStateRef",
+  "title": "Handle an absent state as an empty state",
+  "intent": "Allow clients to query reflexivity when no state has been supplied, treating that case as the empty state.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Reflexivity holds both for a supplied state and for an absent state interpreted as empty.",
+  "changed_symbols": [
+    "eqConstrStateOptional",
+    "eqConstrStateRef"
+  ],
+  "difficulty": "small",
+  "why_realistic": "An optional state is a natural API boundary when inputs may omit accumulated equations."
+}

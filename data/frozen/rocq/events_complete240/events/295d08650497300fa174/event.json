@@ -1,0 +1,14 @@
+{
+  "event_id": "fourcolor__theories__kempetree__ctree_max_size_proper__event_04",
+  "task_id": "fourcolor__theories__kempetree__ctree_max_size_proper",
+  "title": "Represent capacity by recursive branching",
+  "intent": "Replace the exponential capacity expression in the public bound with a recursive capacity function matching the ternary tree structure.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The size of a proper tree is at most the recursively computed capacity for its height.",
+  "changed_symbols": [
+    "ctree_capacity",
+    "ctree_max_size_proper"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Tree-processing clients benefit from a stable, explicit contract for this form of size query."
+}

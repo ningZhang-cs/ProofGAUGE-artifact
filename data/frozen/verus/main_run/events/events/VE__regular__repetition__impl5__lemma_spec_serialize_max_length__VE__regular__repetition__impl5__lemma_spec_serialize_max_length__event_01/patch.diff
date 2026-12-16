@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -109,6 +109,8 @@
+             forall|i: int|
+                 #![auto]
+                 0 <= i < vs.len() ==> self.spec_serialize(vs.take(i as int)).len() <= usize::MAX,
++            forall|i: int| #![auto]
++                0 <= i < vs.len() ==> self.spec_serialize(vs.take(i as int)).len() + self.0.spec_serialize(vs[i]).len() <= usize::MAX,
+     {
+     }
+ 

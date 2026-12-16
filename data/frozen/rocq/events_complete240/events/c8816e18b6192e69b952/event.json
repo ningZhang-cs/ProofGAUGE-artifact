@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Plump__Ord_Succ__event_04",
+  "task_id": "zfc__Plump__Ord_Succ",
+  "title": "Represent ordinal witnesses extensionally",
+  "intent": "Represent the ordinal filter using an equality witness, allowing clients to supply extensionally equal ordinal representatives.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The witness-based successor remains ordinal for ordinal inputs.",
+  "changed_symbols": [
+    "Succ",
+    "Ord_Succ"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Ordinal libraries evolve their set-level APIs and maintain closure guarantees as client requirements change."
+}

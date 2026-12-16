@@ -1,0 +1,28 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -25,11 +25,24 @@
+     }
+ }
+ 
+-proof fn seq_to_set_rec_is_finite<A>(seq: Seq<A>)
++proof fn seq_to_set_rec_is_finite<A>(seq: Seq<A>, extra: A)
+     ensures
+         seq_to_set_rec(seq).finite(),
++        seq_to_set_rec(seq.push(extra)).finite(),
+ {
+ }
+ 
+ 
++fn duplicate_last(values: &mut Vec<u64>)
++    ensures
++        old(values)@.len() == 0 ==> values@ == old(values)@,
++        old(values)@.len() > 0 ==> values@ == old(values)@.push(old(values)@.last()),
++        seq_to_set_rec(values@).finite(),
++{
++    if values.len() > 0 {
++        let last = values[values.len() - 1];
++        values.push(last);
++    }
++}
++
+ }

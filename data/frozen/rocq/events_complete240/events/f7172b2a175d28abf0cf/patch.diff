@@ -1,0 +1,34 @@
+--- base_task.v
++++ changed_task.v
+@@ -13,7 +13,7 @@
+ (* Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA *)
+ (* 02110-1301 USA                                                     *)
+ 
+-From Coq Require Import ZArithRing.
++From Coq Require Import ZArithRing Lia.
+ From QArithSternBrocot Require Export Qhomographic_sign.
+ From QArithSternBrocot Require Export Qquadratic_sign.
+ From QArithSternBrocot Require Export Qhomographic_sign_properties.
+@@ -173,9 +173,17 @@
+             | apply Zero_le_Qpos ].
+ Qed.
+ 
++Record square_coordinates := {
++ square_first : Z;
++ square_second : Z
++}.
++
++Definition inside_square_1_at (p : square_coordinates) :=
++ inside_square_1 (square_first p) (square_second p).
++
+ Lemma inside_square_1_inf :
+- forall o1 o2 : Z,
+- inside_square_1 o1 o2 ->
+- {(2 < o1)%Z /\ (2 < o2)%Z} + {(o1 < -2)%Z /\ (o2 < -2)%Z}.
+-Proof.
+-Admitted.
++ forall p : square_coordinates,
++ inside_square_1_at p ->
++ {(2 < square_first p)%Z /\ (2 < square_second p)%Z} +
++ {(square_first p < -2)%Z /\ (square_second p < -2)%Z}.
++Proof. Admitted.

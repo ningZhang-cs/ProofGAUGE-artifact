@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__spec__unbounded_log__max_of_set__event_01",
+  "task": "NO__spec__unbounded_log__max_of_set",
+  "task_file": "NO__spec__unbounded_log__max_of_set.rs",
+  "title": "Return an attained maximum",
+  "intent": "Strengthen the finite-set bound so that a nonempty set returns one of its own elements. Preserve zero as the bound for the empty set.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The result bounds every member, belongs to every nonempty input, and equals zero for an empty input.",
+  "affected_items": [
+    "max_of_set"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients need an actual greatest element, not merely some upper bound."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__shift_is_div__completion_s1_01",
+  "task": "MA__bin_sizes__shift_is_div",
+  "task_file": "MA__bin_sizes__shift_is_div.rs",
+  "title": "Specify the remainder discarded by a right shift",
+  "intent": "Extend the right-shift division lemma so callers can recover the original value from the shifted quotient and the discarded remainder. Guarantee that the remainder is smaller than the power-of-two divisor.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For every u64 value and shift below 64, the shifted value is the quotient by 2^shift; the remainder is less than 2^shift, and quotient times divisor plus remainder reconstructs the original value.",
+  "affected_items": [
+    "shift_is_div"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers that split a packed value into high and low portions need a reconstruction and remainder bound alongside the existing quotient guarantee."
+}

@@ -1,0 +1,26 @@
+--- base_task.v
++++ changed_task.v
+@@ -379,6 +379,20 @@
+ 
+ End s.
+ 
+-Lemma eqvEcnv (X : pttdom) (x y : X) : x ≡' y <-> x ≡ y°.
+-Proof.
+-Admitted.
++Definition option_dual (X : pttdom) (x y : option X) : Prop :=
++  match x, y with
++  | None, None => True
++  | Some a, Some b => a ≡' b
++  | _, _ => False
++  end.
++
++Definition option_equiv (X : pttdom) (x y : option X) : Prop :=
++  match x, y with
++  | None, None => True
++  | Some a, Some b => a ≡ b
++  | _, _ => False
++  end.
++
++Lemma eqvEcnv (X : pttdom) (x y : option X) :
++  option_dual x y <-> option_equiv x (option_map (@cnv X) y).
++Proof. Admitted.

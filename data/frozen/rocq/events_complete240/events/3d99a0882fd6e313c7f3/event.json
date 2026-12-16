@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__Gcd__gcd_correct__event_01",
+  "task_id": "bertrand__theories__Gcd__gcd_correct",
+  "title": "Expose the full greatest-common-divisor contract",
+  "intent": "Strengthen gcd_correct to certify divisibility and greatestness in addition to the operational relation.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The computed result satisfies gcd_spec and is_gcd for both inputs.",
+  "changed_symbols": [
+    "gcd_correct"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients need the mathematical divisibility contract without reproving it from the algorithmic relation."
+}

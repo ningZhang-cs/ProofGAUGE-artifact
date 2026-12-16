@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -280,9 +280,9 @@
+ 
+ Lemma h_sign_equal :
+  forall (a b c d : Z) (p : Qpositive)
+-   (H_Qhomographic_sg_denom_nonzero1
+-    H_Qhomographic_sg_denom_nonzero2 : Qhomographic_sg_denom_nonzero c d p),
+- h_sign a b c d p H_Qhomographic_sg_denom_nonzero1 =
+- h_sign a b c d p H_Qhomographic_sg_denom_nonzero2.
+-Proof.
+-Admitted.
++   (H1 H2 : Qhomographic_sg_denom_nonzero c d p),
++ h_sign a b c d p H1 = h_sign a b c d p H2 /\
++ (h_sign a b c d p H1 = 0%Z \/
++  h_sign a b c d p H1 = 1%Z \/
++  h_sign a b c d p H1 = (-1)%Z).
++Proof. Admitted.

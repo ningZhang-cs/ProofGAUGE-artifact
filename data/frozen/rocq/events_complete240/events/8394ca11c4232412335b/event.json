@@ -1,0 +1,13 @@
+{
+  "event_id": "math_classes__varieties__monoids__encode_morphism_only__event_02",
+  "task_id": "math_classes__varieties__monoids__encode_morphism_only",
+  "title": "Encode a composed monoid map",
+  "intent": "Allow the encoding entry point to accept two successive monoid morphisms and encode their executable composition.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The resulting homomorphism applies the first map and then the second at each sort.",
+  "changed_symbols": [
+    "encode_morphism_only"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Monoid encodings are used at API boundaries, where callers need stable contracts and support for common map constructions."
+}

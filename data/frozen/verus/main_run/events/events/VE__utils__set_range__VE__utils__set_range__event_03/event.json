@@ -1,0 +1,15 @@
+{
+  "event_id": "VE__utils__set_range__event_03",
+  "task": "VE__utils__set_range",
+  "task_file": "VE__utils__set_range.rs",
+  "title": "Allow writes to reach the end of the vector",
+  "intent": "Accept inputs that extend beyond the vector and copy only the bytes that fit.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The fitting prefix is copied, including an empty copy when the starting offset equals the vector length.",
+  "affected_items": [
+    "set_range",
+    "fitting_len"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Truncating writes are useful when filling fixed-size buffers from larger inputs."
+}

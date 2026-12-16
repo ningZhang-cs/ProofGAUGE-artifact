@@ -1,0 +1,13 @@
+{
+  "event_id": "ext_lib__theories__Data__Prop__and_True_iff__event_01",
+  "task_id": "ext_lib__theories__Data__Prop__and_True_iff",
+  "title": "Conjoin an entailed condition",
+  "intent": "Generalize the identity to a side condition guaranteed by the proposition.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "If P entails Q, adjoining Q to P is logically equivalent to P.",
+  "changed_symbols": [
+    "and_True_iff"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Specifications often accumulate an invariant already implied by their primary condition."
+}

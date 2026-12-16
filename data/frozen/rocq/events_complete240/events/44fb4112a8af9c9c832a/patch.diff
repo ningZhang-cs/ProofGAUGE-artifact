@@ -1,0 +1,19 @@
+--- base_task.v
++++ changed_task.v
+@@ -37,6 +37,13 @@
+   f (g x) = h x.
+ Proof. now apply (to_ring_unique_alt (f ∘ g) h). Qed.
+ 
+-Lemma to_ring_self `{Integers Z} (f : Z → Z) `{!SemiRing_Morphism f} x : f x = x.
+-Proof.
+-Admitted.
++Definition option_integer_equiv {Z} `{Equiv Z} (x y : option Z) : Prop :=
++  match x, y with
++  | Some a, Some b => a = b
++  | None, None => True
++  | _, _ => False
++  end.
++
++Lemma to_ring_self `{Integers Z} (f : Z → Z) `{!SemiRing_Morphism f} (x : option Z) :
++  option_integer_equiv (option_map f x) x.
++Proof. Admitted.

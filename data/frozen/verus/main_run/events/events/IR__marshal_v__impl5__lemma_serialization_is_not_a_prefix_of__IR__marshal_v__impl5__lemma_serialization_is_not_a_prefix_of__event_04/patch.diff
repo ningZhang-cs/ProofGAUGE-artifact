@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -125,7 +125,7 @@
+     }
+ 
+     open spec fn ghost_serialize(&self) -> Seq<u8> {
+-        self.0.ghost_serialize() + self.1.ghost_serialize()
++        self.1.ghost_serialize() + self.0.ghost_serialize()
+     }
+ 
+     #[verifier::external_body]

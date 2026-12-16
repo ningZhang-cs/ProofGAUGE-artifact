@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of__event_01",
+  "task": "IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of",
+  "task_file": "IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of.rs",
+  "title": "Guarantee prefix separation in either direction",
+  "intent": "Remove the serialization length ordering precondition and guarantee that the shorter encoding is never a prefix of the longer one for unequal views.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Unequal views have prefix-incomparable serializations regardless of argument order.",
+  "affected_items": [
+    "Marshalable::lemma_serialization_is_not_a_prefix_of",
+    "(T, U)::lemma_serialization_is_not_a_prefix_of"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers comparing values in arbitrary order should not have to reorder them to establish prefix separation."
+}

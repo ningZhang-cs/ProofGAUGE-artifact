@@ -1,0 +1,12 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -722,6 +722,9 @@
+             self.send_state@.contains_key(dst@),
+             Self::packets_are_valid_messages(old(packets)@),
+         ensures
++            packets@.len() == old(packets)@.len() + self@.send_state[dst@].un_acked.len(),
++            forall|j: int| 0 <= j < old(packets)@.len() ==> packets@[j]@ == old(packets)@[j]@,
++            forall|j: int| 0 <= j < self@.send_state[dst@].un_acked.len() ==> packets@[old(packets)@.len() + j]@.msg == self@.send_state[dst@].un_acked[j],
+             packets@.map_values(|p: CPacket| p@).to_set() == old(packets)@.map_values(
+                 |p: CPacket| p@,
+             ).to_set() + self@.un_acked_messages_for_dest(src@, dst@),

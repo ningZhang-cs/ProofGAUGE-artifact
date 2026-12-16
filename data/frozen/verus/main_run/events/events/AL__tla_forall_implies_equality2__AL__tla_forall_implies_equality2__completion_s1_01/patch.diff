@@ -1,0 +1,44 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -45,8 +45,17 @@
+     TempPred::new(|ex: Execution<T>| !temp_pred.satisfied_by(ex))
+ }
+ 
+-pub open spec fn tla_forall<T, A>(a_to_temp_pred: spec_fn(A) -> TempPred<T>) -> TempPred<T> {
+-    TempPred::new(|ex: Execution<T>| forall |a: A| #[trigger] a_to_temp_pred(a).satisfied_by(ex))
++// A family carries its index domain together with the indexed predicates.
++#[verifier(reject_recursive_types(T))]
++#[verifier(reject_recursive_types(A))]
++pub struct PredFamily<T, A> {
++    pub contains: spec_fn(A) -> bool,
++    pub at: spec_fn(A) -> TempPred<T>,
++}
++
++pub open spec fn tla_forall<T, A>(family: PredFamily<T, A>) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| forall |a: A|
++        (family.contains)(a) ==> #[trigger] (family.at)(a).satisfied_by(ex))
+ }
+ 
+ pub open spec fn valid<T>(temp_pred: TempPred<T>) -> bool {
+@@ -74,14 +83,17 @@
+ 	}
+ 
+ 	#[verifier::external_body]
+-proof fn tla_forall_or_equality<T, A>(a_to_p: spec_fn(A) -> TempPred<T>, q: TempPred<T>)
+-    ensures tla_forall(|a: A| a_to_p(a).or(q)) == tla_forall(a_to_p).or(q),
++proof fn tla_forall_or_equality<T, A>(family: PredFamily<T, A>, q: TempPred<T>)
++    requires exists |a: A| #[trigger] (family.contains)(a),
++    ensures tla_forall(PredFamily { contains: family.contains, at: |a: A| (family.at)(a).or(q) })
++        == tla_forall(family).or(q),
+ 	{
+ 		unimplemented!()
+ 	}
+ 
+-proof fn tla_forall_implies_equality2<T, A>(p: TempPred<T>, a_to_q: spec_fn(A) -> TempPred<T>)
+-    ensures tla_forall(|a: A| p.implies(a_to_q(a))) == p.implies(tla_forall(a_to_q)),
++proof fn tla_forall_implies_equality2<T, A>(p: TempPred<T>, family: PredFamily<T, A>)
++    ensures tla_forall(PredFamily { contains: family.contains, at: |a: A| p.implies((family.at)(a)) })
++        == p.implies(tla_forall(family)),
+ {
+ }
+ 

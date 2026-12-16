@@ -1,0 +1,14 @@
+{
+  "event_id": "graph_theory__theories__core__bij__bij_bijective__event_02",
+  "task_id": "graph_theory__theories__core__bij__bij_bijective",
+  "title": "Compose bijections",
+  "intent": "Add an executable composition operation and establish bijectivity for its forward map.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The composite maps x to g (f x), with inverse applying the stored inverses in reverse order.",
+  "changed_symbols": [
+    "bij_comp",
+    "bij_bijective"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Composition is a common operation when building larger type isomorphisms."
+}

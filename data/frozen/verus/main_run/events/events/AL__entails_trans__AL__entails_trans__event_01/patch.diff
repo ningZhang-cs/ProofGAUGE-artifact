@@ -1,0 +1,18 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -53,11 +53,13 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn entails_trans<T>(p: TempPred<T>, q: TempPred<T>, r: TempPred<T>)
++pub proof fn entails_trans<T>(p: TempPred<T>, q: TempPred<T>, r: TempPred<T>, ex: Execution<T>)
+     requires
+         p.entails(q),
+         q.entails(r),
+-    ensures p.entails(r),
++    ensures
++        p.entails(r),
++        p.satisfied_by(ex) ==> q.satisfied_by(ex) && r.satisfied_by(ex),
+ {
+ }
+ 

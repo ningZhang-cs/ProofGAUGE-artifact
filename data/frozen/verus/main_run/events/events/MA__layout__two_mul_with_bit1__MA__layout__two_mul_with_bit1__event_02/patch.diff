@@ -1,0 +1,16 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -5,10 +5,11 @@
+ 
+ verus! {
+ 
+-proof fn two_mul_with_bit1(x1: int, y1: int)
++fn two_mul_with_bit1(x1: u64, y1: u64) -> (q: u64)
+     requires y1 != 0,
+-    ensures (2 * x1 + 1) / (2 * y1) == x1 / y1
++    ensures q as int == (2 * (x1 as int) + 1) / (2 * (y1 as int))
+ {
++    x1 / y1
+ }
+ 
+ }

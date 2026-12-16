@@ -1,0 +1,18 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -3625,6 +3625,7 @@
+             &&& input.scheduled_cr_key is Some
+             &&& input.scheduled_cr_key->0.kind == model.kind
+             &&& s.scheduled_reconciles.contains_key(input.scheduled_cr_key->0)
++            &&& s.scheduled_reconciles[input.scheduled_cr_key->0].metadata.deletion_timestamp is None
+             &&& input.recv is None
+             &&& !s.ongoing_reconciles.contains_key(input.scheduled_cr_key->0)
+         },
+@@ -4317,6 +4318,7 @@
+             ==> spec.entails(always(lift_state(#[trigger] vrs_rely(other_id)))),
+     ensures
+         spec.entails(vrs_eventually_stable_reconciliation()),
++        spec.entails(vrs_eventually_stable_reconciliation().and(next_with_wf(cluster, controller_id))),
+ {
+ }
+ 

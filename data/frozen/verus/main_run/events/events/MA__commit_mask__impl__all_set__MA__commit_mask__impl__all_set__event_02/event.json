@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__impl__all_set__event_02",
+  "task": "MA__commit_mask__impl__all_set",
+  "task_file": "MA__commit_mask__impl__all_set.rs",
+  "title": "Scan mask words from high to low",
+  "intent": "Change all_set to examine higher-numbered mask words first while preserving its subset result.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The scan checks all eight words in descending order and returns false as soon as a missing bit is found.",
+  "affected_items": [
+    "CommitMask::all_set"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Higher-numbered regions can be checked first when recent allocations tend to occupy them."
+}

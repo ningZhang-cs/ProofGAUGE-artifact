@@ -1,0 +1,14 @@
+{
+  "event_id": "reglang__theories__two_way__ord2P__event_01",
+  "task_id": "reglang__theories__two_way__ord2P",
+  "title": "Strengthen the interior position contract",
+  "intent": "Expose that an interior position is distinct from both markers.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The interior branch supplies its index and guarantees that neither marker is selected.",
+  "changed_symbols": [
+    "ord2_spec",
+    "ord2P"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Consumers can use branch guarantees directly."
+}

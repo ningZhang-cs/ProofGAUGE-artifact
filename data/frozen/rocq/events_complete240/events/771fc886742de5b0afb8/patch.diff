@@ -1,0 +1,69 @@
+--- base_task.v
++++ changed_task.v
+@@ -33,12 +33,8 @@
+   (x y : A * B) := R (fst x) (fst y) /\ S (snd x) (snd y).
+ 
+ Section Dickson.
+-Variable A B : Type.
+-Variable lt : Rel A.
+-Variable R : Rel B.
+-Variable wfgt : well_founded lt.
+-Variable declt : DecRel A lt.
+-Variable wR : WR B R.
++Context (A B : Type) (lt : Rel A) (R : Rel B).
++Context (wfgt : well_founded lt) (declt : DecRel A lt) (wR : WR B R).
+ 
+ Definition leq (a b : A) := ~ lt b a.
+ 
+@@ -197,6 +193,49 @@
+ auto.
+ Qed.
+ 
+-Lemma dicksonL : forall n : nat, WR (mon n) (mdiv n).
++Lemma dickson_core : forall n : nat, WR (mon n) (mdiv n).
+ Proof.
+-Admitted.
++induction n as [|n IH].
++- exact zRV_WR.
++- change (GRBar (mon (S n)) (mdiv (S n)) (map (monLift n) nil)).
++  eapply subRelGRBar with (R := ProdRel nat (mon n) (leq nat lt) (mdiv n)).
++  + intros [a m] [b k] [Hab Hmk]. simpl in *. apply mdiv_cons; auto using leq2le.
++  + intro b. exists (pmon1 (S n) b, pmon2 (S n) b). simpl. symmetry. apply proj_ok.
++  + apply keylem_cor; auto using lt_wf, dec_lt.
++Qed.
++
++Lemma pullback_exists : forall (X Y : Type) (P : Pred Y) (f : X -> Y) l,
++  ExistsL Y P (map f l) -> ExistsL X (fun x => P (f x)) l.
++Proof.
++intros X Y P f l; induction l as [|a l IH]; simpl; intro H.
++- inversion H.
++- inversion H; subst; auto.
++Qed.
++
++Lemma pullback_good : forall (X Y : Type) (R : Rel Y) (f : X -> Y) l,
++  GoodR Y R (map f l) -> GoodR X (fun x y => R (f x) (f y)) l.
++Proof.
++intros X Y R f l; induction l as [|a l IH]; simpl; intro H.
++- inversion H.
++- inversion H; subst.
++  + apply FoundG. apply (pullback_exists X Y (fun y => R y (f a)) f l). assumption.
++  + apply SearchG. apply IH; assumption.
++Qed.
++
++Lemma pullback_bar : forall (X Y : Type) (R : Rel Y) (f : X -> Y) l,
++  GRBar Y R (map f l) -> GRBar X (fun x y => R (f x) (f y)) l.
++Proof.
++intros X Y R f l H. remember (map f l) as ys eqn:E.
++revert l E. induction H as [ys Hgood | ys Hnext IH]; intros l E.
++- apply Base. apply pullback_good. rewrite <- E. exact Hgood.
++- apply Ind. intro x. apply (IH (f x) (x :: l)). simpl. now rewrite <- E.
++Qed.
++
++Definition optional_value (n : nat) (m : option (mon n)) : mon n :=
++  match m with Some x => x | None => jj n end.
++
++Definition optional_div (n : nat) (x y : option (mon n)) : Prop :=
++  mdiv n (optional_value n x) (optional_value n y).
++
++Lemma dicksonL : forall n : nat, WR (option (mon n)) (optional_div n).
++Proof. Admitted.

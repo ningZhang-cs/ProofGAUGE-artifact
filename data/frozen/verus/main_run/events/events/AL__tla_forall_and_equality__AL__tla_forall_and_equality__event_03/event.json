@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__tla_forall_and_equality__event_03",
+  "task": "AL__tla_forall_and_equality",
+  "task_file": "AL__tla_forall_and_equality.rs",
+  "title": "Handle an empty selection",
+  "intent": "Extend the distribution rule to filtered quantification, including when no element is selected.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The shared predicate is required only when the selected domain is nonempty.",
+  "affected_items": [
+    "tla_forall_where",
+    "tla_forall_and_equality"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Filtered temporal rules must remain valid when a filter selects no objects."
+}

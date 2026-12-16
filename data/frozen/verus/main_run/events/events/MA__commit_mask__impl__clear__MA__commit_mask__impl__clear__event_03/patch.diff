@@ -1,0 +1,19 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -56,11 +56,13 @@
+ 		unimplemented!()
+ 	}
+ 
+-    pub fn clear(&mut self, other: &CommitMask)
+-        ensures self@ == old(self)@.difference(other@)
++    pub fn clear(&mut self, other: &CommitMask, count: usize)
++        requires count <= 8
++        ensures self@ == old(self)@.difference(
++            Set::new(|k: int| other@.contains(k) && 0 <= k < count * 64))
+     {
+         let mut i = 0;
+-        while i < 8
++        while i < count
+         {
+             let m = self.mask[i];
+             self.mask.set(i, m & !other.mask[i]);

@@ -1,0 +1,9 @@
+a_lower,arm,b_lower,base_rows,endpoint,finite_pairs,label,mean_abs_gap,median_abs_gap,missing_rows,non_tie_rows,tasks,tie_rows,unit
+257,verus,228,485,proof_local_edits,485,Proof-local edited lines,6.1587628865979385,2.0,0,485,207,0,lines
+241,verus,244,485,agent_tokens,485,Repair tokens,41939.25979381443,24569.0,0,485,207,0,tokens
+255,verus,230,485,elapsed_seconds,485,Repair elapsed seconds,9.108110250269553,4.640786855947226,0,485,207,0,seconds
+192,verus,204,485,repair_rounds,485,Repair turns / candidates,2.618556701030928,2.0,0,396,198,89,count
+322,rocq,356,678,proof_local_edits,678,Proof-local edited lines,4.774336283185841,2.0,0,678,234,0,lines
+346,rocq,332,678,agent_tokens,678,Repair tokens,35625.746312684365,20137.0,0,678,234,0,tokens
+327,rocq,351,678,elapsed_seconds,678,Repair elapsed seconds,9.006290453679826,4.76004677079618,0,678,234,0,seconds
+241,rocq,226,678,repair_rounds,678,Repair turns / candidates,1.5737463126843658,1.0,0,467,222,211,count

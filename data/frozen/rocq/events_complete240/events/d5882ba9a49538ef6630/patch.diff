@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -302,11 +302,11 @@
+ Section RightQuotient.
+   Variables (char: finType) (L1 L2 : lang char).
+ 
+-  Definition quotR := fun x => exists2 y, L2 y & L1 (x++y).
++  Definition quotR := fun x => exists2 y, (L2 y \/ y = [::]) & L1 (x++y).
+ 
+   Variable (A : dfa char).
+   Hypothesis acc_L1 : dfa_lang A =p L1.
+-  Hypothesis dec_L2 : forall (q:A), decidable (exists2 y, L2 y & dfa_accept q y).
++  Hypothesis dec_L2 : forall (q:A), decidable (exists2 y, (L2 y \/ y = [::]) & dfa_accept q y).
+ 
+   (** It would be better to not make the DFA explicit and require
+   decidabiliy of [(exists2 y, L2 y & L1 (x ++ y))] but that would

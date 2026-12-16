@@ -1,0 +1,14 @@
+{
+  "event_id": "math_classes__theory__setoids__compose_setoid_morphism__event_04",
+  "task_id": "math_classes__theory__setoids__compose_setoid_morphism",
+  "title": "Compose bundled setoid morphisms",
+  "intent": "Represent each map together with its morphism proof, and compose the bundled values.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The resulting bundle contains the composed function and its setoid morphism proof.",
+  "changed_symbols": [
+    "compose_setoid_morphism",
+    "bundled_morphism"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Bundling a map with its laws makes APIs easier to pass and store."
+}

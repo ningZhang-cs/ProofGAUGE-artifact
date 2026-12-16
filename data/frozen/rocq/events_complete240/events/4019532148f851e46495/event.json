@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__InverseImage__inverse_image_family_union_image__event_03",
+  "task_id": "zorns_lemma__InverseImage__inverse_image_family_union_image",
+  "title": "Handle undefined function results",
+  "intent": "Extend the union law to partial functions represented by option-valued maps.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Undefined inputs belong to neither side; defined inputs obey the family union law.",
+  "changed_symbols": [
+    "partial_inverse_image",
+    "inverse_image_family_union_image"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Partial maps naturally arise when lookups can fail."
+}

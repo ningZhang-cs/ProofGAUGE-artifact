@@ -1,0 +1,24 @@
+--- base_task.v
++++ changed_task.v
+@@ -19,7 +19,7 @@
+                                          Laurent.Thery@inria.fr (2002)
+   *********************************************************************)
+ 
+-From Coq Require Import Arith ArithRing Peano_dec Wf_nat.
++From Coq Require Import Arith ArithRing Peano_dec Wf_nat Lia.
+ From Coq Require Export Euclid.
+ From Bertrand Require Export Misc Power.
+ 
+@@ -216,7 +216,9 @@
+  auto with arith.
+ Qed.
+ 
++Definition remaining_after (total spent : nat) : nat := total - spent.
++
+ Lemma divides_plus2 :
+- forall a b c : nat, divides a b -> divides a (b + c) -> divides a c.
+-Proof.
+-Admitted.
++ forall a b total : nat, divides a b -> divides a total ->
++ divides a (remaining_after total b).
++Proof. Admitted.

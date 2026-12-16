@@ -1,0 +1,26 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -4,6 +4,7 @@
+ fn main(){}
+ 
+ verus! {
++global size_of usize == 8;
+ 
+ 	#[verifier::external_body]
+ proof fn lemma_map_distribute_auto<S,T>()
+@@ -33,12 +34,12 @@
+ 
+     proof fn lemma_change_one_entry(&self, other: &Self, i: int)
+         requires
+-            0 <= i < 8,
+-            self.mask[i] == 0,
++            0 <= i <= 8,
++            i < 8 ==> self.mask[i] == 0,
+             forall|j: int| 0 <= j < i ==> other.mask[j] == self.mask[j],
+             forall|j: int| i < j < 8 ==> other.mask[j] == self.mask[j],
+         ensures
+-            other@ == self@.union(Set::new(|b: usize| b < 64 && is_bit_set(other.mask[i], b)).map(|b: usize| 64 * i + b)),
++            if i == 8 { other@ == self@ } else { other@ == self@.union(Set::new(|b: usize| b < 64 && is_bit_set(other.mask[i], b)).map(|b: usize| 64 * i + b)) },
+     {
+     }
+ }

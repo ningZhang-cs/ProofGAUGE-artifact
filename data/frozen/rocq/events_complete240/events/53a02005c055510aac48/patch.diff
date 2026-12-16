@@ -1,0 +1,26 @@
+--- base_task.v
++++ changed_task.v
+@@ -138,8 +138,19 @@
+ apply H'1 with (b := rZComp f); auto with stalmarck.
+ Qed.
+ 
+-Theorem eqConstrStateTrans :
+- forall (S : State) (a b c : rZ),
+- eqConstrState S a b -> eqConstrState S b c -> eqConstrState S a c.
++Lemma eqConstrStateAppendLeft :
++ forall (S T : State) (a b : rZ), eqConstrState S a b -> eqConstrState (S ++ T) a b.
++Proof.
++intros S T a b H; induction H; simpl; eauto with stalmarck.
++Qed.
++
++Lemma eqConstrStateAppendRight :
++ forall (S T : State) (a b : rZ), eqConstrState T a b -> eqConstrState (S ++ T) a b.
+ Proof.
+-Admitted.
++induction S as [|p S IH]; simpl; intros; eauto with stalmarck.
++Qed.
++
++Theorem eqConstrStateTrans :
++ forall (S T : State) (a b c : rZ),
++ eqConstrState S a b -> eqConstrState T b c -> eqConstrState (S ++ T) a c.
++Proof. Admitted.

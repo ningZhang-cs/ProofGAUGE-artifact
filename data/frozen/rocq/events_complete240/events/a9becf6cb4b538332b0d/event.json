@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__InverseImage__inverse_image_singleton__event_04",
+  "task_id": "zorns_lemma__InverseImage__inverse_image_singleton",
+  "title": "Expose singleton membership pointwise",
+  "intent": "Replace equality between ensembles of ensembles with a pointwise membership equivalence for callers that consume predicates. Preserve the bijection assumptions and singleton semantics.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A candidate set belongs to the inverse image of the singleton exactly when it equals the inverse image under f.",
+  "changed_symbols": [
+    "inverse_image_singleton"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Predicate-oriented clients can use membership equivalences directly without rewriting entire higher-order ensembles."
+}

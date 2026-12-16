@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__map_values_weaknes_no_duplicates__event_04",
+  "task": "AL__map_values_weaknes_no_duplicates",
+  "task_file": "AL__map_values_weaknes_no_duplicates.rs",
+  "title": "Use an explicit mapped sequence",
+  "intent": "Accept materialized mapped values with an index-wise correspondence to the source, rather than constructing them inside the lemma.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Equal-length source and mapped sequences related at every position transfer mapped uniqueness back to the source.",
+  "affected_items": [
+    "map_values_weakens_no_duplicates"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A pipeline can retain computed keys separately from its source records and reuse that representation in proofs."
+}

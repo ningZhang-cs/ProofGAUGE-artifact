@@ -1,0 +1,15 @@
+{
+  "event_id": "poltac__NatAux__mult_lt_compat_rev_l2__event_04",
+  "task_id": "poltac__NatAux__mult_lt_compat_rev_l2",
+  "title": "Compare values stored as scaled naturals",
+  "intent": "Represent scaled naturals as a factor and an operand, with a function that interprets the representation. Adapt cancellation to values with the same factor.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A strict comparison of two represented values with the same factor implies a strict comparison of their operands.",
+  "changed_symbols": [
+    "scaled_nat",
+    "scaled_value",
+    "mult_lt_compat_rev_l2"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A structured scaled value keeps the multiplier and operand available to clients that previously passed raw products."
+}

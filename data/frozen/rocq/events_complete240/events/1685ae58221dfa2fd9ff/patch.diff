@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -149,6 +149,7 @@
+ unfold INC in |- *; auto with zfc.
+ Qed.
+ 
+-Theorem INC_tran : forall E E' E'' : Ens, INC E E' -> INC E' E'' -> INC E E''.
++Theorem INC_tran : forall E E' E'' : Ens,
++  INC E E' -> INC E' E'' -> INC E'' E -> EQ E E''.
+ Proof.
+ Admitted.

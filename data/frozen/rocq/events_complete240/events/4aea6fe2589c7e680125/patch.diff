@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -129,6 +129,8 @@
+ apply IN_sound_right with T; auto with zfc.
+ Qed.
+ 
+-Lemma mon_Vee : forall E1 E2 : Ens, INC E1 E2 -> INC (Vee E1) (Vee E2).
+-Proof.
+-Admitted.
++Lemma mon_Vee : forall E1 E2 : Ens, INC E1 E2 ->
++  INC (Vee E1) (Vee E2) /\
++  forall X : Ens, IN X (Vee E1) ->
++    EXType Ens (fun Y => IN Y E2 /\ INC X (Vee Y)).
++Proof. Admitted.

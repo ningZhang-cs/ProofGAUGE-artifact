@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__spec__utils__seq_to_set_rec_contains__event_01",
+  "task": "NO__spec__utils__seq_to_set_rec_contains",
+  "task_file": "NO__spec__utils__seq_to_set_rec_contains.rs",
+  "title": "Bound the size of the converted set",
+  "intent": "Guarantee that conversion produces a finite set whose cardinality cannot exceed the input sequence length.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The existing membership equivalence holds and the result is finite with cardinality at most the sequence length.",
+  "affected_items": [
+    "seq_to_set_rec_contains"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients need a size bound for memory and cardinality reasoning."
+}

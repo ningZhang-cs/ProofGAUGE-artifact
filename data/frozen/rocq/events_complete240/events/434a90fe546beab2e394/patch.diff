@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -39,6 +39,10 @@
+ intros H'2; elim H'2.
+ Qed.
+ 
+-Lemma in_rev : forall (A : Type) (a : A) (l : list A), In a l -> In a (rev l).
++Definition reverse_prefix {A : Type} (n : nat) (l : list A) : list A :=
++ rev (firstn n l) ++ skipn n l.
++
++Lemma in_rev : forall (A : Type) (a : A) (n : nat) (l : list A),
++ In a l <-> In a (reverse_prefix n l).
+ Proof.
+ Admitted.

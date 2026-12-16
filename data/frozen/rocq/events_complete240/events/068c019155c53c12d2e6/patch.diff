@@ -1,0 +1,20 @@
+--- base_task.v
++++ changed_task.v
+@@ -123,9 +123,12 @@
+   exact H0.
+ Qed.
+ 
++Definition partial_inverse_image {X Y:Type} (f:X->option Y)
++  (T:Ensemble Y) : Ensemble X :=
++  fun x => match f x with Some y => In T y | None => False end.
++
+ Lemma inverse_image_indexed_union :
+-  forall {A X Y:Type} (f:X->Y) (F:IndexedFamily A Y),
+-    inverse_image f (IndexedUnion F) =
+-    IndexedUnion (fun a:A => inverse_image f (F a)).
+-Proof.
+-Admitted.
++  forall {A X Y:Type} (f:X->option Y) (F:IndexedFamily A Y),
++    partial_inverse_image f (IndexedUnion F) =
++    IndexedUnion (fun a:A => partial_inverse_image f (F a)).
++Proof. Admitted.

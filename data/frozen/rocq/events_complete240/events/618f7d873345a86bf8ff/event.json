@@ -1,0 +1,13 @@
+{
+  "event_id": "ext_lib__theories__Data__Prop__and_True_iff__event_02",
+  "task_id": "ext_lib__theories__Data__Prop__and_True_iff",
+  "title": "Evaluate a boolean guard",
+  "intent": "Allow a computed boolean guard to control whether the conjunction holds.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Conjoining P with the proposition that a boolean guard is true is equivalent to choosing P for true and False for false.",
+  "changed_symbols": [
+    "and_True_iff"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Executable checks commonly guard a proposition, including the failing branch."
+}

@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -167,10 +167,9 @@
+ 
+ #[export] Hint Resolve equalBeforeTEval : stalmarck.
+ 
+-(** Only values under maxVarTriplets are important for realizability *)
++(** Agreement on the support preserves realization in both directions. *)
+ Lemma supportTriplets :
+  forall (f g : rNat -> bool) (l : list triplet),
+- realizeTriplets f l ->
+- equalBefore (rnext (maxVarTriplets l)) f g -> realizeTriplets g l.
+-Proof.
+-Admitted.
++ equalBefore (rnext (maxVarTriplets l)) f g ->
++ (realizeTriplets f l <-> realizeTriplets g l).
++Proof. Admitted.

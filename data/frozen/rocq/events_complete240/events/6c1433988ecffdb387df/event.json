@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__excluded__K4_of_vseparators__event_01",
+  "task_id": "graph_theory__theories__core__excluded__K4_of_vseparators",
+  "title": "Return a concrete minor model",
+  "intent": "Expose the branch-set model of the K4 minor so callers can inspect its witnesses.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For each sufficiently large graph with no separator of size at most two, return a K4 minor model.",
+  "changed_symbols": [
+    "K4_of_vseparators"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Witness-bearing contracts support downstream algorithms that need branch sets."
+}

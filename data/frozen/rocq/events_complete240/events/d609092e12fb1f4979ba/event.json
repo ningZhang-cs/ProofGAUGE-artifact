@@ -1,0 +1,14 @@
+{
+  "event_id": "math_classes__varieties__groups__decode_morphism_and_ops__event_04",
+  "task_id": "math_classes__varieties__groups__decode_morphism_and_ops",
+  "title": "Bundle decoded group map evidence",
+  "intent": "Represent the decoded map evidence in a named record so clients can project both the monoid morphism and inverse preservation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The decoded result packages the monoid morphism and inverse-preservation evidence for the given map.",
+  "changed_symbols": [
+    "DecodedGroupMorphism",
+    "decode_morphism_and_ops"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A named evidence bundle provides stable projections for downstream code consuming decoded group maps."
+}

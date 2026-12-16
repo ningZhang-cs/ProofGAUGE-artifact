@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__pow2_positive__event_02",
+  "task": "MA__bin_sizes__pow2_positive",
+  "task_file": "MA__bin_sizes__pow2_positive.rs",
+  "title": "Add a saturating executable power lookup",
+  "intent": "Provide an executable power-of-two operation that saturates at eight, and strengthen the power lemma to support its bound.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For exponents through three the result equals the mathematical power; larger exponents return eight, and the result never exceeds the mathematical power.",
+  "affected_items": [
+    "pow2_saturating",
+    "pow2_positive"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A bounded lookup is useful to code that stores small capacities in a byte."
+}

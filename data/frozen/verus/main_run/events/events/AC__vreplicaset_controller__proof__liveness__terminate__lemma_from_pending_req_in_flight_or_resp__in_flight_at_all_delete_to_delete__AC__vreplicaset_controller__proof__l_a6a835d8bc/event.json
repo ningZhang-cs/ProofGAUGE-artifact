@@ -1,0 +1,16 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_pending_req_in_flight_or_resp__in_flight_at_all_delete_to_delete__completion_s1_01",
+  "task": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_pending_req_in_flight_or_resp__in_flight_at_all_delete_to_delete",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_pending_req_in_flight_or_resp__in_flight_at_all_delete_to_delete.rs",
+  "title": "Cover the remaining delete range",
+  "intent": "Strengthen the delete-phase guarantee to cover every remaining count up to n.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The invariant holds throughout the bounded range of delete counts.",
+  "affected_items": [
+    "lemma_from_pending_req_in_flight_or_resp_in_flight_at_all_delete_to_delete_n",
+    "delete_phase_all",
+    "delete_phase_selected"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers that process a batch need one invariant covering all remaining work."
+}

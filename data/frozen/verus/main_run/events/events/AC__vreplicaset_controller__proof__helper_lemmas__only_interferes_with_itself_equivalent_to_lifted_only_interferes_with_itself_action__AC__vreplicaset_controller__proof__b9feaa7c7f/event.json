@@ -1,0 +1,15 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__helper_lemmas__only_interferes_with_itself_equivalent_to_lifted_only_interferes_with_itself_action__event_03",
+  "task": "AC__vreplicaset_controller__proof__helper_lemmas__only_interferes_with_itself_equivalent_to_lifted_only_interferes_with_itself_action",
+  "task_file": "AC__vreplicaset_controller__proof__helper_lemmas__only_interferes_with_itself_equivalent_to_lifted_only_interferes_with_itself_action.rs",
+  "title": "Support traces without a successor",
+  "intent": "Support successorless observation mode when checking interference safety, such as at the end of a trace.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The current state is checked at every observation; successor-state checks can be disabled for successorless observation mode.",
+  "affected_items": [
+    "lifted_vrs_reconcile_request_only_interferes_with_itself_action",
+    "only_interferes_with_itself_equivalent_to_lifted_only_interferes_with_itself_action"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A trace consumer may need to check a terminal observation without requiring safety of a successor state; executions in this model remain total."
+}

@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -37,6 +37,9 @@
+   f (g x) = h x.
+ Proof. now apply (to_ring_unique_alt (f ∘ g) h). Qed.
+ 
+-Lemma to_ring_self `{Integers Z} (f : Z → Z) `{!SemiRing_Morphism f} x : f x = x.
+-Proof.
+-Admitted.
++Definition apply_endomorphism_twice {Z} (f : Z → Z) (x : Z) : Z :=
++  f (f x).
++
++Lemma to_ring_self `{Integers Z} (f : Z → Z) `{!SemiRing_Morphism f} x :
++  apply_endomorphism_twice f x = x.
++Proof. Admitted.

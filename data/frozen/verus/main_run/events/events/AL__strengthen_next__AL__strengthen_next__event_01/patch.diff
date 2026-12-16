@@ -1,0 +1,12 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -113,8 +113,7 @@
+     requires
+         spec.entails(always(lift_action(next))),
+         spec.entails(always(lift_state(inv))),
+-        lift_action(next_and_inv).entails(lift_action(next).and(lift_state(inv))),
+-        lift_action(next).and(lift_state(inv)).entails(lift_action(next_and_inv)),
++        forall |s: T, t: T| #[trigger] next(s, t) && inv(s) && inv(t) ==> next_and_inv(s, t),
+     ensures spec.entails(always(lift_action(next_and_inv))),
+ {
+ }

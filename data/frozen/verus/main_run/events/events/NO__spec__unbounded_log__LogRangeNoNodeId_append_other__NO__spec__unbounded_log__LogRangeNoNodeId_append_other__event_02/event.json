@@ -1,0 +1,16 @@
+{
+  "event_id": "NO__spec__unbounded_log__LogRangeNoNodeId_append_other__event_02",
+  "task": "NO__spec__unbounded_log__LogRangeNoNodeId_append_other",
+  "task_file": "NO__spec__unbounded_log__LogRangeNoNodeId_append_other.rs",
+  "title": "Append entries in pairs",
+  "intent": "Update the append operation to reserve two consecutive slots and establish the range invariant after inserting a pair of entries.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The pair occupies the old tail and its successor, and the resulting two-entry extension excludes the node.",
+  "affected_items": [
+    "append_pair_end",
+    "append_pair_indices",
+    "LogRangeNoNodeId_append_other"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Batching adjacent log entries reduces append overhead and requires preserving the invariant across both writes."
+}

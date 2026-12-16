@@ -1,0 +1,16 @@
+{
+  "event_id": "NO__spec__linearization__state_at_version_preserves__event_04",
+  "task": "NO__spec__linearization__state_at_version_preserves",
+  "task_file": "NO__spec__linearization__state_at_version_preserves.rs",
+  "title": "Compute state from a selected log prefix",
+  "intent": "Refactor state computation to first select the requested prefix and then fold that prefix recursively.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The state at a version is computed from exactly the corresponding log prefix, and remains unchanged by later entries.",
+  "affected_items": [
+    "compute_prefix_state",
+    "compute_nrstate_at_version",
+    "state_at_version_preserves"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Separating prefix selection from replay makes the log replay specification reusable."
+}

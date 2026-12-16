@@ -1,0 +1,14 @@
+{
+  "event_id": "math_classes__theory__jections__bijective_applied__event_04",
+  "task_id": "math_classes__theory__jections__bijective_applied",
+  "title": "Package an explicit inverse pair",
+  "intent": "Represent a reversible mapping as a record with explicit forward and backward functions and their laws.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The backward function of an injective split surjection recovers every input.",
+  "changed_symbols": [
+    "inverse_pair",
+    "bijective_applied"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Bundling functions and their laws makes reversible mappings explicit and easier to pass between components."
+}

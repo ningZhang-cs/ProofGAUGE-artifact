@@ -1,0 +1,19 @@
+--- a/base_task.v
++++ b/changed_task.v
+@@ -130,9 +130,11 @@
+ 
+ Arguments ordered [A].
+ 
+-(** Ordered list are preserved by maps *)
++(** A terminal upper bound can be appended to an ordered mapped list. *)
+ Theorem ordered_map_inv :
+- forall (A B : Type) (order : A -> A -> Prop) (g : B -> A) (l : list B),
+- ordered (fun x y => order (g x) (g y)) l -> ordered order (map g l).
+-Proof.
+-Admitted.
++ forall (A B : Type) (order : A -> A -> Prop) (g : B -> A)
++        (l : list B) (sentinel : A),
++ ordered (fun x y => order (g x) (g y)) l ->
++ (forall x, In x l -> order (g x) sentinel) ->
++ ordered order (map g l ++ [sentinel]).
++Proof. Admitted.

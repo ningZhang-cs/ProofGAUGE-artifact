@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__layout__two_mul_with_bit0__event_01",
+  "task": "MA__layout__two_mul_with_bit0",
+  "task_file": "MA__layout__two_mul_with_bit0.rs",
+  "title": "Specify the scaled remainder",
+  "intent": "Strengthen the division lemma to describe how the remainder changes when both operands are doubled.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For every integer numerator and nonzero integer divisor, doubling both preserves the quotient and doubles the Euclidean remainder.",
+  "affected_items": [
+    "two_mul_with_bit0"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients reconstructing a division from its quotient and remainder need both facts."
+}

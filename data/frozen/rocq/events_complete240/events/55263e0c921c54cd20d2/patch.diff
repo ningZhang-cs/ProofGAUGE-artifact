@@ -1,0 +1,22 @@
+--- base_task.v
++++ changed_task.v
+@@ -83,9 +83,16 @@
+ apply unionStateAssoc; auto with stalmarck.
+ Qed.
+ 
+-(** The state always grows *)
++(** A collection of triplets is represented by its membership predicate. *)
++Inductive doTripletsBy (available : triplet -> Prop) : State -> State -> Prop :=
++  | doTripletsByRef : forall S1 S2,
++      eqState S1 S2 -> doTripletsBy available S1 S2
++  | doTripletsByTrans : forall S1 S2 S3 t,
++      available t -> doTripletP S1 t S2 -> doTripletsBy available S2 S3 ->
++      doTripletsBy available S1 S3.
++
+ Theorem doTripletsIncl :
+- forall (S1 S2 : State) (L : list triplet),
+- doTripletsP S1 L S2 -> inclState S1 S2.
++ forall (available : triplet -> Prop) (S1 S2 : State),
++ doTripletsBy available S1 S2 -> inclState S1 S2.
+ Proof.
+ Admitted.

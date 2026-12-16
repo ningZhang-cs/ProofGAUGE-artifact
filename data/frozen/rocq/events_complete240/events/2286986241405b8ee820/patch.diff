@@ -1,0 +1,21 @@
+--- base_task.v
++++ changed_task.v
+@@ -24,9 +24,13 @@
+ From Stalmarck Require Import stalmarck.
+ From Stalmarck Require Import ltState.
+ 
+-(** Inversion theorem for contradictory state *)
++Record Equation := mkEquation { eqLeft : rZ; eqRight : rZ }.
++
++Definition addEquation (e : Equation) (S : State) : State :=
++ addEq (eqLeft e, eqRight e) S.
++
+ Theorem contradictoryAddEq :
+- forall (S : State) (a b : rZ),
+- contradictory (addEq (a, b) S) -> eqStateRz S a (rZComp b).
+-Proof.
+-Admitted.
++ forall (S : State) (e : Equation),
++ contradictory (addEquation e S) ->
++ eqStateRz S (eqLeft e) (rZComp (eqRight e)).
++Proof. Admitted.

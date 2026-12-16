@@ -1,0 +1,15 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__spec__assumption_and_invariants_of_all_phases_is_stable__event_03",
+  "task": "AC__vreplicaset_controller__proof__liveness__spec__assumption_and_invariants_of_all_phases_is_stable",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__spec__assumption_and_invariants_of_all_phases_is_stable.rs",
+  "title": "Expose the complete pre-phase-six contract",
+  "intent": "Support the pre-phase-six boundary in the stability theorem so clients can reason through the final existing phase.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The theorem establishes stability of pre-phase specifications through index six.",
+  "affected_items": [
+    "assumption_and_invariants_of_all_phases_is_stable",
+    "spec_before_phase_n"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Consumers need the same stability guarantee at the terminal phase boundary."
+}

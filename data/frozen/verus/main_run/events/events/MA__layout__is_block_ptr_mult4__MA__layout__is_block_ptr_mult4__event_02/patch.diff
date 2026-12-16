@@ -1,0 +1,16 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -185,10 +185,11 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn is_block_ptr_mult4(ptr: *mut u8, block_id: BlockId)
++pub fn is_block_ptr_mult4(ptr: *mut u8, Ghost(block_id): Ghost<BlockId>) -> (aligned: bool)
+     requires is_block_ptr(ptr, block_id),
+-    ensures ptr as int % 4 == 0,
++    ensures aligned, aligned == ((ptr as usize) % 4 == 0),
+ {
++    (ptr as usize) % 4 == 0
+ }
+ 
+ }

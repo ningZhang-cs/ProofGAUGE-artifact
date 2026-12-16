@@ -1,0 +1,52 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -678,6 +678,7 @@
+     AfterListPods,
+     AfterCreatePod(nat),
+     AfterDeletePod(nat),
++    AfterDeletePodRetry(nat, bool),
+     Done,
+     Error,
+ }
+@@ -831,6 +832,22 @@
+ 
+ }
+ 
++// Retry transient delete failures; non-retryable failures follow the error path.
++pub open spec fn delete_should_retry_spec(retryable: bool) -> bool { retryable }
++
++pub fn delete_should_retry(retryable: bool) -> (retry: bool)
++    ensures retry == delete_should_retry_spec(retryable)
++{
++    retryable
++}
++
++pub open spec fn delete_phase_all() -> spec_fn(ReconcileLocalState) -> bool {
++    unwrap_local_state_closure(|s: VReplicaSetReconcileState| s.reconcile_step.is_AfterDeletePod() || (s.reconcile_step.is_AfterDeletePodRetry() && delete_should_retry_spec(s.reconcile_step->AfterDeletePodRetry_1)))
++}
++pub open spec fn delete_phase_selected(n: nat) -> spec_fn(ReconcileLocalState) -> bool {
++    unwrap_local_state_closure(|s: VReplicaSetReconcileState| s.reconcile_step == VReplicaSetRecStepView::AfterDeletePod(n) || s.reconcile_step == VReplicaSetRecStepView::AfterDeletePodRetry(n, true))
++}
++
+ // File: controllers/vreplicaset_controller/proof/liveness/terminate.rs
+ pub proof fn lemma_from_pending_req_in_flight_or_resp_in_flight_at_all_delete_to_delete_n(
+     spec: TempPred<ClusterState>, vrs: VReplicaSetView, cluster: Cluster, controller_id: int, n: nat
+@@ -840,16 +857,14 @@
+             lift_state(Cluster::pending_req_in_flight_or_resp_in_flight_at_reconcile_state(
+                 controller_id,
+                 vrs.object_ref(),
+-                unwrap_local_state_closure(
+-                    |s: VReplicaSetReconcileState| s.reconcile_step.is_AfterDeletePod()
+-                )
++                delete_phase_all()
+             )))),
+     ensures
+         spec.entails(always(
+             lift_state(Cluster::pending_req_in_flight_or_resp_in_flight_at_reconcile_state(
+                 controller_id,
+                 vrs.object_ref(),
+-                at_step_closure(VReplicaSetRecStepView::AfterDeletePod(n))
++                delete_phase_selected(n)
+             )))),
+ {
+ }

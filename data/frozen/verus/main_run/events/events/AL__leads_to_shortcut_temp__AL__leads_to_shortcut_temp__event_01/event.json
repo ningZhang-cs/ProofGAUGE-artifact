@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__leads_to_shortcut_temp__event_01",
+  "task": "AL__leads_to_shortcut_temp",
+  "task_file": "AL__leads_to_shortcut_temp.rs",
+  "title": "Guarantee shortcut stability at the starting point",
+  "intent": "Strengthen the shortcut rule to cover executions already in the shortcut state when the initial condition is checked.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Under the existing premises both p and p or s lead to r or s.",
+  "affected_items": [
+    "leads_to_shortcut_temp"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers can invoke the rule even when the shortcut has already been reached."
+}

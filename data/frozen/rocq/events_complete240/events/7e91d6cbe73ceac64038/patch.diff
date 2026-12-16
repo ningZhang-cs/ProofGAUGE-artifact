@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -288,8 +288,12 @@
+ apply restrictStateIncl.
+ Qed.
+ 
++(** Include the identity of the distinguished zero variable in every restricted state. *)
++Definition restrictStateWithZeroIdentity (S : State) (L : list rNat) : State :=
++  (rZTrue, rZTrue) :: restrictState S L.
++
+ Theorem restrictStateInZeroL :
+  forall (S : State) (L : list rNat) (a b : rZ),
+- In zero L -> In (a, b) (restrictState S L) -> In (valRz a) L.
+-Proof.
+-Admitted.
++ In zero L -> In (a, b) (restrictStateWithZeroIdentity S L) ->
++ In (valRz a) L /\ In (valRz b) L.
++Proof. Admitted.

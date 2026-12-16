@@ -1,0 +1,13 @@
+{
+  "event_id": "fourcolor__theories__gtree__has_matchP__event_01",
+  "task_id": "fourcolor__theories__gtree__has_matchP",
+  "title": "Expose the matched trace length",
+  "intent": "Strengthen the matching contract so callers receive the matched trace length explicitly.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Matching reflects existence of an accepted matching trace whose length equals the chromogram length.",
+  "changed_symbols": [
+    "has_matchP"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A matching API commonly evolves as callers need more explicit guarantees or a representation suited to their inputs."
+}

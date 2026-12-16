@@ -1,0 +1,16 @@
+{
+  "event_id": "AL__strengthen_next__event_02",
+  "task": "AL__strengthen_next",
+  "task_file": "AL__strengthen_next.rs",
+  "title": "Gate runtime transitions on the invariant",
+  "intent": "Add a transition guard that allows an enabled step only when both its source and destination satisfy the invariant; connect the temporal rule to that decision.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable guard returns true exactly for enabled steps whose endpoints satisfy the invariant, and the temporal rule establishes that guarded action.",
+  "affected_items": [
+    "transition_allowed_spec",
+    "transition_allowed",
+    "strengthen_next"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A runtime scheduler may need to reject transitions into unsafe states as well as steps from unsafe states."
+}

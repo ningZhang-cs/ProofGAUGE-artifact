@@ -1,0 +1,13 @@
+{
+  "event_id": "buchberger__theories__Bar__monExistsL__event_01",
+  "task_id": "buchberger__theories__Bar__monExistsL",
+  "title": "Preserve witnesses when weakening the predicate",
+  "intent": "Allow callers to insert a segment while changing to a predicate implied by the original predicate.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Any existing witness remains a witness for the weaker predicate after insertion.",
+  "changed_symbols": [
+    "monExistsL"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often generalize a predicate when moving from a precise invariant to a broader one."
+}

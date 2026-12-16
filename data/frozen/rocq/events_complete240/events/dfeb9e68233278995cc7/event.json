@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__Ordinals__ord_lt_irrefl__event_01",
+  "task_id": "zorns_lemma__Ordinals__ord_lt_irrefl",
+  "title": "Strengthen strict ordering to asymmetry",
+  "intent": "Strengthen the strict-order contract so a comparison rules out the reverse comparison.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For any two ordinals, if the first is strictly below the second, the reverse comparison is impossible.",
+  "changed_symbols": [
+    "ord_lt_irrefl"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients of strict orders often need asymmetry directly for conflict and cycle checks."
+}

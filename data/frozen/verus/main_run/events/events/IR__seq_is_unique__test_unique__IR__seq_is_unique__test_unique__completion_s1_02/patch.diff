@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -23,9 +23,7 @@
+ 
+ #[verifier::opaque]
+ pub open spec fn seq_is_unique<T>(s: Seq<T>) -> bool {
+-    forall|i: int, j: int|
+-        #![trigger s[i], s[j]]
+-        0 <= i && i < s.len() && 0 <= j && j < s.len() && s[i] == s[j] ==> i == j
++    forall|j: int| 0 <= j < s.len() ==> !s.subrange(0, j).contains(#[trigger] s[j])
+ }
+ 
+ #[verifier::external_body]

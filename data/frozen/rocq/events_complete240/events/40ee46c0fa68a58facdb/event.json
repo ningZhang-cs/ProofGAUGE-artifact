@@ -1,0 +1,14 @@
+{
+  "event_id": "poltac__Rex__polf_test1__event_02",
+  "task_id": "poltac__Rex__polf_test1",
+  "title": "Clamp the multiplier to one",
+  "intent": "Change the scaling operation to clamp multipliers below one, so callers can supply any real multiplier without shrinking a nonnegative input.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The clamped scaling operation never returns less than a nonnegative input, including for multipliers below one.",
+  "changed_symbols": [
+    "scale_clamped",
+    "polf_test1"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A scaling API may clamp its input to enforce a minimum multiplier for downstream callers."
+}

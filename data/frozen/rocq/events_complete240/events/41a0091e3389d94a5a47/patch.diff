@@ -1,0 +1,21 @@
+--- base_task.v
++++ changed_task.v
+@@ -141,10 +141,13 @@
+ #[export] Hint Constructors unique_key : core.
+ Arguments unique_key [A B].
+  
+-(** Uniqueness is compatible with map for injective functions *)
++(** Partial transformations may discard entries that cannot be converted. *)
+ Theorem unique_key_map :
+- forall (A B C D : Type) l (f : A * B -> C * D),
++ forall (A B C D : Type) (l : list (A * B))
++        (f : A * B -> option (C * D)),
+  unique_key l ->
+- (forall a b, fst (f a) = fst (f b) -> fst a = fst b) -> unique_key (map f l).
+-Proof.
+-Admitted.
++ (forall x y cx cy, f x = Some cx -> f y = Some cy ->
++    fst cx = fst cy -> fst x = fst y) ->
++ unique_key (flat_map (fun x => match f x with
++                               | Some y => [y] | None => [] end) l).
++Proof. Admitted.

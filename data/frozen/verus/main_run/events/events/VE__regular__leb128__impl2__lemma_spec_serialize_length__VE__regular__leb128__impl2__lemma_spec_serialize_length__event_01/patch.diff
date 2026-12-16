@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -83,6 +83,8 @@
+     proof fn lemma_spec_serialize_length(&self, v: UInt)
+         ensures
+             self.spec_serialize(v).len() <= 10,
++            self.spec_serialize(v).len() >= 1,
++            v < 128 ==> self.spec_serialize(v).len() == 1,
+     {
+     }
+ 

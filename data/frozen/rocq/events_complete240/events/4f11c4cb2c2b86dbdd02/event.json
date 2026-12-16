@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__CountableTypes__countable_exp__event_03",
+  "task_id": "zorns_lemma__CountableTypes__countable_exp",
+  "title": "Allow empty domains without a countable codomain",
+  "intent": "Handle an empty domain even when the codomain is not known to be countable, while retaining the existing finite-domain case.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The function space is countable when the domain is empty or when it is finite and the codomain is countable.",
+  "changed_symbols": [
+    "countable_exp"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A client of the countability API needs this revised interface to express its function-space model."
+}

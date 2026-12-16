@@ -1,0 +1,30 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -95,8 +95,27 @@
+ 
+     proof fn lemma_serialize_last_byte_high_8_bit_not_set(&self, v: UInt)
+         ensures
++            self.spec_serialize(v).len() > 0,
+             !is_high_8_bit_set!(self.spec_serialize(v).last()),
++            v >> 7 != 0 ==> self.spec_serialize(v).last() == self.spec_serialize(v >> 7).last(),
+     {
++    }
++
++    /// Compute the terminal byte without allocating the full encoding.
++    pub fn terminal_byte(&self, v: UInt) -> (out: u8)
++        ensures
++            out == self.spec_serialize(v).last(),
++            out < 0x80,
++        decreases v,
++    {
++        proof { self.lemma_serialize_last_byte_high_8_bit_not_set(v); }
++        let hi = v >> 7;
++        if hi == 0 {
++            (v as u8) & 0x7f
++        } else {
++            proof { assert(v >> 7 != 0 ==> v >> 7 < v) by (bit_vector); }
++            self.terminal_byte(hi)
++        }
+     }
+ 
+ }

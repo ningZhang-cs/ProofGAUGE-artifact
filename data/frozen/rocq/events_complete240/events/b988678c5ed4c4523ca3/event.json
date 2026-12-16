@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__excluded__K4_of_vseparators__event_04",
+  "task_id": "graph_theory__theories__core__excluded__K4_of_vseparators",
+  "title": "Accept pairwise separator certificates",
+  "intent": "Express the connectivity requirement directly in terms of separated vertex pairs instead of existential vertex separators.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The K4 conclusion follows when every set separating any two vertices has cardinality greater than two.",
+  "changed_symbols": [
+    "K4_of_vseparators"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Pairwise certificates are a natural interface for connectivity procedures and avoid repackaging existential separators."
+}

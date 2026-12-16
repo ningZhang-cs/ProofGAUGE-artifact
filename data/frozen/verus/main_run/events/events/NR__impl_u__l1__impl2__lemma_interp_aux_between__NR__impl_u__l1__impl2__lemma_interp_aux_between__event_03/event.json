@@ -1,0 +1,14 @@
+{
+  "event_id": "NR__impl_u__l1__impl2__lemma_interp_aux_between__event_03",
+  "task": "NR__impl_u__l1__impl2__lemma_interp_aux_between",
+  "task_file": "NR__impl_u__l1__impl2__lemma_interp_aux_between.rs",
+  "title": "Handle absent mappings and empty suffixes",
+  "intent": "Make the range lemma usable without a membership precondition, including empty or exhausted suffixes.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Bounds hold when a mapping is present, and exhausted suffixes are empty.",
+  "affected_items": [
+    "Directory::lemma_interp_aux_between"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Walkers commonly query a suffix that may have no entries or no matching mapping."
+}

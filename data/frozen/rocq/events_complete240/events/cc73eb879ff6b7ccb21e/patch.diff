@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -15,7 +15,13 @@
+ development. Among other thins, we provide dedicated lemmas for the
+ derived Walkup operations, to simplify their application *)
+ 
+-Lemma genus_walkupN_eq (G : hypermap) (z : G) : 
+-  ~~ cnode z (face z) -> genus (WalkupN z) = genus G.
++Definition safe_node_dart (G : hypermap) :=
++  {z : G | ~~ cnode z (face z)}.
++
++Definition certified_walkupN (G : hypermap) (z : safe_node_dart G) : hypermap :=
++  WalkupN (proj1_sig z).
++
++Lemma genus_walkupN_eq (G : hypermap) (z : safe_node_dart G) :
++  genus (certified_walkupN z) = genus G.
+ Proof.
+ Admitted.

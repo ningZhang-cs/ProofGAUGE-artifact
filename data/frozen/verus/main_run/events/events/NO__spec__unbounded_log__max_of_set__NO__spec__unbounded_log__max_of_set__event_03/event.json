@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__spec__unbounded_log__max_of_set__event_03",
+  "task": "NO__spec__unbounded_log__max_of_set",
+  "task_file": "NO__spec__unbounded_log__max_of_set.rs",
+  "title": "Represent the empty set explicitly",
+  "intent": "Return an optional maximum so an empty set is distinguishable from a set whose greatest member is zero.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The result is None exactly for empty sets; otherwise it is Some of an input member that bounds all members.",
+  "affected_items": [
+    "max_of_set"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers need to distinguish an absent maximum from the valid maximum zero."
+}

@@ -1,0 +1,53 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -24,7 +24,7 @@
+ 
+ // File: spec/types.rs
+ /// This represents an entry in the abstract log
+-pub tracked struct LogEntry<DT: Dispatch> {
++pub struct LogEntry<DT: Dispatch> {
+     pub op: DT::WriteOperation,
+     pub node_id: NodeId,
+ }
+@@ -104,6 +104,15 @@
+     })
+ }
+ 
++
++// The ingest path batches two log entries in arrival order.
++pub fn append_remote_pair<DT: Dispatch>(log: &mut Vec<LogEntry<DT>>, first: LogEntry<DT>, second: LogEntry<DT>)
++    ensures log@ == old(log)@.push(first).push(second),
++{
++    log.push(first);
++    log.push(second);
++}
++
+ proof fn LogRangeMatchesQueue_append_other<DT: Dispatch>(
+     queue: Seq<nat>,
+     log: Map<nat, LogEntry<DT>>,
+@@ -117,11 +126,13 @@
+     new_updates: Map<ReqId, UpdateState<DT>>,
+     new_rid: ReqId,
+     log_entry: LogEntry<DT>,
++    second_entry: LogEntry<DT>,
+ )
+     requires
+         0 <= queueIndex <= queue.len(),
+         logIndexLower <= logIndexUpper <= logLen,
+         log_entry.node_id != node_id,
++        second_entry.node_id != node_id,
+         new_updates.contains_key(new_rid),
+         new_updates.index(new_rid) === (UpdateState::Placed { op: log_entry.op, idx: logLen }),
+         !queue.contains(new_rid),
+@@ -137,8 +148,10 @@
+             node_id,
+             updates,
+         ),
+-        new_log === log.insert(logLen, log_entry),
++        new_log === log.insert(logLen, log_entry).insert(logLen + 1, second_entry),
+     ensures
++        logIndexUpper == logLen ==> LogRangeMatchesQueue(
++            queue, new_log, queueIndex, logIndexLower, logLen + 2, node_id, new_updates),
+         LogRangeMatchesQueue(
+             queue,
+             new_log,

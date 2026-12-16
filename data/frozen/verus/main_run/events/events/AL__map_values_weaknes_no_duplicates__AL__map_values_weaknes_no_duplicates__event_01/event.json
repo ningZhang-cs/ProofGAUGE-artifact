@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__map_values_weaknes_no_duplicates__event_01",
+  "task": "AL__map_values_weaknes_no_duplicates",
+  "task_file": "AL__map_values_weaknes_no_duplicates.rs",
+  "title": "Add a converse for injective mappings",
+  "intent": "Extend the uniqueness lemma with a converse for globally injective mappings.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Mapped uniqueness implies source uniqueness; source uniqueness implies mapped uniqueness when the mapping is injective.",
+  "affected_items": [
+    "map_values_weakens_no_duplicates"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers need to establish uniqueness in both directions when producing distinct derived keys."
+}

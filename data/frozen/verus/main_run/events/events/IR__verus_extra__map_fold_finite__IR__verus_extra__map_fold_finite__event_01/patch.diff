@@ -1,0 +1,10 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -31,6 +31,7 @@
+         s.finite(),
+     ensures
+         map_fold(s, f).finite(),
++        map_fold(s, f).len() <= s.len(),
+ {
+ }
+ 

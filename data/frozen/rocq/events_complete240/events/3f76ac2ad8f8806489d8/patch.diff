@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -658,10 +658,8 @@
+ 
+ Hint Resolve defined_implies_below_length : lift_idx_hints.
+ 
+-(* The empty environment has zero length. *)
+-
++(* Zero length characterizes the empty environment. *)
+ Lemma length_empty:
+-  forall A k,
+-  length (@empty A) <= k.
+-Proof.
+-Admitted.
++  forall A (e : env A),
++  length e = 0 <-> e = empty A.
++Proof. Admitted.

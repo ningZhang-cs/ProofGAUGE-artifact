@@ -1,0 +1,14 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qhomographic_Qpositive_to_Q_properties__h_sign_equal__event_03",
+  "task_id": "qarith_stern_brocot__theories__Qhomographic_Qpositive_to_Q_properties__h_sign_equal",
+  "title": "Represent an unavailable denominator witness",
+  "intent": "Support callers that may not have a nonzero-denominator witness by returning an optional sign.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Missing evidence returns None; supplied evidence returns Some sign independently of the witness.",
+  "changed_symbols": [
+    "h_sign_optional",
+    "h_sign_equal"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Partial callers need to propagate a missing precondition without manufacturing a proof."
+}

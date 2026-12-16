@@ -1,0 +1,17 @@
+{
+  "event_id": "AL__transform_leads_to_with_until__event_02",
+  "task": "AL__transform_leads_to_with_until",
+  "task_file": "AL__transform_leads_to_with_until.rs",
+  "title": "Recognize already completed progress",
+  "intent": "Add a runtime completion monitor and allow an already true interrupting goal to count as a completed start.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The monitor returns true for an interrupt or for the goal with its invariant, and the theorem includes already interrupted starts.",
+  "affected_items": [
+    "progress_complete",
+    "progress_complete_spec",
+    "completion",
+    "transform_leads_to_with_until"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A progress monitor should report completion immediately when cancellation or an interrupt was already observed."
+}

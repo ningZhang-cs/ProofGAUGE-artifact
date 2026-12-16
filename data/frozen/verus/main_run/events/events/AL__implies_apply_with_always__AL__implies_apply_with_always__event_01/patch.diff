@@ -1,0 +1,17 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -58,11 +58,12 @@
+ 		unimplemented!()
+ 	}
+ 
+-proof fn implies_apply_with_always<T>(ex: Execution<T>, p: TempPred<T>, q: TempPred<T>)
++proof fn implies_apply_with_always<T>(ex: Execution<T>, p: TempPred<T>, q: TempPred<T>, r: TempPred<T>)
+     requires
+         always(p.implies(q)).satisfied_by(ex),
++        always(q.implies(r)).satisfied_by(ex),
+         always(p).satisfied_by(ex),
+-    ensures always(q).satisfied_by(ex),
++    ensures always(r).satisfied_by(ex),
+ {
+ }
+ 

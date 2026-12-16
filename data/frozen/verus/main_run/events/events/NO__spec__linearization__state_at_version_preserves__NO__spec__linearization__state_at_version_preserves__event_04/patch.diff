@@ -1,0 +1,42 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -33,25 +33,28 @@
+ /// data structure and returns the state of the data structure at the given version. The
+ /// version must be within the log's range.
+ 
+-pub open spec fn compute_nrstate_at_version<DT: Dispatch>(
+-    log: Seq<DT::WriteOperation>,
+-    version: LogIdx,
+-) -> DT::View
+-    recommends
+-        0 <= version <= log.len(),
+-    decreases version,
++// Replay a complete prefix, ending with its final operation.
++pub open spec fn compute_prefix_state<DT: Dispatch>(log: Seq<DT::WriteOperation>) -> DT::View
++    decreases log.len(),
+ {
+-    if version == 0 {
++    if log.len() == 0 {
+         DT::init_spec()
+     } else {
+         DT::dispatch_mut_spec(
+-            compute_nrstate_at_version::<DT>(log, (version - 1) as nat),
+-            log[version - 1],
++            compute_prefix_state::<DT>(log.drop_last()),
++            log[log.len() - 1],
+         ).0
+     }
+ }
+ 
+-
++pub open spec fn compute_nrstate_at_version<DT: Dispatch>(
++    log: Seq<DT::WriteOperation>,
++    version: LogIdx,
++) -> DT::View
++    recommends version <= log.len(),
++{
++    compute_prefix_state::<DT>(log.take(version as int))
++}
+ 
+ // File: spec/linearization.rs
+ 

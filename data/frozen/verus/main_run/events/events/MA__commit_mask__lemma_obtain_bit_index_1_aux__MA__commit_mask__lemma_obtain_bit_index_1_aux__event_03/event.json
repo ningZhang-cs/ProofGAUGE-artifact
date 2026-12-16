@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__lemma_obtain_bit_index_1_aux__event_03",
+  "task": "MA__commit_mask__lemma_obtain_bit_index_1_aux",
+  "task_file": "MA__commit_mask__lemma_obtain_bit_index_1_aux.rs",
+  "title": "Return a sentinel for an empty mask",
+  "intent": "Accept zero masks and return hi as the sentinel when no bit is set.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Zero returns hi; nonzero masks retain the set-bit result below hi.",
+  "affected_items": [
+    "lemma_obtain_bit_index_1_aux"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Empty masks arise naturally when no entries are committed, and callers need a defined result."
+}

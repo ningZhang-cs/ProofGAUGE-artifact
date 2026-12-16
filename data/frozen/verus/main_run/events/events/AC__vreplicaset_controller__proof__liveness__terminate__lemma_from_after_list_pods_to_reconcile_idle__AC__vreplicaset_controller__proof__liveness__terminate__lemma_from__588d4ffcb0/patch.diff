@@ -1,0 +1,20 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -2433,7 +2433,7 @@
+             let pred1 = (resp_o is Some && resp_o.unwrap().is_KResponse() && resp_o.unwrap().get_KResponse_0().is_ListResponse());
+             let pred2 = resp_o.unwrap().get_KResponse_0().get_ListResponse_0().res;
+             if !(pred1 && pred2 is Ok) {
+-                (error_state(state), None)
++                (VReplicaSetReconcileState { reconcile_step: VReplicaSetRecStepView::Init, ..state }, None)
+             } else {
+                 let objs = pred2.unwrap();
+                 let pods_or_none = objects_to_pods(objs);
+@@ -4468,6 +4468,8 @@
+                 vrs.object_ref(),
+                 at_step_closure(VReplicaSetRecStepView::AfterListPods)
+             )))),
++        spec.entails(lift_state(at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::Init))
++            .leads_to(lift_state(|s: ClusterState| !s.ongoing_reconciles(controller_id).contains_key(vrs.object_ref())))),
+         // Once we get to "after create" or "after delete", we can reach reconcile_idle.
+         forall |n: nat| #![auto]
+             spec.entails(lift_state(at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::AfterCreatePod(n)))

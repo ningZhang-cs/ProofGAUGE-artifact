@@ -1,0 +1,14 @@
+{
+  "event_id": "poltac__Zex__pols_test3__event_04",
+  "task_id": "poltac__Zex__pols_test3",
+  "title": "Package polynomial operands as a pair",
+  "intent": "Represent the two operands as a single pair and expose the product through an accessor-based helper.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For a pair whose second component has a positive square, its polynomial product is less than the square of its first component.",
+  "changed_symbols": [
+    "paired_product",
+    "pols_test3"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Pairing related operands is a common API change when passing a calculation as one value."
+}

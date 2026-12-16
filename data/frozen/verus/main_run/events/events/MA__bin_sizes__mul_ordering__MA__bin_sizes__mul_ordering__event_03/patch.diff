@@ -1,0 +1,26 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -1,17 +1,18 @@
+ use vstd::prelude::*;
+ 
+-
+ fn main() {}
+ 
+ verus! {
+ 
+ proof fn mul_ordering(x: nat, y: nat, z: nat)
+     requires
+-        0 < x && 1 < y && 0 < z,
++        0 < x && 0 < y,
+         x * y == z,
+     ensures
+-        x < z,
++        x <= z,
++        y == 1 ==> x == z,
++        1 < y ==> x < z,
+ {
+ }
+ 
+-}
+\ No newline at end of file
++}

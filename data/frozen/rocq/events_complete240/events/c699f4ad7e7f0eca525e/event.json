@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Axioms__IN_Sing_EQ__event_02",
+  "task_id": "zfc__Axioms__IN_Sing_EQ",
+  "title": "Include the empty set in the singleton constructor",
+  "intent": "Change Sing to include Vide alongside its supplied element and update its membership specification.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Membership in Sing E' holds exactly for sets extensionally equal to E' or Vide.",
+  "changed_symbols": [
+    "Sing",
+    "IN_Sing_EQ"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A set constructor can evolve to include a default sentinel, requiring callers to account for the additional member."
+}

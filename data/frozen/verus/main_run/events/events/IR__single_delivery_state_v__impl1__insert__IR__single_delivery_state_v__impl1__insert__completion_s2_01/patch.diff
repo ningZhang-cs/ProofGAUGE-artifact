@@ -1,0 +1,15 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -63,11 +63,10 @@
+ 
+     pub fn insert(&mut self, src: &EndPoint, last_seqno: u64)
+         requires
+-            old(self).abstractable(),
+             src@.valid_physical_address(),
+         ensures
+             self@ =~= old(self)@.insert(src@, last_seqno as nat),
+-            self.abstractable(),
++            old(self).abstractable() ==> self.abstractable(),
+     {
+         self.epmap.insert(src, last_seqno);
+     }

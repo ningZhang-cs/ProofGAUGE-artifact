@@ -1,0 +1,41 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -82,16 +82,31 @@
+         &&& self.map_valid()
+     }
+ 
+-    fn new() -> (s: Self)
++    fn new(seed: Option<(K, ID)>) -> (s: Self)
+         ensures
+             s.valid(),
+-            s@ == Map::<K, ID>::empty(),
++            match seed {
++                None => s@ == Map::<K, ID>::empty(),
++                Some((key, value)) => s@ == Map::<K, ID>::empty().insert(key, value),
++            },
+     {
+-        let keys = StrictlyOrderedVec::new();
+-        let ghost m_ghost: Map<K, ID> = arbitrary(); // TODO - replace with correct value
+-        let m = Ghost(m_ghost);
+-        let ret = StrictlyOrderedMap { keys, vals: Vec::new(), m };
+-        ret
++        match seed {
++            None => {
++                let keys = StrictlyOrderedVec::new();
++                let ghost m_ghost: Map<K, ID> = arbitrary(); // TODO - replace with correct value
++                let m = Ghost(m_ghost);
++                StrictlyOrderedMap { keys, vals: Vec::new(), m }
++            },
++            Some((key, value)) => {
++                let ghost m_ghost: Map<K, ID> = arbitrary(); // TODO - replace with correct value
++                let mut key_vec = Vec::new();
++                key_vec.push(key);
++                let mut vals = Vec::new();
++                vals.push(value);
++                let keys = StrictlyOrderedVec { v: key_vec };
++                StrictlyOrderedMap { keys, vals, m: Ghost(m_ghost) }
++            },
++        }
+     }
+ }
+ 

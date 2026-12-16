@@ -1,0 +1,14 @@
+{
+  "event_id": "reglang__theories__wmso__sat_leq__event_02",
+  "task_id": "reglang__theories__wmso__sat_leq",
+  "title": "Select strict or non-strict order",
+  "intent": "Add a strictness flag to the order formula so callers can choose strict or non-strict comparison.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The formula compares singleton operands using < in strict mode and <= otherwise.",
+  "changed_symbols": [
+    "Leq",
+    "sat_leq"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A formula API evolves as clients need a clearer contract or a different supported representation of order."
+}

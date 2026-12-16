@@ -1,0 +1,15 @@
+{
+  "event_id": "zfc__Axioms__IN_Sing__event_02",
+  "task_id": "zfc__Axioms__IN_Sing",
+  "title": "Adjoin the empty set to singleton construction",
+  "intent": "Replace the singleton constructor with a pointed pair that always includes the empty set, and describe all its members.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "SingWithEmpty E contains precisely sets extensionally equal to E or Vide.",
+  "changed_symbols": [
+    "Sing",
+    "SingWithEmpty",
+    "IN_Sing"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A set construction may evolve to include a designated empty element for downstream operations."
+}

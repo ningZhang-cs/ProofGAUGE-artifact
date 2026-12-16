@@ -1,0 +1,24 @@
+--- base_task.v
++++ changed_task.v
+@@ -550,7 +550,18 @@
+ auto.
+ Qed.
+ 
+-Lemma finite_inj_surj: forall (X:Type) (f:X->X),
+-  FiniteT X -> injective f -> surjective f.
++Require Import Coq.Lists.List Coq.Logic.FinFun.
++
++Lemma finiteT_enumerable: forall X, FiniteT X -> FinFun.Finite X.
+ Proof.
+-Admitted.
++  intros X H; induction H as [|T HT [l Hl]|X Y f HX [l Hl] [g Hg Hfg]].
++  - exists nil; intros x; destruct x.
++  - exists (None :: map (@Some T) l)%list.
++    intros [x|]; simpl; [right; apply in_map; apply Hl | now left].
++  - exists (map f l). intro y. rewrite <- (Hfg y).
++    apply in_map, Hl.
++Qed.
++
++Lemma finite_inj_surj: forall (X:Type) (f:X->X),
++  FiniteT X -> injective f -> invertible f.
++Proof. Admitted.

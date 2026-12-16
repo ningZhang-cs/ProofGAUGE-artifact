@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__doTriplet__doTripletMonotoneEx__event_01",
+  "task_id": "stalmarck__theories__Algorithm__doTriplet__doTripletMonotoneEx",
+  "title": "Expose extensiveness in the monotonicity contract",
+  "intent": "Strengthen the monotonicity result so callers also receive an explicit guarantee that propagation preserves the larger input state.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Both the original result and the larger input are included in the propagated result.",
+  "changed_symbols": [
+    "doTripletMonotoneEx"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers often need an explicit preservation guarantee to compose stateful passes."
+}

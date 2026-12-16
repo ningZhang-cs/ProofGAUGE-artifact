@@ -1,0 +1,13 @@
+{
+  "event_id": "buchberger__theories__ListProps__map_rev__event_03",
+  "task_id": "buchberger__theories__ListProps__map_rev",
+  "title": "Support absent list inputs",
+  "intent": "Lift the reverse-map law to optional lists so an absent input is handled explicitly.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For both None and Some list inputs, mapping and reversing commute under option_map.",
+  "changed_symbols": [
+    "map_rev"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Optional inputs arise when a list-valued field may be missing, and the absent case needs a defined result."
+}

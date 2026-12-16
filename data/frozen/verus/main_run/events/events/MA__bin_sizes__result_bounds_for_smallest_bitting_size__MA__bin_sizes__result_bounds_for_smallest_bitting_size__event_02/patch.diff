@@ -1,0 +1,28 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -87,6 +87,14 @@
+     size_of_bin(smallest_bin_fitting_size(size)) >= size
+ }
+ 
++// Fast path for byte sizes covered by the first eight bins.
++pub fn small_bin_for_size(size: u64) -> (bin: u64)
++    requires size <= 64, usize::BITS == 64,
++    ensures bin as int == smallest_bin_fitting_size(size as int),
++{
++    if size <= 8 { 1 } else { (size + 7) / 8 }
++}
++
+ spec fn check_bounds_for_smallest_bitting_size(size_start:int, size_end:int) -> bool
+     decreases size_end - size_start,
+ {
+@@ -103,6 +111,10 @@
+         check_bounds_for_smallest_bitting_size(size_start, size_end) ==>
+             (forall |size| size_start <= size < size_end ==>
+                  property_bounds_for_smallest_bitting_size(size)),
++        forall |size: u64| size <= 64 && usize::BITS == 64 ==>
++            smallest_bin_fitting_size(size as int) ==
++                (if size <= 8 { 1int } else { (size as int + 7) / 8 }),
++    decreases size_end - size_start,
+ {
+ }
+ 

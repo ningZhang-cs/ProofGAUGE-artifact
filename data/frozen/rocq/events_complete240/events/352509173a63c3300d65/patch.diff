@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -5,6 +5,6 @@
+ Theorem Rplus_eq_compat_l a b c : b = c -> a + b = a + c.
+ Proof. congruence. Qed.
+ 
+-Theorem Rplus_neg_compat_l a b c : b <> c -> a + b <> a + c.
+-Proof.
+-Admitted.
++Theorem Rplus_neg_compat_l a b c :
++  b <> c <-> a + b <> a + c.
++Proof. Admitted.

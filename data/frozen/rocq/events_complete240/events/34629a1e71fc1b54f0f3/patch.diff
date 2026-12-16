@@ -1,0 +1,21 @@
+--- base_task.v
++++ changed_task.v
+@@ -9,15 +9,10 @@
+ 
+ Definition Rel (A : Type) := A -> A -> Prop.
+ 
+-Inductive ExistsL (A : Type) (P : Pred A) : list A -> Type :=
+-  | FoundE : forall (a : A) (l : list A), P a -> ExistsL A P (a :: l)
+-  | SearchE :
+-      forall (a : A) (l : list A), ExistsL A P l -> ExistsL A P (a :: l).
+-
+-#[export] Hint Resolve FoundE SearchE : core.
++Definition ExistsL (A : Type) (P : Pred A) (l : list A) : Type :=
++  { a : A & (In a l /\ P a)%type }.
+ 
+ Lemma monExistsL1 :
+  forall (A : Type) (P : Pred A) (xs bs : list A),
+  ExistsL A P bs -> ExistsL A P (xs ++ bs).
+-Proof.
+-Admitted.
++Proof. Admitted.

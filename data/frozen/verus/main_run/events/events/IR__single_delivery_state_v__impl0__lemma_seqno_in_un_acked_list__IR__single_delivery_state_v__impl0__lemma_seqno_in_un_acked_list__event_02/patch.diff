@@ -1,0 +1,34 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -264,8 +264,31 @@
+             0 <= k < self.un_acked@.len(),
+         ensures
+             self.un_acked@[k].arrow_Message_seqno() == self.num_packets_acked + k + 1,
++            self.un_acked@[k].arrow_Message_seqno() <= AbstractParameters::static_params().max_seqno,
++        decreases k,
+     {
+     }
++
++    // Returns the sequence number at an existing queue position, or None when out of range.
++    pub fn queued_seqno(&self, dst: Ghost<AbstractEndPoint>, index: usize) -> (result: Option<u64>)
++        requires self.valid(dst@),
++        ensures
++            index < self.un_acked@.len() ==> result == Some((self.num_packets_acked as int + index as int + 1) as u64),
++            index >= self.un_acked@.len() ==> result is None,
++    {
++        if index < self.un_acked.len() {
++            proof {
++                self.lemma_seqno_in_un_acked_list(dst@, index as int);
++                assert(Self::un_acked_valid(&self.un_acked@[index as int]));
++            }
++            match &self.un_acked[index] {
++                CSingleMessage::Message { seqno, .. } => Some(*seqno),
++                _ => None,
++            }
++        } else {
++            None
++        }
++    }
+ }
+ 
+ pub struct AbstractParameters {

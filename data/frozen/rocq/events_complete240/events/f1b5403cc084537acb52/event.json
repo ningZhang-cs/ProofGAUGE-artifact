@@ -1,0 +1,14 @@
+{
+  "event_id": "buchberger__theories__ListProps__map_app__event_02",
+  "task_id": "buchberger__theories__ListProps__map_app",
+  "title": "Carry indices across appended batches",
+  "intent": "Map with a running zero-based position, continuing the index through the second list.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Mapping an appended input from an initial index agrees with mapping each part separately, starting the second at the first index plus the first length.",
+  "changed_symbols": [
+    "map_indexed_from",
+    "map_app"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Indexed transforms are common when clients attach stable positions while processing batches."
+}

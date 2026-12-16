@@ -1,0 +1,39 @@
+--- base_task.v
++++ changed_task.v
+@@ -26,8 +26,7 @@
+ Set Default Proof Using "Type".
+  
+ Section WeightTree.
+-Variable A : Type.
+-Variable f : A -> nat.
++Context (A : Type) (f : A -> nat).
+ 
+ Fixpoint sum_leaves (t : btree A) : nat :=
+   match t with
+@@ -87,14 +86,17 @@
+ Arguments weight_tree [A].
+ Arguments weight_tree_list [A].
+ 
+-(** 
+-  sum_leaves are the same for ordered list that are permutations
+-  one from the other
+-*)
++Definition cached_sum_order {A : Type} (x y : nat * btree A) : Prop :=
++  fst x <= fst y.
++
++Definition cache_valid {A : Type} (f : A -> nat) (entry : nat * btree A) : Prop :=
++  fst entry = sum_leaves f (snd entry).
++
+ Theorem ordered_sum_leaves_eq :
+- forall (A : Type) (f : A -> nat) (l1 l2 : list (btree A)),
++ forall (A : Type) (f : A -> nat) (l1 l2 : list (nat * btree A)),
++ Forall (cache_valid f) l1 -> Forall (cache_valid f) l2 ->
+  Permutation l1 l2 ->
+- ordered (sum_order f) l1 ->
+- ordered (sum_order f) l2 -> map (sum_leaves f) l1 = map (sum_leaves f) l2.
+-Proof.
+-Admitted.
++ ordered cached_sum_order l1 -> ordered cached_sum_order l2 ->
++ map (fun entry => sum_leaves f (snd entry)) l1 =
++ map (fun entry => sum_leaves f (snd entry)) l2.
++Proof. Admitted.

@@ -1,0 +1,43 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -58,7 +58,7 @@
+     logIndexLower: LogIdx,
+     logIndexUpper: LogIdx,
+     nodeId: NodeId,
+-    updates: Map<ReqId, UpdateState<DT>>,
++    updates: Map<ReqId, LogIdx>,
+ ) -> bool {
+     recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);
+     decreases_when(logIndexLower <= logIndexUpper);
+@@ -78,8 +78,7 @@
+             // there must be an entry in the queue that matches the log entry
+             &&& queueIndex < queue.len()
+             &&& updates.contains_key(queue.index(queueIndex as int))
+-            &&& updates.index(queue.index(queueIndex as int)) is Placed
+-            &&& updates.index(queue.index(queueIndex as int)).arrow_Placed_idx() == logIndexLower
++            &&& updates.index(queue.index(queueIndex as int)) == logIndexLower
+             &&& LogRangeMatchesQueue(
+                 queue,
+                 log,
+@@ -111,8 +110,8 @@
+     logIndexLower: nat,
+     logIndexUpper: nat,
+     nodeId: nat,
+-    updates1: Map<ReqId, UpdateState<DT>>,
+-    updates2: Map<ReqId, UpdateState<DT>>,
++    updates1: Map<ReqId, LogIdx>,
++    updates2: Map<ReqId, LogIdx>,
+ )
+     requires
+         0 <= queueIndex <= queue.len(),
+@@ -127,8 +126,8 @@
+             updates1,
+         ),
+         forall|rid| #[trigger]
+-            updates1.contains_key(rid) ==> updates1[rid] is Placed && logIndexLower
+-                <= updates1[rid].arrow_Placed_idx() < logIndexUpper ==> updates2.contains_key(rid)
++            updates1.contains_key(rid) ==> logIndexLower
++                <= updates1[rid] < logIndexUpper ==> updates2.contains_key(rid)
+                 && updates2[rid] === updates1[rid],
+     ensures
+         LogRangeMatchesQueue(

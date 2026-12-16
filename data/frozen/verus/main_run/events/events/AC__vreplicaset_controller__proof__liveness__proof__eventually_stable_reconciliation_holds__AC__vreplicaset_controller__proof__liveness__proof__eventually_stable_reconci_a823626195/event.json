@@ -1,0 +1,15 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__proof__eventually_stable_reconciliation_holds__event_03",
+  "task": "AC__vreplicaset_controller__proof__liveness__proof__eventually_stable_reconciliation_holds",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__proof__eventually_stable_reconciliation_holds.rs",
+  "title": "Expose reconciliation for default replica counts",
+  "intent": "Add a theorem entry point for a replica set with an omitted replica count and establish that matching means zero pods in that case.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For an omitted replica count, the per-resource liveness property holds and the matching predicate is equivalent to zero matching pods.",
+  "affected_items": [
+    "eventually_stable_reconciliation_holds",
+    "current_state_matches"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An omitted optional replica count is a common API boundary that consumers need to reason about explicitly."
+}

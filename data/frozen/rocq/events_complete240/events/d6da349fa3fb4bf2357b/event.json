@@ -1,0 +1,14 @@
+{
+  "event_id": "reglang__theories__misc__surj_card_bij__event_03",
+  "task_id": "reglang__theories__misc__surj_card_bij",
+  "title": "Extend bijections to optional values",
+  "intent": "Support optional values by extending the function to preserve the missing-value case.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The extended function is bijective, including for empty finite types and None.",
+  "changed_symbols": [
+    "surj_card_bij",
+    "extend_option"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Optional values model absent entries and should retain reversible behavior at the boundary."
+}

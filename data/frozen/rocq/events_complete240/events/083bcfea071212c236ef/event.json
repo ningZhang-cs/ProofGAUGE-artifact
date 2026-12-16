@@ -1,0 +1,16 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Zaux__Zgt_mult_reg_absorb_l__event_02",
+  "task_id": "qarith_stern_brocot__theories__Zaux__Zgt_mult_reg_absorb_l",
+  "title": "Expose the scaled comparison as a boolean",
+  "intent": "Add an executable scaled comparison and relate its true result to the unscaled ordering.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "With a positive factor, the boolean comparison returns true exactly when x is greater than y.",
+  "changed_symbols": [
+    "projP1",
+    "projP2",
+    "Zgt_scaled",
+    "Zgt_mult_reg_absorb_l"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Integer comparison helpers evolve as clients require stronger guarantees, executable checks, boundary cases, or more precise factor types."
+}

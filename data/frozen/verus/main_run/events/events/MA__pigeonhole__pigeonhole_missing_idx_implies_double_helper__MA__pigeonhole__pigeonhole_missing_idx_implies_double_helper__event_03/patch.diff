@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -46,7 +46,7 @@
+             0 <= m[i] < len && m[i] != missing
+         )),
+         0 <= missing < len,
+-        0 <= k < len,
++        0 <= k <= len,
+         prev_vals.finite(),
+         prev_vals.len() == k,
+         //forall |j| 0 <= j < k ==> #[trigger] prev_vals.contains(m[j]),

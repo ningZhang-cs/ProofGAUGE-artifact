@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__commit_mask__impl__create__event_01",
+  "task": "MA__commit_mask__impl__create",
+  "task_file": "MA__commit_mask__impl__create.rs",
+  "title": "Guarantee untouched words are zero",
+  "intent": "Expose the mask words to clients and guarantee that words wholly outside the requested interval are zero.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The resulting mask has zero words outside the requested interval, in addition to its existing set view.",
+  "affected_items": [
+    "CommitMask::mask",
+    "CommitMask::create"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Consumers can skip unrelated words without inspecting their bits."
+}

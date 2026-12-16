@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__result_smallest_bin_fitting_size_size_of_bin__event_01",
+  "task": "MA__bin_sizes__result_smallest_bin_fitting_size_size_of_bin",
+  "task_file": "MA__bin_sizes__result_smallest_bin_fitting_size_size_of_bin.rs",
+  "title": "Characterize the entire checked range",
+  "intent": "Strengthen the range lemma to characterize the recursive check in both directions.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The check is true exactly when every index in the half-open range satisfies the property.",
+  "affected_items": [
+    "check_smallest_bin_fitting_size_size_of_bin",
+    "result_smallest_bin_fitting_size_size_of_bin"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers need both directions to use the check as an exact range summary."
+}

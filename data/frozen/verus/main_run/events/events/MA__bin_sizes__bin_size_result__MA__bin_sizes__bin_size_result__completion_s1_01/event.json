@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__bin_size_result__completion_s1_01",
+  "task": "MA__bin_sizes__bin_size_result",
+  "task_file": "MA__bin_sizes__bin_size_result.rs",
+  "title": "Guarantee word-aligned bin capacities",
+  "intent": "Strengthen the bin size result contract so callers can rely on the selected bin capacity being a whole number of eight-byte words. Preserve the existing capacity and medium-size bounds.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For each supported size and valid selected bin, its capacity is between the requested size and 131072 bytes and is divisible by eight.",
+  "affected_items": [
+    "bin_size_result"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Allocator clients may need a documented word-alignment guarantee to safely use bin capacities in word-based accounting."
+}

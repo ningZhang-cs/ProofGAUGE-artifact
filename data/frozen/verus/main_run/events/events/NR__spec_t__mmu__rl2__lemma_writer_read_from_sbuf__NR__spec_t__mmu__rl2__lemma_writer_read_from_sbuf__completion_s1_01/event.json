@@ -1,0 +1,14 @@
+{
+  "event_id": "NR__spec_t__mmu__rl2__lemma_writer_read_from_sbuf__completion_s1_01",
+  "task": "NR__spec_t__mmu__rl2__lemma_writer_read_from_sbuf",
+  "task_file": "NR__spec_t__mmu__rl2__lemma_writer_read_from_sbuf.rs",
+  "title": "Expose buffered-write tracking and root preservation",
+  "intent": "Strengthen the forwarding lemma to expose that a buffered address is tracked as a TSO write and that forwarding preserves the page-table root.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For any indexed writer-buffer entry, the writer reads its value, its address is tracked in TSO, and the page-table root is unchanged.",
+  "affected_items": [
+    "lemma_writer_read_from_sbuf"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients need both stale-read tracking and root stability when using a forwarded page-table write."
+}

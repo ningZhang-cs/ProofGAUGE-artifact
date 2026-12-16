@@ -1,0 +1,15 @@
+{
+  "event_id": "NO__spec__unbounded_log__compute_nrstate_at_version_preserves__event_03",
+  "task": "NO__spec__unbounded_log__compute_nrstate_at_version_preserves",
+  "task_file": "NO__spec__unbounded_log__compute_nrstate_at_version_preserves.rs",
+  "title": "Support sparse log prefixes",
+  "intent": "Treat missing log slots as no-ops, and preserve computed state when sparse prefixes agree on presence and operations.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "State reconstruction works with missing entries, including an entirely empty log at a positive version.",
+  "affected_items": [
+    "compute_nrstate_at_version",
+    "compute_nrstate_at_version_preserves"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Compacted or partially populated logs can contain gaps that should not apply an update."
+}

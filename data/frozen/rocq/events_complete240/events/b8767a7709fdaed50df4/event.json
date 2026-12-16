@@ -1,0 +1,14 @@
+{
+  "event_id": "fourcolor__theories__ctree__ctree_mem_cons_rot__event_02",
+  "task_id": "fourcolor__theories__ctree__ctree_mem_cons_rot",
+  "title": "Allow the initial restriction to be disabled",
+  "intent": "Add a gated initial constructor so callers can suppress reachable traces when a restriction is inactive.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A disabled constructor has no members; an enabled constructor retains normalized-tail lookup for nonempty traces.",
+  "changed_symbols": [
+    "ctree_cons_rot_if",
+    "ctree_mem_cons_rot"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Restriction pipelines commonly gate a candidate set based on whether a pass is active."
+}

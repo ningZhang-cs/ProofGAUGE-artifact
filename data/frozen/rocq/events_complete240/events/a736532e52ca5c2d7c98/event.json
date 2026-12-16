@@ -1,0 +1,14 @@
+{
+  "event_id": "ext_lib__theories__Data__List__Forall_map__event_02",
+  "task_id": "ext_lib__theories__Data__List__Forall_map",
+  "title": "Map only successful results",
+  "intent": "Change the mapping operation to discard failed optional results, and update its Forall characterization.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Every retained output satisfies the predicate exactly when every input either fails or produces a satisfying output.",
+  "changed_symbols": [
+    "Forall_map",
+    "map_present"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Partial transformations commonly discard invalid or unavailable results."
+}

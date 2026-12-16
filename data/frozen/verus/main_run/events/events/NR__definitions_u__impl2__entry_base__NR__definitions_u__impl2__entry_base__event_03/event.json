@@ -1,0 +1,14 @@
+{
+  "event_id": "NR__definitions_u__impl2__entry_base__event_03",
+  "task": "NR__definitions_u__impl2__entry_base",
+  "task_file": "NR__definitions_u__impl2__entry_base.rs",
+  "title": "Support a two-table index span",
+  "intent": "Allow callers to compute boundaries across two consecutive tables.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Indices through twice the table entry count are accepted without overflow.",
+  "affected_items": [
+    "ArchExec::entry_base"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A walker can span adjacent tables without splitting its calculation."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "OS__pagetable__entry__page_entry2usize__event_01",
+  "task": "OS__pagetable__entry__page_entry2usize",
+  "task_file": "OS__pagetable__entry__page_entry2usize.rs",
+  "title": "Specify reserved bits as clear",
+  "intent": "Guarantee that encoding leaves every bit outside the address and supported permissions clear.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The encoded word has zero in all reserved bits.",
+  "affected_items": [
+    "page_entry2usize"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Prevent reserved bits from leaking into page-table entries."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__pigeonhole__pigeonhole_too_many_elements_implies_double__event_04",
+  "task": "MA__pigeonhole__pigeonhole_too_many_elements_implies_double",
+  "task_file": "MA__pigeonhole__pigeonhole_too_many_elements_implies_double.rs",
+  "title": "Represent pigeonhole inputs as a sequence",
+  "intent": "Use a sequence of values as the public input representation instead of a map indexed by natural numbers.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A sequence of len + 1 values below len yields two distinct positions with equal values.",
+  "affected_items": [
+    "pigeonhole_too_many_elements_implies_double"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Sequences naturally represent dense indexed collections and avoid a separate domain invariant."
+}

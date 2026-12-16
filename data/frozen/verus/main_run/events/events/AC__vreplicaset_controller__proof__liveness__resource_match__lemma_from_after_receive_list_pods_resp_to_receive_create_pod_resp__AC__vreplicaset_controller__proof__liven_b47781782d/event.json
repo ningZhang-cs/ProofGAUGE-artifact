@@ -1,0 +1,14 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__resource_match__lemma_from_after_receive_list_pods_resp_to_receive_create_pod_resp__event_03",
+  "task": "AC__vreplicaset_controller__proof__liveness__resource_match__lemma_from_after_receive_list_pods_resp_to_receive_create_pod_resp",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__resource_match__lemma_from_after_receive_list_pods_resp_to_receive_create_pod_resp.rs",
+  "title": "Handle an already balanced replica set",
+  "intent": "Extend the liveness statement to accept zero deficit, reporting the already balanced state without requiring a create response.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Negative deficits lead to a successful create; zero deficit is immediately balanced.",
+  "affected_items": [
+    "lemma_from_after_receive_list_pods_resp_to_receive_create_pod_resp"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Controller clients and proofs must track the evolving reconciliation semantics and report useful progress guarantees."
+}

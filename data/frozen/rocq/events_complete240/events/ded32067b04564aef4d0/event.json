@@ -1,0 +1,14 @@
+{
+  "event_id": "reglang__theories__two_way__ord2P0__event_02",
+  "task_id": "reglang__theories__two_way__ord2P0",
+  "title": "Expose numeric region codes",
+  "intent": "Provide a computable region code for clients of the ordinal classifier and specify its behavior at the left marker.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The region code is 0 at the left marker, 1 at the right marker, and 2 for an interior position.",
+  "changed_symbols": [
+    "ord2_region",
+    "ord2P0"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A compact region code is useful when passing classifier results to an executable automaton transition."
+}

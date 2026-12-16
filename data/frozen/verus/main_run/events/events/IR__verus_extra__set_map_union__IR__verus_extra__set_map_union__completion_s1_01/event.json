@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__verus_extra__set_map_union__completion_s1_01",
+  "task": "IR__verus_extra__set_map_union",
+  "task_file": "IR__verus_extra__set_map_union.rs",
+  "title": "Filter excluded elements when merging sets",
+  "intent": "Update union membership handling so excluded elements are suppressed before mapping. Adapt the union mapping lemma to cover the filtered inputs.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "An element is included when it belongs to either input and is not excluded. Mapping the resulting filtered union equals the union of the separately filtered and mapped inputs, even for non-injective mappings.",
+  "affected_items": [
+    "include_in_union",
+    "set_map_union"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Merging collections often needs a denylist applied to source elements before transforming them; filtering before mapping avoids incorrectly excluding other elements that map to the same result."
+}

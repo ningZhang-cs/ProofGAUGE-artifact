@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__layout__mod_trans__event_04",
+  "task": "MA__layout__mod_trans",
+  "task_file": "MA__layout__mod_trans.rs",
+  "title": "Represent divisibility with a multiplier",
+  "intent": "Express divisibility through an integer multiplier and prove transitivity over the new predicate.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The theorem composes two multiplier witnesses and supports zero divisors under the witness-based definition.",
+  "affected_items": [
+    "divides",
+    "mod_trans"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A witness-based divisibility API composes naturally with factorization proofs and avoids partial-looking remainder expressions."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "OS__pagetable__pagetable_spec__impl1__ps_entries_exist_in_mapped_pages_l3__event_01",
+  "task": "OS__pagetable__pagetable_spec__impl1__ps_entries_exist_in_mapped_pages_l3",
+  "task_file": "OS__pagetable__pagetable_spec__impl1__ps_entries_exist_in_mapped_pages_l3.rs",
+  "title": "Expose the 1 GiB mapping and its permissions",
+  "intent": "Strengthen the L3 huge-page guarantee to identify the exact 1 GiB mapping and preserve its permissions.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every present huge-page entry has a corresponding 1 GiB mapping at its reverse-map indices with matching address, write and execute-disable fields.",
+  "affected_items": [
+    "ps_entries_exist_in_mapped_pages_l3"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Consumers need the mapping and permission information without repeating the page-table walk."
+}

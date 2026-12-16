@@ -1,0 +1,64 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -20,12 +20,20 @@
+ }
+ 
+ pub struct PersistentMemoryRegionView {
+-    pub state: Seq<PersistentMemoryByte>,
++    pub last_flushed: Seq<u8>,
++    pub outstanding: Seq<Option<u8>>,
+ }
+ 
+ impl PersistentMemoryRegionView {
+     pub open spec fn len(self) -> nat {
+-        self.state.len()
++        self.last_flushed.len()
++    }
++
++    pub open spec fn byte_at(self, addr: int) -> PersistentMemoryByte {
++        PersistentMemoryByte {
++            state_at_last_flush: self.last_flushed[addr],
++            outstanding_write: self.outstanding[addr],
++        }
+     }
+ 
+     pub open spec fn chunk_corresponds_ignoring_outstanding_writes(
+@@ -37,7 +45,7 @@
+             {
+                 &&& 0 <= addr < self.len()
+                 &&& addr / const_persistence_chunk_size() == chunk
+-            } ==> #[trigger] bytes[addr] == self.state[addr].state_at_last_flush
++            } ==> #[trigger] bytes[addr] == self.byte_at(addr).state_at_last_flush
+     }
+ 
+     pub open spec fn chunk_corresponds_after_flush(self, chunk: int, bytes: Seq<u8>) -> bool {
+@@ -45,10 +53,11 @@
+             {
+                 &&& 0 <= addr < self.len()
+                 &&& addr / const_persistence_chunk_size() == chunk
+-            } ==> #[trigger] bytes[addr] == self.state[addr].flush_byte()
++            } ==> #[trigger] bytes[addr] == self.byte_at(addr).flush_byte()
+     }
+ 
+     pub open spec fn can_crash_as(self, bytes: Seq<u8>) -> bool {
++        &&& self.outstanding.len() == self.len()
+         &&& bytes.len() == self.len()
+         &&& forall|chunk|
+             {
+@@ -105,7 +114,7 @@
+             ||| 0 <= addr < start
+             ||| start + len <= addr < v1.len()
+             ||| start <= addr < start + len && !is_writable_absolute_addr_fn(addr)
+-        } ==> v1.state[addr] == #[trigger] v2.state[addr]
++        } ==> v1.byte_at(addr) == #[trigger] v2.byte_at(addr)
+ }
+ 
+ pub open spec fn condition_sufficient_to_create_wrpm_subregion<Perm>(
+@@ -116,6 +125,7 @@
+     is_writable_absolute_addr_fn: spec_fn(int) -> bool,
+     condition: spec_fn(Seq<u8>) -> bool,
+ ) -> bool where Perm: CheckPermission<Seq<u8>> {
++    &&& region_view.outstanding.len() == region_view.len()
+     &&& 0 <= len
+     &&& start + len <= region_view.len() <= u64::MAX
+     &&& forall|crash_state| region_view.can_crash_as(crash_state) ==> condition(crash_state)

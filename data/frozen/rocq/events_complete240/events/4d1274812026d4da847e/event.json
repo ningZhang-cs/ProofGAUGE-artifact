@@ -1,0 +1,13 @@
+{
+  "event_id": "ext_lib__theories__Data__List__Forall_map__event_04",
+  "task_id": "ext_lib__theories__Data__List__Forall_map",
+  "title": "Use the boolean list checker",
+  "intent": "Expose the existing boolean allb checker as the representation for checking mapped values, while retaining a propositional characterization.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The boolean check returns true exactly when all inputs map to values passing the predicate.",
+  "changed_symbols": [
+    "Forall_map"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Executable boolean checks can be used directly by programs while Forall remains useful for proofs."
+}

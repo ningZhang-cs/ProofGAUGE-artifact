@@ -1,0 +1,19 @@
+--- base_task.v
++++ changed_task.v
+@@ -1,4 +1,4 @@
+-Require Import Reals.
++Require Import Reals Lra.
+ Require Import PolTac.
+ 
+ Open Scope R_scope.
+@@ -46,7 +46,9 @@
+ auto.
+ Qed.
+ 
++Definition scale_clamped (x y : R) : R := x * Rmax 1 y.
++
+ Theorem polf_test1 x y :
+-  0 <= x -> 1 <= y -> x <= x * y.
++  0 <= x -> x <= scale_clamped x y.
+ Proof.
+ Admitted.

@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__FiniteTypes__injection_preserves_cardinal__event_03",
+  "task_id": "zorns_lemma__FiniteTypes__injection_preserves_cardinal",
+  "title": "Permit arbitrary maps on empty sources",
+  "intent": "Support zero-cardinality sources without requiring a globally injective function.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The image preserves cardinality if the map is injective or the source cardinality is zero.",
+  "changed_symbols": [
+    "injection_preserves_cardinal"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An empty source cannot exhibit collisions, so global injectivity is unnecessary."
+}

@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -379,6 +379,9 @@
+ 
+ End s.
+ 
+-Lemma eqvEcnv (X : pttdom) (x y : X) : x ≡' y <-> x ≡ y°.
+-Proof.
+-Admitted.
++Definition orient_label (X : pttdom) (reversed : bool) (y : X) : X :=
++  if reversed then y° else y.
++
++Lemma eqvEcnv (X : pttdom) (reversed : bool) (x y : X) :
++  x ≡[reversed] y <-> x ≡ orient_label reversed y.
++Proof. Admitted.

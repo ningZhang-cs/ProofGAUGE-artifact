@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__layout__two_mul_with_bit1__event_04",
+  "task": "MA__layout__two_mul_with_bit1",
+  "task_file": "MA__layout__two_mul_with_bit1.rs",
+  "title": "Accept encoded odd and even operands",
+  "intent": "Change the lemma to accept the encoded odd numerator and even nonzero denominator directly, recovering their underlying values by division by two.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For any odd integer numerator and nonzero even integer denominator, their quotient equals the quotient of their decoded halves.",
+  "affected_items": [
+    "two_mul_with_bit1"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A layout interface may store the encoded operands rather than their unencoded halves."
+}

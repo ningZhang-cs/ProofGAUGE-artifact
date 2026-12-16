@@ -1,0 +1,18 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -23,9 +23,13 @@
+ -----
+ */
+ 
+-proof fn leading_zeros_monotonic(w:u64)
++pub open spec fn binary_size(w: u64) -> int {
++    if w == 0 { 0 } else { 64 - u64_leading_zeros(w) }
++}
++
++proof fn leading_zeros_monotonic(w: u64)
+     ensures
+-       forall |x:u64| x < w ==> u64_leading_zeros(w) <= u64_leading_zeros(x),
++        forall |x: u64| x < w ==> binary_size(x) <= binary_size(w),
+ {
+ }
+ 

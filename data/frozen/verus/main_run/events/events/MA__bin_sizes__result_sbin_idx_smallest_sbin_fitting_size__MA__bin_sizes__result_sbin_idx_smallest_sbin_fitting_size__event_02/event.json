@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__result_sbin_idx_smallest_sbin_fitting_size__event_02",
+  "task": "MA__bin_sizes__result_sbin_idx_smallest_sbin_fitting_size",
+  "task_file": "MA__bin_sizes__result_sbin_idx_smallest_sbin_fitting_size.rs",
+  "title": "Return the length of the checked range",
+  "intent": "Expose an executable range summary that returns the number of sizes in the half-open interval while retaining the range-check guarantee.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The result is the interval length, or zero for an empty or reversed interval, and the check still implies the pointwise property.",
+  "affected_items": [
+    "result_sbin_idx_smallest_sbin_fitting_size",
+    "range_check_implies_property"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers often need the size of a checked batch to allocate storage or report progress."
+}

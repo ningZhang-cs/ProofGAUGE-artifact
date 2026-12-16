@@ -1,0 +1,13 @@
+{
+  "event_id": "huffman__theories__Ordered__ordered_map_inv__event_04",
+  "task_id": "huffman__theories__Ordered__ordered_map_inv",
+  "title": "Use a relational mapping representation",
+  "intent": "Replace the functional map premise with a pointwise relation between input and output lists.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Any output list related pointwise to an ordered input is ordered when the element relation preserves ordering.",
+  "changed_symbols": [
+    "ordered_map_inv"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Relational representations support nondeterministic or abstract transformations where no canonical mapping function is available."
+}

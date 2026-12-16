@@ -1,0 +1,10 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -808,6 +808,7 @@
+             outbound_packet_seq_has_correct_srcs(packets@, src@),
+             self@.un_acked_messages(src@) == packets@.map_values(|p: CPacket| p@).to_set(),
+             Self::packets_are_valid_messages(packets@),
++            (packets@.len() == 0) == (self@.un_acked_messages(src@) == Set::<Packet>::empty()),
+     {
+         let mut packets = Vec::new();
+         let dests = self.send_state.epmap.keys();

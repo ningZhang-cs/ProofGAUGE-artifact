@@ -1,0 +1,14 @@
+{
+  "event_id": "VE__regular__repetition__impl2__lemma_parse_length_helper__event_01",
+  "task": "VE__regular__repetition__impl2__lemma_parse_length_helper",
+  "task_file": "VE__regular__repetition__impl2__lemma_parse_length_helper.rs",
+  "title": "Record the number of parsed values",
+  "intent": "Strengthen the repeat parser length lemma to guarantee that a successful parse produces exactly the requested number of values.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A successful parse consumes a valid input prefix and returns exactly n values.",
+  "affected_items": [
+    "lemma_parse_length_helper"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers often need the result count to allocate or validate fixed-size sequences."
+}

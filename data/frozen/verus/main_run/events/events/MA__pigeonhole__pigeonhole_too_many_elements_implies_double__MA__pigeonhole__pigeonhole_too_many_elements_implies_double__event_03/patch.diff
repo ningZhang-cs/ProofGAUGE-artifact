@@ -1,0 +1,15 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -30,9 +30,11 @@
+ pub proof fn pigeonhole_too_many_elements_implies_double(
+     m: Map<nat, nat>,
+     len: nat,
++    count: nat,
+ ) -> (r: (nat, nat))
+     requires
+-        forall |i: nat| (0 <= i < len + 1 <==> m.dom().contains(i)),
++        count > len,
++        forall |i: nat| (0 <= i < count <==> m.dom().contains(i)),
+         forall |i: nat| #[trigger] m.dom().contains(i) ==> 0 <= m[i] < len,
+     ensures ({ let (i, j) = r;
+         i != j

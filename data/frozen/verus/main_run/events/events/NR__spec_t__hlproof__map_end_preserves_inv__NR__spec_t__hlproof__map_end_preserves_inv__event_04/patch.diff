@@ -1,0 +1,41 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -98,7 +98,7 @@
+ 
+ #[allow(inconsistent_fields)]
+ pub enum ThreadState {
+-    Map { vaddr: nat, pte: PTE },
++    Map { region: MemRegion, pte: PTE },
+     Unmap { vaddr: nat, pte: Option<PTE> },
+     Idle,
+ }
+@@ -124,7 +124,7 @@
+     exists|b: ThreadState| #![auto] {
+         &&& inflightargs.contains(b)
+         &&& match b {
+-            ThreadState::Map { vaddr, pte } => overlap(candidate.frame, pte.frame),
++            ThreadState::Map { region, pte } => overlap(candidate.frame, pte.frame),
+             ThreadState::Unmap { vaddr, pte } => {
+                 &&& pte.is_some()
+                 &&& overlap(candidate.frame, pte.unwrap().frame)
+@@ -139,8 +139,9 @@
+     &&& s2.sound == s1.sound
+     &&& c.valid_thread(thread_id)
+     &&& s2.thread_state === s1.thread_state.insert(thread_id, ThreadState::Idle)
+-    &&& s1.thread_state[thread_id] matches ThreadState::Map { vaddr: vaddr2, pte }
+-    &&& vaddr == vaddr2
++    &&& s1.thread_state[thread_id] matches ThreadState::Map { region, pte }
++    &&& vaddr == region.base
++    &&& region.size == pte.frame.size
+     &&& if candidate_mapping_overlaps_existing_vmem(s1.mappings, vaddr, pte) {
+         &&& result is Err
+         &&& s2.mappings === s1.mappings
+@@ -177,7 +178,7 @@
+ pub open spec fn if_map_then_unique(thread_state: Map<nat, ThreadState>, id: nat) -> bool
+     recommends thread_state.contains_key(id),
+ {
+-    thread_state[id] matches ThreadState::Map { vaddr, pte }
++    thread_state[id] matches ThreadState::Map { region, pte }
+         ==> !thread_state.remove(id).values().contains(thread_state[id])
+ }
+ 

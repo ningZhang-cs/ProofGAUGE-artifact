@@ -1,0 +1,10 @@
+--- base_task.v
++++ changed_task.v
+@@ -265,6 +265,6 @@
+ Qed.
+ 
+ Lemma Ord_trans :
+- forall E : Ens, Ord E -> forall E' : Ens, IN E' E -> INC E' E.
++ forall E : Ens, Ord E -> forall E' : Ens, (EQ E' E \/ IN E' E) -> INC E' E.
+ Proof.
+ Admitted.

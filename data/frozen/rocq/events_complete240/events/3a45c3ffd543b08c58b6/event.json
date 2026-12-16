@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Axioms__IN_Sing__event_03",
+  "task_id": "zfc__Axioms__IN_Sing",
+  "title": "Support absent singleton values",
+  "intent": "Allow an optional value to describe either a singleton or an empty collection, and specify membership in both cases.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "OptionalSing None has no members; OptionalSing (Some E) has exactly the members extensionally equal to E.",
+  "changed_symbols": [
+    "OptionalSing",
+    "IN_Sing"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Optional inputs commonly arise when a collection is constructed from a lookup that can fail."
+}

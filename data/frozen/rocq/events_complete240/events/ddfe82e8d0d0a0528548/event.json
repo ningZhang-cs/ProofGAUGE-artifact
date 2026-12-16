@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__CountableTypes__positive_countable__event_01",
+  "task_id": "zorns_lemma__CountableTypes__positive_countable",
+  "title": "Expose the canonical positive encoding",
+  "intent": "Strengthen positive_countable so clients can use the standard natural-number encoding and know that it never produces zero.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The type is countable and Pos.to_nat is injective with strictly positive values.",
+  "changed_symbols": [
+    "positive_countable"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need a concrete, range-constrained encoding rather than an opaque existence proof."
+}

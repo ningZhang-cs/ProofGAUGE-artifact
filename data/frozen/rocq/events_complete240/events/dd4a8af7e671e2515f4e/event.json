@@ -1,0 +1,13 @@
+{
+  "event_id": "fourcolor__theories__hypermap__eqm_sym__event_01",
+  "task_id": "fourcolor__theories__hypermap__eqm_sym",
+  "title": "Expose equality in both directions",
+  "intent": "Strengthen the equality contract to offer an equivalence, so callers can rewrite in either direction.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Both orientations of extensional hypermap equality are logically equivalent.",
+  "changed_symbols": [
+    "eqm_sym"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A two-way specification makes a symmetric relation directly usable in rewriting and client proofs."
+}

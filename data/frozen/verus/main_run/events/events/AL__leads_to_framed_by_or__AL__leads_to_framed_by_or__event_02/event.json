@@ -1,0 +1,17 @@
+{
+  "event_id": "AL__leads_to_framed_by_or__event_02",
+  "task": "AL__leads_to_framed_by_or",
+  "task_file": "AL__leads_to_framed_by_or.rs",
+  "title": "Make framing configurable at runtime",
+  "intent": "Allow callers to enable or disable the frame when evaluating and proving progress.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable boolean operation and the temporal rule both include the frame only when enabled.",
+  "affected_items": [
+    "frame_value",
+    "frame_now",
+    "optional_frame",
+    "leads_to_framed_by_or"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A feature switch lets clients enable exception framing only in the configurations that need it."
+}

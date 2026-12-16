@@ -1,0 +1,38 @@
+--- a/base_task.v
++++ b/changed_task.v
+@@ -25,7 +25,7 @@
+ separation whose shared part is the minimal separator [[set x;y]]. *)
+ 
+ Section AddEdgeMinor.
+-Variables (G : sgraph) (x y : G) (V1 V2 : {set G}).
++Context (G : sgraph) (x y : G) (V1 V2 : {set G}).
+ Let G' := add_edge x y.
+ 
+ Lemma unused_add_edge_connect_r (A : {pred G}) : 
+@@ -46,11 +46,11 @@
+ exact/connect_mono/unused_add_edge_connect_r/y_unused.
+ Qed.
+ 
+-Hypothesis xDy : x != y.
+-Hypothesis psepV : proper_separation V1 V2.
++Context (xDy : x != y).
++Context (psepV : proper_separation V1 V2).
+ Let S := V1 :&: V2.
+-Hypothesis defS : S = [set x;y].
+-Hypothesis ssepS : smallest vseparator S.
++Context (defS : S = [set x;y]).
++Context (ssepS : smallest vseparator S).
+ 
+ Lemma add_edge_rmap_separation_minor (M : sgraph) (phi : M -> {set G'}) : 
+   minor_rmap phi -> (forall u, phi u \subset V1) -> minor G M.
+@@ -422,7 +422,8 @@
+ Proof. split => [|[T][B][]]. exact: TW2_of_K4F. exact: TW2_K4_free. Qed.
+ 
+ 
+-Lemma K4_free_add_edge_sep_size2 (G : sgraph) (s1 s2 : G):
+-  K4_free G -> smallest vseparator [set s1; s2] -> s1 != s2 -> K4_free (add_edge s1 s2).
++Lemma K4_free_add_edge_sep_size2 (G : sgraph) (S : {set G}) (s1 s2 : G):
++  S = [set s1; s2] -> smallest vseparator S -> s1 != s2 ->
++  K4_free G -> K4_free (add_edge s1 s2).
+ Proof.
+ Admitted.

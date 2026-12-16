@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -51,7 +51,9 @@
+   now rewrite ?associativity, (commutativity x 2).
+ Qed.
+ 
+-Lemma shiftl_spec_from_int_pow `{SemiRing A} `{!PropHolds ((2:A) ≠ 0)} `{SemiRing B} `{!IntPowSpec A B ip} (sl : ShiftL A B) :
+-  (∀ x n, x ≪ n = x * 2 ^ n) → ShiftLSpec A B sl.
+-Proof.
+-Admitted.
++Lemma shiftl_spec_from_int_pow `{SemiRing A} `{SemiRing B} `{!IntPowSpec A B ip} (sl : ShiftL A B) :
++  (∀ x n, x ≪ n = x * 2 ^ n) →
++  Proper ((=) ==> (=) ==> (=)) (≪) ∧
++  (∀ x, x ≪ 0 = x) ∧
++  ((2:A) ≠ 0 → ShiftLSpec A B sl).
++Proof. Admitted.

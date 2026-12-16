@@ -1,0 +1,27 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -17,7 +17,7 @@
+     }
+ }
+ 
+-proof fn lemma_obtain_bit_index_1_aux(a: u64, hi: u64) -> (i: u64)
++fn lemma_obtain_bit_index_1_aux(a: u64, hi: u64) -> (i: u64)
+     requires
+         a != 0,
+         hi <= 64,
+@@ -26,7 +26,14 @@
+         i < hi,
+         is_bit_set!(a, i),
+ {
+-    proof_from_false() // TODO: replace with appropriate return value
++    let mut cursor = hi;
++    loop {
++        let j = cursor - 1;
++        if a & (1u64 << j) == (1u64 << j) {
++            return j;
++        }
++        cursor = j;
++    }
+ }
+ 
+ }

@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__leads_to_rank_step_one_usize_help__event_03",
+  "task": "AL__leads_to_rank_step_one_usize_help",
+  "task_file": "AL__leads_to_rank_step_one_usize_help.rs",
+  "title": "Support mathematical ranks beyond machine bounds",
+  "intent": "Generalize the ranking rule from machine-sized ranks to natural numbers, including ranks larger than usize::MAX.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For every natural rank, one-step progress implies eventual arrival at zero.",
+  "affected_items": [
+    "leads_to_rank_step_one_usize_help"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Specifications can describe unbounded logical counters even when no machine integer holds the rank."
+}

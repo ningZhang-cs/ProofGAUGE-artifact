@@ -1,0 +1,32 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -849,15 +849,25 @@
+ 
+ 
+ // File: controllers/vreplicaset_controller/proof/liveness/spec.rs
+-pub open spec fn invariants_since_phase_ii(controller_id: int, vrs: VReplicaSetView) -> TempPred<ClusterState>
++pub fn phase_ii_check_pending_requests(recovering: bool) -> (enabled: bool)
++    ensures enabled == !recovering,
++{
++    !recovering
++}
++
++pub open spec fn phase_ii_pending_policy(controller_id: int, vrs: VReplicaSetView, check_pending: bool) -> StatePred<ClusterState> {
++    |s: ClusterState| !check_pending || (Cluster::pending_req_in_flight_xor_resp_in_flight_if_has_pending_req_msg(controller_id, vrs.object_ref()))(s)
++}
++
++pub open spec fn invariants_since_phase_ii(controller_id: int, vrs: VReplicaSetView, check_pending: bool) -> TempPred<ClusterState>
+ {
+     always(lift_state(Cluster::the_object_in_reconcile_has_spec_and_uid_as(controller_id, vrs)))
+     .and(always(lift_state(vrs_in_schedule_does_not_have_deletion_timestamp(vrs, controller_id))))
+-    .and(always(lift_state(Cluster::pending_req_in_flight_xor_resp_in_flight_if_has_pending_req_msg(controller_id, vrs.object_ref()))))
++    .and(always(lift_state(phase_ii_pending_policy(controller_id, vrs, check_pending))))
+ }
+ 
+-pub proof fn invariants_since_phase_ii_is_stable(controller_id: int, vrs: VReplicaSetView)
+-    ensures valid(stable(invariants_since_phase_ii(controller_id, vrs))),
++pub proof fn invariants_since_phase_ii_is_stable(controller_id: int, vrs: VReplicaSetView, check_pending: bool)
++    ensures valid(stable(invariants_since_phase_ii(controller_id, vrs, check_pending))),
+ {
+ }
+ 

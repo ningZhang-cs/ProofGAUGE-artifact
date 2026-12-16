@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__Powerset_facts__Intersection_Full_set__event_03",
+  "task_id": "zorns_lemma__Powerset_facts__Intersection_Full_set",
+  "title": "Cover both extreme ambient sets",
+  "intent": "Extend the intersection identity to state the behavior at both the full and empty ambient-set boundaries.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Intersecting U with the full set returns U, and intersecting it with the empty set returns the empty set.",
+  "changed_symbols": [
+    "Intersection_Full_set"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients commonly need laws for both universal and empty inputs when simplifying set expressions."
+}

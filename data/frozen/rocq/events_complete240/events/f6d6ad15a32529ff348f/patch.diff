@@ -1,0 +1,19 @@
+--- a/base_task.v
++++ b/changed_task.v
+@@ -130,9 +130,11 @@
+ 
+ Arguments ordered [A].
+ 
+-(** Ordered list are preserved by maps *)
++(** An order-respecting map preserves ordered lists, even when the source
++    and target use different relations. *)
+ Theorem ordered_map_inv :
+- forall (A B : Type) (order : A -> A -> Prop) (g : B -> A) (l : list B),
+- ordered (fun x y => order (g x) (g y)) l -> ordered order (map g l).
+-Proof.
+-Admitted.
++ forall (A B : Type) (source : B -> B -> Prop) (target : A -> A -> Prop)
++        (g : B -> A) (l : list B),
++ (forall x y, source x y -> target (g x) (g y)) ->
++ ordered source l -> ordered target (map g l).
++Proof. Admitted.

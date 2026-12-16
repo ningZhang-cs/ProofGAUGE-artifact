@@ -1,0 +1,17 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -16,9 +16,13 @@
+     ensures s.contains(e),
+ { unimplemented!() }
+ 
++pub open spec fn seq_has_element_at_index<A>(seq: Seq<A>, e: A) -> bool {
++    exists |i: int| 0 <= i < seq.len() && #[trigger] seq[i] == e
++}
++
+ pub proof fn finite_set_to_seq_contains_all_set_elements<A>(s: Set<A>)
+     requires s.finite(),
+-    ensures forall |e: A| #[trigger] s.contains(e) <==> #[trigger] s.to_seq().contains(e)
++    ensures forall |e: A| #[trigger] s.contains(e) <==> #[trigger] seq_has_element_at_index(s.to_seq(), e),
+ {
+ }
+ 

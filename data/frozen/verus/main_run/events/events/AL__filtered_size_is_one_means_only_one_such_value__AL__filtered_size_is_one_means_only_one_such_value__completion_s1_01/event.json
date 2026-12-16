@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__filtered_size_is_one_means_only_one_such_value__completion_s1_01",
+  "task": "AL__filtered_size_is_one_means_only_one_such_value",
+  "task_file": "AL__filtered_size_is_one_means_only_one_such_value.rs",
+  "title": "Support zero or one matching occurrence",
+  "intent": "Extend the lemma to characterize filters with at most one matching occurrence, including the empty result.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A filtered multiset has size at most one exactly when each matching value occurs once and all matching values are equal; the original size-one guarantee remains available.",
+  "affected_items": [
+    "filtered_size_is_one_means_only_one_such_value"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers often need to distinguish an optional match from multiple occurrences, including when no value matches."
+}

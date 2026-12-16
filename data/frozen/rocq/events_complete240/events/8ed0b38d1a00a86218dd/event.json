@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__sTactic__Contradict2__event_04",
+  "task_id": "stalmarck__theories__Algorithm__sTactic__Contradict2",
+  "title": "Bundle opposing evidence in a conflict record",
+  "intent": "Replace separate positive and negative proof arguments with a named record carrying both pieces of evidence.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A conflict record for a proposition can be eliminated to prove any goal.",
+  "changed_symbols": [
+    "conflict_evidence",
+    "Contradict2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Bundling the two pieces of evidence makes the conflict a reusable interface for tactics and subsequent lemmas."
+}

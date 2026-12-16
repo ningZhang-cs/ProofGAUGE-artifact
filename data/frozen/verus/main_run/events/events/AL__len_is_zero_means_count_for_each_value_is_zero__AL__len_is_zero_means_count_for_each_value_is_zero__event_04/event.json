@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__len_is_zero_means_count_for_each_value_is_zero__event_04",
+  "task": "AL__len_is_zero_means_count_for_each_value_is_zero",
+  "task_file": "AL__len_is_zero_means_count_for_each_value_is_zero.rs",
+  "title": "Represent a collection in two partitions",
+  "intent": "Refactor the lemma to accept a collection represented by two multisets and characterize emptiness across both partitions.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The combined length is zero exactly when the total count of every value across both partitions is zero.",
+  "affected_items": [
+    "PartitionedMultiset",
+    "len_is_zero_means_count_for_each_value_is_zero"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Partitioned storage is a common way to separate active and buffered items without changing the logical collection."
+}

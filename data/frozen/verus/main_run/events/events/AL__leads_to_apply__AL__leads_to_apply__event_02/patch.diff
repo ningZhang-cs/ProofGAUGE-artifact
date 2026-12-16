@@ -1,0 +1,22 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -92,12 +92,15 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn leads_to_apply<T>(spec: TempPred<T>, p: TempPred<T>, q: TempPred<T>)
++pub fn leads_to_apply<T>(spec: Ghost<TempPred<T>>, p: Ghost<TempPred<T>>, q: Ghost<TempPred<T>>, check_conclusion: bool) -> (check_q: bool)
+     requires
+-        spec.entails(p),
+-        spec.entails(p.leads_to(q)),
+-    ensures spec.entails(eventually(q)),
++        spec@.entails(p@),
++        spec@.entails(p@.leads_to(q@)),
++    ensures
++        check_q == check_conclusion,
++        if check_q { spec@.entails(eventually(q@)) } else { spec@.entails(eventually(p@)) },
+ {
++    check_conclusion
+ }
+ 
+ 

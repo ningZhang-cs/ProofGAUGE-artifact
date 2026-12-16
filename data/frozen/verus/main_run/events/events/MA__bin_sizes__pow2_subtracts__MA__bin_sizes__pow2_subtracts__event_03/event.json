@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__pow2_subtracts__event_03",
+  "task": "MA__bin_sizes__pow2_subtracts",
+  "task_file": "MA__bin_sizes__pow2_subtracts.rs",
+  "title": "Handle reversed exponent pairs",
+  "intent": "Make the power quotient lemma cover reversed exponents as well as ordered ones.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The quotient is the power of the exponent gap when the numerator exponent is at least the divisor exponent, and zero otherwise.",
+  "affected_items": [
+    "pow2_subtracts"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers comparing arbitrary size classes should not need a separate precondition for reversed inputs."
+}

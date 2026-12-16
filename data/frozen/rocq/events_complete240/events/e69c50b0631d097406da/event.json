@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__Bertrand__upper_bound__event_02",
+  "task_id": "bertrand__theories__Bertrand__upper_bound",
+  "title": "Add a linear reserve to the computed bound",
+  "intent": "Revise the computed upper bound to include a reserve of n, and prove the coefficient remains strictly below it.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable bound returns the previous product plus n and strictly bounds the coefficient under the original assumptions.",
+  "changed_symbols": [
+    "upper_bound_value",
+    "upper_bound"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A downstream estimate may require an explicit additive reserve for subsequent terms."
+}

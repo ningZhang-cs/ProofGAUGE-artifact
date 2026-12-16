@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__equalBefore__equalBeforerZEval__event_01",
+  "task_id": "stalmarck__theories__Algorithm__equalBefore__equalBeforerZEval",
+  "title": "Characterize agreement by signed evaluations",
+  "intent": "Expose signed-literal evaluation as a complete characterization of agreement below the bound.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Agreement below n holds exactly when every signed literal below n evaluates equally.",
+  "changed_symbols": [
+    "equalBeforerZEval"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients can recover the prefix invariant from observations as well as consume it."
+}

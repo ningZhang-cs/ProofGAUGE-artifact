@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -360,7 +360,11 @@
+ 
+ (** Majoration of the product of primes *)
+ 
++From Coq Require Import List.
++
++Definition prime_product_list (n : nat) : nat :=
++  List.fold_right Nat.mul 1 (List.map prime_dirac (List.seq 0 (S n))).
++
+ Theorem prod_prime_lt :
+- forall n : nat, 1 < n -> prod_nm 0 n (fun x => prime_dirac x) < power 4 n.
+-Proof.
+-Admitted.
++ forall n : nat, 1 < n -> prime_product_list n < power 4 n.
++Proof. Admitted.

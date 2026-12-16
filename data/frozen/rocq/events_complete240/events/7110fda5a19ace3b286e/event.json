@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__helly__ltn_subn__event_01",
+  "task_id": "graph_theory__theories__core__helly__ltn_subn",
+  "title": "Preserve a strict bound after a shared deduction",
+  "intent": "Strengthen the contract to compare both values after the same deduction, provided it does not exceed the smaller value.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "If n < m and o <= n, then n - o < m - o.",
+  "changed_symbols": [
+    "ltn_subn"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A caller deducting a common allocation from two counters needs their strict ordering preserved."
+}

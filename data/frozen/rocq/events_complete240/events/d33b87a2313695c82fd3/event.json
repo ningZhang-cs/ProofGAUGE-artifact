@@ -1,0 +1,15 @@
+{
+  "event_id": "zfc__Ordinal_theory__Vee_sound__event_03",
+  "task_id": "zfc__Ordinal_theory__Vee_sound",
+  "title": "Support an absent hierarchy index",
+  "intent": "Extend the hierarchy interface to accept an optional index, interpreting an absent index as the empty set. Prove extensionality for matching optional indices.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Two absent indices and two extensionally equal present indices have extensionally equal outputs.",
+  "changed_symbols": [
+    "optional_EQ",
+    "Vee_optional",
+    "Vee_sound"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An optional index naturally represents an absent stage in a partial hierarchy interface."
+}

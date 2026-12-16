@@ -1,0 +1,22 @@
+--- base_task.v
++++ changed_task.v
+@@ -83,7 +83,7 @@
+ (** ** Language-Theoretic Interpretation *)
+ 
+ Section Language.
+-  Variables (char : finType).
++  Context (char : finType).
+ 
+   Definition I_of n (v : seq (n.-tuple bool)) : valuation :=
+     fun X => [seq i <- iota 0 (size v) | nth false (nth [tuple of nseq n false] v i) X].
+@@ -466,6 +466,7 @@
+ Corollary satisfies_dec I s : decidable (satisfies I s).
+ Proof. apply: dec_iff (vec_of_valP I s).  exact: decP (nfa_of_form_correct _ _). Qed.
+ 
+-Corollary mso_dec s : decidable (exists I, satisfies I s).
+-Proof.
+-Admitted.
++Definition empty_valuation : valuation := fun _ => [::].
++
++Corollary mso_dec s : bound s = 0 -> decidable (exists I, satisfies I s).
++Proof. Admitted.

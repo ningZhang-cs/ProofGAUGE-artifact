@@ -1,0 +1,23 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -1,13 +1,17 @@
+ use vstd::prelude::*;
+ 
+-
+ fn main() {}
+ 
+ verus! {
+ 
++// A divisor is represented by an explicit integer multiplier.
++pub open spec fn divides(d: int, n: int) -> bool {
++    exists |k: int| n == #[trigger] (d * k)
++}
++
+ pub proof fn mod_trans(a: int, b: int, c: int)
+-    requires b != 0, c != 0, a % b == 0, b % c == 0,
+-    ensures a % c == 0
++    requires divides(b, a), divides(c, b),
++    ensures divides(c, a)
+ {
+ }
+ 

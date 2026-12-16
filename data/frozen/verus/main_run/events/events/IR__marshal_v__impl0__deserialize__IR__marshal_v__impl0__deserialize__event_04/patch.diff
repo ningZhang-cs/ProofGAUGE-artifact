@@ -1,0 +1,46 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -129,18 +129,38 @@
+     }
+ 
+     open spec fn ghost_serialize(&self) -> Seq<u8> {
+-        spec_u64_to_le_bytes(*self)
++        spec_u64_to_le_bytes(*self) + seq![0u8]
+     }
+ 
+     exec fn deserialize(data: &Vec<u8>, start: usize) -> (res: Option<(Self, usize)>) {
+-        if data.len() < 8 {
++        if data.len() < 9 {
+             return None;
+         }
+-        if start > data.len() - 8 {
++        if start > data.len() - 9 {
+             return None;
+         }
+-        let end = start + 8;
+-        let v = u64_from_le_bytes(slice_subrange(data.as_slice(), start, end));
++        let value_end = start + 8;
++        let end = start + 9;
++        if data[value_end] != 0 {
++            return None;
++        }
++        let v = u64_from_le_bytes(slice_subrange(data.as_slice(), start, value_end));
++        let encoded = u64_to_le_bytes(v);
++        let mut i: usize = 0;
++        while i < 8
++            invariant
++                i <= 8,
++                encoded@ == spec_u64_to_le_bytes(v),
++                encoded@.len() == 8,
++                start + 8 <= data.len(),
++                forall|j: int| 0 <= j < i ==> encoded@[j] == data@[start as int + j],
++            decreases 8 - i,
++        {
++            if encoded[i] != data[start + i] {
++                return None;
++            }
++            i = i + 1;
++        }
+         let ret = Some((v, end));
+         ret
+     }

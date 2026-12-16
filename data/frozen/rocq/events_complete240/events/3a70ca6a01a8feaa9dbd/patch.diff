@@ -1,0 +1,20 @@
+--- base_task.v
++++ changed_task.v
+@@ -109,11 +109,11 @@
+ Definition gcd :=
+   (Iwhile (NEQ VX VY)
+           (Iif (LE VX VY)
+-               (Iset VY (MINUS VY VX))
++               (Iif (LE (PLUS VX VX) VY)
++                    (Iset VY (MINUS VY (PLUS VX VX)))
++                    (Iset VY (MINUS VY VX)))
+                (Iset VX (MINUS VX VY)))).
+ 
+-(** A small technical lemma on the mathematical notion of gcd (called
+-[Zis_gcd]) *)
+-Lemma Zgcd_minus: forall a b d:Z, Zis_gcd a (b - a) d -> Zis_gcd a b d.
+-Proof.
+-Admitted.
++(** Preservation of the gcd across the updated subtraction step. *)
++Lemma Zgcd_minus: forall a b d:Z, Zis_gcd a (b - (a + a)) d -> Zis_gcd a b d.
++Proof. Admitted.

@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__doTriplet__doTripletMonotoneEx__event_03",
+  "task_id": "stalmarck__theories__Algorithm__doTriplet__doTripletMonotoneEx",
+  "title": "Allow a no-op propagation step",
+  "intent": "Support a no-op when a triplet is skipped, alongside ordinary propagation, and extend the monotonicity guarantee to that boundary case.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A skipped triplet preserves its input state, and either kind of step can be replayed from a larger state.",
+  "changed_symbols": [
+    "doTripletOptionalP",
+    "doTripletMonotoneEx"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Schedulers commonly skip disabled or irrelevant propagation while retaining a uniform transition interface."
+}

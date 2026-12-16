@@ -1,0 +1,17 @@
+{
+  "event_id": "AL__leads_to_always_combine__event_02",
+  "task": "AL__leads_to_always_combine",
+  "task_file": "AL__leads_to_always_combine.rs",
+  "title": "Compute a bounded joint stabilization window",
+  "intent": "Add an executable function that selects the later of two bounds, and combine the corresponding bounded stabilization windows.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "After each trigger the joint guarantee stabilizes within the later bound, and the executable selector implements that choice.",
+  "affected_items": [
+    "later_index_spec",
+    "later_index",
+    "within",
+    "leads_to_always_combine"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Runtime schedulers need a concrete later bound when joining stabilization windows."
+}

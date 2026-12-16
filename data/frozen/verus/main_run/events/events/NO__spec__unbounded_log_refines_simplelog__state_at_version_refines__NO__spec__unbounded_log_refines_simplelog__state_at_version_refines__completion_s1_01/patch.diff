@@ -1,0 +1,67 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -31,9 +31,10 @@
+ ///
+ /// This function recursively applies the update operations to the initial state of the
+ /// data structure and returns the state of the data structure at the given version. The
+-/// version must be within the log's range.
++/// version must be within the log's range. Node ID 0 marks a checkpoint
++/// that advances the version without dispatching its operation.
+   pub open spec fn compute_nrstate_at_version<DT: Dispatch>(
+-    log: Seq<DT::WriteOperation>,
++    log: Seq<(DT::WriteOperation, nat)>,
+     version: LogIdx,
+   ) -> DT::View
+     recommends
+@@ -42,10 +43,12 @@
+   {
+     if version == 0 {
+         DT::init_spec()
++    } else if log[version - 1].1 == 0 {
++        compute_nrstate_at_version::<DT>(log, (version - 1) as nat)
+     } else {
+         DT::dispatch_mut_spec(
+             compute_nrstate_at_version::<DT>(log, (version - 1) as nat),
+-            log[version - 1],
++            log[version - 1].0,
+         ).0
+     }
+   }
+@@ -63,6 +66,7 @@
+ ///
+ /// This function recursively applies the update operations to the initial state of the
+ /// data structure and returns the state of the data structure at the given version.
++/// Node ID 0 marks a checkpoint that advances the version without dispatch.
+   pub open spec fn compute_nrstate_at_version<DT: Dispatch>(
+     log: Map<LogIdx, LogEntry<DT>>,
+     version: LogIdx,
+@@ -75,7 +79,11 @@
+         DT::init_spec()
+     } else {
+         let ver = (version - 1) as nat;
+-        DT::dispatch_mut_spec(compute_nrstate_at_version(log, ver), log[ver].op).0
++        if log[ver].node_id == 0 {
++            compute_nrstate_at_version(log, ver)
++        } else {
++            DT::dispatch_mut_spec(compute_nrstate_at_version(log, ver), log[ver].op).0
++        }
+     }
+   }
+ }
+@@ -113,13 +121,13 @@
+ 
+ // File: spec/unbounded_log_refines_simplelog.rs
+ spec fn interp_log<DT: Dispatch>(global_tail: nat, log: Map<nat, LogEntry<DT>>) -> Seq<
+-    DT::WriteOperation,
++    (DT::WriteOperation, nat),
+ > {
+-    Seq::new(global_tail, |i| log.index(i as nat).op)
++    Seq::new(global_tail, |i| (log.index(i as nat).op, log.index(i as nat).node_id))
+ }
+ 
+ proof fn state_at_version_refines<DT: Dispatch>(
+-    s_log: Seq<DT::WriteOperation>,
++    s_log: Seq<(DT::WriteOperation, nat)>,
+     i_log: Map<LogIdx, LogEntry<DT>>,
+     gtail: nat,
+     idx: nat,

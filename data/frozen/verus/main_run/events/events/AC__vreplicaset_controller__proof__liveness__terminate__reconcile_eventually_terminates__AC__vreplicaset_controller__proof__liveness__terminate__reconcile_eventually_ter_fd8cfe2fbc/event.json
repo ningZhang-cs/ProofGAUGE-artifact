@@ -1,0 +1,15 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__terminate__reconcile_eventually_terminates__event_04",
+  "task": "AC__vreplicaset_controller__proof__liveness__terminate__reconcile_eventually_terminates",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__terminate__reconcile_eventually_terminates.rs",
+  "title": "Index request uniqueness by object key",
+  "intent": "Represent the request uniqueness invariant directly over object keys, including keys without a VReplicaSet object value.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The termination proof instantiates the key-indexed request invariant for each reconciled object.",
+  "affected_items": [
+    "reconcile_eventually_terminates",
+    "pending_req_of_key_is_unique_with_unique_id"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Controller deployments evolve and their liveness guarantees must track the resulting operational requirements."
+}

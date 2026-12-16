@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__single_delivery_model_v__impl2__retransmit_un_acked_packets_for_dst__completion_s2_01",
+  "task": "IR__single_delivery_model_v__impl2__retransmit_un_acked_packets_for_dst",
+  "task_file": "IR__single_delivery_model_v__impl2__retransmit_un_acked_packets_for_dst.rs",
+  "title": "Allow retransmission for unknown destinations",
+  "intent": "Allow callers to request retransmission for a destination with no send-state entry. In that case leave the outgoing packet queue unchanged.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For a known destination, append the unacknowledged messages with the existing validity guarantees. For an unknown destination, preserve the entire packet sequence exactly.",
+  "affected_items": [
+    "CSingleDelivery::retransmit_un_acked_packets_for_dst"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A retransmission scheduler can encounter a destination after its send state has been removed or before it has sent its first message; treating that case as a no-op avoids requiring a separate lookup by every caller."
+}

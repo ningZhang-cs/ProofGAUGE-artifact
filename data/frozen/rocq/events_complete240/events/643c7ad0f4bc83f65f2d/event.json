@@ -1,0 +1,15 @@
+{
+  "event_id": "dblib__src__DemoExplicitSystemF__term_weakening__event_04",
+  "task_id": "dblib__src__DemoExplicitSystemF__term_weakening",
+  "title": "Represent insertion with a structural witness",
+  "intent": "Replace the equality-based insertion argument with an inductive certificate that records traversal through entries and sparse gaps.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Every certified insertion supports weakening, including insertions past the end of an environment.",
+  "changed_symbols": [
+    "insertion",
+    "insertion_agrees",
+    "term_weakening"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A structural insertion witness supports syntax-directed context transformations and sparse environments."
+}

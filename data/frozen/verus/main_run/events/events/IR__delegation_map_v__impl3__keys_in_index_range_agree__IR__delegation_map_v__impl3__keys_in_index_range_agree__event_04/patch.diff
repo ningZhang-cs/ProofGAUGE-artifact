@@ -1,0 +1,14 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -79,9 +79,8 @@
+     pub closed spec fn map_valid(self) -> bool {
+         &&& self.m@.dom().finite()
+         &&& self.m@.dom() == self.keys@.to_set()
+-        &&& forall|i|
+-            0 <= i < self.keys@.len() ==> #[trigger] (self.m@[self.keys@.index(i)])
+-                == self.vals@.index(i)
++        &&& forall|k: K| #[trigger] self.m@.dom().contains(k) ==> exists|i: int|
++            0 <= i < self.keys@.len() && self.keys@[i] == k && self.m@[k] == self.vals@[i]
+     }
+ 
+     pub closed spec fn valid(self) -> bool {

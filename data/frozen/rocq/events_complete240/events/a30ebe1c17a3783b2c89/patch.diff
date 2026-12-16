@@ -1,0 +1,30 @@
+--- base_task.v
++++ changed_task.v
+@@ -54,7 +54,24 @@
+ Global Instance id_morphism `{Setoid A} : Setoid_Morphism (@id A).
+ Proof. firstorder. Qed.
+ 
+-Lemma compose_setoid_morphism `{Equiv A} `{Equiv B} `{Equiv C} (f : A → B) (g : B → C) :
+-  Setoid_Morphism f → Setoid_Morphism g → Setoid_Morphism (g ∘ f).
++#[global]
++Instance option_equiv `{Equiv A} : Equiv (option A) :=
++  λ x y, match x, y with
++         | None, None => True
++         | Some a, Some b => a = b
++         | _, _ => False
++         end.
++
++#[global]
++Instance option_setoid `{Setoid A} : Setoid (option A).
+ Proof.
+-Admitted.
++  constructor.
++  - intros [x|]; cbn [equiv option_equiv]; reflexivity || exact I.
++  - intros [x|] [y|]; cbn [equiv option_equiv]; try contradiction; auto.
++  - intros [x|] [y|] [z|]; cbn [equiv option_equiv]; try contradiction; auto.
++Qed.
++
++Lemma compose_setoid_morphism `{Equiv A} `{Equiv B} `{Equiv C} (f : A → B) (g : B → C) :
++  Setoid_Morphism f → Setoid_Morphism g →
++  Setoid_Morphism (option_map (g ∘ f)).
++Proof. Admitted.

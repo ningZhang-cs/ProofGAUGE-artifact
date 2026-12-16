@@ -1,0 +1,13 @@
+{
+  "event_id": "ext_lib__theories__Data__List__Forall_map__event_01",
+  "task_id": "ext_lib__theories__Data__List__Forall_map",
+  "title": "Lift predicate preservation to lists",
+  "intent": "Strengthen the mapping contract to characterize when a function preserves a source predicate on every list.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Pointwise predicate preservation holds exactly when mapping preserves the corresponding Forall property for all lists.",
+  "changed_symbols": [
+    "Forall_map"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients need a reusable whole-list contract for functions that transform validated elements."
+}

@@ -1,0 +1,16 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -19,10 +19,9 @@
+ impl CommitMask{
+ 
+     pub closed spec fn view(&self) -> Set<int> {
+-        Set::new(|t: (int, usize)|
+-                 0 <= t.0 < 8 && t.1 < 64
+-                 && is_bit_set(self.mask[t.0], t.1)
+-        ).map(|t: (int, usize)| t.0 * 64 + t.1)
++        Set::new(|i: int|
++            0 <= i < 512 && is_bit_set(self.mask[i / 64], (i % 64) as usize)
++        )
+     }
+ 
+     proof fn lemma_view(&self)

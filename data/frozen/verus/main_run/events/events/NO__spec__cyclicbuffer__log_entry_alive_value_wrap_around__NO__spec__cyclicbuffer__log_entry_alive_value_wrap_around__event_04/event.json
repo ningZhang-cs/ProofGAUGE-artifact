@@ -1,0 +1,15 @@
+{
+  "event_id": "NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around__event_04",
+  "task": "NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around",
+  "task_file": "NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around.rs",
+  "title": "Represent alive state by position in a two-lap period",
+  "intent": "Express the alive value using the logical index within a two-buffer period instead of the parity of its lap number.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For every positive buffer size, the first half of each two-lap period is alive and the second half is not; one lap flips the value.",
+  "affected_items": [
+    "log_entry_alive_value",
+    "log_entry_alive_value_wrap_around"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A period-based representation matches ring generation diagrams and can simplify reasoning about physical positions."
+}

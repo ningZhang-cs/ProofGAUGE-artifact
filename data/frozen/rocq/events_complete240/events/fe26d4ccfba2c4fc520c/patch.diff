@@ -1,0 +1,20 @@
+--- base_task.v
++++ changed_task.v
+@@ -1127,8 +1127,13 @@
+   eauto with f_equal lia.
+ Qed.
+ 
++(* Build the same environment directly from the reversed binding list. *)
++Definition concat_reversed (A : Type) (e : env A) (bindings : list A) : env A :=
++  List.map (@Some A) (rev bindings) ++ e.
++
+ Lemma concat_app:
+-  forall (A : Type) e1 (e2 e3 : list A),
+-    concat e1 (e2 ++ e3) = concat (concat e1 e2) e3.
+-Proof.
+-Admitted.
++  forall (A : Type) (e1 : env A) (e2 e3 : list A),
++    concat_reversed e1 e2 = concat e1 e2 /\
++    concat_reversed e1 (e2 ++ e3) =
++    concat_reversed (concat_reversed e1 e2) e3.
++Proof. Admitted.

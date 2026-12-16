@@ -1,0 +1,13 @@
+{
+  "event_id": "sudoku__theories__Permutation__Permutation_map_ex_aux__event_03",
+  "task_id": "sudoku__theories__Permutation__Permutation_map_ex_aux",
+  "title": "Handle absent source lists",
+  "intent": "Extend map inversion to optional lists, preserving the distinction between no input and an empty input.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Absent inputs yield absent outputs; present inputs retain the original permutation inversion guarantee.",
+  "changed_symbols": [
+    "Permutation_map_ex_aux"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Optional inputs occur when list data can be absent independently of being empty."
+}

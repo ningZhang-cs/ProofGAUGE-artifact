@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -19,6 +19,8 @@
+ 
+ (** Facts about Bijections *)
+ 
+-Lemma bij_bijective A B (f : bij A B) : bijective f.
+-Proof.
+-Admitted.
++Definition bij_option A B (f : bij A B) : option A -> option B :=
++  option_map f.
++
++Lemma bij_bijective A B (f : bij A B) : bijective (bij_option f).
++Proof. Admitted.

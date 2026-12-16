@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__Cardinals__P_neq_not_P__event_01",
+  "task_id": "zorns_lemma__Cardinals__P_neq_not_P",
+  "title": "Exclude logical equivalence with negation",
+  "intent": "Strengthen the result to rule out logical equivalence between a proposition and its negation, including cases where propositional equality is unavailable.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For every proposition P, P <-> ~P is impossible.",
+  "changed_symbols": [
+    "P_neq_not_P"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need a statement stable under logical equivalence rather than equality of propositions."
+}

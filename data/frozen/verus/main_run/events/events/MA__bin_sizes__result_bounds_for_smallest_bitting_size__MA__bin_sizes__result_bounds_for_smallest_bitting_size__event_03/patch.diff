@@ -1,0 +1,25 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -88,9 +88,9 @@
+ }
+ 
+ spec fn check_bounds_for_smallest_bitting_size(size_start:int, size_end:int) -> bool
+-    decreases size_end - size_start,
++    decreases size_end - size_start + 1,
+ {
+-   if size_start >= size_end {
++   if size_start > size_end {
+        true
+    } else {
+           property_bounds_for_smallest_bitting_size(size_start)
+@@ -101,8 +101,9 @@
+ proof fn result_bounds_for_smallest_bitting_size(size_start:int, size_end:int)
+     ensures
+         check_bounds_for_smallest_bitting_size(size_start, size_end) ==>
+-            (forall |size| size_start <= size < size_end ==>
++            (forall |size| size_start <= size <= size_end ==>
+                  property_bounds_for_smallest_bitting_size(size)),
++    decreases size_end - size_start + 1,
+ {
+ }
+ 

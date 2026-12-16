@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__true_pred_on_seq_implies_true_pred_on_filtered_seq__event_02",
+  "task": "AL__true_pred_on_seq_implies_true_pred_on_filtered_seq",
+  "task_file": "AL__true_pred_on_seq_implies_true_pred_on_filtered_seq.rs",
+  "title": "Keep values at the threshold",
+  "intent": "Add a threshold-based executable retention policy that keeps values equal to the limit as well as smaller values. Adapt the proof lemma to establish the inherited predicate for the policy’s retained values.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable policy returns true exactly for values at most the limit, and all retained values satisfy the original predicate.",
+  "affected_items": [
+    "retain_under_limit",
+    "true_pred_on_seq_implies_true_pred_on_filtered_seq"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Inclusive limits are common in bounded admission and filtering rules."
+}

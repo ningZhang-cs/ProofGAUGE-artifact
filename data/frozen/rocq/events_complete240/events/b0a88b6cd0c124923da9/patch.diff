@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -419,6 +419,5 @@
+ 
+ Definition Succ (E : Ens) := Comp (Power E) Ord.
+ 
+-Lemma Ord_Succ : forall E : Ens, Ord E -> Ord (Succ E).
+-Proof.
+-Admitted.
++Lemma Ord_Succ : forall E : Ens, Ord E -> Ord (Succ E) /\ IN E (Succ E).
++Proof. Admitted.

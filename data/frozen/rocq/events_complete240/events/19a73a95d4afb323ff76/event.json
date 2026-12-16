@@ -1,0 +1,13 @@
+{
+  "event_id": "coqeal__refinements__param__nat_Rxx__event_01",
+  "task_id": "coqeal__refinements__param__nat_Rxx",
+  "title": "Extract equality from natural-number relatedness",
+  "intent": "Change the natural-number relation contract so clients can extract equality from a related pair.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Any two natural numbers related by nat_R are equal.",
+  "changed_symbols": [
+    "nat_Rxx"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need an equality characterization to rewrite values across a relation."
+}

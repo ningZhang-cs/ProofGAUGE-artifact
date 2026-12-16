@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__InverseImage__inverse_image_surjective_singleton__event_02",
+  "task_id": "zorns_lemma__InverseImage__inverse_image_surjective_singleton",
+  "title": "Restrict preimages to an allowed region",
+  "intent": "Add a restricted inverse-image operation and characterize its singleton fibers over the allowed region.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The restricted inverse image of a set equals T only when the intersection of that set with the allowed region is the image of T.",
+  "changed_symbols": [
+    "restricted_inverse_image",
+    "inverse_image_surjective_singleton"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients need the inverse-image API to express this behavior directly as the surrounding set-theoretic development evolves."
+}

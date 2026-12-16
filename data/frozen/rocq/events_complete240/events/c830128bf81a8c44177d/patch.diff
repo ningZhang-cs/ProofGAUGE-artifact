@@ -1,0 +1,28 @@
+--- base_task.v
++++ changed_task.v
+@@ -438,11 +438,18 @@
+ Arguments find_min [A].
+ Arguments find_max [A].
+ 
+-(** Permutation is compatible with fold_left *)
++(** A fold that needs no identity and returns None for an empty list. *)
++Definition fold_left_unseeded {A B : Type} (f : A -> B -> A)
++    (seed : B -> A) (l : list B) : option A :=
++  fold_left (fun acc b => match acc with
++                         | None => Some (seed b)
++                         | Some a => Some (f a b)
++                         end) l None.
++
+ Theorem fold_left_permutation :
+- forall (A B : Type) (f : A -> B -> A),
+- (forall (a : A) (b1 b2 : B), f (f a b1) b2 = f (f a b2) b1) ->
+- forall (a : A) (l1 l2 : list B),
+- Permutation l1 l2 -> fold_left f l1 a = fold_left f l2 a.
+-Proof.
+-Admitted.
++ forall (A B : Type) (f : A -> B -> A) (seed : B -> A),
++ (forall (a : A) (x y : B), f (f a x) y = f (f a y) x) ->
++ (forall x y, f (seed x) y = f (seed y) x) ->
++ forall l1 l2, Permutation l1 l2 ->
++ fold_left_unseeded f seed l1 = fold_left_unseeded f seed l2.
++Proof. Admitted.

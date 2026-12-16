@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__leads_to_always_enhance__event_03",
+  "task": "AL__leads_to_always_enhance",
+  "task_file": "AL__leads_to_always_enhance.rs",
+  "title": "Allow invariants with a settling period",
+  "intent": "Allow the invariant to become permanently true after a finite initialization period.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The enhancement theorem holds when the invariant eventually remains true.",
+  "affected_items": [
+    "leads_to_always_enhance"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Distributed systems often establish invariants only after initialization completes."
+}

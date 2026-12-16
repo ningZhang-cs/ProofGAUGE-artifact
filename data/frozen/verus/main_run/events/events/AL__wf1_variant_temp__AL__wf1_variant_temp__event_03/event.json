@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__wf1_variant_temp__event_03",
+  "task": "AL__wf1_variant_temp",
+  "task_file": "AL__wf1_variant_temp.rs",
+  "title": "Accept progress at the current state",
+  "intent": "Permit the forward witness itself to satisfy the goal, as well as the following state.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A goal at witness offset zero or at the next offset establishes eventual progress.",
+  "affected_items": [
+    "wf1_variant_temp"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A completion flag can already be set when a progress condition is observed."
+}

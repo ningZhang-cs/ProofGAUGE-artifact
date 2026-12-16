@@ -1,0 +1,22 @@
+--- base_task.v
++++ changed_task.v
+@@ -23,12 +23,15 @@
+ 
+ (** Exact expression for the maximal exponent of binomial 2n n.  *)
+ 
++From Coq Require Import List.
++Import ListNotations.
++Definition central_valuation_terms (n p r : nat) : list nat :=
++ map (fun x => div (2 * n) (power p x) - 2 * div n (power p x)) (seq 1 (S r)).
++
+ Theorem power_div_binomial :
+  forall n p r : nat,
+- prime p ->
+- 0 < n ->
+- 2 * n < power p (2 + r) ->
++ prime p -> 0 < n -> 2 * n < power p (2 + r) ->
+  power_div (binomial (2 * n) n) p =
+- sum_nm 1 r (fun x => div (2 * n) (power p x) - 2 * div n (power p x)).
++ fold_right Nat.add 0 (central_valuation_terms n p r).
+ Proof.
+ Admitted.

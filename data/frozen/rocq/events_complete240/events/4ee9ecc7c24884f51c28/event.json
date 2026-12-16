@@ -1,0 +1,16 @@
+{
+  "event_id": "zorns_lemma__Cardinals__le_cardinal_antisym__event_04",
+  "task_id": "zorns_lemma__Cardinals__le_cardinal_antisym",
+  "title": "Represent cardinal ordering by existential embeddings",
+  "intent": "Replace the single-constructor ordering proposition with a direct existential embedding witness and update its consumers.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Ordering stores an injective function directly, and mutual embeddings still imply cardinal equality.",
+  "changed_symbols": [
+    "le_cardinal",
+    "eq_cardinal_impl_le_cardinal",
+    "le_cardinal_preorder",
+    "le_cardinal_antisym"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A direct existential interface makes embedding witnesses easier for clients to destruct and compose."
+}

@@ -1,0 +1,15 @@
+{
+  "event_id": "NR__impl_u__l1__impl2__lemma_interp_entries_insert_implies_interp_insert__event_04",
+  "task": "NR__impl_u__l1__impl2__lemma_interp_entries_insert_implies_interp_insert",
+  "task_file": "NR__impl_u__l1__impl2__lemma_interp_entries_insert_implies_interp_insert.rs",
+  "title": "Use interpreted entries as the interface",
+  "intent": "Express the insertion premise through the directory entry interpretation abstraction, rather than exposing the underlying node sequence.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The insertion lemma accepts an equality between old and updated interpreted entries.",
+  "affected_items": [
+    "Directory::interp_of_entry",
+    "Directory::lemma_interp_entries_insert_implies_interp_insert"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients should be able to reason about entry interpretations without depending on sequence update details."
+}

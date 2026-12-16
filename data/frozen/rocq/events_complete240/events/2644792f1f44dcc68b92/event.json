@@ -1,0 +1,14 @@
+{
+  "event_id": "math_classes__varieties__monoids__encode_morphism_only__event_04",
+  "task_id": "math_classes__varieties__monoids__encode_morphism_only",
+  "title": "Lift a single-sorted map",
+  "intent": "Accept the ordinary function between carrier types and lift it to the unit-indexed family expected by universal algebra.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The lifted map is a homomorphism whenever the original carrier function is a monoid morphism.",
+  "changed_symbols": [
+    "lift_carrier_map",
+    "encode_morphism_only"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Monoid encodings are used at API boundaries, where callers need stable contracts and support for common map constructions."
+}

@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__commit_mask__impl__lemma_change_one_entry__event_02",
+  "task": "MA__commit_mask__impl__lemma_change_one_entry",
+  "task_file": "MA__commit_mask__impl__lemma_change_one_entry.rs",
+  "title": "Add executable empty-entry update",
+  "intent": "Provide an executable operation that fills a selected empty mask word, and use a machine-sized index in its proof.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The returned mask retains all old bits and contains the bits supplied for the selected word.",
+  "affected_items": [
+    "CommitMask::set_empty_entry",
+    "CommitMask::lemma_change_one_entry"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Commit masks evolve as their callers and supported platforms change; the specification must continue to describe the actual bit positions."
+}

@@ -1,0 +1,22 @@
+--- base_task.v
++++ changed_task.v
+@@ -438,11 +438,14 @@
+ Arguments find_min [A].
+ Arguments find_max [A].
+ 
+-(** Permutation is compatible with fold_left *)
++(** Fold only the elements selected by a boolean predicate. *)
++Definition fold_left_selected {A B : Type} (f : A -> B -> A)
++    (enabled : B -> bool) (l : list B) (a : A) : A :=
++  fold_left f (filter enabled l) a.
++
+ Theorem fold_left_permutation :
+- forall (A B : Type) (f : A -> B -> A),
++ forall (A B : Type) (f : A -> B -> A) (enabled : B -> bool),
+  (forall (a : A) (b1 b2 : B), f (f a b1) b2 = f (f a b2) b1) ->
+  forall (a : A) (l1 l2 : list B),
+- Permutation l1 l2 -> fold_left f l1 a = fold_left f l2 a.
+-Proof.
+-Admitted.
++ Permutation l1 l2 -> fold_left_selected f enabled l1 a = fold_left_selected f enabled l2 a.
++Proof. Admitted.

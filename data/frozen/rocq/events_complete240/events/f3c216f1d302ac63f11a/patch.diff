@@ -1,0 +1,23 @@
+--- base_task.v
++++ changed_task.v
+@@ -69,8 +69,17 @@
+     end.
+ End AllB.
+ 
+-Lemma Forall_map@{uT uU}
+-: forall (T : Type@{uT}) (U : Type@{uU}) (f : T -> U) P ls,
+-    Forall P (List.map f ls) <-> Forall (fun x => P (f x)) ls.
++Definition map_or_default@{uT uU} {T : Type@{uT}} {U : Type@{uU}}
++           (default : U) (f : T -> U) (ls : list T) : list U :=
++  match ls with nil => default :: nil | _ => List.map f ls end.
++
++Lemma Forall_map
++: forall (T : Type) (U : Type) (default : U)
++         (f : T -> U) (P : U -> Prop) ls,
++    Forall P (map_or_default default f ls) <->
++    match ls with
++    | nil => P default
++    | _ => Forall (fun x => P (f x)) ls
++    end.
+ Proof.
+ Admitted.

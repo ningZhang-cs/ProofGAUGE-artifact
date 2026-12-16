@@ -1,0 +1,13 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qhomographic_Qpositive_to_Q_properties__h_sign_equal__event_01",
+  "task_id": "qarith_stern_brocot__theories__Qhomographic_Qpositive_to_Q_properties__h_sign_equal",
+  "title": "Expose the sign range in the witness-independence contract",
+  "intent": "Strengthen h_sign_equal so consumers also receive the three possible sign values.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For any two denominator witnesses, the signs agree and the shared value is zero, positive one, or negative one.",
+  "changed_symbols": [
+    "h_sign_equal"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers often need the sign range as well as proof independence when dispatching on a result."
+}

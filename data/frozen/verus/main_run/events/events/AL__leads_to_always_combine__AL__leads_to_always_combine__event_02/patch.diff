@@ -1,0 +1,37 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -118,15 +118,32 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn leads_to_always_combine<T>(spec: TempPred<T>, p: TempPred<T>, q: TempPred<T>, r: TempPred<T>)
++
++pub open spec fn later_index_spec(a: u64, b: u64) -> u64 {
++    if a >= b { a } else { b }
++}
++
++pub fn later_index(a: u64, b: u64) -> (result: u64)
++    ensures result == later_index_spec(a, b)
++{
++    if a >= b { a } else { b }
++}
++
++pub open spec fn within<T>(p: TempPred<T>, limit: u64) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| exists |i: nat| i <= limit && #[trigger] p.satisfied_by(ex.suffix(i)))
++}
++
++pub proof fn leads_to_always_combine<T>(spec: TempPred<T>, p: TempPred<T>, q: TempPred<T>, r: TempPred<T>, a: u64, b: u64)
+     requires
+         spec.entails(p.leads_to(always(q))),
+         spec.entails(p.leads_to(always(r))),
++        spec.entails(always(p.implies(within(always(q), a)))),
++        spec.entails(always(p.implies(within(always(r), b)))),
+     ensures
+         spec.entails(p.leads_to(always(q.and(r)))),
+         spec.entails(p.leads_to(always(q).and(always(r)))),
++        spec.entails(always(p.implies(within(always(q.and(r)), later_index_spec(a, b))))),
+ {
+ }
+ 
+-
+ }

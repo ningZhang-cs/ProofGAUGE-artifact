@@ -1,0 +1,12 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -4484,7 +4484,8 @@
+         spec.entails(lift_state(cluster.init())),
+         spec.entails(next_with_wf(cluster, controller_id)),
+         forall |other_id| cluster.controller_models.remove(controller_id).contains_key(other_id)
+-            ==> spec.entails(always(lift_state(#[trigger] vrs_rely(other_id)))),
++            ==> spec.and(derived_invariants_since_beginning(vrs, cluster, controller_id))
++                .entails(always(lift_state(#[trigger] vrs_rely(other_id)))),
+     ensures 
+         spec.and(derived_invariants_since_beginning(vrs, cluster, controller_id))
+             .entails(stable_spec(cluster, controller_id).and(invariants(vrs, cluster, controller_id))),

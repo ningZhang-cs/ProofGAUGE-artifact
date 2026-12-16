@@ -1,0 +1,41 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -38,7 +38,7 @@
+ 	}
+ 
+ pub struct CommitMask {
+-    mask: [usize; 8],     // size = COMMIT_MASK_FIELD_COUNT
++    mask: [[usize; 4]; 2],     // two banks of four words
+ }
+ 
+ impl CommitMask{
+@@ -46,7 +46,7 @@
+     pub closed spec fn view(&self) -> Set<int> {
+         Set::new(|t: (int, usize)|
+                  0 <= t.0 < 8 && t.1 < 64
+-                 && is_bit_set(self.mask[t.0], t.1)
++                 && is_bit_set(self.mask[(t.0) / 4][(t.0) % 4], t.1)
+         ).map(|t: (int, usize)| t.0 * 64 + t.1)
+     }
+ 
+@@ -59,9 +59,9 @@
+             let a = i / usize::BITS as int;
+             let b = (i % usize::BITS as int) as usize;
+             &&& a * 64 + b == i
+-            &&& is_bit_set(self.mask[a], b)
++            &&& is_bit_set(self.mask[(a) / 4][(a) % 4], b)
+         }),
+-        forall|a: int, b: usize| 0 <= a < 8 && b < 64 && is_bit_set(self.mask[a], b)
++        forall|a: int, b: usize| 0 <= a < 8 && b < 64 && is_bit_set(self.mask[(a) / 4][(a) % 4], b)
+             ==> #[trigger] self@.contains(a * 64 + b),
+ 	{
+ 		unimplemented!()
+@@ -73,7 +73,7 @@
+         let mut i = 0;
+         while i < 8
+         {
+-            if self.mask[i] & other.mask[i] != other.mask[i] {
++            if self.mask[i / 4][i % 4] & other.mask[i / 4][i % 4] != other.mask[i / 4][i % 4] {
+                 return false;
+             }
+             i = i + 1;

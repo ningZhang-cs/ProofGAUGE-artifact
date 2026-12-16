@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__PowerDiv__div_dirac_power_div__event_02",
+  "task_id": "bertrand__theories__PowerDiv__div_dirac_power_div",
+  "title": "Count missing divisibility checks",
+  "intent": "Introduce a complementary Dirac indicator and count prefix powers that do not divide the input.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The missing count plus the bounded valuation equals the prefix length.",
+  "changed_symbols": [
+    "nondiv_dirac",
+    "div_dirac_power_div"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A caller may need to count absent divisibility events instead of present ones."
+}

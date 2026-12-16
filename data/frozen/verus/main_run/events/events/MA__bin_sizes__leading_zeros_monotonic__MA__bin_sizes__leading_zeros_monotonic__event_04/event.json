@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__leading_zeros_monotonic__event_04",
+  "task": "MA__bin_sizes__leading_zeros_monotonic",
+  "task_file": "MA__bin_sizes__leading_zeros_monotonic.rs",
+  "title": "Represent magnitudes as binary sizes",
+  "intent": "Express the ordering lemma in terms of the number of significant bits, with zero represented by size zero.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The binary size of every x < w is at most the binary size of w, using zero as the empty representation.",
+  "affected_items": [
+    "binary_size",
+    "leading_zeros_monotonic"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Consumers of bin sizing commonly work with significant-bit counts rather than leading-zero counts."
+}

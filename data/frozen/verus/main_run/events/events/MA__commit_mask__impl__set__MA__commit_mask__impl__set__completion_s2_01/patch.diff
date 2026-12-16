@@ -1,0 +1,37 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -55,16 +55,31 @@
+ 		unimplemented!()
+ 	}
+ 
+-    pub fn set(&mut self, other: &CommitMask)
+-        ensures self@ == old(self)@.union(other@)
++    pub closed spec fn word(&self, i: int) -> usize
++        recommends 0 <= i < 8
++    {
++        self.mask[i]
++    }
++
++    pub fn set(&mut self, other: &CommitMask) -> (changed: bool)
++        ensures
++            self@ == old(self)@.union(other@),
++            forall|i: int| 0 <= i < 8 ==> self.word(i) == (old(self).word(i) | other.word(i)),
++            changed == (exists|i: int| 0 <= i < 8 && self.word(i) != old(self).word(i)),
+     {
+         let mut i = 0;
++        let mut changed = false;
+         while i < 8
+         {
+             let m = self.mask[i];
+-            self.mask.set(i, m | other.mask[i]);
++            let new_word = m | other.mask[i];
++            if new_word != m {
++                changed = true;
++            }
++            self.mask.set(i, new_word);
+             i += 1;
+         }
++        changed
+     }
+ }
+ 

@@ -1,0 +1,15 @@
+name: baseline
+skills_config: none
+tasks_dir: benchmarks/verusage-maintainability-sampled-100
+
+agent:
+  type: codex-cli
+  model: gpt-5.5
+  reasoning_effort: high
+
+verus:
+  timeout_seconds: 90
+
+parallel: 5
+task_timeout_seconds: 300
+force: false

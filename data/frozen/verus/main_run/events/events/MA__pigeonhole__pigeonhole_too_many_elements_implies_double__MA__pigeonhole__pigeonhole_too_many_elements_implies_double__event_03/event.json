@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__pigeonhole__pigeonhole_too_many_elements_implies_double__event_03",
+  "task": "MA__pigeonhole__pigeonhole_too_many_elements_implies_double",
+  "task_file": "MA__pigeonhole__pigeonhole_too_many_elements_implies_double.rs",
+  "title": "Accept any overfull input domain",
+  "intent": "Allow any number of input elements greater than the number of available values.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A duplicate is returned for every contiguous input domain with count > len.",
+  "affected_items": [
+    "pigeonhole_too_many_elements_implies_double"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers may have arbitrarily many more elements than available values."
+}

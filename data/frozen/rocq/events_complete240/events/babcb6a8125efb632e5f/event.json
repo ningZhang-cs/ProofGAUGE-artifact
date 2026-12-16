@@ -1,0 +1,15 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qmax_min__Qle_max_r__event_02",
+  "task_id": "qarith_stern_brocot__theories__Qmax_min__Qle_max_r",
+  "title": "Floor maximum at zero",
+  "intent": "Change the maximum used for nonnegative accumulation to include zero as a floor.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The maximum of two negative inputs is zero, and both inputs remain bounded by the result.",
+  "changed_symbols": [
+    "Qmax",
+    "Qle_max_l",
+    "Qle_max_r"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Nonnegative metrics and resource counters often start at zero even when candidate values can be negative."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Constructive__Union_soundC__event_04",
+  "task_id": "zfc__Constructive__Union_soundC",
+  "title": "Represent union indices with standard dependent pairs",
+  "intent": "Expose a union implementation indexed by Coq dependent pairs and preserve its extensional congruence.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The sigma-indexed union of equivalent families is extensionally equivalent.",
+  "changed_symbols": [
+    "Union_sigma",
+    "Union_soundC"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Standard dependent pairs improve interoperability with Coq libraries while preserving extensional behavior."
+}

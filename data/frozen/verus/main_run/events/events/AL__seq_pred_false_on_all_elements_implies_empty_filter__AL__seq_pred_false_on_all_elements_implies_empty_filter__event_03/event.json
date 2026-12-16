@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__seq_pred_false_on_all_elements_implies_empty_filter__event_03",
+  "task": "AL__seq_pred_false_on_all_elements_implies_empty_filter",
+  "task_file": "AL__seq_pred_false_on_all_elements_implies_empty_filter.rs",
+  "title": "Allow one potentially matching element",
+  "intent": "Extend the rejection lemma to sequences with at most one exempt position.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "If every position other than an optional exempt position fails the predicate, the filter has at most one element.",
+  "affected_items": [
+    "seq_pred_false_on_all_elements_implies_empty_filter"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A caller may reserve one exceptional item without requiring it to satisfy the rejection condition."
+}

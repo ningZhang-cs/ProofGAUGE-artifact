@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__lemma_obtain_bit_index_1__event_01",
+  "task": "MA__commit_mask__lemma_obtain_bit_index_1",
+  "task_file": "MA__commit_mask__lemma_obtain_bit_index_1.rs",
+  "title": "Bound the returned bit to a caller supplied window",
+  "intent": "Let callers specify a nonzero mask confined to a bit window, and return an index inside that window.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The returned set-bit index is below the supplied exclusive upper bound.",
+  "affected_items": [
+    "lemma_obtain_bit_index_1"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers working with packed fields need a witness within their field width."
+}

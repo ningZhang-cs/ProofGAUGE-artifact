@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__stalmarck__stalmarckGivesValidEquation__event_04",
+  "task_id": "stalmarck__theories__Algorithm__stalmarck__stalmarckGivesValidEquation",
+  "title": "Package the queried equation as a pair",
+  "intent": "Represent the equation under test as one pair, matching the equation representation in states.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Refuting the complement of the pair’s second component establishes its validity.",
+  "changed_symbols": [
+    "equationRefutationSeed",
+    "stalmarckGivesValidEquation"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A paired equation can be passed directly from state-processing APIs without splitting its components."
+}

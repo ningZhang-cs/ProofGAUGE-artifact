@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__layout__two_mul_with_bit1__event_02",
+  "task": "MA__layout__two_mul_with_bit1",
+  "task_file": "MA__layout__two_mul_with_bit1.rs",
+  "title": "Compute the odd-over-even quotient",
+  "intent": "Provide an executable unsigned quotient operation for the odd-over-even formula, avoiding overflow from constructing the doubled operands.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For every u64 numerator and nonzero u64 divisor, the returned u64 is the mathematical quotient of the doubled-and-incremented numerator by the doubled divisor.",
+  "affected_items": [
+    "two_mul_with_bit1"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A caller needs a runtime operation over full-width values; constructing doubled values in u64 can overflow."
+}

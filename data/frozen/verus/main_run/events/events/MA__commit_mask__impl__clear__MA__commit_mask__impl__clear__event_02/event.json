@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__impl__clear__event_02",
+  "task": "MA__commit_mask__impl__clear",
+  "task_file": "MA__commit_mask__impl__clear.rs",
+  "title": "Clear words in reverse order",
+  "intent": "Traverse the mask from the last word to the first when clearing bits.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "All selected bits are cleared and the abstract set difference remains unchanged.",
+  "affected_items": [
+    "CommitMask::clear"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A reverse scan can align clearing with a consumer that processes higher mask words first."
+}

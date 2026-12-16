@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__equiv__eqv_clot_iso__event_03",
+  "task_id": "graph_theory__theories__core__equiv__eqv_clot_iso",
+  "title": "Support embeddings into larger vertex types",
+  "intent": "Extend closure transport to injective maps with a left inverse, including maps that are not onto.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Source vertices are equivalent exactly when their images are equivalent in the mapped edge closure.",
+  "changed_symbols": [
+    "eqv_clot_iso"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Graph embeddings often add unused vertices to a larger graph and cannot provide a bijection."
+}

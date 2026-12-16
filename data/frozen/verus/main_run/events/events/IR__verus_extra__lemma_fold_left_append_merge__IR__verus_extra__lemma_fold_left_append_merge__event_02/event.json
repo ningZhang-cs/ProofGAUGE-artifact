@@ -1,0 +1,16 @@
+{
+  "event_id": "IR__verus_extra__lemma_fold_left_append_merge__event_02",
+  "task": "IR__verus_extra__lemma_fold_left_append_merge",
+  "task_file": "IR__verus_extra__lemma_fold_left_append_merge.rs",
+  "title": "Assemble three buffer segments",
+  "intent": "Extend the merge rule and executable buffer assembly to include a trailer after the payload. Verify that the returned buffer matches the three-segment fold.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The header, payload and trailer are copied in order, and the fold over their concatenation distributes across all three segments.",
+  "affected_items": [
+    "lemma_fold_left_append_merge",
+    "join_three",
+    "one"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Packet and file writers commonly append a trailer or checksum after a payload."
+}

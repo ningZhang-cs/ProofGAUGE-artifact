@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__algoTrace__rIwF__event_01",
+  "task_id": "stalmarck__theories__Algorithm__algoTrace__rIwF",
+  "title": "Strengthen the empty-memory contract",
+  "intent": "Expose that initialization also represents the empty logical state and returns an empty class at every index.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The initialized array is well formed, represents the empty state, and all reads yield an empty class.",
+  "changed_symbols": [
+    "rIwF"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Memory initialization is an integration boundary between the executable array implementation and its correctness invariants."
+}

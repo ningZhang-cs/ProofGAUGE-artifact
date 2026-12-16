@@ -1,0 +1,14 @@
+{
+  "event_id": "graph_theory__theories__core__cp_minor__link_rel_sep2__event_02",
+  "task_id": "graph_theory__theories__core__cp_minor__link_rel_sep2",
+  "title": "Reject small separators with a boolean search",
+  "intent": "Add a finite boolean search for separators of size less than two and prove that it rejects linked pairs.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable search returns false for linked vertices in a connected graph.",
+  "changed_symbols": [
+    "has_small_separator",
+    "link_rel_sep2"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A verified algorithm can test candidate separators by finite enumeration."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__verus_extra__some_differing_index_for_unequal_seqs__event_02",
+  "task": "IR__verus_extra__some_differing_index_for_unequal_seqs",
+  "task_file": "IR__verus_extra__some_differing_index_for_unequal_seqs.rs",
+  "title": "Find the first mismatch at runtime",
+  "intent": "Provide an executable first-mismatch search for equal-length unequal u64 vectors.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable function returns the first index with different values.",
+  "affected_items": [
+    "some_differing_index_for_unequal_seqs"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Applications need to locate a mismatch in runtime buffers, not just reason about one abstractly."
+}

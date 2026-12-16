@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__leads_to_self_temp__event_02",
+  "task": "AL__leads_to_self_temp",
+  "task_file": "AL__leads_to_self_temp.rs",
+  "title": "Advance a monitoring cursor",
+  "intent": "Expose self-progress through an executable monitoring step that advances a cursor and saturates at the largest index.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The returned cursor advances by one unless already at u64::MAX, and self-leads-to remains valid.",
+  "affected_items": [
+    "leads_to_self_temp"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A runtime monitor can advance its position while carrying the temporal guarantee as a verified contract."
+}

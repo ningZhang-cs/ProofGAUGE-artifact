@@ -1,0 +1,29 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -753,22 +753,22 @@
+ 
+ 
+ // File: controllers/vreplicaset_controller/proof/predicate.rs
+-pub open spec fn lifted_vrs_reconcile_request_only_interferes_with_itself_action(controller_id: int) -> TempPred<ClusterState> {
++pub open spec fn lifted_vrs_reconcile_request_only_interferes_with_itself_action(controller_id: int, has_successor: bool) -> TempPred<ClusterState> {
+     lift_action(|s, s_prime| {
+         (forall |vrs: VReplicaSetView| vrs_reconcile_request_only_interferes_with_itself(controller_id, vrs)(s))
+-        && (forall |vrs: VReplicaSetView| vrs_reconcile_request_only_interferes_with_itself(controller_id, vrs)(s_prime))
++        && (has_successor ==> forall |vrs: VReplicaSetView| vrs_reconcile_request_only_interferes_with_itself(controller_id, vrs)(s_prime))
+     })
+ }
+ 
+ // File: controllers/vreplicaset_controller/proof/helper_lemmas.rs
+ pub proof fn only_interferes_with_itself_equivalent_to_lifted_only_interferes_with_itself_action(
+-    spec: TempPred<ClusterState>, cluster: Cluster, controller_id: int,
++    spec: TempPred<ClusterState>, cluster: Cluster, controller_id: int, has_successor: bool,
+ )
+     ensures
+         spec.entails(always(tla_forall(|vrs: VReplicaSetView| 
+             lift_state(vrs_reconcile_request_only_interferes_with_itself(controller_id, vrs)))))
+         <==>
+-            spec.entails(always(lifted_vrs_reconcile_request_only_interferes_with_itself_action(controller_id)))
++            spec.entails(always(lifted_vrs_reconcile_request_only_interferes_with_itself_action(controller_id, has_successor)))
+ {
+ }
+ 

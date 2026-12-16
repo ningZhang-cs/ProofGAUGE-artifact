@@ -1,0 +1,13 @@
+{
+  "event_id": "buchberger__theories__ListProps__in_rev__event_01",
+  "task_id": "buchberger__theories__ListProps__in_rev",
+  "title": "Expose both directions of reverse membership",
+  "intent": "Strengthen reverse membership to an equivalence so callers can use the same contract before or after reversal.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "An element occurs in a list exactly when it occurs in its reverse.",
+  "changed_symbols": [
+    "in_rev"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need the converse direction of a membership guarantee."
+}

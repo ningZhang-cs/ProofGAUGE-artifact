@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -54,6 +54,10 @@
+ #[export] Hint Resolve eqConstrStateNil eqConstrStateTail eqConstrStateComp1
+   eqConstrStateComp2 eqConstrStateComp3 eqConstrStateComp4 eqConstrStateContr : stalmarck.
+ 
+-Theorem eqConstrStateRef : forall (a : rZ) (S : State), eqConstrState S a a.
+-Proof.
+-Admitted.
++(** Missing state data denotes an empty collection of equations. *)
++Definition eqConstrStateOptional (S : option State) (a b : rZ) : Prop :=
++  eqConstrState (match S with Some state => state | None => nil end) a b.
++
++Theorem eqConstrStateRef : forall (a : rZ) (S : option State),
++  eqConstrStateOptional S a a.
++Proof. Admitted.

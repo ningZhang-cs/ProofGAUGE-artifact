@@ -1,0 +1,15 @@
+{
+  "event_id": "NO__spec__utils__seq_to_set_rec_contains__event_03",
+  "task": "NO__spec__utils__seq_to_set_rec_contains",
+  "task_file": "NO__spec__utils__seq_to_set_rec_contains.rs",
+  "title": "Support clipped suffix offsets",
+  "intent": "Allow membership reasoning for suffixes with any integer start, clipping negative starts to zero and starts beyond the end to the empty suffix.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Membership in the converted clipped suffix agrees with membership in that suffix for every integer offset.",
+  "affected_items": [
+    "clipped_suffix",
+    "seq_to_set_rec_contains"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Offsets from external pagination or range calculations can fall outside the sequence."
+}

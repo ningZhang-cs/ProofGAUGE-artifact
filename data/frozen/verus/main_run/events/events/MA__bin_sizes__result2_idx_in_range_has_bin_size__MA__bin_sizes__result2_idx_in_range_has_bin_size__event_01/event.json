@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__result2_idx_in_range_has_bin_size__event_01",
+  "task": "MA__bin_sizes__result2_idx_in_range_has_bin_size",
+  "task_file": "MA__bin_sizes__result2_idx_in_range_has_bin_size.rs",
+  "title": "Expose checked rows",
+  "intent": "Expose the checked per-bin rows as part of the range-check result, so callers can reuse a row without rechecking the full rectangle.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every bin in a checked rectangle has its complete word-size interval checked, in addition to the existing cell guarantee.",
+  "affected_items": [
+    "result2_idx_in_range_has_bin_size"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers often need to narrow a batch validation to one bin."
+}

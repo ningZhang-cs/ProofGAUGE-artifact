@@ -1,0 +1,37 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -48,8 +48,8 @@
+ }
+ 
+ 
+-pub open spec fn always<T>(temp_pred: TempPred<T>) -> TempPred<T> {
+-    TempPred::new(|ex: Execution<T>| forall |i: nat| #[trigger] temp_pred.satisfied_by(ex.suffix(i)))
++pub open spec fn always<T>(temp_pred: TempPred<T>, limit: nat) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| forall |i: nat| i < limit ==> #[trigger] temp_pred.satisfied_by(ex.suffix(i)))
+ }
+ 
+ pub open spec fn tla_forall<T, A>(a_to_temp_pred: spec_fn(A) -> TempPred<T>) -> TempPred<T> {
+@@ -63,9 +63,9 @@
+ 
+ // File: rules.rs
+ 	#[verifier::external_body]
+-proof fn always_unfold<T>(ex: Execution<T>, p: TempPred<T>)
+-    requires always(p).satisfied_by(ex),
+-    ensures forall |i: nat| p.satisfied_by(#[trigger] ex.suffix(i)),
++proof fn always_unfold<T>(ex: Execution<T>, p: TempPred<T>, limit: nat)
++    requires always(p, limit).satisfied_by(ex),
++    ensures forall |i: nat| i < limit ==> p.satisfied_by(#[trigger] ex.suffix(i)),
+ 	{
+ 		unimplemented!()
+ 	}
+@@ -88,8 +88,8 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn tla_forall_always_equality<T, A>(a_to_p: spec_fn(A) -> TempPred<T>)
+-    ensures tla_forall(|a: A| always(a_to_p(a))) == always(tla_forall(a_to_p)),
++pub proof fn tla_forall_always_equality<T, A>(a_to_p: spec_fn(A) -> TempPred<T>, limit: nat)
++    ensures tla_forall(|a: A| always(a_to_p(a), limit)) == always(tla_forall(a_to_p), limit),
+ {
+ }
+ 

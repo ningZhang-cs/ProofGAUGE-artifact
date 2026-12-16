@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__delegation_map_v__impl3__set__completion_s1_02",
+  "task": "IR__delegation_map_v__impl3__set",
+  "task_file": "IR__delegation_map_v__impl3__set.rs",
+  "title": "Accept the end iterator as a no-op",
+  "intent": "Allow set to accept an optional key, treating the absence of a key as the end-of-iteration boundary and leaving the map unchanged.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Some(key) sets the mapping as before; None leaves the mapping and all gaps unchanged.",
+  "affected_items": [
+    "StrictlyOrderedMap::set"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Iterator-driven callers can safely pass the end case without constructing a key or issuing a separate update."
+}

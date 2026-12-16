@@ -1,0 +1,32 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -20,14 +20,16 @@
+ }
+ 
+ pub open spec fn valid_bin_idx(bin_idx: int) -> bool {
+-    1 <= bin_idx <= BIN_HUGE
++    0 <= bin_idx <= BIN_HUGE
+ }
+ 
+ #[verifier::opaque]
+ pub open spec fn size_of_bin(bin_idx: int) -> nat
+     recommends valid_bin_idx(bin_idx)
+ {
+-    if 1 <= bin_idx <= 8 {
++    if bin_idx == 0 {
++        0
++    } else if 1 <= bin_idx <= 8 {
+        (usize::BITS / 8) as nat * (bin_idx as nat)
+     } else if bin_idx == BIN_HUGE {
+         // the "real" upper bound on this bucket is infinite
+@@ -53,7 +55,9 @@
+ 	}
+ 
+ pub proof fn size_of_bin_mult_word_size(bin_idx: int)
+-    ensures size_of_bin(bin_idx) % 8 == 0
++    ensures
++        size_of_bin(bin_idx) % 8 == 0,
++        bin_idx == 0 ==> size_of_bin(bin_idx) == 0,
+ {
+ }
+ 

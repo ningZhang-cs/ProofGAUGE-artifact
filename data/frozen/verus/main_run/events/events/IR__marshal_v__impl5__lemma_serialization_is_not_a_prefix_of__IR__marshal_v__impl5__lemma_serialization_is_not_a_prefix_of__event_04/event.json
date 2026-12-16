@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of__event_04",
+  "task": "IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of",
+  "task_file": "IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of.rs",
+  "title": "Serialize tuple components in reverse order",
+  "intent": "Change the tuple wire representation to serialize the second component before the first, preserving prefix separation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Tuple bytes contain the second serialization followed by the first, and unequal tuples remain prefix-free.",
+  "affected_items": [
+    "(T, U)::ghost_serialize",
+    "(T, U)::lemma_serialization_is_not_a_prefix_of"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A protocol migration may reorder fields to put routing or frequently consumed data first."
+}

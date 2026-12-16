@@ -1,0 +1,14 @@
+{
+  "event_id": "fourcolor__theories__kempetree__ctree_max_size_proper__event_02",
+  "task_id": "fourcolor__theories__kempetree__ctree_max_size_proper",
+  "title": "Cap size queries at a caller limit",
+  "intent": "Add a capped size query for consumers that only need to count up to a limit, and bound the returned count.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The capped count is bounded by both the caller limit and the height capacity.",
+  "changed_symbols": [
+    "ctree_size_capped",
+    "ctree_max_size_proper"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Tree-processing clients benefit from a stable, explicit contract for this form of size query."
+}

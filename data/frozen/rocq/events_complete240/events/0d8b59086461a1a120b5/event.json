@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__restrictState__InState__event_04",
+  "task_id": "stalmarck__theories__Algorithm__restrictState__InState",
+  "title": "Generalize tracked domain to a predicate",
+  "intent": "Represent the tracked variable domain as a predicate instead of a concrete list.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Any predicate covering state equations also covers the endpoints of each nontrivial derived equality in a consistent state.",
+  "changed_symbols": [
+    "InState"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Abstract domains let callers use sets or other membership representations without converting them to lists."
+}

@@ -1,0 +1,16 @@
+{
+  "event_id": "zorns_lemma__Ordinals__ord_lt_irrefl__event_04",
+  "task_id": "zorns_lemma__Ordinals__ord_lt_irrefl",
+  "title": "Wrap ordinals in an orderable key",
+  "intent": "Introduce a key wrapper for ordinals and move the irreflexivity contract to the wrapper comparison.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The strict comparison on wrapped ordinal keys is irreflexive for every key.",
+  "changed_symbols": [
+    "ordinal_key",
+    "ordinal_key_value",
+    "ordinal_key_lt",
+    "ord_lt_irrefl"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A key wrapper provides a stable API for storing and comparing ordinal values."
+}

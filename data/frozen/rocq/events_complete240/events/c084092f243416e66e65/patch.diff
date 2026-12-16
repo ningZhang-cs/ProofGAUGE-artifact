@@ -1,0 +1,19 @@
+--- base_task.v
++++ changed_task.v
+@@ -142,7 +142,12 @@
+   forall (T : finType) (A B : pred T), reflect (forall x : T, x \in A -> x \in B -> False) [disjoint A & B].
+ *)
+ 
+-Lemma head_arc (T: eqType) (s : seq T) (x y : T) (xDy : x != y) : 
+-  uniq s -> x \in s -> y \in s -> x \in arc s x y.
+-Proof.
+-Admitted.
++Definition arc_span (T : eqType) (s : seq T) (x y : T) : seq T * nat :=
++  let rotated := rot (index x s) s in (rotated, index y rotated).
++
++Definition span_arc (T : eqType) (span : seq T * nat) : seq T :=
++  take span.2 span.1.
++
++Lemma head_arc (T : eqType) (s : seq T) (x y : T) (xDy : x != y) :
++  uniq s -> x \in s -> y \in s -> x \in span_arc (arc_span s x y).
++Proof. Admitted.

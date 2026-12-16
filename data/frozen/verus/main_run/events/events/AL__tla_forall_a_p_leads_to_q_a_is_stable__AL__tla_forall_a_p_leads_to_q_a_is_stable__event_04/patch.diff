@@ -1,0 +1,35 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -56,8 +56,15 @@
+     TempPred::new(|ex: Execution<T>| exists |i: nat| #[trigger] temp_pred.satisfied_by(ex.suffix(i)))
+ }
+ 
+-pub open spec fn tla_forall<T, A>(a_to_temp_pred: spec_fn(A) -> TempPred<T>) -> TempPred<T> {
+-    TempPred::new(|ex: Execution<T>| forall |a: A| #[trigger] a_to_temp_pred(a).satisfied_by(ex))
++#[verifier(reject_recursive_types(T))]
++#[verifier(reject_recursive_types(A))]
++pub struct PredFamily<T, A> {
++    pub domain: Set<A>,
++    pub members: spec_fn(A) -> TempPred<T>,
++}
++
++pub open spec fn tla_forall<T, A>(family: PredFamily<T, A>) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| forall |a: A| #[trigger] family.domain.contains(a) ==> (family.members)(a).satisfied_by(ex))
+ }
+ 
+ pub open spec fn stable<T>(temp_pred: TempPred<T>) -> TempPred<T> {
+@@ -70,11 +77,10 @@
+ 
+ 
+ // File: rules.rs
+-pub proof fn tla_forall_a_p_leads_to_q_a_is_stable<T, A>(p: TempPred<T>, a_to_q: spec_fn(A) -> TempPred<T>)
+-    requires forall |a: A| #[trigger] valid(stable(p.leads_to(a_to_q(a)))),
+-    ensures valid(stable(tla_forall(|a: A| p.leads_to(a_to_q(a))))),
++pub proof fn tla_forall_a_p_leads_to_q_a_is_stable<T, A>(p: TempPred<T>, a_to_q: spec_fn(A) -> TempPred<T>, domain: Set<A>)
++    requires forall |a: A| #[trigger] domain.contains(a) ==> valid(stable(p.leads_to(a_to_q(a)))),
++    ensures valid(stable(tla_forall(PredFamily { domain, members: |a: A| p.leads_to(a_to_q(a)) }))),
+ {
+ }
+ 
+-
+ }

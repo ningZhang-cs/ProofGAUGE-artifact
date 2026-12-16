@@ -1,0 +1,28 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -57,9 +57,22 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn spec_entails_tla_forall<T, A>(spec: TempPred<T>, a_to_p: spec_fn(A) -> TempPred<T>)
+-    requires forall |a: A| spec.entails(#[trigger] a_to_p(a)),
+-    ensures spec.entails(tla_forall(a_to_p)),
++// Package the family together with its common guard.
++#[verifier(reject_recursive_types(T))]
++#[verifier(reject_recursive_types(A))]
++pub struct GuardedFamily<T, A> {
++    pub guard: TempPred<T>,
++    pub members: spec_fn(A) -> TempPred<T>,
++}
++
++pub open spec fn guarded_forall<T, A>(family: GuardedFamily<T, A>) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| family.guard.satisfied_by(ex) ==>
++        forall |a: A| #[trigger] (family.members)(a).satisfied_by(ex))
++}
++
++pub proof fn spec_entails_tla_forall<T, A>(spec: TempPred<T>, family: GuardedFamily<T, A>)
++    requires forall |a: A| spec.entails(family.guard.implies(#[trigger] (family.members)(a))),
++    ensures spec.entails(guarded_forall(family)),
+ {
+ }
+ 

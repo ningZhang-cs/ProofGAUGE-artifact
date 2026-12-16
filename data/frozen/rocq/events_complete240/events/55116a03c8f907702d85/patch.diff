@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -180,8 +180,10 @@
+       by exists i; exists o; split; rewrite /edge_rel //= iNo !eqxx.
+ Qed.
+ 
+-Lemma igraph_K4F_add_node (G : sgraph) (U : {set G}) :
+-  connected [set: G] -> forall x y, x \in CP U -> y \in CP U -> x != y ->
+-  K4_free (add_node G U) -> K4_free (add_edge (igraph G x y) istart iend).
+-Proof.
+-Admitted.
++Definition interval_with_closure (G : sgraph) (x y : G) (close : bool) : sgraph :=
++  if close then add_edge (igraph G x y) istart iend else igraph G x y.
++
++Lemma igraph_K4F_add_node (G : sgraph) (i o x y : G) (close : bool) :
++  connected [set: G] -> x \in cp i o -> y \in cp i o -> x != y ->
++  K4_free (add_edge G i o) -> K4_free (@interval_with_closure G x y close).
++Proof. Admitted.

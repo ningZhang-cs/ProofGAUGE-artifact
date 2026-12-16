@@ -1,0 +1,27 @@
+--- base_task.v
++++ changed_task.v
+@@ -175,10 +175,10 @@
+ 
+ (* TODO: move to preliminaries *)
+ Section eqv_inj.
+-  Variables (T1 T2 : finType) (e1 : rel T1) (e2 : rel T2) (f : T1 -> T2).
+-  Hypothesis eq_e : forall u v, e1 u v = e2 (f u) (f v).
+-  Hypothesis eq2E : forall u' v', e2 u' v' -> exists u v, u' = f u /\ v' = f v.
+-  Hypothesis f_inj : injective f. 
++  Context (T1 T2 : finType) (e1 : rel T1) (e2 : rel T2) (f : T1 -> T2).
++  Context (eq_e : forall u v, e1 u v = e2 (f u) (f v)).
++  Context (eq2E : forall u' v', e2 u' v' -> exists u v, u' = f u /\ v' = f v).
++  Context (f_inj : injective f). 
+ 
+   Lemma equiv_of_ff x y : equiv_of e2 (f x) (f y) = equiv_of e1 x y.
+   Proof.
+@@ -217,6 +217,6 @@
+ Qed.
+ 
+ Lemma rel_of_pairs_mapE (H G : eqType) (l : pairs G) (f : G -> H) (u' v' : H) :
+-    rel_of_pairs (map_pairs f l) u' v' -> exists u v : G, u' = f u /\ v' = f v.
+-Proof.
+-Admitted.
++  rel_of_pairs (map_pairs f l) u' v' <->
++  exists u v : G, (u, v) \in l /\ u' = f u /\ v' = f v.
++Proof. Admitted.

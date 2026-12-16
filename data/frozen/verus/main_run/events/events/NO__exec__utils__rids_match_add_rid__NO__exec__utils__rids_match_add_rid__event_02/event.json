@@ -1,0 +1,16 @@
+{
+  "event_id": "NO__exec__utils__rids_match_add_rid__event_02",
+  "task": "NO__exec__utils__rids_match_add_rid",
+  "task_file": "NO__exec__utils__rids_match_add_rid.rs",
+  "title": "Append request logs together",
+  "intent": "Add an executable operation that records a request in both matching logs and preserves their full-window match.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable operation appends the new ID to both logs and maintains the matching invariant.",
+  "affected_items": [
+    "ReqId",
+    "rids_match_add_rid",
+    "append_request"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Request dispatchers need one operation to keep their observation and ID logs synchronized."
+}

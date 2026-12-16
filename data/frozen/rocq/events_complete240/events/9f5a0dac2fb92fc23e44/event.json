@@ -1,0 +1,14 @@
+{
+  "event_id": "math_classes__theory__integers__to_ring_self__event_02",
+  "task_id": "math_classes__theory__integers__to_ring_self",
+  "title": "Apply an endomorphism twice",
+  "intent": "Change the public operation to apply an integer endomorphism twice, and show that the resulting value is unchanged.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The new two-step operation returns the original integer for every endomorphism.",
+  "changed_symbols": [
+    "apply_endomorphism_twice",
+    "to_ring_self"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A pipeline can evolve to run an operation in two stages while retaining its semantic guarantee."
+}

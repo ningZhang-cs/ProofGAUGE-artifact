@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__seq_unequal_preserved_by_add__event_04",
+  "task": "AL__seq_unequal_preserved_by_add",
+  "task_file": "AL__seq_unequal_preserved_by_add.rs",
+  "title": "Represent suffixes as two chunks",
+  "intent": "Change the suffix input to a two-part representation and preserve inequality after each append stage.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Distinct inputs remain distinct after appending the first chunk and after appending both chunks in order.",
+  "affected_items": [
+    "SuffixParts",
+    "seq_unequal_preserved_by_add"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Streaming and buffered consumers commonly receive a suffix as a chunk and a separate tail."
+}

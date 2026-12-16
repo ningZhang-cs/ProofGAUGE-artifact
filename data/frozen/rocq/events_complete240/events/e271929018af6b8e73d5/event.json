@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__preliminaries__last_mem__event_03",
+  "task_id": "graph_theory__theories__core__preliminaries__last_mem",
+  "title": "Include the fallback on empty input",
+  "intent": "Make the membership guarantee unconditional by including the fallback in the sequence being tested. This supports empty input as well as sequences that do not contain the fallback.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The result belongs to the original sequence extended at the front with the fallback, including when the sequence is empty.",
+  "changed_symbols": [
+    "last_mem"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A total list operation needs a useful guarantee for empty inputs and arbitrary defaults."
+}

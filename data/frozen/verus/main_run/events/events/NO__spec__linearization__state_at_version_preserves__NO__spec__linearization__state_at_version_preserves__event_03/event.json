@@ -1,0 +1,16 @@
+{
+  "event_id": "NO__spec__linearization__state_at_version_preserves__event_03",
+  "task": "NO__spec__linearization__state_at_version_preserves",
+  "task_file": "NO__spec__linearization__state_at_version_preserves.rs",
+  "title": "Support versions before initialization",
+  "intent": "Treat nonpositive versions as the initial state and extend the preservation lemma to those versions.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Any nonpositive version yields the initial state, and appending an entry preserves every version up to the original log length.",
+  "affected_items": [
+    "compute_nrstate_at_version",
+    "state_at_version_preserves",
+    "LogIdx"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A signed version is useful when callers compute a predecessor of the initial version."
+}

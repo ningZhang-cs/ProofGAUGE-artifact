@@ -1,0 +1,17 @@
+{
+  "event_id": "ST__subregion_L_condition_sufficient_to_create_wrpm_subregion__completion_s2_01",
+  "task": "ST__subregion_L_condition_sufficient_to_create_wrpm_subregion",
+  "task_file": "ST__subregion_L_condition_sufficient_to_create_wrpm_subregion.rs",
+  "title": "Support subregion ranges extending past the region",
+  "intent": "Allow a requested writable range to extend beyond the end of persistent memory, interpreting it only over addresses that exist in the region. Preserve the permission guarantee for every crash state of a compatible alternative view.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A range whose start is at or before the region end is accepted even when its length extends past the end; comparison predicates constrain only existing addresses, and the lemma still proves permission for alternative crash states.",
+  "affected_items": [
+    "memories_differ_only_where_subregion_allows",
+    "views_differ_only_where_subregion_allows",
+    "condition_sufficient_to_create_wrpm_subregion",
+    "lemma_condition_sufficient_to_create_wrpm_subregion"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers often use fixed-size windows at the end of a storage region, where the final window can be shorter than its nominal size."
+}

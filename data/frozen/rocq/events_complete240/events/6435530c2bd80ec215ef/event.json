@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__stalmarck__stalmarckMonotoneEx__event_01",
+  "task_id": "stalmarck__theories__Algorithm__stalmarck__stalmarckMonotoneEx",
+  "title": "Expose preservation of both starting states",
+  "intent": "Strengthen the monotonicity guarantee so the witness explicitly includes the enlarged input as well as the original result.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every returned reachable state includes both the enlarged input and the original result.",
+  "changed_symbols": [
+    "stalmarckMonotoneEx"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients frequently need both input preservation and propagation monotonicity in the same contract."
+}

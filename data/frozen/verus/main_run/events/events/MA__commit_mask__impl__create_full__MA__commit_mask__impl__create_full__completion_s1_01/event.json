@@ -1,0 +1,16 @@
+{
+  "event_id": "MA__commit_mask__impl__create_full__completion_s1_01",
+  "task": "MA__commit_mask__impl__create_full",
+  "task_file": "MA__commit_mask__impl__create_full.rs",
+  "title": "Preserve the mask generation when filling it",
+  "intent": "Track a caller-managed generation on each commit mask. Strengthen create_full so clients can rely on the generation remaining unchanged when all commit bits are set.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "After create_full, every commit bit is set and the mask generation equals its value on entry.",
+  "affected_items": [
+    "CommitMask",
+    "CommitMask::generation",
+    "CommitMask::create_full"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A caller may use a generation number to coordinate or identify mask revisions independently of filling the commit bits, and needs the operation to preserve that metadata."
+}

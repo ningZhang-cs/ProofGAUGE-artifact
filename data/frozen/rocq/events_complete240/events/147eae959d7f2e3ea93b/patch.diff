@@ -1,0 +1,29 @@
+--- base_task.v
++++ changed_task.v
+@@ -461,13 +461,21 @@
+    to [traverse]. In other words, composing a substitution and a (not
+    necessarily bijective) renaming yields another substitution. *)
+ 
++Definition complete_renaming (f : nat -> nat -> option nat) (depth x : nat) : nat :=
++  match f depth x with
++  | Some y => y
++  | None => x
++  end.
++
+ Lemma traverse_traverse_var:
+   forall `{Var V, Traverse V V, Traverse V T},
+   @TraverseFunctorial V _ T _ ->
+-  @TraverseRelative V T _ -> (* TraverseExtensional *)
++  @TraverseRelative V T _ ->
+   @TraverseIdentifiesVar V _ _ ->
+   forall f g t l,
+-  traverse g l (traverse_var f l t) =
+-  traverse (fun l x => g l (f l x)) l t.
+-Proof.
+-Admitted.
++  traverse g l (traverse_var (complete_renaming f) l t) =
++  traverse (fun depth x => match f depth x with
++                           | Some y => g depth y
++                           | None => g depth x
++                           end) l t.
++Proof. Admitted.

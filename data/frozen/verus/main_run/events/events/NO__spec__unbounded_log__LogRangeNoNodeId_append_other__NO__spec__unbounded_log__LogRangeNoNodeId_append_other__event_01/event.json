@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__spec__unbounded_log__LogRangeNoNodeId_append_other__event_01",
+  "task": "NO__spec__unbounded_log__LogRangeNoNodeId_append_other",
+  "task_file": "NO__spec__unbounded_log__LogRangeNoNodeId_append_other.rs",
+  "title": "Allow unrelated log updates during append",
+  "intent": "Relax the append lemma to accept any updated log that preserves the original interval and stores the new entry at the old tail.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The extended interval excludes the node even if the updated log also differs outside that interval.",
+  "affected_items": [
+    "LogRangeNoNodeId_append_other"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A log update may combine an append with changes outside the interval that a caller is checking."
+}

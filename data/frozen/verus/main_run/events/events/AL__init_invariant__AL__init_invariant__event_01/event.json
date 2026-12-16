@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__init_invariant__event_01",
+  "task": "AL__init_invariant",
+  "task_file": "AL__init_invariant.rs",
+  "title": "Guard invariant preservation with a global safety condition",
+  "intent": "Allow the inductive step to rely on a safety condition that the temporal specification maintains at every state.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The invariant follows when initialization holds and every guarded transition preserves it.",
+  "affected_items": [
+    "init_invariant"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Safety conditions such as resource validity are often established separately and needed to prove preservation."
+}

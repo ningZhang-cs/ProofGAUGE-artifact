@@ -1,0 +1,43 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -709,10 +709,21 @@
+ 
+ 
+ 
++// The controller policy controls whether the controller itself is checked.
++pub open spec fn relies_on_controller(other_id: int, controller_id: int, include_self: bool) -> bool {
++    include_self || other_id != controller_id
++}
++
++pub fn controller_rely_policy(other_id: i64, controller_id: i64, include_self: bool) -> (selected: bool)
++    ensures selected == relies_on_controller(other_id as int, controller_id as int, include_self)
++{
++    include_self || other_id != controller_id
++}
++
+ // File: controllers/vreplicaset_controller/proof/predicate.rs
+-pub open spec fn lifted_vrs_rely_condition(cluster: Cluster, controller_id: int) -> TempPred<ClusterState> {
++pub open spec fn lifted_vrs_rely_condition(cluster: Cluster, controller_id: int, include_self: bool) -> TempPred<ClusterState> {
+     lift_state(|s| {
+-        forall |other_id| cluster.controller_models.remove(controller_id).contains_key(other_id)
++        forall |other_id| cluster.controller_models.contains_key(other_id) && relies_on_controller(other_id, controller_id, include_self)
+             ==> #[trigger] vrs_rely(other_id)(s)
+     })
+ }
+@@ -840,13 +851,13 @@
+ 
+ // File: controllers/vreplicaset_controller/proof/helper_lemmas.rs
+ pub proof fn vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition(
+-    spec: TempPred<ClusterState>, cluster: Cluster, controller_id: int,
++    spec: TempPred<ClusterState>, cluster: Cluster, controller_id: int, include_self: bool,
+ )
+     ensures
+-        (forall |other_id| cluster.controller_models.remove(controller_id).contains_key(other_id)
++        (forall |other_id| cluster.controller_models.contains_key(other_id) && relies_on_controller(other_id, controller_id, include_self)
+             ==> spec.entails(always(lift_state(#[trigger] vrs_rely(other_id)))))
+         <==>
+-            spec.entails(always(lifted_vrs_rely_condition(cluster, controller_id))),
++            spec.entails(always(lifted_vrs_rely_condition(cluster, controller_id, include_self))),
+ {
+ }
+ 

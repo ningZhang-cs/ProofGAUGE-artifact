@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__CountableTypes__countable_sum__event_03",
+  "task_id": "zorns_lemma__CountableTypes__countable_sum",
+  "title": "Support an empty sum branch",
+  "intent": "Allow the left summand to be empty without requiring a countability witness for it.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "If the left type has no inhabitants, countability of the right type suffices for the sum.",
+  "changed_symbols": [
+    "countable_sum"
+  ],
+  "difficulty": "small",
+  "why_realistic": "An empty branch can arise after filtering a family, and callers may only have a witness for the remaining branch."
+}

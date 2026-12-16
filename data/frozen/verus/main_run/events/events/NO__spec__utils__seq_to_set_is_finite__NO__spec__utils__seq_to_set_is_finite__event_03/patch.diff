@@ -1,0 +1,22 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -42,9 +42,18 @@
+         seq_to_set(seq) == seq_to_set_rec(seq),
+ { unimplemented!()}
+ 
+-pub proof fn seq_to_set_is_finite<A>(seq: Seq<A>)
++pub open spec fn clamped_prefix<A>(seq: Seq<A>, end: int) -> Seq<A> {
++    if end <= 0 { Seq::empty() }
++    else if end >= seq.len() { seq }
++    else { seq.take(end) }
++}
++
++pub proof fn seq_to_set_is_finite<A>(seq: Seq<A>, end: int)
+     ensures
+         seq_to_set(seq).finite(),
++        seq_to_set(clamped_prefix(seq, end)).finite(),
++        end <= 0 ==> clamped_prefix(seq, end) == Seq::<A>::empty(),
++        end >= seq.len() ==> clamped_prefix(seq, end) == seq,
+ {
+ }
+ 

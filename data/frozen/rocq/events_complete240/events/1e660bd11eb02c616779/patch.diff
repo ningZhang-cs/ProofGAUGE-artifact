@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -255,9 +255,8 @@
+ Qed.
+ 
+ Lemma inverse_image_family_union_image
+-  {X Y : Type}
+-  (f : X -> Y)
+-  (F : Family Y) :
+-  inverse_image f (FamilyUnion F) = FamilyUnion (Im F (inverse_image f)).
+-Proof.
+-Admitted.
++  {X Y : Type} (f : X -> Y) (F : Family Y) :
++  inverse_image f (FamilyUnion F) = FamilyUnion (Im F (inverse_image f)) /\
++  (forall x, In (inverse_image f (FamilyUnion F)) x <->
++     exists S, In F S /\ In S (f x)).
++Proof. Admitted.

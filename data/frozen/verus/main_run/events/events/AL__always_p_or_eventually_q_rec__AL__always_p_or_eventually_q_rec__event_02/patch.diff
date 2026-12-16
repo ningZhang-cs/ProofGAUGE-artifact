@@ -1,0 +1,31 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -45,7 +45,7 @@
+ 	}
+ 
+ 
+-proof fn always_p_or_eventually_q_rec<T>(ex: Execution<T>, next: TempPred<T>, p: TempPred<T>, q: TempPred<T>, i: nat)
++proof fn always_p_or_eventually_q_proof<T>(ex: Execution<T>, next: TempPred<T>, p: TempPred<T>, q: TempPred<T>, i: nat)
+     requires
+         forall |idx| p.satisfied_by(ex.suffix(idx)) && next.satisfied_by(ex.suffix(idx)) ==> p.satisfied_by(ex.suffix(idx + 1)) || q.satisfied_by(ex.suffix(idx + 1)),
+         forall |idx| next.satisfied_by(#[trigger] ex.suffix(idx)),
+@@ -55,4 +55,19 @@
+ {
+ }
+ 
++
++fn always_p_or_eventually_q_rec<T>(ex: Ghost<Execution<T>>, next: Ghost<TempPred<T>>, p: Ghost<TempPred<T>>, q: Ghost<TempPred<T>>, i: u64) -> (result: u64)
++    requires
++        i < u64::MAX,
++        forall |idx| p@.satisfied_by(ex@.suffix(idx)) && next@.satisfied_by(ex@.suffix(idx)) ==> p@.satisfied_by(ex@.suffix(idx + 1)) || q@.satisfied_by(ex@.suffix(idx + 1)),
++        forall |idx| next@.satisfied_by(#[trigger] ex@.suffix(idx)),
++        forall |idx| !q@.satisfied_by(#[trigger] ex@.suffix(idx)),
++        p@.satisfied_by(ex@),
++    ensures
++        result == i + 1,
++        p@.satisfied_by(ex@.suffix(result as nat)),
++{
++    i + 1
++}
++
+ }

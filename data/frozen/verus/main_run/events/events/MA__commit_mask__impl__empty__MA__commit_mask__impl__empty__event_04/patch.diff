@@ -1,0 +1,46 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -28,15 +28,20 @@
+ 	}
+ 
+ pub struct CommitMask {
+-    mask: [usize; 8],     // size = COMMIT_MASK_FIELD_COUNT
++    low: [usize; 4],
++    high: [usize; 4],
+ }
+ 
+ impl CommitMask{
+ 
++    closed spec fn word(&self, i: int) -> usize {
++        if i < 4 { self.low[i] } else { self.high[i - 4] }
++    }
++
+     pub closed spec fn view(&self) -> Set<int> {
+         Set::new(|t: (int, usize)|
+                  0 <= t.0 < 8 && t.1 < 64
+-                 && is_bit_set(self.mask[t.0], t.1)
++                 && is_bit_set(self.word(t.0), t.1)
+         ).map(|t: (int, usize)| t.0 * 64 + t.1)
+     }
+ 
+@@ -49,9 +54,9 @@
+             let a = i / usize::BITS as int;
+             let b = (i % usize::BITS as int) as usize;
+             &&& a * 64 + b == i
+-            &&& is_bit_set(self.mask[a], b)
++            &&& is_bit_set(self.word(a), b)
+         }),
+-        forall|a: int, b: usize| 0 <= a < 8 && b < 64 && is_bit_set(self.mask[a], b)
++        forall|a: int, b: usize| 0 <= a < 8 && b < 64 && is_bit_set(self.word(a), b)
+             ==> #[trigger] self@.contains(a * 64 + b),
+ 	{
+ 		unimplemented!()
+@@ -60,7 +65,7 @@
+     pub fn empty() -> (cm: CommitMask)
+         ensures cm@ == Set::<int>::empty()
+     {
+-        let res = CommitMask { mask: [ 0, 0, 0, 0, 0, 0, 0, 0 ] };
++        let res = CommitMask { low: [0; 4], high: [0; 4] };
+         res
+     }
+ }

@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__Div__divides_pdiv__event_02",
+  "task_id": "bertrand__theories__Div__divides_pdiv",
+  "title": "Expose checked division",
+  "intent": "Add a checked division operation that reports a zero divisor explicitly, and establish its result for divisible inputs.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A positive divisor of the dividend yields a successful quotient and zero remainder; a zero divisor is rejected.",
+  "changed_symbols": [
+    "pdiv_checked",
+    "divides_pdiv"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Division APIs evolve as clients require clearer contracts, edge-case handling, or structured results."
+}

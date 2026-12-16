@@ -1,0 +1,14 @@
+{
+  "event_id": "graph_theory__theories__core__equiv__eqv_clot_iso__event_02",
+  "task_id": "graph_theory__theories__core__equiv__eqv_clot_iso",
+  "title": "Map independently supplied edge batches",
+  "intent": "Support the executable edge-mapping pipeline that maps two batches separately and concatenates the results.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Closing the concatenated source batches and transporting the result agrees with closing the separately mapped batches.",
+  "changed_symbols": [
+    "eqv_clot_iso",
+    "map_pair_batches"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Streaming graph imports commonly accumulate edges in batches while preserving their order."
+}

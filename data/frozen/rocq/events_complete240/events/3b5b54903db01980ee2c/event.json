@@ -1,0 +1,14 @@
+{
+  "event_id": "graph_theory__theories__core__arc__head_arc__event_02",
+  "task_id": "graph_theory__theories__core__arc__head_arc",
+  "title": "Include the destination in an arc",
+  "intent": "Introduce a closed arc that appends the destination and certify membership of both endpoints.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The closed arc contains both the starting and destination vertices for distinct members of a unique cycle.",
+  "changed_symbols": [
+    "closed_arc",
+    "head_arc"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Graph APIs commonly offer inclusive paths when consumers need both endpoint vertices."
+}

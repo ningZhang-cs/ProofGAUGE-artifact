@@ -1,0 +1,14 @@
+{
+  "event_id": "NR__impl_u__l1__impl2__lemma_interp_aux_between__event_01",
+  "task": "NR__impl_u__l1__impl2__lemma_interp_aux_between",
+  "task_file": "NR__impl_u__l1__impl2__lemma_interp_aux_between.rs",
+  "title": "Expose the owning entry",
+  "intent": "Guarantee that every interpreted mapping has an owning entry in the scanned suffix.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The returned mapping is backed by an entry at or after the starting index.",
+  "affected_items": [
+    "Directory::lemma_interp_aux_between"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers need the responsible entry to inspect its metadata."
+}

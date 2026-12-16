@@ -1,0 +1,14 @@
+{
+  "event_id": "hoare_tut__exgcd__gcd_partial_proof__event_03",
+  "task_id": "hoare_tut__exgcd__gcd_partial_proof",
+  "title": "Handle zero inputs before the loop",
+  "intent": "Short-circuit either zero input by copying the other register before entering the subtraction loop.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Zero-input executions terminate through a direct assignment and produce a gcd, including when both inputs are zero.",
+  "changed_symbols": [
+    "gcd",
+    "gcd_partial_proof"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "The subtraction loop otherwise does not progress when exactly one input is zero."
+}

@@ -1,0 +1,15 @@
+{
+  "event_id": "VE__regular__repetition__impl2__lemma_parse_length_helper__event_04",
+  "task": "VE__regular__repetition__impl2__lemma_parse_length_helper",
+  "task_file": "VE__regular__repetition__impl2__lemma_parse_length_helper.rs",
+  "title": "Represent repetition as head and tail",
+  "intent": "Define repeated parsing by parsing the first item and then recursively parsing the remaining items on the suffix.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The repetition specification builds the result from its head and recursive tail while preserving the input-length bound.",
+  "affected_items": [
+    "spec_parse_helper",
+    "lemma_parse_length_helper"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A head-first representation aligns repetition with streaming parsers and recursive sequence consumers."
+}

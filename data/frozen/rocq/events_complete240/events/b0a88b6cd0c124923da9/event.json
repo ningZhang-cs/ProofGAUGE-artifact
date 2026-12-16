@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Plump__Ord_Succ__event_01",
+  "task_id": "zfc__Plump__Ord_Succ",
+  "title": "Expose successor membership in the contract",
+  "intent": "Strengthen the successor theorem to record that an ordinal belongs to its successor.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every ordinal has an ordinal successor containing it.",
+  "changed_symbols": [
+    "Ord_Succ"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Ordinal libraries evolve their set-level APIs and maintain closure guarantees as client requirements change."
+}

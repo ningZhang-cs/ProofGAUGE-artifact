@@ -1,0 +1,19 @@
+--- base_task.v
++++ changed_task.v
+@@ -9,6 +9,13 @@
+ #[global]
+ Hint Rewrite negb_orb negb_andb negb_involutive if_negb : bool_rw.
+ 
+-Lemma negb_true : forall a, negb a = true -> a = false.
+-Proof.
+-Admitted.
++Inductive signal : Type := Low | High.
++
++Definition signal_negb (a : signal) : signal :=
++  match a with
++  | Low => High
++  | High => Low
++  end.
++
++Lemma negb_true : forall a, signal_negb a = High -> a = Low.
++Proof. Admitted.

@@ -1,0 +1,36 @@
+--- base_task.v
++++ changed_task.v
+@@ -61,6 +61,11 @@
+   | MINUS => Zminus
+  end.
+ 
++(** The loop guard compares magnitudes, so opposite signs do not count as
++    distinct values. *)
++Definition magnitude_neq_bool (x y : Z) : bool :=
++  Zneq_bool (Z.abs x) (Z.abs y).
++
+ (** I consider only three comparison operators [EQ], [NEQ] and
+ [LE]. Their meaning is given by [eval_relOP] below *)
+ Inductive relOP: Type := EQ | NEQ | LE.
+@@ -68,7 +73,7 @@
+ Definition eval_relOP: relOP -> Z -> Z -> bool :=
+  fun op => match op with
+   | EQ => Zeq_bool
+-  | NEQ => Zneq_bool
++  | NEQ => magnitude_neq_bool
+   | LE => Zle_bool
+  end.
+ 
+@@ -124,8 +129,7 @@
+ 
+ Global Hint Resolve Zgcd_minus: zarith.
+ 
+-(** Two other lemmas relating [Zneq_bool] function with inequality
+-relation *)
+-Lemma Zneq_bool_false: forall x y, Zneq_bool x y=false -> x=y.
+-Proof.
+-Admitted.
++(** A false magnitude comparison identifies equal absolute values. *)
++Lemma Zneq_bool_false: forall x y,
++  magnitude_neq_bool x y = false -> Z.abs x = Z.abs y.
++Proof. Admitted.

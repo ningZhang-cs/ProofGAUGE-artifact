@@ -1,0 +1,14 @@
+{
+  "event_id": "math_classes__implementations__ne_list__list_map__event_04",
+  "task_id": "math_classes__implementations__ne_list__list_map",
+  "title": "Build mapped lists from their head and tail",
+  "intent": "Refactor mapping to rebuild the nonempty list from its mapped head and ordinary list tail.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The head-and-tail implementation has the same standard list mapping behavior.",
+  "changed_symbols": [
+    "map",
+    "list_map"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Reusing the head-and-tail conversion centralizes construction around existing list operations."
+}

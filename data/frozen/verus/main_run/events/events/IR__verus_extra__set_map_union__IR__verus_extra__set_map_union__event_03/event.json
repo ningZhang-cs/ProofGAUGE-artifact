@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__verus_extra__set_map_union__event_03",
+  "task": "IR__verus_extra__set_map_union",
+  "task_file": "IR__verus_extra__set_map_union.rs",
+  "title": "Allow an absent second input set",
+  "intent": "Allow the second input set to be absent, treating it as the empty set while preserving the mapped-union guarantee.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The lemma works for both an absent second set and a present second set.",
+  "affected_items": [
+    "set_map_union"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An optional input naturally represents a missing source in aggregation pipelines."
+}

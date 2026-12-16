@@ -1,0 +1,24 @@
+--- base_task.v
++++ changed_task.v
+@@ -177,7 +177,18 @@
+ Qed.
+ 
+ 
++Definition Paire_optional_left (A : option Ens) (B : Ens) : Ens :=
++  match A with Some a => Paire a B | None => Sing B end.
++
++Definition optional_EQC (A A' : option Ens) : Type :=
++  match A, A' with
++  | Some a, Some a' => EQC a a'
++  | None, None => unit
++  | _, _ => Empty_set
++  end.
++
+ Theorem Paire_sound_leftC :
+- forall A A' B : Ens, EQC A A' -> EQC (Paire A B) (Paire A' B).
+-Proof.
+-Admitted.
++ forall (A A' : option Ens) (B : Ens), optional_EQC A A' ->
++ EQC (Paire_optional_left A B) (Paire_optional_left A' B).
++
++Proof. Admitted.

@@ -1,0 +1,13 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Q_field__add_sub_le1__event_03",
+  "task_id": "qarith_stern_brocot__theories__Q_field__add_sub_le1",
+  "title": "Include equal operands",
+  "intent": "Allow the subtraction bound to cover equal operands, where a positive residual cannot represent zero.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The bound holds when b is at most a and either the operands are equal or the positive residual fits in c.",
+  "changed_symbols": [
+    "add_sub_le1"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A rational arithmetic API often needs to handle equality without encoding zero as a positive rational."
+}

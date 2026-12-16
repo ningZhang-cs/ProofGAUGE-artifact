@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__equiv__equiv_of_sub__event_04",
+  "task_id": "graph_theory__theories__core__equiv__equiv_of_sub",
+  "title": "Accept an explicit edge list",
+  "intent": "Move the closure-containment interface from an arbitrary relation to the existing pair-list graph representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "If every listed edge belongs to an equivalence relation, its list-based equivalence closure is contained in that relation.",
+  "changed_symbols": [
+    "equiv_of_sub"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Finite graph APIs commonly expose edge lists and their closures instead of raw membership predicates."
+}

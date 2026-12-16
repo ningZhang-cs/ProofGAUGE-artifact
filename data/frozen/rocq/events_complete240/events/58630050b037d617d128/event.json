@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Plump__Ord_Succ__event_03",
+  "task_id": "zfc__Plump__Ord_Succ",
+  "title": "Allow nonordinal successor inputs",
+  "intent": "Remove the ordinal-input restriction so ordinal subsets can be collected for any set.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The ordinal-subset collection is ordinal even for nonordinal inputs.",
+  "changed_symbols": [
+    "Ord_Succ"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Ordinal libraries evolve their set-level APIs and maintain closure guarantees as client requirements change."
+}

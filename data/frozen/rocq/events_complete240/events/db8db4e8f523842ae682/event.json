@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Ordinal_theory__ex_rk__event_02",
+  "task_id": "zfc__Ordinal_theory__ex_rk",
+  "title": "Return a predecessor stage",
+  "intent": "Change rank construction to return an ordinal whose successor stage contains the input. This makes the stage that precedes membership available to callers.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The returned ordinal L satisfies IN E (Vee (Succ L)).",
+  "changed_symbols": [
+    "ex_rk"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A predecessor stage is useful for computations that add a successor layer themselves."
+}

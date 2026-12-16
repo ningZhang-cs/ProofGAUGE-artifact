@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -56,6 +56,5 @@
+ Theorem lt_mult_rev_0_l a b : 0 < a * b -> 0 < a .
+ Proof. case a; simpl; auto with arith. Qed.
+ 
+-Theorem lt_mult_rev_0_r a b : 0 < a * b -> 0 < b .
+-Proof.
+-Admitted.
++Theorem lt_mult_rev_0_r a b : 0 < a * b <-> 0 < a /\ 0 < b.
++Proof. Admitted.

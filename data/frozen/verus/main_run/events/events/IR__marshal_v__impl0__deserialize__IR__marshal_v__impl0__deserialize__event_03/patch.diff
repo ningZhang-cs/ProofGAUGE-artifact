@@ -1,0 +1,49 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -129,18 +129,41 @@
+     }
+ 
+     open spec fn ghost_serialize(&self) -> Seq<u8> {
+-        spec_u64_to_le_bytes(*self)
++        if *self == 0 { seq![0u8] } else { seq![1u8] + spec_u64_to_le_bytes(*self) }
+     }
+ 
+     exec fn deserialize(data: &Vec<u8>, start: usize) -> (res: Option<(Self, usize)>) {
+-        if data.len() < 8 {
++        if start >= data.len() {
+             return None;
+         }
+-        if start > data.len() - 8 {
++        if data[start] == 0 {
++            return Some((0, start + 1));
++        }
++        if data[start] != 1 || data.len() - start < 9 {
++            return None;
++        }
++        let payload = start + 1;
++        let end = start + 9;
++        let v = u64_from_le_bytes(slice_subrange(data.as_slice(), payload, end));
++        if v == 0 {
+             return None;
+         }
+-        let end = start + 8;
+-        let v = u64_from_le_bytes(slice_subrange(data.as_slice(), start, end));
++        let encoded = u64_to_le_bytes(v);
++        let mut i: usize = 0;
++        while i < 8
++            invariant
++                i <= 8,
++                encoded@ == spec_u64_to_le_bytes(v),
++                encoded@.len() == 8,
++                payload + 8 <= data.len(),
++                forall|j: int| 0 <= j < i ==> encoded@[j] == data@[payload as int + j],
++            decreases 8 - i,
++        {
++            if encoded[i] != data[payload + i] {
++                return None;
++            }
++            i = i + 1;
++        }
+         let ret = Some((v, end));
+         ret
+     }

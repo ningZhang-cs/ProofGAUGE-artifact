@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__impl__next_run__event_01",
+  "task": "MA__commit_mask__impl__next_run",
+  "task_file": "MA__commit_mask__impl__next_run.rs",
+  "title": "Specify where the next run begins",
+  "intent": "Guarantee that the returned run starts at or after the requested index and that no committed bits were skipped.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The result begins at or after idx and every bit between idx and the result is clear.",
+  "affected_items": [
+    "CommitMask::next_run"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers can use the result to safely skip the searched prefix."
+}

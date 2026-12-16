@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -82,7 +82,8 @@
+       auto with arith.
+ Qed.
+ 
++Require Import Lia.
++
+ Lemma countable_sum (X Y : Type) :
+-  CountableT X -> CountableT Y -> CountableT (X + Y).
+-Proof.
+-Admitted.
++  (X -> False) -> CountableT Y -> CountableT (X + Y).
++Proof. Admitted.

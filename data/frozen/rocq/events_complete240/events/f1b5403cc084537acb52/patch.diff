@@ -1,0 +1,23 @@
+--- base_task.v
++++ changed_task.v
+@@ -16,8 +16,18 @@
+ exists a0; split; auto.
+ Qed.
+ 
++From Coq Require Import PeanoNat.
++
++Fixpoint map_indexed_from {A B : Type} (f : nat -> A -> B)
++    (start : nat) (xs : list A) : list B :=
++ match xs with
++ | nil => nil
++ | x :: rest => f start x :: map_indexed_from f (S start) rest
++ end.
++
+ Lemma map_app :
+- forall (A B : Type) (f : A -> B) (l1 l2 : list A),
+- map f (l1 ++ l2) = map f l1 ++ map f l2.
++ forall (A B : Type) (f : nat -> A -> B) (start : nat) (l1 l2 : list A),
++ map_indexed_from f start (l1 ++ l2) =
++ map_indexed_from f start l1 ++ map_indexed_from f (start + length l1) l2.
+ Proof.
+ Admitted.

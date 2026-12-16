@@ -1,0 +1,15 @@
+{
+  "event_id": "reglang__theories__two_way__ord2P__event_02",
+  "task_id": "reglang__theories__two_way__ord2P",
+  "title": "Provide an executable interior lookup",
+  "intent": "Add an executable lookup and connect it to the position classifier.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Markers return None and interior positions return their corresponding indices.",
+  "changed_symbols": [
+    "ord2_spec",
+    "ord2P",
+    "ord2_index"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Automaton execution needs an index for reading the input word."
+}

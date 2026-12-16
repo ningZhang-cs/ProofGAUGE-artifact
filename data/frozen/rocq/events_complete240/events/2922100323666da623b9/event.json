@@ -1,0 +1,13 @@
+{
+  "event_id": "math_classes__varieties__semirings__decode_morphism_and_ops__event_02",
+  "task_id": "math_classes__varieties__semirings__decode_morphism_and_ops",
+  "title": "Decode a composed endomorphism",
+  "intent": "Decode two successive applications of an algebra endomorphism as a semiring morphism.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The decoded function applies the supplied endomorphism twice.",
+  "changed_symbols": [
+    "decode_morphism_and_ops"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Composition is a standard way to execute an endomorphism repeatedly."
+}

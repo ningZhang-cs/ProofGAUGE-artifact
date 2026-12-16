@@ -1,0 +1,13 @@
+{
+  "event_id": "math_classes__theory__strong_setoids__projected_strong_setoid__event_03",
+  "task_id": "math_classes__theory__strong_setoids__projected_strong_setoid",
+  "title": "Allow empty source without a target setoid",
+  "intent": "Support an empty source even when no strong setoid instance can be supplied for the target.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A target strong setoid or a proof that the source is empty suffices to construct the source strong setoid.",
+  "changed_symbols": [
+    "projected_strong_setoid"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Empty domains arise in generic constructions and should not require unrelated target structure."
+}

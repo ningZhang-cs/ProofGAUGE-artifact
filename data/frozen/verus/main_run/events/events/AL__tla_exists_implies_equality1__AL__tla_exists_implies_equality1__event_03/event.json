@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__tla_exists_implies_equality1__event_03",
+  "task": "AL__tla_exists_implies_equality1",
+  "task_file": "AL__tla_exists_implies_equality1.rs",
+  "title": "Support empty witness domains",
+  "intent": "Restrict existential witnesses to a supplied set and make the implication distribution law handle empty sets.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The distributed form is guarded by domain nonemptiness, so an empty domain yields false even when the antecedent is false.",
+  "affected_items": [
+    "tla_exists_in",
+    "tla_exists_implies_equality1"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Real systems frequently quantify over dynamic candidate sets that can be empty."
+}

@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -939,6 +939,5 @@
+ Qed.
+ 
+ 
+-Lemma Zmin_cancel_Zlt : forall x y : Z, (- x < - y)%Z -> (y < x)%Z.
+-Proof.
+-Admitted.
++Lemma Zmin_cancel_Zlt : forall x y : Z, (- x < - y)%Z <-> (y < x)%Z.
++Proof. Admitted.

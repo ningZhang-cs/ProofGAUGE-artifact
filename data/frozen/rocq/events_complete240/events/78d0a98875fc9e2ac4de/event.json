@@ -1,0 +1,14 @@
+{
+  "event_id": "poltac__NatAux__mult_lt_compat_l__event_04",
+  "task_id": "poltac__NatAux__mult_lt_compat_l",
+  "title": "Represent scaling by repeated addition",
+  "intent": "Represent scaling as iteration of an addition step and adapt the monotonicity theorem to this executable representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Repeatedly adding p produces strictly ordered results for strictly ordered iteration counts when p is positive.",
+  "changed_symbols": [
+    "scale",
+    "mult_lt_compat_l"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An iterator-based implementation can expose a stepwise scaling operation while preserving the mathematical ordering contract."
+}

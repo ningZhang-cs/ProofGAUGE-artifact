@@ -1,0 +1,15 @@
+{
+  "event_id": "NO__spec__unbounded_log__LogRangeMatchesQueue_update_change__event_03",
+  "task": "NO__spec__unbounded_log__LogRangeMatchesQueue_update_change",
+  "task_file": "NO__spec__unbounded_log__LogRangeMatchesQueue_update_change.rs",
+  "title": "Treat reversed log ranges as empty",
+  "intent": "Support empty log ranges even when their lower bound exceeds their upper bound.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "An empty or reversed range matches exactly when the queue cursor is at the end, and update changes preserve the match.",
+  "affected_items": [
+    "LogRangeMatchesQueue",
+    "LogRangeMatchesQueue_update_change"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers may naturally construct empty ranges after clipping or advancing a cursor."
+}

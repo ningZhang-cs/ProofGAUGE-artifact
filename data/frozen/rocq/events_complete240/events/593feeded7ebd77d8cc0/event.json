@@ -1,0 +1,13 @@
+{
+  "event_id": "sudoku__theories__ListOp__list_nat_eq_correct__event_01",
+  "task_id": "sudoku__theories__ListOp__list_nat_eq_correct",
+  "title": "Expose both Boolean outcomes",
+  "intent": "Strengthen the equality contract to characterize both true and false results.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The comparator returns true exactly for equal lists and false exactly for unequal lists.",
+  "changed_symbols": [
+    "list_nat_eq_correct"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need direct iff facts for both outcomes when branching on a Boolean."
+}

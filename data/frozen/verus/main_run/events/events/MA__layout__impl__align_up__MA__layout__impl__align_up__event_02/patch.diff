@@ -1,0 +1,22 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -31,15 +31,11 @@
+         res % y == 0,
+         (res / y * y) == res,
+ {
+-    let mask = y - 1;
+-
+-    if ((y & mask) == 0) { // power of two?
+-        let res = (x + mask) & !mask;
+-        res
++    let rem = x % y;
++    if rem == 0 {
++        x
+     } else {
+-        let res = ((x + mask) / y) * y;
+-        res
++        x + (y - rem)
+     }
+ }
+-
+ }

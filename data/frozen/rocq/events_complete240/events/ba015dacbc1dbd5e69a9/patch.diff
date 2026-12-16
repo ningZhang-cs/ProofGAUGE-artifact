@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -78,7 +78,10 @@
+ 
+ 
+ 
++Definition Couple_overwrite_right (left old replacement : Ens) : Ens :=
++  Couple left replacement.
++
+ Theorem Couple_inj_right :
+- forall A A' B B' : Ens, EQ (Couple A A') (Couple B B') -> EQ A' B'.
+-Proof.
+-Admitted.
++ forall A old new B old' new' : Ens,
++ EQ (Couple_overwrite_right A old new) (Couple_overwrite_right B old' new') -> EQ new new'.
++Proof. Admitted.

@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__verus_extra__map_fold_finite__event_01",
+  "task": "IR__verus_extra__map_fold_finite",
+  "task_file": "IR__verus_extra__map_fold_finite.rs",
+  "title": "Bound the mapped image size",
+  "intent": "Guarantee that mapping a finite set produces no more distinct values than the input has elements.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The mapped set is finite and its cardinality is at most the input cardinality.",
+  "affected_items": [
+    "map_fold_finite"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients allocating storage for distinct mapped values need a reliable upper bound."
+}

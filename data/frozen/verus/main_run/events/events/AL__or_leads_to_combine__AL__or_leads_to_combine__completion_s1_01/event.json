@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__or_leads_to_combine__completion_s1_01",
+  "task": "AL__or_leads_to_combine",
+  "task_file": "AL__or_leads_to_combine.rs",
+  "title": "Represent disjunctions as a sequence of alternatives",
+  "intent": "Refactor the leads-to combination rule to accept a finite sequence of alternatives instead of two separate predicates. Establish the combined rule for every sequence, including an empty one.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "If the specification entails that each predicate in the sequence leads to r, it entails that their disjunction leads to r; the empty disjunction is false.",
+  "affected_items": [
+    "any_of",
+    "or_leads_to_combine"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Temporal specifications often collect a variable number of alternative conditions, and a sequence representation avoids nesting binary disjunctions and repeated pairwise combination."
+}

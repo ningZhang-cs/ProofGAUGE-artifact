@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -44,7 +44,11 @@
+ Lemma or_True_iff : forall P, (P \/ True) <-> True.
+ Proof. intuition. Qed.
+ 
+-(** Implication **)
+-Lemma impl_True_iff : forall (P : Prop), (True -> P) <-> P.
++(** Implication: use a dedicated representation for trivial evidence. **)
++Record truth_token : Prop := {
++  truth_token_valid : True
++}.
++
++Lemma impl_True_iff : forall P : Prop, (truth_token -> P) <-> P.
+ Proof.
+ Admitted.

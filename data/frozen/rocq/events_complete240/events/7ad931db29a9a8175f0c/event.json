@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__Ordinals__ord_successor_or_limit__event_01",
+  "task_id": "zorns_lemma__Ordinals__ord_successor_or_limit",
+  "title": "Expose a predecessor witness",
+  "intent": "Require the successor case to expose a predecessor up to ordinal equivalence.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every ordinal has either an equivalent successor with an explicit predecessor or is a limit.",
+  "changed_symbols": [
+    "ord_successor_or_limit"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need an explicit predecessor to use a classification result."
+}

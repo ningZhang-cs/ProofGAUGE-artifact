@@ -1,0 +1,19 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -101,14 +101,13 @@
+         requires
+             self.requires(),
+             self.wf_helper(vs, n),
+-            self.spec_serialize(vs).len() <= usize::MAX,
+         ensures
+             forall|i: int|
+                 #![auto]
+-                0 <= i < vs.len() ==> self.0.spec_serialize(vs[i]).len() <= usize::MAX,
++                0 <= i < vs.len() ==> self.0.spec_serialize(vs[i]).len() <= self.spec_serialize(vs).len(),
+             forall|i: int|
+                 #![auto]
+-                0 <= i < vs.len() ==> self.spec_serialize(vs.take(i as int)).len() <= usize::MAX,
++                0 <= i <= vs.len() ==> self.spec_serialize(vs.take(i as int)).len() <= self.spec_serialize(vs).len(),
+     {
+     }
+ 

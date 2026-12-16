@@ -1,0 +1,22 @@
+--- base_task.v
++++ changed_task.v
+@@ -438,11 +438,14 @@
+ Arguments find_min [A].
+ Arguments find_max [A].
+ 
+-(** Permutation is compatible with fold_left *)
++(** A reversed buffer stores its logical first item at the end. *)
++Definition fold_left_rev_buffer {A B : Type} (f : A -> B -> A)
++    (buffer : list B) (a : A) : A := fold_left f (rev buffer) a.
++
+ Theorem fold_left_permutation :
+  forall (A B : Type) (f : A -> B -> A),
+  (forall (a : A) (b1 b2 : B), f (f a b1) b2 = f (f a b2) b1) ->
+- forall (a : A) (l1 l2 : list B),
+- Permutation l1 l2 -> fold_left f l1 a = fold_left f l2 a.
+-Proof.
+-Admitted.
++ forall (a : A) (buffer1 buffer2 : list B),
++ Permutation buffer1 buffer2 ->
++ fold_left_rev_buffer f buffer1 a = fold_left_rev_buffer f buffer2 a.
++Proof. Admitted.

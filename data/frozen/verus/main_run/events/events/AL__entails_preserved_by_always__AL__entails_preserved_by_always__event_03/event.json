@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__entails_preserved_by_always__event_03",
+  "task": "AL__entails_preserved_by_always",
+  "task_file": "AL__entails_preserved_by_always.rs",
+  "title": "Support empty finite observation windows",
+  "intent": "Extend the preservation result to finite observation windows, including an empty window.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Entailment is preserved over every finite horizon, including count zero, as well as over an unbounded execution.",
+  "affected_items": [
+    "always_for",
+    "entails_preserved_by_always"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Finite traces and zero-length monitoring windows arise when evaluating bounded runs and initialization cases."
+}

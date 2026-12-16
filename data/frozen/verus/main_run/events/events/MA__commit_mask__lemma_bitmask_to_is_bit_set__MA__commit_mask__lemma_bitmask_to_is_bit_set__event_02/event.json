@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__commit_mask__lemma_bitmask_to_is_bit_set__event_02",
+  "task": "MA__commit_mask__lemma_bitmask_to_is_bit_set",
+  "task_file": "MA__commit_mask__lemma_bitmask_to_is_bit_set.rs",
+  "title": "Keep the sentinel bit enabled",
+  "intent": "Add an executable mask constructor that always sets bit zero as a sentinel, and update the bit-range lemma to describe its result.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The constructor returns the requested contiguous field with bit zero set, and the lemma identifies precisely those set bits.",
+  "affected_items": [
+    "lemma_bitmask_to_is_bit_set",
+    "make_commit_mask"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Commit masks can reserve a permanent sentinel bit to distinguish initialized state."
+}

@@ -1,0 +1,31 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -363,7 +363,7 @@
+     &&& proc_tree_wf(root_proc, proc_tree_dom, old_proc_perms)
+     &&& proc_tree_dom.contains(proc_ptr)
+     &&& old_proc_perms[proc_ptr].value().children@ == Seq::<ProcPtr>::empty()
+-    &&& old_proc_perms[proc_ptr].value().depth != 0
++    &&& (old_proc_perms[proc_ptr].value().depth != 0 || proc_tree_dom == Set::<ProcPtr>::empty().insert(proc_ptr))
+     &&& new_proc_perms.dom() == old_proc_perms.dom().remove(proc_ptr)
+     &&& forall|p_ptr: ProcPtr|
+         #![trigger proc_tree_dom.contains(p_ptr)]
+@@ -386,14 +386,14 @@
+             && old_proc_perms[proc_ptr].value().uppertree_seq@.contains(p_ptr) == false
+             ==> new_proc_perms[p_ptr].value().subtree_set
+             =~= old_proc_perms[p_ptr].value().subtree_set
+-    &&& new_proc_perms[old_proc_perms[proc_ptr].value().parent.unwrap()].value().children@ 
+-        =~= old_proc_perms[old_proc_perms[proc_ptr].value().parent.unwrap()].value().children@.remove_value(proc_ptr)
+-    &&&
+-    forall|v:ProcPtr|
++    &&& (old_proc_perms[proc_ptr].value().depth != 0 ==> new_proc_perms[old_proc_perms[proc_ptr].value().parent.unwrap()].value().children@ 
++        =~= old_proc_perms[old_proc_perms[proc_ptr].value().parent.unwrap()].value().children@.remove_value(proc_ptr))
++    &&& (old_proc_perms[proc_ptr].value().depth != 0 ==>
++    (forall|v:ProcPtr|
+     #![auto]
+     new_proc_perms[old_proc_perms[proc_ptr].value().parent.unwrap()].value().children@.contains(v) ==> 
+         old_proc_perms[old_proc_perms[proc_ptr].value().parent.unwrap()].value().children.get_node_ref(v) == 
+-            new_proc_perms[old_proc_perms[proc_ptr].value().parent.unwrap()].value().children.get_node_ref(v)
++            new_proc_perms[old_proc_perms[proc_ptr].value().parent.unwrap()].value().children.get_node_ref(v)))
+ }
+ 
+ pub proof fn remove_proc_preserve_tree_inv_2(

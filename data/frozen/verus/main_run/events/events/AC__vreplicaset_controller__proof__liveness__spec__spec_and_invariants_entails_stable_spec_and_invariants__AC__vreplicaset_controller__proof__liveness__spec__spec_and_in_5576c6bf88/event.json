@@ -1,0 +1,14 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__spec__spec_and_invariants_entails_stable_spec_and_invariants__completion_s2_01",
+  "task": "AC__vreplicaset_controller__proof__liveness__spec__spec_and_invariants_entails_stable_spec_and_invariants",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__spec__spec_and_invariants_entails_stable_spec_and_invariants.rs",
+  "title": "Support rely guarantees established by invariants",
+  "intent": "Allow the stability lemma to be used when other controllers satisfy their rely conditions only for executions that also satisfy the derived invariants. Require those rely conditions on the combined specification and invariants.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The lemma proves the same stable specification and invariants when each other controller’s always-rely condition follows from the specification conjoined with the derived invariants, even if the specification alone does not establish it.",
+  "affected_items": [
+    "spec_and_invariants_entails_stable_spec_and_invariants"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Controller interference guarantees can depend on cluster safety invariants; callers that establish these together should be able to use the stability result without proving a stronger standalone rely guarantee."
+}

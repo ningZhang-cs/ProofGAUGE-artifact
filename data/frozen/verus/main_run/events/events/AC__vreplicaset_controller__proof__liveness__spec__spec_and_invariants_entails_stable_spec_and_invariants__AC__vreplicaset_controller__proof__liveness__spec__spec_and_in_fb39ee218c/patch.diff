@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -4487,7 +4487,7 @@
+             ==> spec.entails(always(lift_state(#[trigger] vrs_rely(other_id)))),
+     ensures 
+         spec.and(derived_invariants_since_beginning(vrs, cluster, controller_id))
+-            .entails(stable_spec(cluster, controller_id).and(invariants(vrs, cluster, controller_id))),
++            .entails(stable_spec(cluster, controller_id).and(invariants(vrs, cluster, controller_id)).and(lift_state(cluster.init()))),
+ {
+ }
+ 

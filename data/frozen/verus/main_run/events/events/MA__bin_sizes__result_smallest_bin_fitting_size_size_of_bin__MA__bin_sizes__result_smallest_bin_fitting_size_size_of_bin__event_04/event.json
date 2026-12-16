@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__result_smallest_bin_fitting_size_size_of_bin__event_04",
+  "task": "MA__bin_sizes__result_smallest_bin_fitting_size_size_of_bin",
+  "task_file": "MA__bin_sizes__result_smallest_bin_fitting_size_size_of_bin.rs",
+  "title": "Build the range check from the upper end",
+  "intent": "Represent the recursive range check by removing the last index at each step.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The same half-open range guarantee holds with a check that recurses on the upper endpoint.",
+  "affected_items": [
+    "check_smallest_bin_fitting_size_size_of_bin",
+    "result_smallest_bin_fitting_size_size_of_bin"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A range summary built incrementally from its upper end is convenient when extending a range."
+}

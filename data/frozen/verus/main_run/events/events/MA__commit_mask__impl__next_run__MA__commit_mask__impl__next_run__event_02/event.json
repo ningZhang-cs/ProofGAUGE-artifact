@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__impl__next_run__event_02",
+  "task": "MA__commit_mask__impl__next_run",
+  "task_file": "MA__commit_mask__impl__next_run.rs",
+  "title": "Limit returned runs to 64 bits",
+  "intent": "Cap each returned run at 64 bits so consumers can process one machine-word-sized batch at a time.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The scan returns at most 64 committed bits per call.",
+  "affected_items": [
+    "CommitMask::next_run"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A fixed-size batch is convenient for consumers with word-sized operations."
+}

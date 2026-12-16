@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__Bertrand__upper_bound__event_04",
+  "task_id": "bertrand__theories__Bertrand__upper_bound",
+  "title": "Package the prime-free interval",
+  "intent": "Represent the open interval as a pair of endpoints and expose prime-freeness through a reusable predicate.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The same strict bound follows when the pair (n, 2*n) describes a prime-free open interval.",
+  "changed_symbols": [
+    "prime_free_open",
+    "upper_bound"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Packaging interval endpoints makes the predicate reusable by clients working with explicit ranges."
+}

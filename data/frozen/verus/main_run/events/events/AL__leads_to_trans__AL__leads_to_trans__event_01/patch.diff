@@ -1,0 +1,19 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -125,11 +125,14 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn leads_to_trans<T>(spec: TempPred<T>, p: TempPred<T>, q: TempPred<T>, r: TempPred<T>)
++pub proof fn leads_to_trans<T>(spec: TempPred<T>, p: TempPred<T>, s: TempPred<T>, q: TempPred<T>, r: TempPred<T>)
+     requires
+         spec.entails(p.leads_to(q)),
++        spec.entails(s.leads_to(q)),
+         spec.entails(q.leads_to(r)),
+-    ensures spec.entails(p.leads_to(r)),
++    ensures
++        spec.entails(p.leads_to(r)),
++        spec.entails(s.leads_to(r)),
+ {
+ }
+ 

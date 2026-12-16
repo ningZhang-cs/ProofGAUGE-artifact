@@ -1,0 +1,13 @@
+{
+  "event_id": "qarith_stern_brocot__theories__R_addenda__Rplus_Rdiv__event_03",
+  "task_id": "qarith_stern_brocot__theories__R_addenda__Rplus_Rdiv",
+  "title": "Support zero denominators",
+  "intent": "Generalize fraction addition to cover zero denominators using Coq real division’s total semantics.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The sum is computed with the surviving fraction when one denominator is zero, and by cross multiplication otherwise.",
+  "changed_symbols": [
+    "Rplus_Rdiv"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Real division is total in Coq, so clients can benefit from a statement covering zero denominators."
+}

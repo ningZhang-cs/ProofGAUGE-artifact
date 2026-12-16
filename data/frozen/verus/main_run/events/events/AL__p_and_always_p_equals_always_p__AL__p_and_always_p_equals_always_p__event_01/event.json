@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__p_and_always_p_equals_always_p__event_01",
+  "task": "AL__p_and_always_p_equals_always_p",
+  "task_file": "AL__p_and_always_p_equals_always_p.rs",
+  "title": "Require absorption in either conjunction order",
+  "intent": "Strengthen the absorption lemma to cover both orders of conjunction.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Both p ∧ always(p) and always(p) ∧ p equal always(p).",
+  "affected_items": [
+    "p_and_always_p_equals_always_p"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients can build conjunctions in either order and need a directly usable equality."
+}

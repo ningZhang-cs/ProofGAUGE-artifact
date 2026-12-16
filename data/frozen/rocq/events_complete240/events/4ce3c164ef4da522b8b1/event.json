@@ -1,0 +1,13 @@
+{
+  "event_id": "dblib__src__Environments__defined_implies_below_length__event_03",
+  "task_id": "dblib__src__Environments__defined_implies_below_length",
+  "title": "Support a terminal fallback slot",
+  "intent": "Allow clients to append a fallback binding at the end of an environment and use an inclusive bound for successful lookup.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Lookup in the extended environment may succeed at the original length, but never above an upper bound on that length.",
+  "changed_symbols": [
+    "defined_implies_below_length"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A terminal fallback is a common way to support a sentinel binding at the boundary without changing existing slots."
+}

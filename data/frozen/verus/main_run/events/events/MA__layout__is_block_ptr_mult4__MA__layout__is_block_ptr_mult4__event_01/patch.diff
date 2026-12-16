@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -188,6 +188,8 @@
+ pub proof fn is_block_ptr_mult4(ptr: *mut u8, block_id: BlockId)
+     requires is_block_ptr(ptr, block_id),
+     ensures ptr as int % 4 == 0,
++        ptr as int % 8 == 0,
++        ptr as int == block_start(block_id),
+ {
+ }
+ 

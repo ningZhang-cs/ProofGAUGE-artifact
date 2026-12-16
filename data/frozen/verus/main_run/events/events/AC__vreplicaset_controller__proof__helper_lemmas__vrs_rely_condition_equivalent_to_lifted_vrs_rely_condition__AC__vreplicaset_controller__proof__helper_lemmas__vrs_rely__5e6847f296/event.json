@@ -1,0 +1,15 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__helper_lemmas__vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition__event_03",
+  "task": "AC__vreplicaset_controller__proof__helper_lemmas__vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition",
+  "task_file": "AC__vreplicaset_controller__proof__helper_lemmas__vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition.rs",
+  "title": "Cover a retiring controller",
+  "intent": "Keep checking one retiring controller even after its model has been removed from the cluster registry.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The aggregate and per-controller formulations both include the retiring controller even when it is absent from the registry.",
+  "affected_items": [
+    "vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition",
+    "lifted_vrs_rely_condition"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Requests already in flight can outlive a controller registration during shutdown."
+}

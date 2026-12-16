@@ -1,0 +1,31 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -100,6 +100,19 @@
+ 
+ impl UnsignedLEB128 {
+ 
++    /// Check whether the first byte starts a multi-byte encoding.
++    pub fn starts_multi_byte(&self, bytes: &[u8]) -> (result: bool)
++        ensures
++            result == (bytes@.len() > 0 && bytes@[0] >= 0x80),
++            result ==> (self.spec_parse(bytes@) matches Some((_, x)) ==> x >= 128),
++    {
++        let result = bytes.len() > 0 && bytes[0] >= 0x80;
++        if result {
++            proof { self.lemma_spec_parse_non_zero(bytes@); }
++        }
++        result
++    }
++
+     proof fn lemma_spec_parse_non_zero(&self, s: Seq<u8>)
+         requires
+             ({
+@@ -107,7 +120,7 @@
+                 is_high_8_bit_set!(s0)
+             }),
+         ensures
+-            self.spec_parse(s) matches Some((_, x)) ==> x > 1,
++            self.spec_parse(s) matches Some((_, x)) ==> x >= 128,
+     {
+     }
+ 

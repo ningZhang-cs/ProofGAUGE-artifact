@@ -1,0 +1,16 @@
+{
+  "event_id": "AL__always_p_or_eventually_q_rec__event_04",
+  "task": "AL__always_p_or_eventually_q_rec",
+  "task_file": "AL__always_p_or_eventually_q_rec.rs",
+  "title": "Store a predicate offset",
+  "intent": "Represent temporal predicates with an explicit offset applied before evaluation. Expose the underlying predicate at its normalized absolute position in the invariant theorem.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A satisfied predicate evaluates on the execution shifted by its stored offset; the theorem establishes its underlying predicate at absolute position i + offset.",
+  "affected_items": [
+    "TempPred",
+    "TempPred::satisfied_by",
+    "always_p_or_eventually_q_rec"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A stored offset lets temporal predicates be reused at different positions without rebuilding their predicate closures."
+}

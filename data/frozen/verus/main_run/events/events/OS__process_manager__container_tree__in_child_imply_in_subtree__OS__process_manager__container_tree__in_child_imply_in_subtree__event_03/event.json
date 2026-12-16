@@ -1,0 +1,14 @@
+{
+  "event_id": "OS__process_manager__container_tree__in_child_imply_in_subtree__event_03",
+  "task": "OS__process_manager__container_tree__in_child_imply_in_subtree",
+  "task_file": "OS__process_manager__container_tree__in_child_imply_in_subtree.rs",
+  "title": "Accept the container itself in subtree queries",
+  "intent": "Extend the child-to-subtree lemma to support a query for the container itself as well as an immediate child.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The candidate is either the container itself or belongs to its strict descendant set.",
+  "affected_items": [
+    "in_child_imply_in_subtree"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers traversing a subtree often include the root of the traversal and should not need a separate lemma for that boundary case."
+}

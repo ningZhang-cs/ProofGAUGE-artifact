@@ -1,0 +1,15 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__spec__derived_invariants_since_beginning_is_stable__event_03",
+  "task": "AC__vreplicaset_controller__proof__liveness__spec__derived_invariants_since_beginning_is_stable",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__spec__derived_invariants_since_beginning_is_stable.rs",
+  "title": "Handle zero remaining pod operations",
+  "intent": "Treat zero remaining creates or deletes as a completed batch with no pending request; keep the in-flight requirement for positive counts.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Zero-count batch states have no pending request, while positive counts retain the in-flight request or response obligation.",
+  "affected_items": [
+    "derived_invariants_since_beginning",
+    "derived_invariants_since_beginning_is_stable"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Controller liveness arguments must track changes to reconciliation and cluster safety assumptions."
+}

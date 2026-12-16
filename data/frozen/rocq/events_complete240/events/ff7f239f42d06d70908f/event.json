@@ -1,0 +1,14 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Zaux__Zmin_cancel_Zlt__event_02",
+  "task_id": "qarith_stern_brocot__theories__Zaux__Zmin_cancel_Zlt",
+  "title": "Expose executable negated-order comparison",
+  "intent": "Provide a Boolean comparison for negated operands and specify its relationship to the reversed strict order.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The Boolean comparator returns true exactly when the second operand is strictly smaller than the first.",
+  "changed_symbols": [
+    "Zneg_ltb",
+    "Zmin_cancel_Zlt"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A Boolean API lets executable code test the same ordering that proofs reason about."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__layout__impl__align_up__event_01",
+  "task": "MA__layout__impl__align_up",
+  "task_file": "MA__layout__impl__align_up.rs",
+  "title": "Preserve already aligned values",
+  "intent": "Specify that an input already divisible by the alignment is returned unchanged.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The result obeys the existing rounding guarantees and equals x whenever x is aligned.",
+  "affected_items": [
+    "align_up"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers can rely directly on idempotence at an already aligned address."
+}

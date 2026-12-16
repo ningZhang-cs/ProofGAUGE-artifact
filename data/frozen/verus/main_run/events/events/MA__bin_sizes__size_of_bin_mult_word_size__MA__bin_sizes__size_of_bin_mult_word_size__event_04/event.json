@@ -1,0 +1,16 @@
+{
+  "event_id": "MA__bin_sizes__size_of_bin_mult_word_size__event_04",
+  "task": "MA__bin_sizes__size_of_bin_mult_word_size",
+  "task_file": "MA__bin_sizes__size_of_bin_mult_word_size.rs",
+  "title": "Represent bin sizes as word counts",
+  "intent": "Refactor bin size specifications around a word-count representation and connect the alignment lemma to that representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For every index, the byte size is eight times the represented word count and remains word-aligned.",
+  "affected_items": [
+    "words_in_bin",
+    "size_of_bin",
+    "size_of_bin_mult_word_size"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Keeping size classes in words avoids repeated byte-to-word conversions in allocator specifications."
+}

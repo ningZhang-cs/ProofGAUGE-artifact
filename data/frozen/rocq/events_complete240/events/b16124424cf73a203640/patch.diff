@@ -1,0 +1,26 @@
+--- base_task.v
++++ changed_task.v
+@@ -308,7 +308,19 @@
+  rewrite positive_to_Qpositive_to_positive_i; trivial.
+ Defined.
+ 
+-(** And hence [Q] is denumerable: *)
+-Theorem Q_is_denumerable: is_denumerable Q.
+-Proof.
+-Admitted.
++Definition Q_view : Type := (unit + (Qpositive + Qpositive))%type.
++Definition Q_to_view (q : Q) : Q_view :=
++  match q with Zero => inl tt | Qpos p => inr (inl p) | Qneg p => inr (inr p) end.
++Definition Q_of_view (v : Q_view) : Q :=
++  match v with inl _ => Zero | inr (inl p) => Qpos p | inr (inr p) => Qneg p end.
++Definition Q_view_encode (q : Q) : nat :=
++  Z_to_nat_i (Q_to_Z_i (Q_of_view (Q_to_view q))).
++Definition Q_view_decode (n : nat) : Q :=
++  Q_of_view (Q_to_view (Z_to_Q_i (nat_to_Z_i n))).
++
++Theorem Q_is_denumerable :
++  (forall q, Q_of_view (Q_to_view q) = q) /\
++  (forall v, Q_to_view (Q_of_view v) = v) /\
++  (forall n, Q_view_encode (Q_view_decode n) = n) /\
++  (forall q, Q_view_decode (Q_view_encode q) = q).
++Proof. Admitted.

@@ -1,0 +1,14 @@
+{
+  "event_id": "poltac__NatAux__mult_lt_compat_l__event_02",
+  "task_id": "poltac__NatAux__mult_lt_compat_l",
+  "title": "Use a baseline-inclusive scaling function",
+  "intent": "Change the executable scaling operation so every input contributes one baseline unit in addition to the configured multiplier. Update its strict monotonicity contract.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The new scaled value is p * n + n and is strictly increasing in n even when p is zero.",
+  "changed_symbols": [
+    "scale",
+    "mult_lt_compat_l"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A configurable rate can add to a mandatory baseline, making the zero setting useful instead of collapsing all values."
+}

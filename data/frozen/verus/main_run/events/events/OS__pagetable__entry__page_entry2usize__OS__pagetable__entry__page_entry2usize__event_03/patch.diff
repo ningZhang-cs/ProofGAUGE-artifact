@@ -1,0 +1,23 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -72,18 +72,16 @@
+ }
+ 
+ pub fn page_entry2usize(page_entry: &PageEntry) -> (ret: usize)
+-    requires
+-        MEM_valid(page_entry.addr),
+     ensures
+         usize2present(ret) == page_entry.perm.present,
+         usize2ps(ret) == page_entry.perm.ps,
+         usize2write(ret) == page_entry.perm.write,
+         usize2execute_disable(ret) == page_entry.perm.execute_disable,
+         usize2user(ret) == page_entry.perm.user,
+-        usize2pa(ret) == page_entry.addr,
++        usize2pa(ret) == spec_usize2pa(page_entry.addr),
+         usize2page_entry_perm(ret) =~= page_entry.perm,
+ {
+-    let mut ret: usize = page_entry.addr;
++    let mut ret: usize = page_entry.addr & MEM_MASK as usize;
+ 
+     if page_entry.perm.present == true {
+ 

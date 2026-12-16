@@ -1,0 +1,16 @@
+{
+  "event_id": "MA__bin_sizes__smallest_bin_fitting_size_size_of_bin__completion_s2_01",
+  "task": "MA__bin_sizes__smallest_bin_fitting_size_size_of_bin",
+  "task_file": "MA__bin_sizes__smallest_bin_fitting_size_size_of_bin.rs",
+  "title": "Account for allocation headers when selecting a bin",
+  "intent": "Allocation requests now reserve an eight-byte header alongside the payload. Add the executable size adjustment and establish that payloads one byte below a bin’s usable capacity still select that bin.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For payloads that can accommodate an eight-byte header without overflow, the executable adjustment returns the total size and its bin agrees with the payload-selection specification. For each bin from 2 through 73, a payload one byte below its usable capacity selects that bin.",
+  "affected_items": [
+    "allocation_size_with_header",
+    "smallest_bin_fitting_payload",
+    "smallest_bin_fitting_size_size_of_bin"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Allocators commonly reserve per-allocation metadata, and callers need correct size-class selection after that overhead is included."
+}

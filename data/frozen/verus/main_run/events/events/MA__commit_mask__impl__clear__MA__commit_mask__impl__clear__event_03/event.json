@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__impl__clear__event_03",
+  "task": "MA__commit_mask__impl__clear",
+  "task_file": "MA__commit_mask__impl__clear.rs",
+  "title": "Support clearing a word prefix",
+  "intent": "Allow callers to clear only the first count words, including an empty prefix and the full mask.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Bits selected by other are cleared in the requested prefix; later words are preserved.",
+  "affected_items": [
+    "CommitMask::clear"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers processing a bounded chunk need to leave later words untouched, including when the chunk is empty."
+}

@@ -1,0 +1,15 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qhomographic_sign_properties__sg_neg_1__event_04",
+  "task_id": "qarith_stern_brocot__theories__Qhomographic_sign_properties__sg_neg_1",
+  "title": "Expose a named sign-result record",
+  "intent": "Replace the nested public result tuple with a record of named fields, and restate the negative-sign guarantee for that representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A record tagged negative one retains the original strict opposite-sign guarantee for its coefficient fields.",
+  "changed_symbols": [
+    "sign_result",
+    "Qhomographic_sign_record",
+    "sg_neg_1"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Named record fields make sign results easier to consume without depending on nested tuple positions."
+}

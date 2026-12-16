@@ -1,0 +1,16 @@
+{
+  "event_id": "NR__definitions_u__lemma_maxphyaddr_facts__event_02",
+  "task": "NR__definitions_u__lemma_maxphyaddr_facts",
+  "task_file": "NR__definitions_u__lemma_maxphyaddr_facts.rs",
+  "title": "Return the highest physical page base",
+  "intent": "Change MAX_PHYADDR to return the highest 4 KiB-aligned physical page base and update its proven bounds.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "MAX_PHYADDR is the previous address mask rounded down to a 4 KiB boundary, and its low 12 bits are zero.",
+  "affected_items": [
+    "MAX_PHYADDR_SPEC",
+    "MAX_PHYADDR",
+    "lemma_maxphyaddr_facts"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Page-table consumers often need the last valid page base instead of the last byte address."
+}

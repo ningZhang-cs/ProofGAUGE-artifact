@@ -1,0 +1,19 @@
+{
+  "event_id": "ST__subregion_L_condition_sufficient_to_create_wrpm_subregion__completion_s1_03",
+  "task": "ST__subregion_L_condition_sufficient_to_create_wrpm_subregion",
+  "task_file": "ST__subregion_L_condition_sufficient_to_create_wrpm_subregion.rs",
+  "title": "Separate stored bytes from pending writes",
+  "intent": "Represent the region view as parallel sequences of flushed bytes and pending writes, and require their lengths to agree. Preserve the subregion permission guarantee using the reconstructed byte view.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Every crash state of an allowed alternative region satisfies the permission, under the revised model and preconditions.",
+  "affected_items": [
+    "PersistentMemoryRegionView",
+    "PersistentMemoryRegionView::byte_at",
+    "PersistentMemoryRegionView::can_crash_as",
+    "views_differ_only_where_subregion_allows",
+    "condition_sufficient_to_create_wrpm_subregion",
+    "lemma_condition_sufficient_to_create_wrpm_subregion"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Separating stable data from pending writes supports independent storage and inspection of the two components."
+}

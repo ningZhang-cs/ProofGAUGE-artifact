@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__CountableTypes__positive_countable__event_02",
+  "task_id": "zorns_lemma__CountableTypes__positive_countable",
+  "title": "Use a zero-based positive index",
+  "intent": "Provide a zero-based executable index for positive numbers and establish that it enumerates all natural-number indices without collisions.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "positive_index maps one to zero and is a bijection; positive remains countable.",
+  "changed_symbols": [
+    "positive_index",
+    "positive_countable"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Array-based consumers commonly require contiguous zero-based keys and a guarantee that every index is used."
+}

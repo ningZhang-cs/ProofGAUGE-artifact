@@ -1,0 +1,35 @@
+--- base_task.v
++++ changed_task.v
+@@ -33,12 +33,12 @@
+   (x y : A * B) := R (fst x) (fst y) /\ S (snd x) (snd y).
+ 
+ Section Dickson.
+-Variable A B : Type.
+-Variable lt : Rel A.
+-Variable R : Rel B.
+-Variable wfgt : well_founded lt.
+-Variable declt : DecRel A lt.
+-Variable wR : WR B R.
++Context (A B : Type).
++Context (lt : Rel A).
++Context (R : Rel B).
++Context (wfgt : well_founded lt).
++Context (declt : DecRel A lt).
++Context (wR : WR B R).
+ 
+ Definition leq (a b : A) := ~ lt b a.
+ 
+@@ -170,6 +170,10 @@
+ apply jjProp1; auto.
+ Qed.
+ 
+-Lemma zRV_WR : WR (mon 0) (mdiv 0).
+-Proof.
+-Admitted.
++Definition zdivb (x y : mon 0) : bool :=
++  if eqmon_dec 0 x y then true else false.
++
++Lemma zRV_WR :
++  (WR (mon 0) (fun x y => zdivb x y = true) *
++   (forall x y, zdivb x y = true <-> mdiv 0 x y))%type.
++Proof. Admitted.

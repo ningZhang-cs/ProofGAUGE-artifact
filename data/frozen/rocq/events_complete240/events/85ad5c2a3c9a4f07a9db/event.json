@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__unionState__unionStatePEq__event_01",
+  "task_id": "stalmarck__theories__Algorithm__unionState__unionStatePEq",
+  "title": "Expose monotonicity of unions",
+  "intent": "Extend the union contract to prove that input inclusions induce output inclusion, together with equality when inputs are equivalent.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Both inclusion and equality follow from the corresponding input relationships.",
+  "changed_symbols": [
+    "unionStatePEq"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need monotone updates as well as equality of abstract union results."
+}

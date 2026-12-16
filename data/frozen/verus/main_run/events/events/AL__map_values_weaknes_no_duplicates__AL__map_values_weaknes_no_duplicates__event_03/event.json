@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__map_values_weaknes_no_duplicates__event_03",
+  "task": "AL__map_values_weaknes_no_duplicates",
+  "task_file": "AL__map_values_weaknes_no_duplicates.rs",
+  "title": "Support bounded windows",
+  "intent": "Permit uniqueness to be established for a selected half-open window even when the rest of the sequence has duplicates.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For any valid window, including empty and single-element windows, distinct mapped values within it imply distinct source values within it.",
+  "affected_items": [
+    "map_values_weakens_no_duplicates"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers processing a page or slice may only have a uniqueness guarantee for that region."
+}

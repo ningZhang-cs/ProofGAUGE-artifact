@@ -1,0 +1,23 @@
+--- base_task.v
++++ changed_task.v
+@@ -148,9 +148,15 @@
+  auto.
+ Qed.
+  
++Definition Qpositive_mult_fast (a b : Qpositive) : Qpositive :=
++  match a, b with
++  | One, _ => b
++  | _, One => a
++  | _, _ => Qpositive_mult a b
++  end.
++
+ Theorem Qpositive_mult_assoc :
+- forall w w' w'' : Qpositive,
+- Qpositive_mult (Qpositive_mult w w') w'' =
+- Qpositive_mult w (Qpositive_mult w' w'').
+-Proof.
+-Admitted.
++ forall a b c : Qpositive,
++ Qpositive_mult_fast (Qpositive_mult_fast a b) c =
++ Qpositive_mult_fast a (Qpositive_mult_fast b c).
++Proof. Admitted.

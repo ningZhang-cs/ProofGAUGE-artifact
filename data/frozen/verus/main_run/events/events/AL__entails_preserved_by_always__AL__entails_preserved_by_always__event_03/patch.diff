@@ -1,0 +1,27 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -52,6 +52,11 @@
+     TempPred::new(|ex: Execution<T>| forall |i: nat| #[trigger] temp_pred.satisfied_by(ex.suffix(i)))
+ }
+ 
++// A finite horizon includes offsets 0 through count - 1; zero is empty.
++pub open spec fn always_for<T>(temp_pred: TempPred<T>, count: nat) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| forall |i: nat| i < count ==> #[trigger] temp_pred.satisfied_by(ex.suffix(i)))
++}
++
+ pub open spec fn valid<T>(temp_pred: TempPred<T>) -> bool {
+     forall |ex: Execution<T>| temp_pred.satisfied_by(ex)
+ }
+@@ -78,8 +83,11 @@
+ 
+ pub proof fn entails_preserved_by_always<T>(p: TempPred<T>, q: TempPred<T>)
+     requires p.entails(q),
+-    ensures always(p).entails(always(q)),
++    ensures
++        always(p).entails(always(q)),
++        forall |count: nat| #[trigger] always_for(p, count).entails(always_for(q, count)),
+ {
++    // Proof must be repaired for this evolution.
+ }
+ 
+ 

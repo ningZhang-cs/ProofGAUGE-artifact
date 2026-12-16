@@ -1,0 +1,14 @@
+{
+  "event_id": "math_classes__implementations__fast_rationals__bigQ_div_bigQq__event_02",
+  "task_id": "math_classes__implementations__fast_rationals__bigQ_div_bigQq",
+  "title": "Use the numerator as the zero-denominator fallback",
+  "intent": "Change the executable quotient constructor to return the embedded numerator when the denominator is zero.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The constructor returns the numerator for a zero denominator and the ordinary quotient otherwise.",
+  "changed_symbols": [
+    "bigQ_div_fallback",
+    "bigQ_div_bigQq"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An application may choose a useful fallback when a denominator is missing."
+}

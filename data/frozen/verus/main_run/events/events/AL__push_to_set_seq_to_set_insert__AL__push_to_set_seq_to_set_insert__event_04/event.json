@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__push_to_set_seq_to_set_insert__event_04",
+  "task": "AL__push_to_set_seq_to_set_insert",
+  "task_file": "AL__push_to_set_seq_to_set_insert.rs",
+  "title": "Specify support by sequence indices",
+  "intent": "Replace the library sequence-to-set view in the public lemma with an explicit index-based support representation, and expose the appended position.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The index-defined support gains the appended element, and the appended position contains that element.",
+  "affected_items": [
+    "seq_support",
+    "push_to_set_eq_to_set_insert"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An index-defined support view gives clients an explicit representation for sequence membership."
+}

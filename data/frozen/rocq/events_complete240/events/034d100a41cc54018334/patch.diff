@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -149,8 +149,7 @@
+ Qed.
+  
+ Theorem Qpositive_mult_assoc :
+- forall w w' w'' : Qpositive,
+- Qpositive_mult (Qpositive_mult w w') w'' =
+- Qpositive_mult w (Qpositive_mult w' w'').
+-Proof.
+-Admitted.
++ forall a b c : Qpositive,
++ Qpositive_mult (Qpositive_mult a b) c = Qpositive_mult a (Qpositive_mult b c) /\
++ Qpositive_mult One a = a /\ Qpositive_mult a One = a.
++Proof. Admitted.

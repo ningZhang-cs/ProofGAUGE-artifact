@@ -1,0 +1,14 @@
+{
+  "event_id": "VE__regular__repetition__impl2__lemma_parse_length_helper__completion_s2_01",
+  "task": "VE__regular__repetition__impl2__lemma_parse_length_helper",
+  "task_file": "VE__regular__repetition__impl2__lemma_parse_length_helper.rs",
+  "title": "Support zero repetitions without inner parser preconditions",
+  "intent": "Allow the repetition length lemma to be used for zero repetitions even when the inner parser does not meet its usual security requirements. Guarantee the exact empty parse result in that case.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For n = 0, the helper lemma applies for any inner combinator and guarantees a successful parse consuming zero bytes and returning an empty sequence. For positive n, the original requirements and length bound continue to apply.",
+  "affected_items": [
+    "RepeatN::lemma_parse_length_helper"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A zero-count repetition never invokes its inner parser, so clients constructing empty repetitions should not need to establish conditions on a parser that is not used."
+}

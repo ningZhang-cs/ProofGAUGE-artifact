@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__layout__mod_mul-poly__event_03",
+  "task": "MA__layout__mod_mul-poly",
+  "task_file": "MA__layout__mod_mul-poly.rs",
+  "title": "Accept either divisible factor",
+  "intent": "Extend mod_mul to cover products when either factor is divisible by the nonzero divisor.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The product is divisible whenever at least one factor is divisible by c, including when only a is divisible.",
+  "affected_items": [
+    "mod_mul"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Multiplication is symmetric, so callers should not need to reorder factors to use the divisibility lemma."
+}

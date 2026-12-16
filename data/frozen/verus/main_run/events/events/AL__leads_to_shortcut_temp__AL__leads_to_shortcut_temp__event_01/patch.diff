@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -102,7 +102,9 @@
+     requires
+         spec.entails(p.leads_to(q.or(s))),
+         spec.entails(q.leads_to(r.or(s))),
+-    ensures spec.entails(p.leads_to(r.or(s))),
++    ensures
++        spec.entails(p.leads_to(r.or(s))),
++        spec.entails(p.or(s).leads_to(r.or(s))),
+ {
+ }
+ 

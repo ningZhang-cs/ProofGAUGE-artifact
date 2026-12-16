@@ -1,0 +1,16 @@
+{
+  "event_id": "hoare_tut__exgcd__Zgcd_minus__event_03",
+  "task_id": "hoare_tut__exgcd__Zgcd_minus",
+  "title": "Stop subtraction on zero operands",
+  "intent": "Make the subtraction loop terminate immediately if either operand is zero, and describe the zero-aware update in the gcd preservation lemma.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A zero operand stops the loop; the identity update for a zero operand and the subtraction update otherwise both preserve the gcd.",
+  "changed_symbols": [
+    "relOP",
+    "eval_relOP",
+    "gcd",
+    "Zgcd_minus"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Subtraction-based gcd loops otherwise fail to progress when an operand is zero."
+}

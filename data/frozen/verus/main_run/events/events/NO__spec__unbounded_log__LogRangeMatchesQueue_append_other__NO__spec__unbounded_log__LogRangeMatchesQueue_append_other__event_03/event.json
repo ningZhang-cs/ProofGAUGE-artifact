@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__spec__unbounded_log__LogRangeMatchesQueue_append_other__event_03",
+  "task": "NO__spec__unbounded_log__LogRangeMatchesQueue_append_other",
+  "task_file": "NO__spec__unbounded_log__LogRangeMatchesQueue_append_other.rs",
+  "title": "Allow a request already present in the queue",
+  "intent": "Allow the appended request ID to occur in the queue when every queued update is preserved by the new update map.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Matching remains valid even when the appended request ID appears in the already-consumed queue prefix.",
+  "affected_items": [
+    "LogRangeMatchesQueue_append_other"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A retry or reused identifier can already occur in a completed queue prefix without affecting the remaining match."
+}

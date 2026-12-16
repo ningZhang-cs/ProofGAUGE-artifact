@@ -1,0 +1,14 @@
+{
+  "event_id": "reglang__theories__wmso__prj_glue__event_04",
+  "task_id": "reglang__theories__wmso__prj_glue",
+  "title": "Project with the tuple tail operation",
+  "intent": "Represent projection directly using the tuple tail operation while preserving its padding contract.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The refactored tuple projection produces the input followed by zero padding.",
+  "changed_symbols": [
+    "prj0",
+    "prj_glue"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Projection clients need a reliable interface when translating quantified formulas and handling padded words."
+}

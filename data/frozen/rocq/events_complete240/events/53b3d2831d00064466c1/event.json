@@ -1,0 +1,13 @@
+{
+  "event_id": "math_classes__theory__integers__to_ring_self__event_01",
+  "task_id": "math_classes__theory__integers__to_ring_self",
+  "title": "Expose identity and uniqueness together",
+  "intent": "Strengthen the endomorphism contract to expose both its identity behavior and its agreement with the canonical integer-to-ring conversion.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every endomorphism fixes its argument and agrees there with the canonical self-conversion.",
+  "changed_symbols": [
+    "to_ring_self"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need a strengthened contract that exposes the canonical conversion as well as the result."
+}

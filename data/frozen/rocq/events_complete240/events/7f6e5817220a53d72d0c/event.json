@@ -1,0 +1,13 @@
+{
+  "event_id": "sudoku__theories__Div__div_lt__event_01",
+  "task_id": "sudoku__theories__Div__div_lt",
+  "title": "Expose the remainder bound with the quotient bound",
+  "intent": "Extend div_lt to return a bound on the remainder alongside the quotient bound.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Whenever a is below b times c, the quotient is below c and the remainder is below b.",
+  "changed_symbols": [
+    "div_lt"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers that consume both division outputs can obtain their bounds from one contract."
+}

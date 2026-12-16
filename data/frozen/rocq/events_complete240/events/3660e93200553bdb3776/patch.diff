@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -172,9 +172,14 @@
+ apply inclStateEqStateComp with (S1 := interState S4 S5) (S3 := S5); auto with stalmarck.
+ Qed.
+ 
++From Stalmarck Require Import stateDec.
++
++Definition stateContradictionCheck (S : State) : bool :=
++  if eqStateRzContrDec S then true else false.
++
+ Theorem stalmarckGivesValidEquation :
+  forall (L : list triplet) (a b : rZ) (S : State),
+  stalmarckP (addEq (a, rZComp b) nil) L S ->
+- contradictory S -> validEquation L a b.
++ stateContradictionCheck S = true -> validEquation L a b.
+ Proof.
+ Admitted.

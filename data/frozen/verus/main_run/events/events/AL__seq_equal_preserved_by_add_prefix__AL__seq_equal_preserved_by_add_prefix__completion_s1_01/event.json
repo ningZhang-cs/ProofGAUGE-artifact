@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__seq_equal_preserved_by_add_prefix__completion_s1_01",
+  "task": "AL__seq_equal_preserved_by_add_prefix",
+  "task_file": "AL__seq_equal_preserved_by_add_prefix.rs",
+  "title": "Extend sequence equality lemma to common suffixes",
+  "intent": "Strengthen the sequence equality lemma so callers can also cancel a common suffix when comparing sequences. Keep the existing common-prefix guarantee.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For any prefix, s1, and s2, equality of s1 and s2 is equivalent both to equality after prepending prefix and to equality after appending prefix.",
+  "affected_items": [
+    "seq_equal_preserved_by_add_prefix"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients that build sequences in either direction need the same equality and cancellation guarantee for a shared appended segment."
+}

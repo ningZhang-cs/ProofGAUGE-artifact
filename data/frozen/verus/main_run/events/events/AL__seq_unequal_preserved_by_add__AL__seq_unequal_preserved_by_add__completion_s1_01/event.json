@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__seq_unequal_preserved_by_add__completion_s1_01",
+  "task": "AL__seq_unequal_preserved_by_add",
+  "task_file": "AL__seq_unequal_preserved_by_add.rs",
+  "title": "Support asymmetric and empty suffixes",
+  "intent": "Extend the inequality lemma to handle independently appended suffixes, including when only one suffix is empty. When the unequal prefixes have different lengths, require the suffixes to have equal lengths to preserve the length difference.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Concatenations remain unequal when the prefixes are unequal and either the prefixes have equal lengths or the suffixes have equal lengths; this includes one empty suffix when the prefixes have equal lengths.",
+  "affected_items": [
+    "seq_unequal_preserved_by_add"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers comparing records with optional trailing data can have an empty suffix on only one side, while equal-length padding also arises independently on each side."
+}

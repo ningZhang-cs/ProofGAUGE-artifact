@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -70,6 +70,10 @@
+   | eq_refl => @asNth ts n
+   end.
+ 
+-Lemma asNth'_get_lookup : forall p ts v, asNth' (ts:=ts) p p v = Some v.
++Lemma asNth'_get_lookup : forall p q ts (v : match pmap_lookup' ts q with
++                                               | None => Empty_set
++                                               | Some T => T
++                                               end),
++    p = q -> exists w, asNth' (ts:=ts) p q v = Some w.
+ Proof.
+ Admitted.

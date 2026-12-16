@@ -1,0 +1,44 @@
+Require Import ZArith.
+Require Import PolTac.
+
+Open Scope Z_scope.
+
+Theorem pols_test1 x y :
+  x < y -> x + x < y + x.
+Proof.
+intros.
+pols.
+auto.
+Qed.
+
+Theorem pols_test2 x y :
+  y < 0 -> x + y < x.
+Proof.
+intros.
+pols.
+auto.
+Qed.
+
+Theorem pols_test3 x y :
+  0 < y * y ->
+  (x + y) * (x - y) < x * x.
+Proof.
+intros.
+pols.
+auto with zarith.
+Qed.
+
+Theorem pols_test4 x y :
+  x * x < y * y ->
+  (x + y) * (x + y) < 2 * (x * y + y * y).
+Proof.
+intros.
+pols.
+auto.
+Qed.
+
+Theorem pols_test5 x y z :
+  x + y * (y + z) <= 2 * z ->
+  2 * x + y * (y + z) <= (x + z) + z.
+Proof.
+Admitted.

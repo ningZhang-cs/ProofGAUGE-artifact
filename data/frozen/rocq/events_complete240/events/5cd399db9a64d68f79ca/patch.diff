@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -314,6 +314,8 @@
+ apply H1; trivial.
+ Qed.
+ 
+-Lemma ord_lt_irrefl: forall alpha:Ordinal, ~(alpha < alpha).
+-Proof.
+-Admitted.
++Definition ord_zero : Ordinal := ord_sup (fun x:Empty_set => match x with end).
++
++Lemma ord_lt_irrefl: forall alpha:Ordinal,
++  ~ (alpha < alpha) /\ ~ (alpha < ord_zero).
++Proof. Admitted.

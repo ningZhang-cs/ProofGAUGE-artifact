@@ -1,0 +1,24 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -148,10 +148,10 @@
+     }
+ }
+ 
+-pub open spec fn block_start_at(page_id: PageId, block_size: int, block_idx: int) -> int {
++pub open spec fn block_start_at(page_id: PageId, block_size: int, byte_offset: int) -> int {
+     page_start(page_id)
+          + start_offset(block_size)
+-         + block_idx * block_size
++         + byte_offset
+ }
+ 
+ pub fn calculate_page_block_at(
+@@ -165,7 +165,7 @@
+             + idx as int * block_size as int <= segment_start(page_id.segment_id) + SEGMENT_SIZE,
+         segment_start(page_id.segment_id) + SEGMENT_SIZE < usize::MAX,
+     ensures
+-        p == block_start_at(page_id, block_size as int, idx as int),
++        p == block_start_at(page_id, block_size as int, idx as int * block_size as int),
+         p == page_start + idx as int * block_size as int
+ {
+     let p = page_start + block_size * idx;

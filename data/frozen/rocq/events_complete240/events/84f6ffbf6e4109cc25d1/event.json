@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__Factorial_bis__lt_factorial_O__event_03",
+  "task_id": "bertrand__theories__Factorial_bis__lt_factorial_O",
+  "title": "Accept signed factorial indices",
+  "intent": "Add a signed-index entry point that uses the magnitude of its input, and establish positivity for negative indices as well as zero and positive indices.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The factorial of the magnitude of every integer is positive.",
+  "changed_symbols": [
+    "factorial_signed",
+    "lt_factorial_O"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Signed inputs occur at API boundaries where callers naturally refer to offsets in either direction."
+}

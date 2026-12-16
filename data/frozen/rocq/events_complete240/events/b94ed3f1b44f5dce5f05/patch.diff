@@ -1,0 +1,25 @@
+--- base_task.v
++++ changed_task.v
+@@ -24,9 +24,17 @@
+ From Stalmarck Require Import stalmarck.
+ From Stalmarck Require Import ltState.
+ 
+-(** Inversion theorem for contradictory state *)
++Definition addOptionalEq (p : option (rZ * rZ)) (S : State) : State :=
++ match p with
++ | Some e => addEq e S
++ | None => S
++ end.
++
+ Theorem contradictoryAddEq :
+- forall (S : State) (a b : rZ),
+- contradictory (addEq (a, b) S) -> eqStateRz S a (rZComp b).
+-Proof.
+-Admitted.
++ forall (S : State) (p : option (rZ * rZ)),
++ contradictory (addOptionalEq p S) ->
++ match p with
++ | Some (a,b) => eqStateRz S a (rZComp b)
++ | None => contradictory S
++ end.
++Proof. Admitted.

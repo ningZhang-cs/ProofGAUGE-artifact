@@ -1,0 +1,15 @@
+{
+  "event_id": "NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around__event_02",
+  "task": "NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around",
+  "task_file": "NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around.rs",
+  "title": "Advance an index and its alive bit together",
+  "intent": "Add an executable operation that advances by one ring and flips the stored alive bit, and expose the quotient advance in the wraparound contract.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A bounded machine index advances by the buffer size without overflow and its returned alive bit matches the logical specification.",
+  "affected_items": [
+    "advance_ring",
+    "log_entry_alive_value_wrap_around"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A cyclic log writer can update its logical index and generation bit together when crossing a full ring."
+}

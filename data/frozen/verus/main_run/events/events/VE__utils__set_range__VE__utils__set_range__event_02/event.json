@@ -1,0 +1,14 @@
+{
+  "event_id": "VE__utils__set_range__event_02",
+  "task": "VE__utils__set_range",
+  "task_file": "VE__utils__set_range.rs",
+  "title": "Copy from the end of the range",
+  "intent": "Change the implementation to copy bytes from the end of the input toward the beginning.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The same range is replaced, with stores performed in reverse order.",
+  "affected_items": [
+    "set_range"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Reverse traversal is a common implementation change when aligning a copy routine with low-level buffer operations."
+}

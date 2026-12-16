@@ -1,0 +1,38 @@
+--- base_task.v
++++ changed_task.v
+@@ -195,11 +195,32 @@
+ 
+ (* Type preservation. *)
+ 
++
++Require Import Coq.Lists.List.
++Import ListNotations.
++Local Transparent raw_insert.
++
++(* A structural certificate for inserting a binding, including gaps beyond
++   the current end of a sparse environment. *)
++Inductive insertion : nat -> ty -> env ty -> env ty -> Prop :=
++  | InsertHere : forall U E, insertion 0 U E (Some U :: E)
++  | InsertThere : forall x U E E' entry,
++      insertion x U E E' ->
++      insertion (S x) U (entry :: E) (entry :: E')
++  | InsertPastEnd : forall x U E',
++      insertion x U nil E' ->
++      insertion (S x) U nil (None :: E').
++
++Lemma insertion_agrees : forall x U E E',
++  insertion x U E E' -> insert x U E = E'.
++Proof.
++  intros x U E E' H. induction H; cbn [raw_insert]; congruence.
++Qed.
++
+ Lemma term_weakening:
+   forall E t T,
+   j E t T ->
+   forall x U E',
+-  insert x U E = E' ->
++  insertion x U E E' ->
+   j E' (shift x t) T.
+-Proof.
+-Admitted.
++Proof. Admitted.

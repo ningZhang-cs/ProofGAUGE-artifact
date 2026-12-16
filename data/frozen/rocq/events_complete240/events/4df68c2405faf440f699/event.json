@@ -1,0 +1,15 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Q_denumerable__Q_is_denumerable__event_03",
+  "task_id": "qarith_stern_brocot__theories__Q_denumerable__Q_is_denumerable",
+  "title": "Enumerate optional rationals",
+  "intent": "Extend the enumeration to include a missing rational value, reserving index zero for None and shifting rational indices by one.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "None is represented by zero, every Some value has a positive index, and the maps are inverse.",
+  "changed_symbols": [
+    "Q_is_denumerable",
+    "optional_Q_encode",
+    "optional_Q_decode"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Optional values occur in partial lookups and serialization formats and need a reserved index."
+}

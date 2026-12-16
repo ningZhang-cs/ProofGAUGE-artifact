@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__set_int_range_commit_size__event_01",
+  "task": "MA__commit_mask__set_int_range_commit_size",
+  "task_file": "MA__commit_mask__set_int_range_commit_size.rs",
+  "title": "Cover any committed block",
+  "intent": "Generalize the range guarantee from the first block to an arbitrary committed block.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every byte of the selected committed block belongs to the mask byte view.",
+  "affected_items": [
+    "set_int_range_commit_size"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers need to reason about committed blocks throughout a segment."
+}

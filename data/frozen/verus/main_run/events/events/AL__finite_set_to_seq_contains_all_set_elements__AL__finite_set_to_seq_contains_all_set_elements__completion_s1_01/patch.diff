@@ -1,0 +1,13 @@
+--- a/base_task.rs
++++ b/changed_task.rs
+@@ -18,7 +18,9 @@
+ 
+ pub proof fn finite_set_to_seq_contains_all_set_elements<A>(s: Set<A>)
+     requires s.finite(),
+-    ensures forall |e: A| #[trigger] s.contains(e) <==> #[trigger] s.to_seq().contains(e)
++    ensures
++        forall |e: A| #[trigger] s.contains(e) <==> #[trigger] s.to_seq().contains(e),
++        s.to_seq().no_duplicates(),
+ {
+ }
+ 

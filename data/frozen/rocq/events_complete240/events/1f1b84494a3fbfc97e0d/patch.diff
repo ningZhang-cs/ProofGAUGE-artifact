@@ -1,0 +1,33 @@
+--- base_task.v
++++ changed_task.v
+@@ -180,10 +180,10 @@
+ (* Note that [subst_idx] depends on [var]. *)
+ 
+ Definition subst_idx `{Var V} (v : V) (k x : nat) : V :=
+-  match lt_eq_lt_dec x k with
+-  | inleft (left _)  => var x
+-  | inleft (right _) => v
+-  | inright _        => var (x - 1)
++  match Nat.compare x k with
++  | Lt => var x
++  | Eq => v
++  | Gt => var (x - 1)
+   end.
+ 
+ Instance Subst_idx : Subst nat nat := {
+@@ -561,12 +561,12 @@
+   k > x ->
+   subst_idx v k x = var x.
+ Proof.
+-  just_do_it.
++  intros V H v k x Hlt. unfold subst_idx.
++  now rewrite (proj2 (Nat.compare_lt_iff x k) Hlt).
+ Qed.
+ 
+ Lemma subst_idx_identity:
+   forall `{Var V} v k x,
+   k = x ->
+   subst_idx v k x = v.
+-Proof.
+-Admitted.
++Proof. Admitted.

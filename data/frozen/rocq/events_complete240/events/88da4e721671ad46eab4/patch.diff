@@ -1,0 +1,30 @@
+--- base_task.v
++++ changed_task.v
+@@ -65,9 +65,24 @@
+ rewrite (Nat.mul_comm (S q')); exact Hle.
+ Qed.
+  
++Require Import Lia.
++
++Definition nonnegative := option Qpositive.
++Definition nonnegative_le (a b : nonnegative) : Prop :=
++  match a, b with
++  | None, _ => True
++  | Some _, None => False
++  | Some x, Some y => Qpositive_le x y
++  end.
++Definition nonnegative_mult (a b : nonnegative) : nonnegative :=
++  match a, b with
++  | Some x, Some y => Some (Qpositive_mult x y)
++  | _, _ => None
++  end.
++
+ Theorem Qpositive_le_mult :
+- forall w w' w'' : Qpositive,
+- Qpositive_le w w' ->
+- Qpositive_le (Qpositive_mult w w'') (Qpositive_mult w' w'').
++ forall a b factor : nonnegative,
++ nonnegative_le a b ->
++ nonnegative_le (nonnegative_mult a factor) (nonnegative_mult b factor).
+ Proof.
+ Admitted.

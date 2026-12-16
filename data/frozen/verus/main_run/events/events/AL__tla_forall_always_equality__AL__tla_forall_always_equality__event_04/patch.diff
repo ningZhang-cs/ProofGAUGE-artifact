@@ -1,0 +1,23 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -53,7 +53,7 @@
+ }
+ 
+ pub open spec fn tla_forall<T, A>(a_to_temp_pred: spec_fn(A) -> TempPred<T>) -> TempPred<T> {
+-    TempPred::new(|ex: Execution<T>| forall |a: A| #[trigger] a_to_temp_pred(a).satisfied_by(ex))
++    TempPred::new(|ex: Execution<T>| !exists |a: A| !#[trigger] a_to_temp_pred(a).satisfied_by(ex))
+ }
+ 
+ pub open spec fn valid<T>(temp_pred: TempPred<T>) -> bool {
+@@ -71,9 +71,9 @@
+ 	}
+ 
+ 	#[verifier::external_body]
+-proof fn tla_forall_unfold<T, A>(ex: Execution<T>, a_to_p: spec_fn(A) -> TempPred<T>)
++proof fn tla_forall_unfold<T, A>(ex: Execution<T>, a_to_p: spec_fn(A) -> TempPred<T>, a: A)
+     requires tla_forall(a_to_p).satisfied_by(ex),
+-    ensures forall |a| #[trigger] a_to_p(a).satisfied_by(ex),
++    ensures a_to_p(a).satisfied_by(ex),
+ 	{
+ 		unimplemented!()
+ 	}

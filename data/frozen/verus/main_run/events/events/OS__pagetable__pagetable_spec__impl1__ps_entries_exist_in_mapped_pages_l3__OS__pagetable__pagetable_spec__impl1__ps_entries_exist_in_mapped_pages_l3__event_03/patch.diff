@@ -1,0 +1,23 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -368,6 +368,11 @@
+             self.wf_mapping_1g(),
+         ensures
+             forall|p: PageMapPtr, i: L3Index|
++                #![trigger self.l3_tables@[p].value()[i].perm.present, self.l3_tables@[p].value()[i].perm.ps]
++                self.l3_tables@.dom().contains(p) && i < 512
++                    && (!self.l3_tables@[p].value()[i].perm.present || !self.l3_tables@[p].value()[i].perm.ps) ==>
++                    !self.mapping_1g@.dom().contains(spec_index2va((self.l3_rev_map@[p], i, 0, 0))),
++            forall|p: PageMapPtr, i: L3Index|
+                 #![trigger self.l3_tables@[p].value()[i].addr]
+                 self.l3_tables@.dom().contains(p) && 0 <= i < 512
+                     && self.l3_tables@[p].value()[i].perm.present
+@@ -449,7 +454,7 @@
+         i.2 <= 0x1ff,
+         i.3 <= 0x1ff,
+ {
+-    (i.0 as usize) << 39 & (i.1 as usize) << 30 & (i.2 as usize) << 21 & (i.3 as usize) << 12
++    (((i.0 as u64) << 39) | ((i.1 as u64) << 30) | ((i.2 as u64) << 21) | ((i.3 as u64) << 12)) as usize
+ }
+ 
+ 

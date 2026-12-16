@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -118,8 +118,13 @@
+   @HomoMorphism sig (λ _, A) (λ _, B) _ _ ( _) ( _) (λ _, f).
+ Proof. intros. apply encode_morphism_only; assumption. Qed.
+ 
++Definition decoded_mapped_product `{AlgebraOps theory y}
++  {x : sorts theory → Type} (f : ∀ u, x u → y u) (a b : x tt) : y tt :=
++  f tt a & f tt b.
++
+ Lemma decode_morphism_and_ops
+   `{InVariety theory x} `{InVariety theory y} `{!HomoMorphism theory x y f}:
+-    Monoid_Morphism (f tt).
++    Monoid_Morphism (f tt) /\
++    (∀ a b, decoded_mapped_product f a b = f tt (a & b)).
+ Proof.
+ Admitted.

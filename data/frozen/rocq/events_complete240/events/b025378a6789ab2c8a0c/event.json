@@ -1,0 +1,13 @@
+{
+  "event_id": "reglang__theories__misc__sub_forall__event_01",
+  "task_id": "reglang__theories__misc__sub_forall",
+  "title": "Restrict universal checks to a domain",
+  "intent": "Allow the inclusion premise and universal check to apply only to a selected domain.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The universal check transfers from p to q on the selected domain.",
+  "changed_symbols": [
+    "sub_forall"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers often validate only an active subset of a finite domain."
+}

@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__Rex__polf_test1__event_01",
+  "task_id": "poltac__Rex__polf_test1",
+  "title": "Guarantee repeated scaling",
+  "intent": "Strengthen the scaling contract to guarantee that applying the same multiplier a second time also preserves the lower bound.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For nonnegative x and a multiplier at least one, both one and two scaling steps are at least x.",
+  "changed_symbols": [
+    "polf_test1"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients may need a guarantee for a pipeline that applies the same scaling factor twice."
+}

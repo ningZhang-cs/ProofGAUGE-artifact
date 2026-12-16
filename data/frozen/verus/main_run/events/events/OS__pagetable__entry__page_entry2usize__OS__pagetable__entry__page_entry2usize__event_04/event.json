@@ -1,0 +1,16 @@
+{
+  "event_id": "OS__pagetable__entry__page_entry2usize__event_04",
+  "task": "OS__pagetable__entry__page_entry2usize",
+  "task_file": "OS__pagetable__entry__page_entry2usize.rs",
+  "title": "Store permission flags as packed bits",
+  "intent": "Replace individual permission booleans with a packed hardware-bit field constrained to supported flags.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Valid packed permissions and the address round-trip through encoding and decoding.",
+  "affected_items": [
+    "PageEntryPerm",
+    "spec_usize2page_entry_perm",
+    "page_entry2usize"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A packed representation avoids repeated per-flag encoding when page-table permissions are already assembled as a bit mask."
+}

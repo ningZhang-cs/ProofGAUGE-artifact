@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -112,7 +112,8 @@
+ intros E; unfold Big in |- *; simpl in |- *; exists E; auto with zfc.
+ Qed.
+ 
++(* Use Coq's standard existential for the public representative interface. *)
+ Theorem IN_Big_small :
+- forall E : Ens, IN E Big -> EXType' _ (fun E' : Ens' => EQ E (inj E')).
++ forall E : Ens, IN E Big -> exists E' : Ens', EQ E (inj E').
+ Proof.
+ Admitted.

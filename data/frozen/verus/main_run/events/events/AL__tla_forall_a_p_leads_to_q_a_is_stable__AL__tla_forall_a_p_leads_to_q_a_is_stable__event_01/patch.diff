@@ -1,0 +1,19 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -70,11 +70,12 @@
+ 
+ 
+ // File: rules.rs
+-pub proof fn tla_forall_a_p_leads_to_q_a_is_stable<T, A>(p: TempPred<T>, a_to_q: spec_fn(A) -> TempPred<T>)
+-    requires forall |a: A| #[trigger] valid(stable(p.leads_to(a_to_q(a)))),
+-    ensures valid(stable(tla_forall(|a: A| p.leads_to(a_to_q(a))))),
++pub proof fn tla_forall_a_p_leads_to_q_a_is_stable<T, A>(p: TempPred<T>, a_to_q: spec_fn(A) -> TempPred<T>, ex: Execution<T>)
++    requires
++        forall |a: A| #[trigger] stable(p.leads_to(a_to_q(a))).satisfied_by(ex),
++        tla_forall(|a: A| p.leads_to(a_to_q(a))).satisfied_by(ex),
++    ensures stable(tla_forall(|a: A| p.leads_to(a_to_q(a)))).satisfied_by(ex),
+ {
+ }
+ 
+-
+ }

@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -39,6 +39,10 @@
+ Theorem div_lt: forall a b c, a < b * c -> div a b < c.
+ Proof. intros a b c H; apply Nat.div_lt_upper_bound; lia. Qed.
+ 
+-Theorem div_is_0: forall n m, n < m -> div n m = 0.
++Definition divmod_pair (n m : nat) : nat * nat :=
++  (div n m, mod n m).
++
++Theorem div_is_0: forall n m, n < m ->
++  fst (divmod_pair n m) = 0 /\ snd (divmod_pair n m) = n.
+ Proof.
+ Admitted.

@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__layout__two_mul_with_bit1__event_01",
+  "task": "MA__layout__two_mul_with_bit1",
+  "task_file": "MA__layout__two_mul_with_bit1.rs",
+  "title": "Guarantee both low-bit quotients",
+  "intent": "Extend the division lemma to guarantee that both the zero-bit and one-bit numerators have the same quotient when the denominator is doubled.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For any nonzero divisor, both doubled numerators divide to the original quotient.",
+  "affected_items": [
+    "two_mul_with_bit1"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers often handle both possible low bits and need one contract covering both."
+}

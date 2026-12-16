@@ -1,0 +1,18 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -5479,7 +5479,14 @@
+         forall |other_id| cluster.controller_models.remove(controller_id).contains_key(other_id)
+             ==> provided_spec.entails(always(lift_state(#[trigger] vrs_rely(other_id)))),
+     ensures
+-        provided_spec.and(assumption_and_invariants_of_all_phases(vrs, cluster, controller_id)).entails(true_pred().leads_to(always(lift_state(current_state_matches(vrs))))),
++        provided_spec.and(assumption_and_invariants_of_all_phases(vrs, cluster, controller_id)).entails(
++            lift_state(|s: ClusterState| {
++                &&& current_state_matches(vrs)(s)
++                &&& no_pending_req_at_vrs_step_with_vrs(vrs, controller_id, VReplicaSetRecStepView::Done)(s)
++            }).leads_to(always(lift_state(|s: ClusterState| {
++                &&& current_state_matches(vrs)(s)
++                &&& Cluster::desired_state_is(vrs)(s)
++            })))),
+ {
+ }
+ 

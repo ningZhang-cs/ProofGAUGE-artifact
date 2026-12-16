@@ -1,0 +1,16 @@
+{
+  "event_id": "ST__subregion_new_with_condition__event_04",
+  "task": "ST__subregion_new_with_condition",
+  "task_file": "ST__subregion_new_with_condition.rs",
+  "title": "Store the exclusive end",
+  "intent": "Represent the subregion with a ghost exclusive end instead of a ghost length, while exposing and maintaining the end in the invariant.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The length is derived from end minus start, and the end equals start plus length.",
+  "affected_items": [
+    "WriteRestrictedPersistentMemorySubregion",
+    "WriteRestrictedPersistentMemorySubregion::len",
+    "WriteRestrictedPersistentMemorySubregion::new_with_condition"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An exclusive end makes range containment and adjacent-range checks easier for later operations."
+}

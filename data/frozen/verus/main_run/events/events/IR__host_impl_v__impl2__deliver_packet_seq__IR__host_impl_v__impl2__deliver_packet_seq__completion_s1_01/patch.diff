@@ -1,0 +1,25 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -795,6 +795,12 @@
+                 let (ok, Ghost(net_events), Ghost(ios)) = rc;
+                 {
+                     &&& netc.ok() <==> ok
++                    &&& packets@.len() == 0 ==> {
++                        &&& ok
++                        &&& net_events == Seq::<NetEvent>::empty()
++                        &&& ios == Seq::<LSHTIo>::empty()
++                        &&& netc.history() == old(netc).history()
++                    }
+                     &&& ok ==> {
+                         &&& all_ios_are_sends(ios)
+                         &&& (forall|i: int|
+@@ -812,6 +818,9 @@
+                 }
+             }),
+     {
++        if packets.len() == 0 {
++            return (true, Ghost(Seq::<NetEvent>::empty()), Ghost(Seq::<LSHTIo>::empty()));
++        }
+         let (ok, Ghost(send_packet_seq_ghost0)) = send_packet_seq(packets, netc);
+         if !ok {
+             let ghost ret_ghost0: Seq<NetEvent> = arbitrary(); // TODO - replace with correct value

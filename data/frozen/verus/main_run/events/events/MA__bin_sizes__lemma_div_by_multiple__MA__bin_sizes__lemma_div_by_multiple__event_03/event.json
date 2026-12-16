@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__lemma_div_by_multiple__event_03",
+  "task": "MA__bin_sizes__lemma_div_by_multiple",
+  "task_file": "MA__bin_sizes__lemma_div_by_multiple.rs",
+  "title": "Allow signed bin counts",
+  "intent": "Remove the nonnegative-count restriction so the exact-division lemma also supports negative integer multiples.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For any integer b and positive d, dividing b*d by d yields b.",
+  "affected_items": [
+    "lemma_div_by_multiple"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Signed differences in bin counts arise when comparing changes or offsets, while the divisor remains positive."
+}

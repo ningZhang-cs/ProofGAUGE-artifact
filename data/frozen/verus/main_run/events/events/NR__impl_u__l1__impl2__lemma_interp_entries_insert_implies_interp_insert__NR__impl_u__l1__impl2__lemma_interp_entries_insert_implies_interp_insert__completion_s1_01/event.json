@@ -1,0 +1,17 @@
+{
+  "event_id": "NR__impl_u__l1__impl2__lemma_interp_entries_insert_implies_interp_insert__completion_s1_01",
+  "task": "NR__impl_u__l1__impl2__lemma_interp_entries_insert_implies_interp_insert",
+  "task_file": "NR__impl_u__l1__impl2__lemma_interp_entries_insert_implies_interp_insert.rs",
+  "title": "Reserve the first directory slot for metadata",
+  "intent": "Reserve physical slot zero and make insertion use zero-based logical slots for the remaining entries. Update the interpretation proof to account for the physical slot selected by the executable write.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Writing logical slot j updates physical slot j + 1, leaving slot zero untouched; the directory interpretation insertion lemma describes the same physical update and rejects logical slots beyond the remaining capacity.",
+  "affected_items": [
+    "physical_insert_slot",
+    "insert_slot_index",
+    "write_logical_slot",
+    "Directory::lemma_interp_entries_insert_implies_interp_insert"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A directory storage format can reserve an initial entry for metadata while preserving a zero-based interface for usable slots, requiring both index translation and its interpretation proof to change."
+}

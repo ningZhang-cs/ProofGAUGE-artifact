@@ -1,0 +1,20 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -38,13 +38,10 @@
+     end: LogIdx,
+     node_id: NodeId,
+ ) -> bool {
+-    decreases_when(start <= end);
+-    decreases(end - start);
+-    (start < end ==> {
+-        &&& log.contains_key(start)
+-        &&& log.index(start).node_id != node_id
+-        &&& LogRangeNoNodeId(log, start + 1, end, node_id)
+-    })
++    forall |i: nat| start <= i < end ==> {
++        &&& log.contains_key(i)
++        &&& log.index(i).node_id != node_id
++    }
+ }
+ 
+ proof fn LogRangeNoNodeId_append_other<DT: Dispatch>(

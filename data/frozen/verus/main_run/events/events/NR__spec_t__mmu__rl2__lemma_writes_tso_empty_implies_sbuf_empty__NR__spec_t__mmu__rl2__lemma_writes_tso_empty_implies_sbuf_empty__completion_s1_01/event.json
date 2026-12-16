@@ -1,0 +1,14 @@
+{
+  "event_id": "NR__spec_t__mmu__rl2__lemma_writes_tso_empty_implies_sbuf_empty__completion_s1_01",
+  "task": "NR__spec_t__mmu__rl2__lemma_writes_tso_empty_implies_sbuf_empty",
+  "task_file": "NR__spec_t__mmu__rl2__lemma_writes_tso_empty_implies_sbuf_empty.rs",
+  "title": "Support store-buffer reasoning with outstanding TSO writes",
+  "intent": "Extend the store-buffer lemma to cover valid cores even when TSO writes remain outstanding. Expose the tracking relationship for each buffered address and retain the empty-buffer guarantee when the TSO set is empty.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For every valid core, each buffered address belongs to the TSO write set; if the set is empty, that core’s buffer is empty.",
+  "affected_items": [
+    "lemma_writes_tso_empty_implies_sbuf_empty"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients inspecting partially drained buffers need address-level tracking before all outstanding TSO writes have been cleared."
+}

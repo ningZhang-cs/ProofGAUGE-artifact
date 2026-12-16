@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__verus_extra__lemma_seq_fold_left_sum_le__event_02",
+  "task": "IR__verus_extra__lemma_seq_fold_left_sum_le",
+  "task_file": "IR__verus_extra__lemma_seq_fold_left_sum_le.rs",
+  "title": "Sum a bounded prefix at runtime",
+  "intent": "Support summing only the first count values and expose the matching prefix bound to the executable loop.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The routine returns the sum of the requested prefix without overflow, bounded by count times the element limit.",
+  "affected_items": [
+    "lemma_seq_fold_left_sum_le",
+    "sum_bounded_prefix"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A bounded prefix aggregation is useful when processing only the requested part of a buffer."
+}

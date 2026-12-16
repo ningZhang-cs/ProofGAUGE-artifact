@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -259,6 +259,11 @@
+ 
+ (* The axioms of the pair *)
+ 
+-Theorem IN_Paire_left : forall E E' : Ens, IN E (Paire E E').
+-Proof.
+-Admitted.
++Definition Paire_sum (E E' : Ens) : Ens :=
++  sup (unit + unit) (fun i => match i with
++                            | inl _ => E
++                            | inr _ => E'
++                            end).
++
++Theorem IN_Paire_left : forall E E' : Ens, IN E (Paire_sum E E').
++Proof. Admitted.

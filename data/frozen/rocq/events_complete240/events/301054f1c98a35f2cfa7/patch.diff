@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -463,6 +463,13 @@
+ 
+ Notation "x '=m' y" := (eqm x y) (at level 70, no associativity).
+ 
+-Lemma eqm_sym G G': G =m G' -> G' =m G.
++Definition eqm_optional (G G' : option hypermap) : Prop :=
++  match G, G' with
++  | None, None => True
++  | Some H, Some H' => H =m H'
++  | _, _ => False
++  end.
++
++Lemma eqm_sym G G' : eqm_optional G G' -> eqm_optional G' G.
+ Proof.
+ Admitted.

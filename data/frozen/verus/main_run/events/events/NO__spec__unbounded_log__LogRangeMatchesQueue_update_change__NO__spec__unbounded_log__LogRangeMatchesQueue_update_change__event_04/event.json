@@ -1,0 +1,15 @@
+{
+  "event_id": "NO__spec__unbounded_log__LogRangeMatchesQueue_update_change__event_04",
+  "task": "NO__spec__unbounded_log__LogRangeMatchesQueue_update_change",
+  "task_file": "NO__spec__unbounded_log__LogRangeMatchesQueue_update_change.rs",
+  "title": "Store placed indices in a compact map",
+  "intent": "Represent the placed-update lookup as a request-to-log-index map instead of full update states.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Matching and its update-stability lemma use the compact index map and preserve the same placed-index checks.",
+  "affected_items": [
+    "LogRangeMatchesQueue",
+    "LogRangeMatchesQueue_update_change"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A log-matching index can avoid retaining complete update records."
+}

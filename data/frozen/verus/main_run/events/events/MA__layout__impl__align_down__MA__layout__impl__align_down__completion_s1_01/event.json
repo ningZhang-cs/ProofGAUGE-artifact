@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__layout__impl__align_down__completion_s1_01",
+  "task": "MA__layout__impl__align_down",
+  "task_file": "MA__layout__impl__align_down.rs",
+  "title": "Compute general alignment by subtracting the remainder",
+  "intent": "Refactor the general alignment path to subtract the remainder from the input instead of multiplying a quotient back by the alignment. Preserve the power-of-two fast path and all existing alignment guarantees.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For every nonzero alignment, align_down returns the largest aligned value no greater than the input, with the existing quotient and divisibility guarantees.",
+  "affected_items": [
+    "align_down"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A layout utility may express its general rounding path in terms of the offset being removed, avoiding quotient multiplication while retaining a bit-mask fast path."
+}

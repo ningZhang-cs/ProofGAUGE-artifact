@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -177,7 +177,12 @@
+ Qed.
+ 
+ 
++Definition Paire_sum (A B : Ens) : Ens :=
++  sup (unit + unit) (fun side =>
++    match side with inl _ => A | inr _ => B end).
++
+ Theorem Paire_sound_leftC :
+- forall A A' B : Ens, EQC A A' -> EQC (Paire A B) (Paire A' B).
+-Proof.
+-Admitted.
++ forall A A' B : Ens, EQC A A' ->
++ prod_t (EQC (Paire_sum A B) (Paire_sum A' B))
++        (EQC (Paire_sum A B) (Paire A B)).
++Proof. Admitted.

@@ -1,0 +1,19 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -267,12 +267,14 @@
+         requires
+             self.inv(),
+             j < self.num_entries(),
+-            // !self.interp_aux(i).contains_key(base),
+             self.update(j, n).inv(),
+-            self.entries[j as int].interp(self.entry_base(j)).insert(base, pte) == n.interp(self.entry_base(j))
++            self.entries[j as int].interp(self.entry_base(j)).insert(base, pte) == n.interp(self.entry_base(j)),
+         ensures
+             self.interp().insert(base, pte) == self.update(j, n).interp(),
++            self.update(j, n).interp().contains_key(base),
++            self.update(j, n).interp()[base] == pte,
+     {
++
+     }
+ 
+ }

@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -97,6 +97,12 @@
+  auto with real.
+ Qed.
+ 
+-Theorem INR_power : forall n m : nat, INR (power n m) = (INR n ^ m)%R.
+-Proof.
+-Admitted.
++Fixpoint positive_power (n index : nat) : nat :=
++  match index with
++  | O => n
++  | S index' => n * positive_power n index'
++  end.
++
++Theorem INR_power : forall n index : nat,
++  INR (positive_power n index) = (INR n ^ S index)%R.
++Proof. Admitted.

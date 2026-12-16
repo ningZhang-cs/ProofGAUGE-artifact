@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -2413,7 +2413,7 @@
+         VReplicaSetRecStepView::Init => {
+             if v_replica_set.metadata.deletion_timestamp.is_some() {
+                 let state_prime = VReplicaSetReconcileState {
+-                    reconcile_step: VReplicaSetRecStepView::Done,
++                    reconcile_step: VReplicaSetRecStepView::Error,
+                     ..state
+                 };
+                 (state_prime, None)

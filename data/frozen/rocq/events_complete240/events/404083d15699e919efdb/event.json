@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Omega__IN_Class_succ_or__event_03",
+  "task_id": "zfc__Omega__IN_Class_succ_or",
+  "title": "Support the inclusive successor boundary",
+  "intent": "Allow the queried set to be the successor itself as well as a member, and expose that extra case in the result.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A set equal to or contained in the successor is the successor itself, the predecessor, or a member of the predecessor.",
+  "changed_symbols": [
+    "IN_Class_succ_or"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Inclusive bounds are useful when consumers need to handle an endpoint along with its elements."
+}

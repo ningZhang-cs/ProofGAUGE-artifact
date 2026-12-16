@@ -1,0 +1,16 @@
+{
+  "event_id": "NO__spec__utils__seq_to_set_rec_contains__event_04",
+  "task": "NO__spec__utils__seq_to_set_rec_contains",
+  "task_file": "NO__spec__utils__seq_to_set_rec_contains.rs",
+  "title": "Recurse from the front",
+  "intent": "Represent recursive conversion by inserting the first element and converting the remaining suffix.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The front-recursive set conversion still contains exactly the elements of the sequence.",
+  "affected_items": [
+    "seq_to_set_rec",
+    "seq_to_set_rec_decreases",
+    "seq_to_set_rec_contains"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A front-oriented traversal aligns the spec with consumers that process sequences from left to right."
+}

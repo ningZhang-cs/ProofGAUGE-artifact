@@ -1,0 +1,59 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -11,6 +11,25 @@
+ }
+ 
+ impl PersistentMemoryByte {
++    // The recovery mode is selected once for the entire persistence chunk.
++    pub open spec fn recovered_byte(self, mode: u8) -> u8 {
++        if mode == 0 { self.state_at_last_flush }
++        else if mode == 1 { self.flush_byte() }
++        else { 0 }
++    }
++
++    pub fn recover_byte(&self, mode: u8) -> (byte: u8)
++        ensures byte == self.recovered_byte(mode),
++    {
++        if mode == 0 { self.state_at_last_flush }
++        else if mode == 1 {
++            match self.outstanding_write {
++                None => self.state_at_last_flush,
++                Some(b) => b,
++            }
++        } else { 0 }
++    }
++
+     pub open spec fn flush_byte(self) -> u8 {
+         match self.outstanding_write {
+             None => self.state_at_last_flush,
+@@ -37,7 +56,7 @@
+             {
+                 &&& 0 <= addr < self.len()
+                 &&& addr / const_persistence_chunk_size() == chunk
+-            } ==> #[trigger] bytes[addr] == self.state[addr].state_at_last_flush
++            } ==> #[trigger] bytes[addr] == self.state[addr].recovered_byte(0)
+     }
+ 
+     pub open spec fn chunk_corresponds_after_flush(self, chunk: int, bytes: Seq<u8>) -> bool {
+@@ -45,7 +64,12 @@
+             {
+                 &&& 0 <= addr < self.len()
+                 &&& addr / const_persistence_chunk_size() == chunk
+-            } ==> #[trigger] bytes[addr] == self.state[addr].flush_byte()
++            } ==> #[trigger] bytes[addr] == self.state[addr].recovered_byte(1)
++    }
++
++    pub open spec fn chunk_corresponds_after_erase(self, chunk: int, bytes: Seq<u8>) -> bool {
++        forall|addr: int| 0 <= addr < self.len() && addr / const_persistence_chunk_size() == chunk
++            ==> #[trigger] bytes[addr] == self.state[addr].recovered_byte(2)
+     }
+ 
+     pub open spec fn can_crash_as(self, bytes: Seq<u8>) -> bool {
+@@ -54,6 +78,7 @@
+             {
+                 ||| self.chunk_corresponds_ignoring_outstanding_writes(chunk, bytes)
+                 ||| self.chunk_corresponds_after_flush(chunk, bytes)
++                ||| self.chunk_corresponds_after_erase(chunk, bytes)
+             }
+     }
+ }

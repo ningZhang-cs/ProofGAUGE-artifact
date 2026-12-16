@@ -1,0 +1,14 @@
+{
+  "event_id": "NR__extra__mod_mult_zero_implies_mod_zero__event_01",
+  "task": "NR__extra__mod_mult_zero_implies_mod_zero",
+  "task_file": "NR__extra__mod_mult_zero_implies_mod_zero.rs",
+  "title": "Expose alignment of the block count",
+  "intent": "Strengthen the alignment lemma to guarantee that the number of b-sized blocks is aligned to c.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For positive factors, product alignment implies both b alignment and c alignment of a / b.",
+  "affected_items": [
+    "mod_mult_zero_implies_mod_zero"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients converting addresses into block indices need the index alignment guaranteed by the same lemma."
+}

@@ -1,0 +1,14 @@
+--- a/base_task.v
++++ b/changed_task.v
+@@ -7,6 +7,10 @@
+ 
+ (** Preliminaries *)
+ 
+-Lemma ltn_subn n m o : n < m -> n - o < m.
++From Coq Require Import Lia.
++
++Definition consume n o := n - o.+1.
++
++Lemma ltn_subn n m o : n <= m -> 0 < m -> consume n o < m.
+ Proof.
+ Admitted.

@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__leads_to_self_temp__event_01",
+  "task": "AL__leads_to_self_temp",
+  "task_file": "AL__leads_to_self_temp.rs",
+  "title": "Expose the immediate witness",
+  "intent": "Strengthen the self-leads-to lemma to guarantee that the current execution is itself a zero-delay witness.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every predicate leads to itself and, when it holds now, also holds on the zero-offset suffix.",
+  "affected_items": [
+    "leads_to_self_temp"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers that need an immediate witness should not need to re-prove the suffix identity."
+}

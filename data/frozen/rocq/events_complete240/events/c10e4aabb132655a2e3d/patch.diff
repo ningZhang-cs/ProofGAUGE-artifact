@@ -1,0 +1,27 @@
+--- base_task.v
++++ changed_task.v
+@@ -60,10 +60,18 @@
+ auto with stalmarck.
+ Qed.
+ 
++Record unionOperands : Type := {
++  unionLeft : State;
++  unionRight : State
++}.
++
++Definition unionOperandsEq (x y : unionOperands) : Prop :=
++  eqState (unionLeft x) (unionLeft y) /\
++  eqState (unionRight x) (unionRight y).
++
+ Theorem unionStatePEq :
+- forall S1 S2 S'1 S'2 S3 S'3 : State,
+- unionStateP S1 S2 S3 ->
+- unionStateP S'1 S'2 S'3 ->
+- eqState S1 S'1 -> eqState S2 S'2 -> eqState S3 S'3.
+-Proof.
+-Admitted.
++ forall x y : unionOperands, forall U V : State,
++ unionStateP (unionLeft x) (unionRight x) U ->
++ unionStateP (unionLeft y) (unionRight y) V ->
++ unionOperandsEq x y -> eqState U V.
++Proof. Admitted.

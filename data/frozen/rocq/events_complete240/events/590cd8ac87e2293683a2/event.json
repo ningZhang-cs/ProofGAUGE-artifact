@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__interState__interMemEqStateRz__event_03",
+  "task_id": "stalmarck__theories__Algorithm__interState__interMemEqStateRz",
+  "title": "Support an absent left state",
+  "intent": "Allow callers to omit the left state when only the right state constrains the result.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "An absent left state returns the right state; a present left state intersects normally.",
+  "changed_symbols": [
+    "interStateOptional",
+    "interMemEqStateRz"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "State intersection clients benefit from an explicit and maintainable interface as requirements and data handling evolve."
+}

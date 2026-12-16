@@ -1,0 +1,21 @@
+--- base_task.v
++++ changed_task.v
+@@ -20,7 +20,7 @@
+   *********************************************************************)
+ 
+ From Coq Require Export Arith.
+-From Coq Require Import ZArith Classical_Prop.
++From Coq Require Import ZArith Classical_Prop Lra.
+ From Coq Require Import Rbase Rfunctions Ranalysis Rtrigo.
+ From Coq Require Export Rpower.
+ From Bertrand Require Export Misc Div.
+@@ -65,6 +65,6 @@
+ apply Rle_lt_trans with (1 := H0); auto.
+ Qed.
+ 
+-Theorem sqr_Rsqrt : forall n : nat, (INR (sqr n) <= sqrt (INR n))%R.
+-Proof.
+-Admitted.
++Theorem sqr_Rsqrt : forall n : nat,
++  (INR (Nat.sqrt n) <= sqrt (INR n))%R.
++Proof. Admitted.

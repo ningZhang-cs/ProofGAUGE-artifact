@@ -1,0 +1,17 @@
+{
+  "event_id": "NR__definitions_u__impl2__entry_base__event_04",
+  "task": "NR__definitions_u__impl2__entry_base",
+  "task_file": "NR__definitions_u__impl2__entry_base.rs",
+  "title": "Store executable entry sizes in pages",
+  "intent": "Store layer entry sizes as counts of 4 KiB pages and compute byte sizes when reading them.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The executable size accessor and entry-base calculation use the corresponding byte size.",
+  "affected_items": [
+    "ArchLayerExec",
+    "ArchLayerExec::view",
+    "ArchExec::entry_size",
+    "ArchExec::entry_base"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Page units compactly express hardware-aligned layer sizes."
+}

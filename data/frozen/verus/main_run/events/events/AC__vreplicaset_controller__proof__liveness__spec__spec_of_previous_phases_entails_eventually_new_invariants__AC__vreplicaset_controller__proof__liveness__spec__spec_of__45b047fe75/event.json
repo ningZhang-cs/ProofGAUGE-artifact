@@ -1,0 +1,15 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__spec__spec_of_previous_phases_entails_eventually_new_invariants__event_01",
+  "task": "AC__vreplicaset_controller__proof__liveness__spec__spec_of_previous_phases_entails_eventually_new_invariants",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__spec__spec_of_previous_phases_entails_eventually_new_invariants.rs",
+  "title": "Require deletion-free scheduled objects in phase one",
+  "intent": "Move the deletion-timestamp safety guarantee into the first convergence phase so clients can rely on it earlier.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Phase one eventually guarantees that scheduled VReplicaSets have no deletion timestamp, together with its existing invariants.",
+  "affected_items": [
+    "invariants_since_phase_i",
+    "spec_of_previous_phases_entails_eventually_new_invariants"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Consumers need the schedule to be safe before later reconciliation work begins."
+}

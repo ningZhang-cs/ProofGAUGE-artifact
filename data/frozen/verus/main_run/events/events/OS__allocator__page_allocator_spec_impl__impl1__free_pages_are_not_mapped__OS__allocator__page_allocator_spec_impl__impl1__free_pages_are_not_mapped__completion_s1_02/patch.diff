@@ -1,0 +1,41 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -535,6 +535,10 @@
+                 #![trigger self.free_pages_4k().contains(page_ptr)]
+                 #![trigger self.page_is_mapped(page_ptr)]
+                 self.free_pages_4k().contains(page_ptr) ==> self.page_is_mapped(page_ptr) == false,
++            forall|page_ptr: PagePtr|
++                #![trigger self.free_pages_4k().contains(page_ptr)]
++                self.free_pages_4k().contains(page_ptr) ==> page_ptr_valid(page_ptr)
++                    && page_ptr2page_index(page_ptr) == page_ptr / 4096usize,
+     {
+     }
+ 
+@@ -604,10 +608,8 @@
+ }
+ 
+ pub open spec fn spec_page_ptr2page_index(ptr: usize) -> usize
+-    recommends
+-        page_ptr_valid(ptr),
+ {
+-    (ptr / 4096usize) as usize
++    if ptr / 4096usize < NUM_PAGES { (ptr / 4096usize) as usize } else { 0 }
+ }
+ 
+ pub open spec fn spec_page_index2page_ptr(i: usize) -> usize
+@@ -619,12 +621,12 @@
+ 
+ #[verifier(when_used_as_spec(spec_page_ptr2page_index))]
+ pub fn page_ptr2page_index(ptr: usize) -> (ret: usize)
+-    requires
+-        ptr % 0x1000 == 0,
+     ensures
+         ret == spec_page_ptr2page_index(ptr),
++        ret < NUM_PAGES,
+ {
+-    return ptr / 4096usize;
++    let index = ptr / 4096usize;
++    if index < NUM_PAGES { index } else { 0 }
+ }
+ 
+ #[verifier(when_used_as_spec(spec_page_index2page_ptr))]

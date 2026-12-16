@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__verus_extra__lemma_seq_fold_left_sum_le__event_03",
+  "task": "IR__verus_extra__lemma_seq_fold_left_sum_le",
+  "task_file": "IR__verus_extra__lemma_seq_fold_left_sum_le.rs",
+  "title": "Allow a separate final-element limit",
+  "intent": "Permit the final element to use a different upper limit and define the empty-sequence result explicitly.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Empty input folds to init; otherwise the total is bounded using high for the prefix and last_high for the final element.",
+  "affected_items": [
+    "lemma_seq_fold_left_sum_le"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A final record may have a different size limit, and empty batches should remain supported."
+}

@@ -1,0 +1,18 @@
+{
+  "event_id": "OS__process_manager__process_tree__remove_proc_preserve_tree_inv_2__event_02",
+  "task": "OS__process_manager__process_tree__remove_proc_preserve_tree_inv_2",
+  "task_file": "OS__process_manager__process_tree__remove_proc_preserve_tree_inv_2.rs",
+  "title": "Reverse compacted child order",
+  "intent": "Change child-list compaction to emit surviving children in reverse order and verify that parent-child links still hold.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The parent’s post-removal child sequence is reversed, while the tree links remain valid.",
+  "affected_items": [
+    "reverse_child_slot",
+    "reverse_compacted_children",
+    "reverse_child_order",
+    "remove_proc_ensures",
+    "remove_proc_preserve_tree_inv_2"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A compaction pass can emit survivors backwards while filling a child buffer."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__spec__unbounded_log__element_outside_set__event_03",
+  "task": "NO__spec__unbounded_log__element_outside_set",
+  "task_file": "NO__spec__unbounded_log__element_outside_set.rs",
+  "title": "Choose zero for an empty set",
+  "intent": "Make the empty-set result deterministic while continuing to choose a fresh value for nonempty sets.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The result is zero exactly when the set is empty; otherwise it is positive and outside the set.",
+  "affected_items": [
+    "element_outside_set"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A deterministic initial identifier is useful when starting an empty log."
+}

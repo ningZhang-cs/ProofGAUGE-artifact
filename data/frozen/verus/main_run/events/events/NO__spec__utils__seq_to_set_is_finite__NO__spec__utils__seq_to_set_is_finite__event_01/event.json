@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__spec__utils__seq_to_set_is_finite__event_01",
+  "task": "NO__spec__utils__seq_to_set_is_finite",
+  "task_file": "NO__spec__utils__seq_to_set_is_finite.rs",
+  "title": "Bound the number of distinct elements",
+  "intent": "Strengthen the finite-set lemma to bound the number of distinct elements by the sequence length.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The set is finite and its cardinality is at most the sequence length.",
+  "affected_items": [
+    "seq_to_set_is_finite"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers often need a size bound as well as finiteness when reasoning about resource usage."
+}

@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__finmap_plus__fsetDEl__event_01",
+  "task_id": "graph_theory__theories__core__finmap_plus__fsetDEl",
+  "title": "Expose both sides of set difference",
+  "intent": "Strengthen the membership contract to also expose that the element is absent from the excluded set.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every element of A minus B belongs to A and does not belong to B.",
+  "changed_symbols": [
+    "fsetDEl"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need both the inclusion and exclusion facts that define a difference."
+}

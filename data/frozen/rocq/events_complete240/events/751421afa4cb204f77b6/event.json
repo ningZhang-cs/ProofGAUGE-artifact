@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Hierarchy__Power_sound_inj__event_01",
+  "task_id": "zfc__Hierarchy__Power_sound_inj",
+  "title": "Expose the powerset membership contract",
+  "intent": "Strengthen Power_sound_inj to expose the membership characterization alongside extensional equality.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The embedded small powerset equals the large powerset, and its members are exactly the subsets of the embedded input.",
+  "changed_symbols": [
+    "Power_sound_inj"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients benefit from a direct membership specification without reconstructing it from extensional equality."
+}

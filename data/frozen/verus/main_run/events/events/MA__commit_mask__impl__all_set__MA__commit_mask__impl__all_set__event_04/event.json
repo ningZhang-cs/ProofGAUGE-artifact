@@ -1,0 +1,17 @@
+{
+  "event_id": "MA__commit_mask__impl__all_set__event_04",
+  "task": "MA__commit_mask__impl__all_set",
+  "task_file": "MA__commit_mask__impl__all_set.rs",
+  "title": "Store the mask in two banks",
+  "intent": "Split the eight mask words into two banks of four while retaining the existing logical bit numbering and all_set behavior.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Logical word k is stored at bank k / 4, offset k % 4, and subset checking is unchanged.",
+  "affected_items": [
+    "CommitMask",
+    "CommitMask::view",
+    "CommitMask::lemma_view",
+    "CommitMask::all_set"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Banked storage matches layouts that group related mask words while preserving the API."
+}

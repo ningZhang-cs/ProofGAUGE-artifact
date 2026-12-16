@@ -1,0 +1,50 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -2489,6 +2489,12 @@
+                 }
+             }
+         },
++        VReplicaSetRecStepView::Cleanup => {
++            (VReplicaSetReconcileState {
++                reconcile_step: VReplicaSetRecStepView::Done,
++                ..state
++            }, None)
++        },
+         VReplicaSetRecStepView::AfterCreatePod(diff) => {
+             let diff = *diff;
+             let predicate1 = ( resp_o is Some && resp_o.unwrap().is_KResponse() && resp_o.unwrap().get_KResponse_0().is_CreateResponse() );
+@@ -2497,7 +2503,7 @@
+                 (error_state(state), None)
+             } else if diff == 0 {
+                 let state_prime = VReplicaSetReconcileState {
+-                    reconcile_step: VReplicaSetRecStepView::Done,
++                    reconcile_step: VReplicaSetRecStepView::Cleanup,
+                     ..state
+                 };
+                 (state_prime, None)
+@@ -2523,7 +2529,7 @@
+                 (error_state(state), None)
+             } else if diff == 0 {
+                 let state_prime = VReplicaSetReconcileState {
+-                    reconcile_step: VReplicaSetRecStepView::Done,
++                    reconcile_step: VReplicaSetRecStepView::Cleanup,
+                     ..state
+                 };
+                 (state_prime, None)
+@@ -2694,6 +2700,7 @@
+ pub enum VReplicaSetRecStepView {
+     Init,
+     AfterListPods,
++    Cleanup,
+     AfterCreatePod(nat),
+     AfterDeletePod(nat),
+     Done,
+@@ -4522,6 +4529,8 @@
+             .leads_to(lift_state(|s: ClusterState| !s.ongoing_reconciles(controller_id).contains_key(vrs.object_ref())))),
+         spec.entails(lift_state(at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::Error))
+             .leads_to(lift_state(|s: ClusterState| !s.ongoing_reconciles(controller_id).contains_key(vrs.object_ref())))),
++        spec.entails(lift_state(at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::Cleanup))
++            .leads_to(lift_state(|s: ClusterState| !s.ongoing_reconciles(controller_id).contains_key(vrs.object_ref())))),
+     ensures
+         spec.entails(lift_state(after_create_pod_rank(controller_id, vrs, 0))
+             .leads_to(lift_state(|s: ClusterState| !s.ongoing_reconciles(controller_id).contains_key(vrs.object_ref())))),

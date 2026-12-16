@@ -1,0 +1,13 @@
+{
+  "event_id": "math_classes__theory__jections__bijective_applied__event_01",
+  "task_id": "math_classes__theory__jections__bijective_applied",
+  "title": "Cancel against an equivalent image",
+  "intent": "Extend inverse cancellation to accept any codomain value equivalent to the image.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For f x equivalent to y, the chosen inverse of y is equivalent to x.",
+  "changed_symbols": [
+    "bijective_applied"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers often have an equivalent output value rather than the syntactic image."
+}

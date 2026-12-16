@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__sTactic__Contradict1__event_01",
+  "task_id": "stalmarck__theories__Algorithm__sTactic__Contradict1",
+  "title": "Preserve the supporting evidence",
+  "intent": "Strengthen the contradiction result so callers retain the evidence that established the contradiction.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Given b and a refutation of b under a, return both ~a and b.",
+  "changed_symbols": [
+    "Contradict1"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers often need both the derived exclusion and the original witness for subsequent reasoning."
+}

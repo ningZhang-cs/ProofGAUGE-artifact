@@ -1,0 +1,13 @@
+{
+  "event_id": "reglang__theories__wmso__satNNPP__event_01",
+  "task_id": "reglang__theories__wmso__satNNPP",
+  "title": "Expose double-negation equivalence",
+  "intent": "Strengthen stability to characterize satisfaction by its double negation.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Satisfaction holds exactly when its double negation holds.",
+  "changed_symbols": [
+    "satNNPP"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need both directions of a logical equivalence when rewriting specifications."
+}

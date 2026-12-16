@@ -1,0 +1,14 @@
+{
+  "event_id": "OS__process_manager__process_tree__remove_proc_preserve_tree_inv_2__completion_s2_01",
+  "task": "OS__process_manager__process_tree__remove_proc_preserve_tree_inv_2",
+  "task_file": "OS__process_manager__process_tree__remove_proc_preserve_tree_inv_2.rs",
+  "title": "Guarantee the parent loses one child",
+  "intent": "Expose the change in the parent’s child count when a leaf process is removed. Preserve the existing parent-child tree invariant while proving the count decreases by exactly one.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For a valid non-root leaf removal, the parent-child invariant holds in the remaining tree and the removed process’s parent has exactly one fewer child than before.",
+  "affected_items": [
+    "remove_proc_preserve_tree_inv_2"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers tracking process capacity or child counts need a precise removal guarantee without re-proving linked-list effects."
+}

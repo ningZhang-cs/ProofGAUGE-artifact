@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__mul_ordering__event_01",
+  "task": "MA__bin_sizes__mul_ordering",
+  "task_file": "MA__bin_sizes__mul_ordering.rs",
+  "title": "Require both factors to fit below the product",
+  "intent": "Strengthen the multiplication ordering contract so clients can bound either factor by the product. Require both factors to exceed one.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For x and y greater than one and z equal to their product, both x and y are strictly smaller than z.",
+  "affected_items": [
+    "mul_ordering"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers comparing bin dimensions with total capacity often need a bound for both dimensions."
+}

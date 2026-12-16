@@ -1,0 +1,17 @@
+{
+  "event_id": "NR__spec_t__mmu__pt_mem__impl0__lemma_write_seq_read__event_02",
+  "task": "NR__spec_t__mmu__pt_mem__impl0__lemma_write_seq_read",
+  "task_file": "NR__spec_t__mmu__pt_mem__impl0__lemma_write_seq_read.rs",
+  "title": "Encode values before storing entries",
+  "intent": "Store only the low 12 bits of each written entry and provide the matching executable encoder. Update the read guarantee to describe the encoded value.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Reads after a write sequence return the encoded value for the selected address.",
+  "affected_items": [
+    "PTMem::encode_value",
+    "PTMem::encoded_value",
+    "PTMem::write",
+    "PTMem::lemma_write_seq_read"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A fixed-width entry field requires both runtime encoding and a corresponding model of storage."
+}

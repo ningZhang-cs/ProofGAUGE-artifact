@@ -1,0 +1,14 @@
+{
+  "event_id": "poltac__PolAux__Nplus_lt_compat_l__event_02",
+  "task_id": "poltac__PolAux__Nplus_lt_compat_l",
+  "title": "Use one-based translated indices",
+  "intent": "Introduce a one-based translated index and show that it preserves strict ordering.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Adding an offset and converting to one-based indices preserves strict order.",
+  "changed_symbols": [
+    "Nshift_index",
+    "Nplus_lt_compat_l"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Indexing interfaces often change from zero-based internal positions to one-based external positions."
+}

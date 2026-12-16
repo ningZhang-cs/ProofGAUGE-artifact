@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__leads_to_always_combine__event_01",
+  "task": "AL__leads_to_always_combine",
+  "task_file": "AL__leads_to_always_combine.rs",
+  "title": "Combine three stabilized conditions",
+  "intent": "Extend the combination rule to include a third independently stabilized condition.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The original pairwise conclusions and stabilization of all three conditions follow.",
+  "affected_items": [
+    "leads_to_always_combine"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Systems often combine several independent safety guarantees after a common trigger."
+}

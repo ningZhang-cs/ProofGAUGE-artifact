@@ -1,0 +1,14 @@
+{
+  "event_id": "reglang__theories__misc__sub_forall__event_02",
+  "task_id": "reglang__theories__misc__sub_forall",
+  "title": "Transfer an existential check",
+  "intent": "Replace the full-domain validity check with an executable search for at least one matching candidate, retaining the existing lemma name for migration.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "An existing witness for p remains a witness for q under predicate inclusion.",
+  "changed_symbols": [
+    "candidate_check",
+    "sub_forall"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A search operation may evolve from a full-domain validity check to detecting an available candidate."
+}

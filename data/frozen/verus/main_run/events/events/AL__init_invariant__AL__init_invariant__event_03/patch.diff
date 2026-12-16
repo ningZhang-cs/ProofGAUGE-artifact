@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -114,7 +114,7 @@
+         forall |s: T| #[trigger] init(s) ==> inv(s),
+         forall |s, s_prime: T| inv(s) && #[trigger] next(s, s_prime) ==> inv(s_prime),
+         spec.entails(lift_state(init)),
+-        spec.entails(always(lift_action(next))),
++        spec.entails(always(lift_action(|s: T, s_prime: T| next(s, s_prime) || s == s_prime))),
+     ensures spec.entails(always(lift_state(inv))),
+ {
+ }

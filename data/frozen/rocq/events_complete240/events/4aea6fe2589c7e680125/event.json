@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Ordinal_theory__mon_Vee__event_01",
+  "task_id": "zfc__Ordinal_theory__mon_Vee",
+  "title": "Preserve a source layer witness",
+  "intent": "Expose a source-layer witness alongside monotonicity so callers can retain provenance when raising a hierarchy bound.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Inclusion of bounds gives inclusion of Vee levels and every source member retains a layer witness in the larger bound.",
+  "changed_symbols": [
+    "mon_Vee"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Hierarchy clients need this interface to express and preserve bounds as their requirements evolve."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__sTactic__Contradict1__event_04",
+  "task_id": "stalmarck__theories__Algorithm__sTactic__Contradict1",
+  "title": "Bundle contradiction evidence",
+  "intent": "Package the witness and its incompatibility proof into a single evidence record consumed by the theorem.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A contradiction evidence record for a and b entails ~a.",
+  "changed_symbols": [
+    "contradiction_evidence",
+    "Contradict1"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Bundling related evidence makes it easier to pass and extend a contradiction result through a tactic pipeline."
+}

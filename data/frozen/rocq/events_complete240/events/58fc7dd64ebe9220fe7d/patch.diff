@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -22,6 +22,12 @@
+ 
+ #[export] Set Asymmetric Patterns.
+ 
+-Theorem Contradict1 : forall a b : Prop, b -> (a -> ~ b) -> ~ a.
++Definition contradiction_check (positive negative : bool) : bool :=
++  andb positive negative.
++
++Theorem Contradict1 : forall (a b : Prop) (positive negative : bool),
++  (positive = true -> b) ->
++  (negative = true -> a -> ~ b) ->
++  contradiction_check positive negative = true -> ~ a.
+ Proof.
+ Admitted.

@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -26,6 +26,10 @@
+ intuition.
+ Qed.
+ 
+-Theorem Contradict2 : forall a b : Prop, b -> ~ b -> a.
+-Proof.
+-Admitted.
++Definition conflict_check (positive negative : bool) : bool :=
++  andb positive negative.
++
++Theorem Contradict2 : forall (a b : Prop) (positive negative : bool),
++  (positive = true -> b) -> (negative = true -> ~ b) ->
++  conflict_check positive negative = true -> a.
++Proof. Admitted.

@@ -1,0 +1,28 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -141,6 +141,25 @@
+         }
+         let end = start + 8;
+         let v = u64_from_le_bytes(slice_subrange(data.as_slice(), start, end));
++        if v == 0 {
++            return None;
++        }
++        let encoded = u64_to_le_bytes(v);
++        let mut i: usize = 0;
++        while i < 8
++            invariant
++                i <= 8,
++                encoded@ == spec_u64_to_le_bytes(v),
++                encoded@.len() == 8,
++                start + 8 <= data.len(),
++                forall|j: int| 0 <= j < i ==> encoded@[j] == data@[start as int + j],
++            decreases 8 - i,
++        {
++            if encoded[i] != data[start + i] {
++                return None;
++            }
++            i = i + 1;
++        }
+         let ret = Some((v, end));
+         ret
+     }

@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__CountableTypes__Q_countable__event_01",
+  "task_id": "zorns_lemma__CountableTypes__Q_countable",
+  "title": "Count pairs of rationals as well",
+  "intent": "Strengthen the countability contract to cover rational pairs alongside individual rationals.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Both Q and Q * Q are countable.",
+  "changed_symbols": [
+    "Q_countable"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A client may need a product countability guarantee in the public API."
+}

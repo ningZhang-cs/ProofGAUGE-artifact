@@ -1,0 +1,14 @@
+{
+  "event_id": "poltac__NatAux__lt_mult_rev_0_r__event_02",
+  "task_id": "poltac__NatAux__lt_mult_rev_0_r",
+  "title": "Cap the computed product",
+  "intent": "Introduce a capped multiplication operation for bounded quantities and update the positivity theorem to describe its result.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A capped product is positive exactly when the cap and both factors are positive.",
+  "changed_symbols": [
+    "capped_mult",
+    "lt_mult_rev_0_r"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Bounded counters and resource calculations commonly clamp multiplication to a maximum."
+}

@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -96,6 +96,7 @@
+  forall (A B : Type) (R : Rel A) (S : Rel B) (f : A -> B),
+  (forall a b : A, R a b -> S (f a) (f b)) ->
+  (forall b : B, {a : A | b = f a}) ->
+- forall l : list A, GRBar A R l -> GRBar B S (map f l).
++ forall (l : list A) (prefix : list B), GRBar A R l ->
++ GRBar B S (prefix ++ map f l).
+ Proof.
+ Admitted.

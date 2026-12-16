@@ -1,0 +1,16 @@
+{
+  "event_id": "AL__seq_filter_preserves_no_duplicates__event_02",
+  "task": "AL__seq_filter_preserves_no_duplicates",
+  "task_file": "AL__seq_filter_preserves_no_duplicates.rs",
+  "title": "Add an executable even-value filter",
+  "intent": "Provide a concrete even-number filtering operation for unique inputs and expose the result length bound in the underlying lemma.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable operation returns exactly the even input elements in order, with no duplicates.",
+  "affected_items": [
+    "keep_even",
+    "seq_filter_preserves_no_duplicates",
+    "even_pred"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A sequence property is commonly used to justify a real filtering routine over input data."
+}

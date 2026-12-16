@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__Zex__pols_test5__event_01",
+  "task_id": "poltac__Zex__pols_test5",
+  "title": "Expose the equivalence of the two balance forms",
+  "intent": "Strengthen the balance theorem so callers can convert in either direction between the original and rearranged equations.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The original balance equation holds exactly when its rearranged form holds.",
+  "changed_symbols": [
+    "pols_test5"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers often need both directions of an existing algebraic correspondence."
+}

@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -154,7 +154,6 @@
+ Qed.
+ 
+ Lemma lift_MyVAbs:
+-  forall w k t,
+-  lift w k (MyVAbs t) = MyVAbs (lift w (1 + k) t).
+-Proof.
+-Admitted.
++  forall w k t u,
++  lift w k (MyVAbs t) = MyVAbs u <-> lift w (1 + k) t = u.
++Proof. Admitted.

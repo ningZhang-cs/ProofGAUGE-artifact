@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__tla_forall_and_equality__event_01",
+  "task": "AL__tla_forall_and_equality",
+  "task_file": "AL__tla_forall_and_equality.rs",
+  "title": "Support either conjunction order",
+  "intent": "Guarantee distribution when the shared predicate occurs on either side of conjunction.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Both conjunction orders distribute across temporal universal quantification.",
+  "affected_items": [
+    "tla_forall_and_equality"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients combine predicates in both orders and need the same rewrite guarantee."
+}

@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of__event_03",
+  "task": "IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of",
+  "task_file": "IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of.rs",
+  "title": "Frame empty first components",
+  "intent": "Add a framing byte when the first component serializes to an empty sequence, and preserve tuple prefix separation.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A tuple with an empty first encoding starts with a zero framing byte; tuple encodings remain prefix-free.",
+  "affected_items": [
+    "(T, U)::ghost_serialize",
+    "(T, U)::lemma_serialization_is_not_a_prefix_of"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An explicit empty-component marker lets downstream framing distinguish an absent payload boundary."
+}

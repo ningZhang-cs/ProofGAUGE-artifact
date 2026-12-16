@@ -1,0 +1,16 @@
+{
+  "event_id": "buchberger__theories__ListProps__map_rev__event_04",
+  "task_id": "buchberger__theories__ListProps__map_rev",
+  "title": "Use a snoc-list representation",
+  "intent": "Represent lists with constant-time snoc construction and retain the reverse-map law through conversion to ordinary lists.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Mapping a converted snoc-list after reversal equals reversing the converted elementwise mapped snoc-list.",
+  "changed_symbols": [
+    "snoc_list",
+    "snoc_to_list",
+    "snoc_map",
+    "map_rev"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A snoc-oriented representation makes appending elements a constructor operation while preserving interoperability with list APIs."
+}

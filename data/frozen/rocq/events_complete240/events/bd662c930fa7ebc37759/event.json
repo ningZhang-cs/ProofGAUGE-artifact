@@ -1,0 +1,14 @@
+{
+  "event_id": "graph_theory__theories__core__finmap_plus__fsetDEl__event_04",
+  "task_id": "graph_theory__theories__core__finmap_plus__fsetDEl",
+  "title": "Represent difference using a finite-set filter",
+  "intent": "Store the eligible elements as a filter of A by non-membership in B, retaining the membership guarantee.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Every element of the filtered eligible set belongs to A.",
+  "changed_symbols": [
+    "eligible",
+    "fsetDEl"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A predicate-based filter makes the eligibility condition explicit and supports later predicate changes."
+}

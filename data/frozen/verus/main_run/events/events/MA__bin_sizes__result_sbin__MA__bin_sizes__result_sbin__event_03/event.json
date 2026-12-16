@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__result_sbin__event_03",
+  "task": "MA__bin_sizes__result_sbin",
+  "task_file": "MA__bin_sizes__result_sbin.rs",
+  "title": "Include the upper endpoint",
+  "intent": "Support inclusive size ranges so that callers can validate the final size as well as the starting size.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The check and its pointwise guarantee include both endpoints; reversed ranges remain empty.",
+  "affected_items": [
+    "check_sbin",
+    "result_sbin"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Inclusive endpoints are common when validating configured minimum and maximum sizes."
+}

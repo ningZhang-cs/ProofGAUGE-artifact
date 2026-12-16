@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__impl__lemma_view__completion_s2_01",
+  "task": "MA__commit_mask__impl__lemma_view",
+  "task_file": "MA__commit_mask__impl__lemma_view.rs",
+  "title": "Expose commit mask membership and index bounds",
+  "intent": "Strengthen the view lemma so callers can safely interpret commit indices and test membership directly from the corresponding mask bit. Specify the valid range and the equivalence for every valid index.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every index in the view is between 0 and 511, its word and bit offsets are in bounds, and each valid index belongs to the view exactly when its corresponding mask bit is set.",
+  "affected_items": [
+    "CommitMask::lemma_view"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients that query or traverse a commit mask need an explicit range guarantee and a direct way to reason about both present and absent entries without unfolding its closed view."
+}

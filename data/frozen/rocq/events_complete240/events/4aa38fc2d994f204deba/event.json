@@ -1,0 +1,14 @@
+{
+  "event_id": "fourcolor__theories__color__permt_id__event_02",
+  "task_id": "fourcolor__theories__color__permt_id",
+  "title": "Discard zero entries when permuting traces",
+  "intent": "Change trace permutation to discard zero entries before applying the edge permutation, and update its identity contract.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Applying the identity permutation returns the input trace with all Color0 entries removed.",
+  "changed_symbols": [
+    "permt",
+    "permt_id"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Zero denotes an invalid edge color; removing zero entries provides a compact nonzero trace for downstream processing."
+}

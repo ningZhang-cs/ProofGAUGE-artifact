@@ -1,0 +1,17 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__proof_lemma_true_leads_to_always_current_state_matches__event_03",
+  "task": "AC__vreplicaset_controller__proof__liveness__proof_lemma_true_leads_to_always_current_state_matches",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__proof_lemma_true_leads_to_always_current_state_matches.rs",
+  "title": "Clamp negative replica counts to zero",
+  "intent": "Accept negative replica counts and interpret them as zero when reconciling and specifying convergence.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Negative requests are admitted by validation and converge to zero matching pods.",
+  "affected_items": [
+    "VReplicaSetView::_state_validation",
+    "reconcile_core",
+    "current_state_matches",
+    "num_diff_pods_is"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Defensive handling of out-of-range input lets reconciliation drain pods instead of entering an error state."
+}

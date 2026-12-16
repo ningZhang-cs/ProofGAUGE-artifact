@@ -1,0 +1,13 @@
+{
+  "event_id": "dblib__src__Environments__concat_app__event_01",
+  "task_id": "dblib__src__Environments__concat_app",
+  "title": "Expose the concatenation length bound",
+  "intent": "Strengthen concat_app so callers receive both the append law and a bound on the resulting environment length.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For any initial length bound, concatenation respects append and grows by at most the total number of supplied bindings.",
+  "changed_symbols": [
+    "concat_app"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers often need a size guarantee alongside an algebraic law when managing scoped environments."
+}

@@ -1,0 +1,35 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -28,7 +28,7 @@
+ 	}
+ 
+ pub struct CommitMask {
+-    mask: [usize; 8],
++    pub mask: [usize; 8],
+ }
+ 
+ impl CommitMask{
+@@ -56,16 +56,20 @@
+ 		unimplemented!()
+ 	}
+ 
+-    pub fn create_empty(&mut self)
+-        ensures self@ == Set::<int>::empty(),
++    pub fn create_empty(&mut self, words: usize)
++        requires words <= 8,
++        ensures
++            forall|j: int| 0 <= j < words ==> self.mask[j] == 0,
++            forall|j: int| words <= j < 8 ==> self.mask[j] == old(self).mask[j],
+     {
+         let mut i = 0;
+-        while i < 8
++        while i < words
+         {
+             self.mask.set(i, 0);
+             i += 1;
+         }
+     }
++
+ }
+ 
+ }

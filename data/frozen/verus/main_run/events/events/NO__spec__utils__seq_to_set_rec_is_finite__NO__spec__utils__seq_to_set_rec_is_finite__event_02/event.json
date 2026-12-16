@@ -1,0 +1,15 @@
+{
+  "event_id": "NO__spec__utils__seq_to_set_rec_is_finite__event_02",
+  "task": "NO__spec__utils__seq_to_set_rec_is_finite",
+  "task_file": "NO__spec__utils__seq_to_set_rec_is_finite.rs",
+  "title": "Duplicate the final value",
+  "intent": "Add an operation that duplicates the last value of a nonempty vector, and strengthen the finiteness lemma to cover an appended value.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The operation leaves an empty vector unchanged, appends its previous final value otherwise, and produces a finite set of values.",
+  "affected_items": [
+    "duplicate_last",
+    "seq_to_set_rec_is_finite"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A sequence-processing utility may need to repeat the final sample while preserving finite-set guarantees."
+}

@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__marshal_v__impl0__deserialize__event_03",
+  "task": "IR__marshal_v__impl0__deserialize",
+  "task_file": "IR__marshal_v__impl0__deserialize.rs",
+  "title": "Support a compact zero encoding",
+  "intent": "Add a one-byte encoding for zero so a zero value can be decoded from a single remaining byte. Validate decoded bytes against their canonical re-encoding before returning success.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Zero is encoded as tag 0; nonzero values use tag 1 followed by eight little-endian bytes, and noncanonical encodings are rejected.",
+  "affected_items": [
+    "u64::ghost_serialize",
+    "u64::deserialize"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A compact, self-delimiting zero sentinel saves space while supporting zero at the end of a buffer."
+}

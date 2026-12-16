@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__equalBefore__equalBeforerZEval__event_03",
+  "task_id": "stalmarck__theories__Algorithm__equalBefore__equalBeforerZEval",
+  "title": "Include the bound in signed evaluation",
+  "intent": "Support literals at the endpoint when the functions also agree at that endpoint.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Signed evaluations agree when the literal magnitude is less than or equal to n, given agreement below n and at n.",
+  "changed_symbols": [
+    "equalBeforerZEval"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers often need an inclusive upper endpoint while retaining an existing strict-prefix invariant."
+}

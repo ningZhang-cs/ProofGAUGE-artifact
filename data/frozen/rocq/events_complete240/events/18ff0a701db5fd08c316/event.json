@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__stalmarck__stalmarckGivesValidEquation__event_01",
+  "task_id": "stalmarck__theories__Algorithm__stalmarck__stalmarckGivesValidEquation",
+  "title": "Return state growth with equation validity",
+  "intent": "Expose the fact that a refutation run retains its initial assumptions as well as proving the equation.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A contradictory result proves the equation and includes the initial disequality state.",
+  "changed_symbols": [
+    "stalmarckGivesValidEquation"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Downstream clients can reuse the growth guarantee when tracking assumptions."
+}

@@ -1,0 +1,16 @@
+{
+  "event_id": "NO__spec__utils__seq_to_set_rec_is_finite__event_04",
+  "task": "NO__spec__utils__seq_to_set_rec_is_finite",
+  "task_file": "NO__spec__utils__seq_to_set_rec_is_finite.rs",
+  "title": "Traverse sequences from the front",
+  "intent": "Represent the recursive sequence-to-set conversion using the first element and the remaining tail.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The recursive set conversion still yields a finite set for every sequence using front-to-back recursion.",
+  "affected_items": [
+    "seq_to_set_rec",
+    "seq_to_set_rec_decreases",
+    "seq_to_set_rec_is_finite"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Front-to-back recursion aligns the helper with consumers that process sequence heads and tails."
+}

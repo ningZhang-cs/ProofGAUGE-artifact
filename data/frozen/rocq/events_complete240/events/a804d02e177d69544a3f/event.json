@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__InverseImage__inverse_image_surjective_singleton__event_01",
+  "task_id": "zorns_lemma__InverseImage__inverse_image_surjective_singleton",
+  "title": "Characterize singleton preimages",
+  "intent": "Strengthen the singleton inclusion to an exact characterization, making the fiber-saturation condition explicit.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For a surjective function the family of sets with inverse image T is exactly the singleton containing the image of T if and only if T is saturated.",
+  "changed_symbols": [
+    "inverse_image_surjective_singleton"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients need the inverse-image API to express this behavior directly as the surrounding set-theoretic development evolves."
+}

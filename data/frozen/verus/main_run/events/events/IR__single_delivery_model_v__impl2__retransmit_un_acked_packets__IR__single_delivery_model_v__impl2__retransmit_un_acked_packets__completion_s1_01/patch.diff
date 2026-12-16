@@ -1,0 +1,21 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -799,7 +799,7 @@
+     pub fn retransmit_un_acked_packets(&self, src: &EndPoint) -> (packets: Vec<CPacket>)
+         requires
+             self.valid(),
+-            src.abstractable(),
++            src.abstractable() || self@.send_state.dom() == Set::<AbstractEndPoint>::empty(),
+         ensures
+             abstractify_seq_of_cpackets_to_set_of_sht_packets(packets@) == self@.un_acked_messages(
+                 src@,
+@@ -811,6 +811,9 @@
+     {
+         let mut packets = Vec::new();
+         let dests = self.send_state.epmap.keys();
++        if dests.len() == 0 {
++            return packets;
++        }
+         let mut dst_i = 0;
+         while dst_i < dests.len() {
+             let dst = &dests[dst_i];

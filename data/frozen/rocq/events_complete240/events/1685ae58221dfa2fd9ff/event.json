@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Sets__INC_tran__event_01",
+  "task_id": "zfc__Sets__INC_tran",
+  "title": "Collapse an inclusion cycle",
+  "intent": "Strengthen transitivity to conclude extensional equality when the final set is included in the starting set.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A three-edge inclusion cycle establishes equality of its endpoints.",
+  "changed_symbols": [
+    "INC_tran"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients of set inclusion often need equality when a chain closes into a cycle."
+}

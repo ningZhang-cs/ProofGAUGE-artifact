@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__equiv__equiv_of_sub__event_01",
+  "task_id": "graph_theory__theories__core__equiv__equiv_of_sub",
+  "title": "Characterize closure containment",
+  "intent": "Strengthen closure containment into an exact characterization for equivalence relations.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For a reflexive, symmetric, transitive target, the closure is contained in it exactly when the original relation is.",
+  "changed_symbols": [
+    "equiv_of_sub"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients benefit from a characterization when checking whether an equivalence respects an invariant."
+}

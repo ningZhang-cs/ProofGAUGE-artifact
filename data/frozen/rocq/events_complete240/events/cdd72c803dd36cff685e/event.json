@@ -1,0 +1,15 @@
+{
+  "event_id": "hoare_tut__exgcd__Zneq_bool_false__event_03",
+  "task_id": "hoare_tut__exgcd__Zneq_bool_false",
+  "title": "Stop subtraction when an operand is zero",
+  "intent": "Make the subtraction-loop guard stop on zero operands and describe every reason it can return false.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The guard is false when the operands are equal or at least one operand is zero, avoiding zero-step subtraction.",
+  "changed_symbols": [
+    "Example.nonzero_neq_bool",
+    "Example.eval_relOP",
+    "Zneq_bool_false"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "The subtraction algorithm otherwise repeats forever when exactly one operand is zero."
+}

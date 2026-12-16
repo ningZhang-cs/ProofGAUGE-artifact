@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -142,6 +142,7 @@
+   | cons h t => cons (f h) (map f t)
+   end.
+ 
+-Lemma list_map {A B} (f: A → B) (l: L A): to_list (map f l) = List.map f (to_list l).
+-Proof.
+-Admitted.
++Lemma list_map {A B} (f: A → B) (l: L A):
++  head (map f l) = f (head l) /\
++  to_list (map f l) = List.map f (to_list l).
++Proof. Admitted.

@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -27,6 +27,10 @@
+ intuition.
+ Qed.
+ 
+-Theorem Contradict3 : forall a : Prop, a -> ~ ~ a.
++Record PositiveEvidence (a : Prop) : Prop := {
++  evidence_proof : a
++}.
++
++Theorem Contradict3 : forall a : Prop, PositiveEvidence a -> ~ ~ a.
+ Proof.
+ Admitted.

@@ -1,0 +1,24 @@
+--- base_task.v
++++ changed_task.v
+@@ -1,4 +1,5 @@
+ Require Import ZArith.
++Require Import Lia.
+ Require Import PolTac.
+ 
+ Open Scope Z_scope.
+@@ -19,8 +20,10 @@
+ auto.
+ Qed.
+ 
+-Theorem pols_test3 x y :
+-  0 < y * y ->
+-  (x + y) * (x - y) < x * x.
+-Proof.
+-Admitted.
++Definition paired_product (operands : Z * Z) : Z :=
++  (fst operands + snd operands) * (fst operands - snd operands).
++
++Theorem pols_test3 (operands : Z * Z) :
++  0 < snd operands * snd operands ->
++  paired_product operands < fst operands * fst operands.
++Proof. Admitted.

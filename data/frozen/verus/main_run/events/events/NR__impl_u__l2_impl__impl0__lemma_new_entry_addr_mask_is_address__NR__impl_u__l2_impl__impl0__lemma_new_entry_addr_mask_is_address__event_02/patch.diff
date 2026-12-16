@@ -1,0 +1,63 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -133,6 +133,33 @@
+ 
+ impl PDE {
+ 
++    // Construct a present entry with optional global translation caching.
++    pub fn new_entry(layer: usize, address: usize, is_page: bool,
++        is_writable: bool, is_supervisor: bool, is_writethrough: bool,
++        disable_cache: bool, disable_execute: bool, is_global: bool) -> (e: usize)
++        requires
++            is_global ==> is_page,
++            layer <= 3,
++            if is_page { 0 < layer } else { layer < 3 },
++            addr_is_zero_padded(layer as nat, address, is_page),
++            address & MASK_ADDR == address,
++        ensures
++            e & MASK_ADDR == address,
++            (e & MASK_PG_FLAG_G == MASK_PG_FLAG_G) == is_global,
++    {
++        proof { Self::lemma_new_entry_addr_mask_is_address(layer, address, is_page,
++            is_writable, is_supervisor, is_writethrough, disable_cache, disable_execute, is_global); }
++        address | MASK_FLAG_P
++            | if is_global { MASK_PG_FLAG_G } else { 0 }
++            | if is_page && layer != 3 { MASK_L1_PG_FLAG_PS } else { 0 }
++            | if is_writable { MASK_FLAG_RW } else { 0 }
++            | if is_supervisor { 0 } else { MASK_FLAG_US }
++            | if is_writethrough { MASK_FLAG_PWT } else { 0 }
++            | if disable_cache { MASK_FLAG_PCD } else { 0 }
++            | if disable_execute { MASK_FLAG_XD } else { 0 }
++    }
++
++
+     pub proof fn lemma_new_entry_addr_mask_is_address(
+         layer: usize,
+         address: usize,
+@@ -142,8 +169,10 @@
+         is_writethrough: bool,
+         disable_cache: bool,
+         disable_execute: bool,
++        is_global: bool,
+         )
+         requires
++            is_global ==> is_page,
+             layer <= 3,
+             if is_page { 0 < layer } else { layer < 3 },
+             addr_is_zero_padded(layer as nat, address, is_page),
+@@ -151,6 +180,7 @@
+         ensures
+             ({ let e = address
+                 | MASK_FLAG_P
++                | if is_global { MASK_PG_FLAG_G } else { 0 }
+                 | if is_page && layer != 3 { MASK_L1_PG_FLAG_PS }  else { 0 }
+                 | if is_writable           { MASK_FLAG_RW }        else { 0 }
+                 | if is_supervisor         { 0 }                   else { MASK_FLAG_US }
+@@ -158,6 +188,7 @@
+                 | if disable_cache         { MASK_FLAG_PCD }       else { 0 }
+                 | if disable_execute       { MASK_FLAG_XD }        else { 0 };
+                &&& e & MASK_ADDR == address
++               &&& (e & MASK_PG_FLAG_G == MASK_PG_FLAG_G) == is_global
+                &&& e & MASK_FLAG_P == MASK_FLAG_P
+                &&& (e & MASK_L1_PG_FLAG_PS == MASK_L1_PG_FLAG_PS) == (is_page && layer != 3)
+                &&& (e & MASK_FLAG_RW == MASK_FLAG_RW) == is_writable

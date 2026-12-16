@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__Ordinals__ord_le_lt_trans__event_03",
+  "task_id": "zorns_lemma__Ordinals__ord_le_lt_trans",
+  "title": "Support equal upper boundaries",
+  "intent": "Allow the upper bound to be non-strict so the theorem also applies when beta and gamma coincide, while retaining the strict conclusion when a strict witness is available.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A non-strict two-step chain yields alpha <= gamma; if the second step is strict, it also yields alpha < gamma.",
+  "changed_symbols": [
+    "ord_le_lt_trans"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Range checking and endpoint propagation must handle equality as well as strictly increasing endpoints."
+}

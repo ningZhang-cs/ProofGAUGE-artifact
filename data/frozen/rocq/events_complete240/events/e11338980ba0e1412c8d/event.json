@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__Partition__prime_2__event_01",
+  "task_id": "bertrand__theories__Partition__prime_2",
+  "title": "Expose the exceptional prime and strict lower bound",
+  "intent": "Strengthen the prime classification to provide parity evidence for 2 and a strict lower bound for odd primes.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every prime is either 2 and even, or greater than 2 and odd.",
+  "changed_symbols": [
+    "prime_2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Downstream arithmetic can use the stronger bound and parity evidence without reconstructing either fact."
+}

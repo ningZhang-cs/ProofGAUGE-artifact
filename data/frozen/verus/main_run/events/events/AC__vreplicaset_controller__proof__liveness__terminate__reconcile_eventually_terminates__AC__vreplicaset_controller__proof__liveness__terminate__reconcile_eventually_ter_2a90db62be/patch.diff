@@ -1,0 +1,27 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -2375,7 +2375,7 @@
+         VReplicaSetRecStepView::Init => {
+             if v_replica_set.metadata.deletion_timestamp.is_some() {
+                 let state_prime = VReplicaSetReconcileState {
+-                    reconcile_step: VReplicaSetRecStepView::Done,
++                    reconcile_step: VReplicaSetRecStepView::Error,
+                     ..state
+                 };
+                 (state_prime, None)
+@@ -4400,6 +4400,7 @@
+                     |s: VReplicaSetReconcileState| s.reconcile_step.is_AfterDeletePod()
+                 )
+             )))),
++        spec.entails(always(lift_state(Cluster::no_pending_req_msg_at_reconcile_state(controller_id, vrs.object_ref(), at_step_closure(VReplicaSetRecStepView::Error))))),
+     ensures
+         spec.entails(true_pred().leads_to(
+             lift_state(|s: ClusterState| !s.ongoing_reconciles(controller_id).contains_key(vrs.object_ref()))
+@@ -4461,6 +4462,7 @@
+                     |s: VReplicaSetReconcileState| s.reconcile_step.is_AfterDeletePod()
+                 )
+             ))))),
++        spec.entails(always(tla_forall(|vrs: VReplicaSetView| lift_state(Cluster::no_pending_req_msg_at_reconcile_state(controller_id, vrs.object_ref(), at_step_closure(VReplicaSetRecStepView::Error)))))),
+     ensures
+         spec.entails(tla_forall(|key: ObjectRef| 
+             true_pred().leads_to(lift_state(|s: ClusterState| !s.ongoing_reconciles(controller_id).contains_key(key)))

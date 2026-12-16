@@ -1,0 +1,16 @@
+--- a/base_task.v
++++ b/changed_task.v
+@@ -642,7 +642,9 @@
+ Lemma rev_inj (T : Type) : injective (@rev T).
+ Proof. apply: (can_inj (g := rev)). exact: revK. Qed.
+ 
+-Lemma last_mem (T : eqType) (x : T) (s : seq T) : 
+-  x \in s -> last x s \in s.
+-Proof.
+-Admitted.
++Definition last_matching (T : eqType) (x : T) (p : pred T) (s : seq T) :=
++  last x [seq y <- s | p y].
++
++Lemma last_mem (T : eqType) (x : T) (p : pred T) (s : seq T) :
++  x \in s -> last_matching x p s \in s.
++Proof. Admitted.

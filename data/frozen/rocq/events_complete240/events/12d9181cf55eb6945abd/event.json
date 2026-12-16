@@ -1,0 +1,13 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qpositive_sub__Qpositive_sub_simpl_r__event_01",
+  "task_id": "qarith_stern_brocot__theories__Qpositive_sub__Qpositive_sub_simpl_r",
+  "title": "Cancellation equivalence",
+  "intent": "Expose both directions of cancellation for valid positive differences.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Differences are equal exactly when their minuends are equal.",
+  "changed_symbols": [
+    "Qpositive_sub_simpl_r"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients maintaining positive rational arithmetic need this interface and its stated guarantees."
+}

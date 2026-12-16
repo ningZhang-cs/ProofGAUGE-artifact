@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__layout__mod_mul-poly__event_02",
+  "task": "MA__layout__mod_mul-poly",
+  "task_file": "MA__layout__mod_mul-poly.rs",
+  "title": "Compute divisible products at runtime",
+  "intent": "Turn the lemma into a runtime multiplication function for 32-bit unsigned inputs, returning an exact 64-bit product.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For a positive divisor of b, mod_mul returns the exact product and that product is divisible by c.",
+  "affected_items": [
+    "mod_mul"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A runtime arithmetic API can expose the product together with the divisibility guarantee previously provided only by a proof lemma."
+}

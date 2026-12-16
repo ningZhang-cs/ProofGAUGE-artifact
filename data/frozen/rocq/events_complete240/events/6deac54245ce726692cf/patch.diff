@@ -1,0 +1,20 @@
+--- base_task.v
++++ changed_task.v
+@@ -74,8 +74,12 @@
+    intros. setoid_rewrite H. reflexivity.
+ Qed.
+ 
+-Lemma forall_impl : forall {T} (P Q : T -> Prop),
+-                      (forall x, P x -> Q x) ->
+-                      (forall x, P x) -> (forall x, Q x).
+-Proof.
+-Admitted.
++From Coq Require Import List.
++Import ListNotations.
++
++Lemma forall_impl : forall {T} (keep : T -> bool) (xs : list T)
++                           (P Q : T -> Prop),
++    (forall x, keep x = true -> P x -> Q x) ->
++    (forall x, In x xs -> P x) ->
++    (forall x, In x (filter keep xs) -> Q x).
++Proof. Admitted.

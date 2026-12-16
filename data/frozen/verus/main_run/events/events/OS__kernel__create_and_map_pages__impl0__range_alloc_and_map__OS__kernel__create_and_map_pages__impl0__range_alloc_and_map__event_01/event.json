@@ -1,0 +1,14 @@
+{
+  "event_id": "OS__kernel__create_and_map_pages__impl0__range_alloc_and_map__event_01",
+  "task": "OS__kernel__create_and_map_pages__impl0__range_alloc_and_map",
+  "task_file": "OS__kernel__create_and_map_pages__impl0__range_alloc_and_map.rs",
+  "title": "Guarantee distinct returned physical pages",
+  "intent": "Guarantee that each allocated page in the returned sequence is distinct.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The physical pages returned for the requested range have no duplicates.",
+  "affected_items": [
+    "Kernel::range_alloc_and_map"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers can safely treat the result as an ownership batch without checking for aliases."
+}

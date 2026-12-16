@@ -1,0 +1,24 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -36,7 +36,7 @@
+     m: Map<nat, nat>,
+     missing: nat,
+     len: nat,
+-    prev_vals: Set<nat>,
++    prev_vals: Seq<nat>,
+     k: nat,
+ ) -> (dup2: nat)
+     requires
+@@ -47,10 +47,10 @@
+         )),
+         0 <= missing < len,
+         0 <= k < len,
+-        prev_vals.finite(),
++        prev_vals.no_duplicates(),
+         prev_vals.len() == k,
+         //forall |j| 0 <= j < k ==> #[trigger] prev_vals.contains(m[j]),
+-        forall |elt| #[trigger] prev_vals.contains(elt) ==> exists |j| 0 <= j < k && m[j] == elt,
++        forall |elt| #[trigger] prev_vals.to_set().contains(elt) ==> exists |j| 0 <= j < k && m[j] == elt,
+     ensures 
+         m.dom().contains(dup2),
+         exists |dup1| #![auto] dup1 != dup2 && m.dom().contains(dup1) && 0 <= dup1 < len && m[dup1] == m[dup2],

@@ -1,0 +1,22 @@
+--- base_task.v
++++ changed_task.v
+@@ -186,11 +186,11 @@
+ rewrite sum_nm_f; simpl in |- *; ring.
+ Qed.
+ 
+-Theorem div_dirac_power_div :
+- forall p q r : nat,
+- 0 < p ->
+- 1 < q ->
+- ~ divides (power q (2 + r)) p ->
+- power_div p q = sum_nm 1 r (fun x => div_dirac p (power q x)).
+-Proof.
+-Admitted.
++From Coq Require Import List.
++Definition dirac_power_prefix (p q count : nat) : list nat :=
++  map (fun x => div_dirac p (power q x)) (seq 1 count).
++
++Theorem div_dirac_power_div : forall p q r,
++  0 < p -> 1 < q -> ~ divides (power q (2 + r)) p ->
++  power_div p q = fold_right Nat.add 0 (dirac_power_prefix p q (S r)).
++Proof. Admitted.

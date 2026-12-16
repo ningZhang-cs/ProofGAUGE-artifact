@@ -1,0 +1,33 @@
+--- base_task.v
++++ changed_task.v
+@@ -51,7 +51,27 @@
+   now rewrite ?associativity, (commutativity x 2).
+ Qed.
+ 
+-Lemma shiftl_spec_from_int_pow `{SemiRing A} `{!PropHolds ((2:A) ≠ 0)} `{SemiRing B} `{!IntPowSpec A B ip} (sl : ShiftL A B) :
+-  (∀ x n, x ≪ n = x * 2 ^ n) → ShiftLSpec A B sl.
++Class ShiftFactorSpec `{SemiRing A} `{SemiRing B} (factor : B → A) := {
++  shift_factor_proper : Proper ((=) ==> (=)) factor;
++  shift_factor_0 : factor 0 = 1;
++  shift_factor_S : ∀ n, factor (1 + n) = 2 * factor n
++}.
++
++Definition int_pow_shift_factor `{One A} `{Plus A} `{Pow A B} : B → A :=
++  λ n, 2 ^ n.
++
++Lemma int_pow_shift_factor_spec `{SemiRing A} `{!PropHolds ((2:A) ≠ 0)}
++  `{SemiRing B} `{!IntPowSpec A B ip} :
++  ShiftFactorSpec (@int_pow_shift_factor A _ _ B ip).
+ Proof.
+-Admitted.
++  split.
++  - intros x y E. unfold int_pow_shift_factor. pose proof int_pow_proper.
++    now rewrite E.
++  - apply int_pow_0.
++  - intro n. apply int_pow_S, prop_holds.
++Qed.
++
++Lemma shiftl_spec_from_int_pow `{SemiRing A} `{SemiRing B}
++  (factor : B → A) `{!ShiftFactorSpec factor} (sl : ShiftL A B) :
++  (∀ x n, x ≪ n = x * factor n) → ShiftLSpec A B sl.
++Proof. Admitted.

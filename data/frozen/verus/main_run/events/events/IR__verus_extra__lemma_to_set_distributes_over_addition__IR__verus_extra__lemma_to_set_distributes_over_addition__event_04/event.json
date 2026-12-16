@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__verus_extra__lemma_to_set_distributes_over_addition__event_04",
+  "task": "IR__verus_extra__lemma_to_set_distributes_over_addition",
+  "task_file": "IR__verus_extra__lemma_to_set_distributes_over_addition.rs",
+  "title": "Represent membership with indexed elements",
+  "intent": "Replace direct use of Seq::to_set with an indexed-range membership specification and support splitting the combined range at any valid cut.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Full-range membership distributes over concatenation, and a full range equals the union of its two ranges at any valid cut.",
+  "affected_items": [
+    "sequence_elements",
+    "lemma_to_set_distributes_over_addition"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Range-based membership lets clients reason about buffer windows without constructing subsequences."
+}

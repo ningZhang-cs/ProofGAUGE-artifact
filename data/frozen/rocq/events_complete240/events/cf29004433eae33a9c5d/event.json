@@ -1,0 +1,14 @@
+{
+  "event_id": "poltac__Rex__polf_test2__event_02",
+  "task_id": "poltac__Rex__polf_test2",
+  "title": "Clamp the multiplier at one",
+  "intent": "Change the scaling operation to clamp its multiplier to at least one, and prove that this operation never decreases a nonnegative input.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For nonnegative x, scaling by the clamped multiplier is at least x, including when the requested multiplier is below one.",
+  "changed_symbols": [
+    "clamped_scale",
+    "polf_test2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clamping a configurable multiplier prevents a scaling operation from reducing its input."
+}

@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -83,9 +83,10 @@
+ apply unionStateAssoc; auto with stalmarck.
+ Qed.
+ 
+-(** The state always grows *)
++(** An empty input cannot perform a propagation step. *)
+ Theorem doTripletsIncl :
+  forall (S1 S2 : State) (L : list triplet),
+- doTripletsP S1 L S2 -> inclState S1 S2.
++ doTripletsP S1 L S2 ->
++ inclState S1 S2 /\ (L = nil -> eqState S1 S2).
+ Proof.
+ Admitted.

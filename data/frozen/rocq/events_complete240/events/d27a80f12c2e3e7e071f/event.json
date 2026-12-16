@@ -1,0 +1,14 @@
+{
+  "event_id": "dblib__src__DemoImplicitSystemF__type_preservation__event_02",
+  "task_id": "dblib__src__DemoImplicitSystemF__type_preservation",
+  "title": "Reduce both application branches together",
+  "intent": "Allow a reduction step to advance both sides of an application simultaneously, and preserve typing for that step.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A simultaneous application step preserves the application type.",
+  "changed_symbols": [
+    "red",
+    "type_preservation"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A parallel evaluator can take one step in both independent application branches."
+}

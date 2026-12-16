@@ -1,0 +1,15 @@
+{
+  "event_id": "VE__regular__uints__bytes_eq_view_implies_eq__event_04",
+  "task": "VE__regular__uints__bytes_eq_view_implies_eq",
+  "task_file": "VE__regular__uints__bytes_eq_view_implies_eq.rs",
+  "title": "Wrap fixed-width bytes in a value type",
+  "intent": "Introduce a byte-block value type and adapt the equality lemma to compare its byte view and value equality.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Two byte blocks are equal exactly when their stored byte sequences are extensionally equal.",
+  "affected_items": [
+    "ByteBlock",
+    "bytes_eq_view_implies_eq"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A wrapper gives fixed-width protocol values a distinct type and a place for future invariants."
+}

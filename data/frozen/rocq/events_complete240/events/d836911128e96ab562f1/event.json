@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__finmap_plus__fresh_bij__dup02__event_01",
+  "task_id": "graph_theory__theories__core__finmap_plus__fresh_bij__dup02",
+  "title": "Specify the placement of the fresh element",
+  "intent": "Expose the forward mapping so callers can rely on where the new and existing elements go.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Expose the forward mapping so callers can rely on where the new and existing elements go.",
+  "changed_symbols": [
+    "fresh_bij"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Finite-set clients need a stable bijection API as their data and domain representations evolve."
+}

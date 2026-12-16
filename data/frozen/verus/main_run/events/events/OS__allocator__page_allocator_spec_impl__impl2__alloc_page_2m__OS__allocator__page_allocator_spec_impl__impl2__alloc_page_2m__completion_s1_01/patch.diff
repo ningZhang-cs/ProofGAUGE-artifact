@@ -1,0 +1,51 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -155,7 +155,8 @@
+     pub free_pages_2m: StaticLinkedList<PagePtr, NUM_PAGES>,
+     pub free_pages_1g: StaticLinkedList<PagePtr, NUM_PAGES>,
+     pub allocated_pages_4k: Ghost<Set<PagePtr>>,
+-    pub allocated_pages_2m: Ghost<Set<PagePtr>>,
++    // Remember the freelist node that most recently held each allocated 2 MiB page.
++    pub allocated_pages_2m: Ghost<Map<PagePtr, SLLIndex>>,
+     pub allocated_pages_1g: Ghost<Set<PagePtr>>,
+     pub mapped_pages_4k: Ghost<Set<PagePtr>>,
+     pub mapped_pages_2m: Ghost<Set<PagePtr>>,
+@@ -194,7 +195,7 @@
+     }
+ 
+     pub closed spec fn allocated_pages_2m(&self) -> Set<PagePtr> {
+-        self.allocated_pages_2m@
++        self.allocated_pages_2m@.dom()
+     }
+ 
+     pub closed spec fn allocated_pages_1g(&self) -> Set<PagePtr> {
+@@ -332,19 +333,23 @@
+     }
+ 
+     pub open spec fn allocated_pages_2m_wf(&self) -> bool {
+-        &&& self.allocated_pages_2m@.finite()
++        &&& self.allocated_pages_2m@.dom().finite()
+         &&& forall|p: PagePtr|
+-            #![trigger self.allocated_pages_2m@.contains(p), page_ptr_2m_valid(p)]
+-            self.allocated_pages_2m@.contains(p) ==> page_ptr_2m_valid(p)
++            #![trigger self.allocated_pages_2m@[p]]
++            self.allocated_pages_2m@.dom().contains(p) ==>
++                self.allocated_pages_2m@[p] == self.page_array@[page_ptr2page_index(p) as int].rev_pointer
++        &&& forall|p: PagePtr|
++            #![trigger self.allocated_pages_2m@.dom().contains(p), page_ptr_2m_valid(p)]
++            self.allocated_pages_2m@.dom().contains(p) ==> page_ptr_2m_valid(p)
+         &&& forall|i: int|
+-            #![trigger self.allocated_pages_2m@.contains(self.page_array@[i].addr)]
++            #![trigger self.allocated_pages_2m@.dom().contains(self.page_array@[i].addr)]
+             #![trigger self.page_array@[i].is_io_page]
+             0 <= i < NUM_PAGES && self.page_array@[i].state == PageState::Allocated2m
+-                ==> self.allocated_pages_2m@.contains(self.page_array@[i].addr)
++                ==> self.allocated_pages_2m@.dom().contains(self.page_array@[i].addr)
+                 && self.page_array@[i].is_io_page == false
+         &&& forall|p: PagePtr|
+             #![trigger self.page_array@[page_ptr2page_index(p) as int].state]
+-            self.allocated_pages_2m@.contains(p) ==> self.page_array@[page_ptr2page_index(
++            self.allocated_pages_2m@.dom().contains(p) ==> self.page_array@[page_ptr2page_index(
+                 p,
+             ) as int].state == PageState::Allocated2m
+     }

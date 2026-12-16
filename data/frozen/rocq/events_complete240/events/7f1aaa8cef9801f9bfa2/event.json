@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__Gcd__gcd_inv_Or_aux__event_03",
+  "task_id": "bertrand__theories__Gcd__gcd_inv_Or_aux",
+  "title": "Handle either zero operand",
+  "intent": "Extend the inversion theorem to cover traces where either input is zero.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "If either operand is zero, the result is the sum of the operands, including the case where both are zero.",
+  "changed_symbols": [
+    "gcd_inv_Or_aux"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients and implementations of gcd traces need stable, explicit behavior as the interface and execution rules evolve."
+}

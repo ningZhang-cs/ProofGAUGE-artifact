@@ -1,0 +1,15 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__equalBefore__equalBeforerZEval__event_04",
+  "task_id": "stalmarck__theories__Algorithm__equalBefore__equalBeforerZEval",
+  "title": "Evaluate packed signed literals",
+  "intent": "Represent signed literals as a magnitude and a polarity bit for the evaluation interface.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Prefix agreement implies equal evaluations of every in-range packed literal, for either polarity.",
+  "changed_symbols": [
+    "packRZ",
+    "packedRZEval",
+    "equalBeforerZEval"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Packed magnitude and polarity are a practical interface for compact signed literals."
+}

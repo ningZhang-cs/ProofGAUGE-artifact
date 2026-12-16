@@ -1,0 +1,34 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -77,6 +77,22 @@
+ }
+ 
+ 
++// Runtime monitor for a forward transition. A pending goal may arrive in either
++// of the next two observations.
++pub open spec fn progress_accepted(p: bool, next: bool, forward: bool, q1: bool, q2: bool) -> bool {
++    !(p && next && forward) || q1 || q2
++}
++
++pub fn check_progress(p: bool, next: bool, forward: bool, q1: bool, q2: bool) -> (ok: bool)
++    ensures ok == progress_accepted(p, next, forward, q1, q2),
++{
++    !(p && next && forward) || q1 || q2
++}
++
++pub open spec fn monitored_progress<T>(p: TempPred<T>, next: TempPred<T>, forward: TempPred<T>, q: TempPred<T>) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| progress_accepted(p.satisfied_by(ex), next.satisfied_by(ex), forward.satisfied_by(ex), later(q).satisfied_by(ex), later(later(q)).satisfied_by(ex)))
++}
++
+ // File: rules.rs
+ 	#[verifier::external_body]
+ proof fn leads_to_unfold<T>(ex: Execution<T>, p: TempPred<T>, q: TempPred<T>)
+@@ -140,7 +156,7 @@
+ pub proof fn wf1_variant_temp<T>(spec: TempPred<T>, next: TempPred<T>, forward: TempPred<T>, p: TempPred<T>, q: TempPred<T>)
+     requires
+         spec.entails(always(p.and(next).implies(later(p).or(later(q))))),
+-        spec.entails(always(p.and(next).and(forward).implies(later(q)))),
++        spec.entails(always(monitored_progress(p, next, forward, q))),
+         spec.entails(always(next)),
+         spec.entails(always(p).leads_to(forward)),
+     ensures spec.entails(p.leads_to(q)),

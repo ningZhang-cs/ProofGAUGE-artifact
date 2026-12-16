@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__map_values_to_set_eq_to_set_mk_map_values__event_02",
+  "task": "AL__map_values_to_set_eq_to_set_mk_map_values",
+  "task_file": "AL__map_values_to_set_eq_to_set_mk_map_values.rs",
+  "title": "Append a configured default to emitted values",
+  "intent": "Append the configured default on every call and update the mapped-values guarantee to include it.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The returned vector ends with the default and its mapped value set includes the default alongside the original values.",
+  "affected_items": [
+    "map_values_to_set_eq_to_set_mk_map_values",
+    "append_default"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A producer may start emitting a mandatory fallback value for downstream consumers."
+}

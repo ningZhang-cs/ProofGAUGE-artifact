@@ -1,0 +1,15 @@
+{
+  "event_id": "NO__spec__unbounded_log_refines_simplelog__state_at_version_refines__event_04",
+  "task": "NO__spec__unbounded_log_refines_simplelog__state_at_version_refines",
+  "task_file": "NO__spec__unbounded_log_refines_simplelog__state_at_version_refines.rs",
+  "title": "Build the interpreted log by extending prefixes",
+  "intent": "Represent the interpreted sequence recursively by appending each operation to the previous prefix while preserving the refinement guarantee.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The recursively constructed interpretation has the same operations in order, and version states refine.",
+  "affected_items": [
+    "interp_log",
+    "state_at_version_refines"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Incremental log implementations commonly expose an append-oriented interpretation that supports prefix reasoning."
+}

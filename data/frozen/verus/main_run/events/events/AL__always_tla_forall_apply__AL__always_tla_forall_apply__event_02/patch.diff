@@ -1,0 +1,26 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -80,9 +80,20 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn always_tla_forall_apply<T, A>(spec: TempPred<T>, a_to_p: spec_fn(A) -> TempPred<T>, a: A)
+-    requires spec.entails(always(tla_forall(a_to_p))),
+-    ensures spec.entails(always(a_to_p(a))),
++pub open spec fn selected_index(index: usize, len: usize) -> usize {
++    if index < len { index } else { 0 }
++}
++
++pub fn select_index(index: usize, len: usize) -> (selected: usize)
++    requires len > 0,
++    ensures selected == selected_index(index, len), selected < len,
++{
++    if index < len { index } else { 0 }
++}
++
++pub proof fn always_tla_forall_apply<T>(spec: TempPred<T>, a_to_p: spec_fn(usize) -> TempPred<T>, index: usize, len: usize)
++    requires len > 0, spec.entails(always(tla_forall(a_to_p))),
++    ensures spec.entails(always(a_to_p(selected_index(index, len)))),
+ {
+ }
+ 

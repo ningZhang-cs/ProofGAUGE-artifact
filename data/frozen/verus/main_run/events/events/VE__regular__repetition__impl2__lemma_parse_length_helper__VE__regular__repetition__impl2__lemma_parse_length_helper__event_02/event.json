@@ -1,0 +1,17 @@
+{
+  "event_id": "VE__regular__repetition__impl2__lemma_parse_length_helper__event_02",
+  "task": "VE__regular__repetition__impl2__lemma_parse_length_helper",
+  "task_file": "VE__regular__repetition__impl2__lemma_parse_length_helper.rs",
+  "title": "Reject zero-progress repetitions",
+  "intent": "Reject zero-progress inner parses and provide an executable progress check governed by the same policy. Expose positive total consumption for nonempty successful repetitions.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A successful nonempty repetition consumes at least one byte; zero-progress inner parses fail, and the executable check rejects zero.",
+  "affected_items": [
+    "repeat_progress_allowed",
+    "repeat_accepts_progress",
+    "spec_parse_helper",
+    "lemma_parse_length_helper"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Rejecting zero-progress parser results prevents accepting repeated empty records."
+}

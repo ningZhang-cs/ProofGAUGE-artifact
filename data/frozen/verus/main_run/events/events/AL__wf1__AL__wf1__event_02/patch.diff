@@ -1,0 +1,43 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -106,6 +106,28 @@
+ }
+ 
+ 
++// Search an observed finite prefix for the first goal state.
++pub fn first_goal(observed: &Vec<bool>) -> (result: Option<usize>)
++    ensures
++        match result {
++            Some(i) => i < observed.len() && observed[i as int]
++                && forall |j: int| 0 <= j < i ==> !observed[j],
++            None => forall |j: int| 0 <= j < observed.len() ==> !observed[j],
++        },
++{
++    let mut i: usize = 0;
++    while i < observed.len()
++        invariant
++            i <= observed.len(),
++            forall |j: int| 0 <= j < i ==> !observed[j],
++        decreases observed.len() - i,
++    {
++        if observed[i] { return Some(i); }
++        i = i + 1;
++    }
++    None
++}
++
+ // File: rules.rs
+ 	#[verifier::external_body]
+ proof fn weak_fairness_unfold<T>(ex: Execution<T>, p: ActionPred<T>)
+@@ -162,7 +184,10 @@
+         forall |s: T| #[trigger] p(s) ==> enabled(forward)(s),
+         spec.entails(always(lift_action(next))),
+         spec.entails(weak_fairness(forward)),
+-    ensures spec.entails(lift_state(p).leads_to(lift_state(q))),
++    ensures
++        spec.entails(lift_state(p).leads_to(lift_state(q))),
++        forall |ex: Execution<T>| spec.satisfied_by(ex) && p(ex.head()) ==>
++            exists |i: nat| q(#[trigger] (ex.nat_to_state)(i)),
+ {
+ }
+ 

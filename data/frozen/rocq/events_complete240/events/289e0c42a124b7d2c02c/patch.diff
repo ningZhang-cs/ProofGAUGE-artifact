@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -446,6 +446,5 @@
+ 
+ Qed.
+ 
+-Lemma Succ_incr : forall E : Ens, Ord E -> IN E (Succ E).
+-Proof.
+-Admitted.
++Lemma Succ_incr : forall E : Ens, IN E (Succ E) <-> Ord E.
++Proof. Admitted.

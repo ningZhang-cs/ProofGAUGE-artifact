@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__pow2_subtracts__event_01",
+  "task": "MA__bin_sizes__pow2_subtracts",
+  "task_file": "MA__bin_sizes__pow2_subtracts.rs",
+  "title": "Guarantee exact divisibility",
+  "intent": "Strengthen the power quotient lemma to expose exact divisibility and multiplicative reconstruction.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For ordered exponents the quotient is the power of the gap, the remainder is zero, and multiplying that quotient by the divisor reconstructs the numerator.",
+  "affected_items": [
+    "pow2_subtracts"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers that need alignment or exact division should not need to rederive the remainder and reconstruction facts."
+}

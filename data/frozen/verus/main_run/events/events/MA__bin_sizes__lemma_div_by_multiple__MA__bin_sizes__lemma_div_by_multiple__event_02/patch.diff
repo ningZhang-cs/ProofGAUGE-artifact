@@ -1,0 +1,27 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -1,17 +1,18 @@
+ use vstd::prelude::*;
+ 
+-
+ fn main() {}
+ 
+ verus! {
+ 
+-pub proof fn lemma_div_by_multiple(b: int, d: int)
++pub fn lemma_div_by_multiple(b: u64, d: u64) -> (count: u64)
+     requires
+-        0 <= b,
+         0 < d,
++        (b as int) * (d as int) <= u64::MAX as int,
+     ensures
+-        (b * d) / d == b
++        count == b,
+ {
++    let total = b * d;
++    total / d
+ }
+ 
+-}
+\ No newline at end of file
++}

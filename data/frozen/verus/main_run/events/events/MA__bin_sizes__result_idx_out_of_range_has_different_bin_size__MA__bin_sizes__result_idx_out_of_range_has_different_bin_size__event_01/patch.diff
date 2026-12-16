@@ -1,0 +1,15 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -124,8 +124,11 @@
+         check_idx_out_of_range_has_different_bin_size(bin_idx, wsize_start, wsize_end) ==>
+             (forall |wsize| wsize_start <= wsize < wsize_end ==>
+                  property_idx_out_of_range_has_different_bin_size(bin_idx, wsize)),
++        check_idx_out_of_range_has_different_bin_size(bin_idx, wsize_start, wsize_end) ==>
++            (forall |mid: int| wsize_start <= mid <= wsize_end ==>
++                check_idx_out_of_range_has_different_bin_size(bin_idx, mid, wsize_end)),
++    decreases wsize_end - wsize_start,
+ {
+-
+ }
+ 
+ }

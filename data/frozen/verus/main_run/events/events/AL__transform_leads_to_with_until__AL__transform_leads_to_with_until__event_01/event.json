@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__transform_leads_to_with_until__event_01",
+  "task": "AL__transform_leads_to_with_until",
+  "task_file": "AL__transform_leads_to_with_until.rs",
+  "title": "Expose the eventual exit condition",
+  "intent": "When the upstream goal preserves the invariant, guarantee normal completion with that invariant as well as the existing until result.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The until result and eventual normal completion with the invariant are entailed under the stronger upstream progress assumption.",
+  "affected_items": [
+    "transform_leads_to_with_until"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients may need normal completion even if an interrupt is observed, and can supply a stronger upstream progress guarantee."
+}

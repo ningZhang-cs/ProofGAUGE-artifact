@@ -1,0 +1,13 @@
+{
+  "event_id": "dblib__src__Environments__length_empty__event_01",
+  "task_id": "dblib__src__Environments__length_empty",
+  "title": "Characterize zero-length environments",
+  "intent": "Strengthen the empty-length contract so clients can identify an empty environment from its length.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "An environment has length zero exactly when it is empty.",
+  "changed_symbols": [
+    "length_empty"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need the converse when validating that a context has no slots."
+}

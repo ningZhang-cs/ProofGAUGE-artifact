@@ -1,0 +1,13 @@
+{
+  "event_id": "buchberger__theories__Dickson__dicksonL__event_01",
+  "task_id": "buchberger__theories__Dickson__dicksonL",
+  "title": "Expose the bar for every starting history",
+  "intent": "Strengthen Dickson’s theorem so callers can start with any existing monomial history.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The theorem provides both the original empty-history result and a bar for every history.",
+  "changed_symbols": [
+    "dicksonL"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need the well relation starting from a partially processed history."
+}

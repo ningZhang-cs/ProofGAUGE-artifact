@@ -1,0 +1,52 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -21,11 +21,11 @@
+ // File: spec/unbounded_log.rs
+ pub ghost enum CombinerState {
+     Ready,
+-    Placed { queued_ops: Seq<ReqId> },
+-    LoadedLocalVersion { queued_ops: Seq<ReqId>, lversion: LogIdx },
++    Placed { queued_ops: Set<ReqId> },
++    LoadedLocalVersion { queued_ops: Set<ReqId>, lversion: LogIdx },
+     Loop {
+         /// sequence of request ids of the local node
+-        queued_ops: Seq<ReqId>,
++        queued_ops: Set<ReqId>,
+         /// version of the local replica
+         lversion: LogIdx,
+         /// index into the queued ops
+@@ -33,14 +33,14 @@
+         /// the global tail we'v read
+         tail: LogIdx,
+     },
+-    UpdatedVersion { queued_ops: Seq<ReqId>, tail: LogIdx },
++    UpdatedVersion { queued_ops: Set<ReqId>, tail: LogIdx },
+ }
+ 
+ impl CombinerState {
+ 
+-    pub open spec fn queued_ops(self) -> Seq<ReqId> {
++    pub open spec fn queued_ops(self) -> Set<ReqId> {
+         match self {
+-            CombinerState::Ready => Seq::empty(),
++            CombinerState::Ready => Set::empty(),
+             CombinerState::Placed { queued_ops } => queued_ops,
+             CombinerState::LoadedLocalVersion { queued_ops, .. } => queued_ops,
+             CombinerState::Loop { queued_ops, .. } => queued_ops,
+@@ -73,7 +73,7 @@
+         } else {
+             let node_id = combiners.dom().choose();
+             let req_ids = combiner_request_ids(combiners.remove(node_id));
+-            req_ids + seq_to_set(combiners[node_id].queued_ops())
++            req_ids + combiners[node_id].queued_ops()
+         }
+     } else {
+         arbitrary()
+@@ -83,6 +83,7 @@
+ pub proof fn combiner_request_ids_finite(combiners: Map<NodeId, CombinerState>)
+     requires
+         combiners.dom().finite(),
++        forall|node: NodeId| combiners.dom().contains(node) ==> combiners[node].queued_ops().finite(),
+     ensures
+         combiner_request_ids(combiners).finite(),
+ {

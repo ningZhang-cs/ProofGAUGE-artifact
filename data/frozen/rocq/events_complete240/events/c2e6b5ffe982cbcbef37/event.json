@@ -1,0 +1,13 @@
+{
+  "event_id": "math_classes__theory__setoids__compose_setoid_morphism__event_01",
+  "task_id": "math_classes__theory__setoids__compose_setoid_morphism",
+  "title": "Compose equivalence-reflecting morphisms",
+  "intent": "Require the composed morphism to reflect equivalence when both components do.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The composition preserves and reflects the setoid equivalence.",
+  "changed_symbols": [
+    "compose_setoid_morphism"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Embedding-like maps need reflection as well as preservation."
+}

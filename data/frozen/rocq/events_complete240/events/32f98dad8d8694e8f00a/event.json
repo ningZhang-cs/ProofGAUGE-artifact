@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__interState__interStateSym__event_01",
+  "task_id": "stalmarck__theories__Algorithm__interState__interStateSym",
+  "title": "Expose the pointwise intersection contract",
+  "intent": "Strengthen symmetry to also characterize exactly which equations the intersection entails.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The intersection is symmetric and entails precisely the equations entailed by both inputs.",
+  "changed_symbols": [
+    "interStateSym"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients need both symmetry and a direct equation-level specification for reasoning about intersections."
+}

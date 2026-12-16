@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Sets__INC_tran__event_02",
+  "task_id": "zfc__Sets__INC_tran",
+  "title": "Include the union of two input sets",
+  "intent": "Add a set union constructor and propagate inclusion across both inputs before the final inclusion step.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Every element of the computed union belongs to the final set when both inputs lie in an intermediate set.",
+  "changed_symbols": [
+    "set_union",
+    "INC_tran"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A set API may add a union operation and require its inclusion laws."
+}

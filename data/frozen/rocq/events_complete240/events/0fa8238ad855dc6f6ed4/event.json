@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__equiv__eqv_clot_iso__event_01",
+  "task_id": "graph_theory__theories__core__equiv__eqv_clot_iso",
+  "title": "Accept extensionally equivalent target edges",
+  "intent": "Allow callers to supply an independently constructed target edge list whose membership matches the mapped source edges.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Transported closure agrees with the closure of any extensionally equal target edge list.",
+  "changed_symbols": [
+    "eqv_clot_iso"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Edge lists may be reordered or deduplicated by a caller without requiring syntactic list equality."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "OS__allocator__page_allocator_spec_impl__impl2__alloc_page_2m__event_02",
+  "task": "OS__allocator__page_allocator_spec_impl__impl2__alloc_page_2m",
+  "task_file": "OS__allocator__page_allocator_spec_impl__impl2__alloc_page_2m.rs",
+  "title": "Return the remaining free-page count",
+  "intent": "Return the remaining 2 MiB free-list length along with the allocated page and permission.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The count reflects the allocator after removing exactly one entry.",
+  "affected_items": [
+    "alloc_page_2m"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Allocator clients need this information or behavior to manage scarce large pages safely."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Cartesian__Couple_inj_right__event_02",
+  "task_id": "zfc__Cartesian__Couple_inj_right",
+  "title": "Recover an overwritten right component",
+  "intent": "Add a right-component overwrite operation and require equality of its results to identify the new values.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Overwriting the right component discards the old value; equal resulting pairs have equal replacements.",
+  "changed_symbols": [
+    "Couple_overwrite_right",
+    "Couple_inj_right"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An update operation commonly replaces an existing field while preserving the other field."
+}

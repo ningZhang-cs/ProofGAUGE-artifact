@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__makeTriplet__equalBeforeMakeTriplets__event_02",
+  "task_id": "stalmarck__theories__Algorithm__makeTriplet__equalBeforeMakeTriplets",
+  "title": "Translate from a caller-supplied state",
+  "intent": "Add an entry point that translates with a supplied accumulator and automatically selects a fresh index above both the expression and existing triplets.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Assignments satisfying the resulting triplets and agreeing below the automatically selected index evaluate the returned literal equally.",
+  "changed_symbols": [
+    "makeTripletsFrom",
+    "equalBeforeMakeTriplets"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Translation clients need this interface to integrate fresh-variable allocation and reason about generated constraints."
+}

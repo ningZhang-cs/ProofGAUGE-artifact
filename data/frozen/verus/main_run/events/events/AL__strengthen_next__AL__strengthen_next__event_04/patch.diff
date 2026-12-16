@@ -1,0 +1,23 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -109,13 +109,16 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn strengthen_next<T>(spec: TempPred<T>, next: ActionPred<T>, inv: StatePred<T>, next_and_inv: ActionPred<T>)
++// Represent a strengthened transition directly as an action combinator.
++pub open spec fn action_with_invariant<T>(action: ActionPred<T>, inv: StatePred<T>) -> ActionPred<T> {
++    |s: T, t: T| action(s, t) && inv(s)
++}
++
++pub proof fn strengthen_next<T>(spec: TempPred<T>, next: ActionPred<T>, inv: StatePred<T>)
+     requires
+         spec.entails(always(lift_action(next))),
+         spec.entails(always(lift_state(inv))),
+-        lift_action(next_and_inv).entails(lift_action(next).and(lift_state(inv))),
+-        lift_action(next).and(lift_state(inv)).entails(lift_action(next_and_inv)),
+-    ensures spec.entails(always(lift_action(next_and_inv))),
++    ensures spec.entails(always(lift_action(action_with_invariant(next, inv)))),
+ {
+ }
+ 

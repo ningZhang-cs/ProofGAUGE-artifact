@@ -1,0 +1,14 @@
+{
+  "event_id": "reglang__theories__two_way__ord2P__event_04",
+  "task_id": "reglang__theories__two_way__ord2P",
+  "title": "Use an ordinal embedding for positions",
+  "intent": "Represent interior positions with the standard ordinal embedding.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The interior branch identifies the position with the ordinal embedding of its index.",
+  "changed_symbols": [
+    "ord2_spec",
+    "ord2P"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A typed embedding composes directly with ordinal operations."
+}

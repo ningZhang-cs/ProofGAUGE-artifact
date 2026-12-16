@@ -1,0 +1,39 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -108,6 +108,22 @@
+     }
+ }
+ 
++
++pub open spec fn tuple_tag_spec() -> u8 { 165u8 }
++pub fn tuple_tag() -> (tag: u8)
++    ensures tag == tuple_tag_spec(),
++{ 165u8 }
++
++// Emit the tuple discriminator followed by the first payload byte.
++pub fn tuple_header(first: u8) -> (header: Vec<u8>)
++    ensures header@ == seq![tuple_tag_spec(), first],
++{
++    let mut header = Vec::new();
++    header.push(tuple_tag());
++    header.push(first);
++    header
++}
++
+ impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {
+     open spec fn view_equal(&self, other: &Self) -> bool {
+         self.0.view_equal(&other.0) && self.1.view_equal(&other.1)
+@@ -121,11 +137,11 @@
+     open spec fn is_marshalable(&self) -> bool {
+         &&& self.0.is_marshalable()
+         &&& self.1.is_marshalable()
+-        &&& self.0.ghost_serialize().len() + self.1.ghost_serialize().len() <= usize::MAX
++        &&& self.0.ghost_serialize().len() + self.1.ghost_serialize().len() + 1 <= usize::MAX
+     }
+ 
+     open spec fn ghost_serialize(&self) -> Seq<u8> {
+-        self.0.ghost_serialize() + self.1.ghost_serialize()
++        seq![tuple_tag_spec()] + (self.0.ghost_serialize() + self.1.ghost_serialize())
+     }
+ 
+     #[verifier::external_body]

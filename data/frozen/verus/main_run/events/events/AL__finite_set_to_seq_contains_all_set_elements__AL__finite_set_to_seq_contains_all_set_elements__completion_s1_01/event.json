@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__finite_set_to_seq_contains_all_set_elements__completion_s1_01",
+  "task": "AL__finite_set_to_seq_contains_all_set_elements",
+  "task_file": "AL__finite_set_to_seq_contains_all_set_elements.rs",
+  "title": "Guarantee duplicate-free enumeration",
+  "intent": "Strengthen the finite-set enumeration contract so clients can rely on every element appearing at most once as well as membership being preserved.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For every finite set, its sequence has exactly the same members and contains no duplicates.",
+  "affected_items": [
+    "finite_set_to_seq_contains_all_set_elements"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Consumers that count, serialize, or iterate set members need duplicate-free enumeration."
+}

@@ -1,0 +1,19 @@
+--- base_task.v
++++ changed_task.v
+@@ -65,9 +65,14 @@
+ rewrite (Nat.mul_comm (S q')); exact Hle.
+ Qed.
+  
++Require Import Lia.
++
++Definition Qpositive_offset_mult (w factor : Qpositive) : Qpositive :=
++  Qpositive_mult (Qpositive_plus w One) factor.
++
+ Theorem Qpositive_le_mult :
+- forall w w' w'' : Qpositive,
++ forall w w' factor : Qpositive,
+  Qpositive_le w w' ->
+- Qpositive_le (Qpositive_mult w w'') (Qpositive_mult w' w'').
++ Qpositive_le (Qpositive_offset_mult w factor) (Qpositive_offset_mult w' factor).
+ Proof.
+ Admitted.

@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__InverseImage__inverse_image_family_union_image__event_04",
+  "task_id": "zorns_lemma__InverseImage__inverse_image_family_union_image",
+  "title": "Index the image family by its members",
+  "intent": "Represent the family of preimages using a dependent index of members of the original family.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The preimage of the union equals the indexed union of the preimages, including for an empty family.",
+  "changed_symbols": [
+    "inverse_image_family_union_image"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Dependent indexing exposes the original family member directly to consumers."
+}

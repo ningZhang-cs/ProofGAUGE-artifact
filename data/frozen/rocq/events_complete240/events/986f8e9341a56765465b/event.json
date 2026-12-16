@@ -1,0 +1,14 @@
+{
+  "event_id": "poltac__Rex__polf_test2__event_04",
+  "task_id": "poltac__Rex__polf_test2",
+  "title": "Represent scaling comparisons by a residual",
+  "intent": "Represent the nondecreasing scaling condition as a nonnegative residual and adapt the cancellation theorem to that interface.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A nonnegative residual x*(y-1) implies 1 <= y whenever x is positive.",
+  "changed_symbols": [
+    "scaling_residual",
+    "polf_test2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Residuals are a common representation for arithmetic constraints and can be shared with optimization code."
+}

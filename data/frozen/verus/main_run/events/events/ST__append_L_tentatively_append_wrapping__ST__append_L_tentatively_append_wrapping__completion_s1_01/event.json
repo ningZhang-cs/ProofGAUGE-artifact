@@ -1,0 +1,14 @@
+{
+  "event_id": "ST__append_L_tentatively_append_wrapping__completion_s1_01",
+  "task": "ST__append_L_tentatively_append_wrapping",
+  "task_file": "ST__append_L_tentatively_append_wrapping.rs",
+  "title": "Write the wrapped prefix first",
+  "intent": "Issue the wrapped prefix at offset zero before writing the tail at the end of the log area. Update the safety proof for this new intermediate state.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Both write ranges are recovery-unreachable and free of outstanding writes when issued, and the final area represents the appended data.",
+  "affected_items": [
+    "lemma_tentatively_append_wrapping"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Persistent log implementations evolve their write scheduling and memory models while retaining recovery guarantees."
+}

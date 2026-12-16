@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -432,7 +432,6 @@
+   [| apply: ctree_rotl_proper | apply: ctree_rotr_proper].
+ Qed.
+ 
+-Lemma ctree_mem_cons_rot t et :
+-  ctree_mem (ctree_cons_rot t) et = ctree_mem t (ttail et).
+-Proof.
+-Admitted.
++Lemma ctree_mem_cons_rot t e et :
++  ctree_mem (ctree_cons_rot t) (e :: et) = ctree_mem t (ttail (e :: et)).
++Proof. Admitted.

@@ -1,0 +1,16 @@
+{
+  "event_id": "AL__always_tla_forall_apply__event_02",
+  "task": "AL__always_tla_forall_apply",
+  "task_file": "AL__always_tla_forall_apply.rs",
+  "title": "Fall back to the first monitored index",
+  "intent": "Normalize an out-of-range monitor index to zero and derive the temporal guarantee for the index actually selected.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For nonempty monitor sets, selection returns the requested in-range index or zero, and the selected predicate always holds.",
+  "affected_items": [
+    "selected_index",
+    "select_index",
+    "always_tla_forall_apply"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Runtime monitor selection needs a predictable fallback when a requested index is stale."
+}

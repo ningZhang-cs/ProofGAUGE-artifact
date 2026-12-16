@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__unpack_conditions_from_spec__event_04",
+  "task": "AL__unpack_conditions_from_spec",
+  "task_file": "AL__unpack_conditions_from_spec.rs",
+  "title": "Represent leads-to directly by witnesses",
+  "intent": "Express leads-to using its quantified suffix and witness representation directly, so consumers can inspect the temporal condition without nested combinators.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Leads-to holds exactly when each suffix satisfying the antecedent has a later suffix satisfying the consequent, and the unpacking rule proves this representation.",
+  "affected_items": [
+    "TempPred::leads_to",
+    "unpack_conditions_from_spec"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Direct quantifier-based temporal definitions make witness obligations available to downstream proofs."
+}

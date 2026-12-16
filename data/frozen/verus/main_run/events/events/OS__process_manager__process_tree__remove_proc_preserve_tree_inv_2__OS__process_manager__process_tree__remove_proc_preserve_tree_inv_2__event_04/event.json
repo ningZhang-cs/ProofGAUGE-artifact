@@ -1,0 +1,15 @@
+{
+  "event_id": "OS__process_manager__process_tree__remove_proc_preserve_tree_inv_2__event_04",
+  "task": "OS__process_manager__process_tree__remove_proc_preserve_tree_inv_2",
+  "task_file": "OS__process_manager__process_tree__remove_proc_preserve_tree_inv_2.rs",
+  "title": "Represent child updates as sets",
+  "intent": "Specify the parent’s surviving children by set membership instead of sequence order, allowing implementations to reorder them.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The parent contains exactly the old children except the removed process, regardless of their order.",
+  "affected_items": [
+    "remove_proc_ensures",
+    "remove_proc_preserve_tree_inv_2"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An unordered child collection permits a more efficient internal representation."
+}

@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__tla_forall_not_equality__event_04",
+  "task": "AL__tla_forall_not_equality",
+  "task_file": "AL__tla_forall_not_equality.rs",
+  "title": "Derive existential from universal negation",
+  "intent": "Represent temporal existential quantification through universal quantification and negation, and retain its witness-based semantics.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Existential satisfaction still means there is a witness, and the quantifier-negation equality remains valid.",
+  "affected_items": [
+    "tla_exists",
+    "tla_forall_not_equality"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A single primitive quantifier reduces duplicated semantic definitions while preserving the public witness interpretation."
+}

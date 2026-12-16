@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__doTriplets__doTripletsIncl__event_02",
+  "task_id": "stalmarck__theories__Algorithm__doTriplets__doTripletsIncl",
+  "title": "Allow propagation to be disabled",
+  "intent": "Add an enable flag to the propagation entry point; when disabled it leaves the state unchanged up to state equivalence.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Both enabled propagation and the disabled no-op preserve all input equations.",
+  "changed_symbols": [
+    "doTripletsRun",
+    "doTripletsIncl"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A solver may disable a propagation pass while retaining the same state-preservation guarantee."
+}

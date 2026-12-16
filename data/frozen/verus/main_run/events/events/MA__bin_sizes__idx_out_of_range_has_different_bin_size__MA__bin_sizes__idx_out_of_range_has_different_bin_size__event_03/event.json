@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__idx_out_of_range_has_different_bin_size__event_03",
+  "task": "MA__bin_sizes__idx_out_of_range_has_different_bin_size",
+  "task_file": "MA__bin_sizes__idx_out_of_range_has_different_bin_size.rs",
+  "title": "Support requests through 256 words",
+  "intent": "Extend the out-of-range exclusion guarantee to word sizes through 256, including the new endpoint.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For every valid bin and word size in 0..=256 outside that bin’s interval, the selected bin is different.",
+  "affected_items": [
+    "property_idx_out_of_range_has_different_bin_size",
+    "idx_out_of_range_has_different_bin_size"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A larger verified request range lets allocation clients use the same exclusion guarantee for the next group of size classes."
+}

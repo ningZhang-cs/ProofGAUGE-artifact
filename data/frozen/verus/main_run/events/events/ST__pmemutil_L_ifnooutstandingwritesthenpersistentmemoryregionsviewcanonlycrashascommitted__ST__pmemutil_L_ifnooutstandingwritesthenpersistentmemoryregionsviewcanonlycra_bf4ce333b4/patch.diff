@@ -1,0 +1,23 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -92,8 +92,9 @@
+     }
+ 
+     pub open spec fn can_crash_as(self, crash_regions: Seq<Seq<u8>>) -> bool {
+-        &&& crash_regions.len() == self.len()
+-        &&& forall|i: int| #![auto] 0 <= i < self.len() ==> self[i].can_crash_as(crash_regions[i])
++        &&& crash_regions.len() <= self.len()
++        &&& forall|i: int| #![auto] 0 <= i < crash_regions.len() ==> self[i].can_crash_as(crash_regions[i])
++        &&& forall|i: int| #![auto] crash_regions.len() <= i < self.len() ==> self[i].len() == 0
+     }
+ }
+ 
+@@ -123,7 +124,7 @@
+     requires
+         pm_regions_view.no_outstanding_writes(),
+     ensures
+-        forall|s| pm_regions_view.can_crash_as(s) ==> s == pm_regions_view.committed(),
++        forall|s| pm_regions_view.can_crash_as(s) ==> s == pm_regions_view.committed().take(s.len() as int),
+ {
+ }
+ 

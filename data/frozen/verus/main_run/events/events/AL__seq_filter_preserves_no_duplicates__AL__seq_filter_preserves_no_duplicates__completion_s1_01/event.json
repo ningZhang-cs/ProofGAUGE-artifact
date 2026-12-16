@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__seq_filter_preserves_no_duplicates__completion_s1_01",
+  "task": "AL__seq_filter_preserves_no_duplicates",
+  "task_file": "AL__seq_filter_preserves_no_duplicates.rs",
+  "title": "Guarantee identity when every element matches",
+  "intent": "Strengthen the filter lemma so callers can also establish that filtering keeps the entire sequence when every element satisfies the predicate. Preserve the existing duplicate-freedom guarantee.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For a duplicate-free input, the filtered sequence remains duplicate-free; if every input element satisfies the predicate, the filtered sequence equals the original sequence.",
+  "affected_items": [
+    "seq_filter_preserves_no_duplicates"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients that conditionally apply a filter need to prove that a fully matching collection is unchanged, in addition to retaining its uniqueness guarantee."
+}

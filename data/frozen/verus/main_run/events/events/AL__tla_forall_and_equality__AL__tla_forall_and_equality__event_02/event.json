@@ -1,0 +1,16 @@
+{
+  "event_id": "AL__tla_forall_and_equality__event_02",
+  "task": "AL__tla_forall_and_equality",
+  "task_file": "AL__tla_forall_and_equality.rs",
+  "title": "Add executable disjunction",
+  "intent": "Support short-circuit disjunction for runtime flags and lift it to temporal predicates, including its distribution law.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Runtime disjunction agrees with its specification, and universal quantification distributes over a shared disjunct.",
+  "affected_items": [
+    "disjoin_values_exec",
+    "TempPred::or",
+    "tla_forall_and_equality"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A temporal API that already combines conditions with conjunction may need an executable disjunction operation and a corresponding rewrite."
+}

@@ -1,0 +1,16 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_after_create_or_delete_pod_rank_zero_to_reconcile_idle__event_02",
+  "task": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_after_create_or_delete_pod_rank_zero_to_reconcile_idle",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_after_create_or_delete_pod_rank_zero_to_reconcile_idle.rs",
+  "title": "Route final responses through cleanup",
+  "intent": "After the final successful pod operation, enter a cleanup phase before completing reconciliation. Assume the cleanup phase eventually reaches idle.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Both rank-zero operation states still lead to idle through cleanup or error.",
+  "affected_items": [
+    "reconcile_core",
+    "VReplicaSetRecStepView",
+    "lemma_from_after_create_or_delete_pod_rank_zero_to_reconcile_idle"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Controllers commonly add a final cleanup phase after external work."
+}

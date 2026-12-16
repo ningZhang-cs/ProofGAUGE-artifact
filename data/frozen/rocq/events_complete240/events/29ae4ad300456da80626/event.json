@@ -1,0 +1,13 @@
+{
+  "event_id": "reglang__theories__misc__dec_iff__event_02",
+  "task_id": "reglang__theories__misc__dec_iff",
+  "title": "Decide the complement of an equivalent proposition",
+  "intent": "Change the transport operation to decide a proposition equivalent to the negation of the original proposition. The positive and negative outcomes must therefore be swapped.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A positive decision for P produces a negative decision for Q, and a negative decision for P produces a positive decision for Q.",
+  "changed_symbols": [
+    "dec_iff"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A caller may need to decide the rejection condition while reusing an existing acceptance decision."
+}

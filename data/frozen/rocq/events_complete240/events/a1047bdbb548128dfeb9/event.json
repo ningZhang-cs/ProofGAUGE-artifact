@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__stalmarck__stalmarckMonotoneEx__event_02",
+  "task_id": "stalmarck__theories__Algorithm__stalmarck__stalmarckMonotoneEx",
+  "title": "Run propagation with initial seed equations",
+  "intent": "Extend the propagation entry point to merge a supplied seed state into the input before executing. Prove monotonicity for this seeded run.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A run from the original state can be simulated from the enlarged, seed-augmented state.",
+  "changed_symbols": [
+    "stalmarckSeededP",
+    "stalmarckMonotoneEx"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An engine may start propagation with externally supplied known equations rather than requiring callers to merge them by hand."
+}

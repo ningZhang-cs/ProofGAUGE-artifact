@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -144,6 +144,10 @@
+ symmetry; assumption.
+ Qed.
+ 
+-Lemma nat_infinite: ~ FiniteT nat.
+-Proof.
+-Admitted.
++Require Import Lia.
++
++Definition allocation_id (stride index:nat) : nat := stride * index.
++
++Lemma nat_infinite: forall stride:nat, 0 < stride ->
++  ~ FiniteT { id:nat | exists index:nat, id = allocation_id stride index }.
++Proof. Admitted.

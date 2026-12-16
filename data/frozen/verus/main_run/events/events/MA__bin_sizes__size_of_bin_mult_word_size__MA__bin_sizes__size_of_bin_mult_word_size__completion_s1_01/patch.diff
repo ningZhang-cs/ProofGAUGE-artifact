@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -53,7 +53,9 @@
+ 	}
+ 
+ pub proof fn size_of_bin_mult_word_size(bin_idx: int)
+-    ensures size_of_bin(bin_idx) % 8 == 0
++    ensures
++        size_of_bin(bin_idx) % 8 == 0,
++        valid_bin_idx(bin_idx) ==> size_of_bin(bin_idx) >= 8,
+ {
+ }
+ 

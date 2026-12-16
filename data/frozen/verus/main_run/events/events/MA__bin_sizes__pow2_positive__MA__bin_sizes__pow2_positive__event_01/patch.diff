@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -17,6 +17,8 @@
+ 
+ proof fn pow2_positive(e:int)
+     ensures pow2(e) > 0,
++        e > 0 ==> pow2(e) >= 2,
++        e <= 0 ==> pow2(e) == 1,
+ {
+ }
+ 

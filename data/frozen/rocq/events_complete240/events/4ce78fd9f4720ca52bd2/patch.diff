@@ -1,0 +1,10 @@
+--- base_task.v
++++ changed_task.v
+@@ -136,6 +136,6 @@
+ discriminate H1.
+ Qed.
+ 
+-Lemma P_neq_not_P: forall (P:Prop), P <> ~P.
++Lemma P_neq_not_P: forall (P:Prop), ~ (P <-> ~P).
+ Proof.
+ Admitted.

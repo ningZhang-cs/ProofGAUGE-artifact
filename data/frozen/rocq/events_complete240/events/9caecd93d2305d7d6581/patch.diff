@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -259,6 +259,5 @@
+   injection H1 as H1; f_equal; auto.
+ Qed.
+ 
+-Lemma Q_countable: CountableT Q.
+-Proof.
+-Admitted.
++Lemma Q_countable : CountableT Q /\ CountableT (Q * Q).
++Proof. Admitted.

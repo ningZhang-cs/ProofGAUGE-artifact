@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__tla_forall_always_equality_variant__event_01",
+  "task": "AL__tla_forall_always_equality_variant",
+  "task_file": "AL__tla_forall_always_equality_variant.rs",
+  "title": "Support one-way temporal refinement",
+  "intent": "Allow families that imply the corresponding always predicates without requiring the reverse implication. Return the resulting one-way temporal entailment.",
+  "expected_behavior": "Universal quantification of the refining family entails always of the quantified underlying family.",
+  "affected_items": [
+    "tla_forall_always_equality_variant"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often have a stronger invariant and need refinement without proving equivalence.",
+  "change_type": "contract-evolution"
+}

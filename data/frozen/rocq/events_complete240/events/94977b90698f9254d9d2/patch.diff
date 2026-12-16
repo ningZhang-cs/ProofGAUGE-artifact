@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -287,6 +287,6 @@
+ Qed.
+ 
+ Lemma prj_glue bs n (v : seq (vec n)) :
+-  exists k, prj0 (glue bs v) = v ++ nseq k [tuple of nseq n false].
+-Proof.
+-Admitted.
++  (size bs <= size v -> prj0 (glue bs v) = v) /\
++  prj0 (glue bs [::]) = nseq (size bs) [tuple of nseq n false].
++Proof. Admitted.

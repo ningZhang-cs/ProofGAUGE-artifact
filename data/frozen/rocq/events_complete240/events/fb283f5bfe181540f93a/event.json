@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__Div__divides_pdiv__event_01",
+  "task_id": "bertrand__theories__Div__divides_pdiv",
+  "title": "Characterize divisibility by a zero remainder",
+  "intent": "Strengthen the division contract to characterize divisibility in both directions for positive divisors.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For a positive divisor, the remainder is zero exactly when the divisor divides the dividend.",
+  "changed_symbols": [
+    "divides_pdiv"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Division APIs evolve as clients require clearer contracts, edge-case handling, or structured results."
+}

@@ -1,0 +1,13 @@
+{
+  "event_id": "ext_lib__theories__Data__Prop__impl_True_iff__event_01",
+  "task_id": "ext_lib__theories__Data__Prop__impl_True_iff",
+  "title": "Generalize the implication premise",
+  "intent": "Allow clients to simplify an implication whose premise is any inhabited proposition, given evidence that the premise holds.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For any P and Q, evidence of Q makes Q -> P logically equivalent to P.",
+  "changed_symbols": [
+    "impl_True_iff"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A library client may have a domain-specific premise with an available witness rather than a literal True premise."
+}

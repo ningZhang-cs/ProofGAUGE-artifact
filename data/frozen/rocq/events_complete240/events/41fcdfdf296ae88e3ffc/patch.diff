@@ -1,0 +1,31 @@
+--- base_task.v
++++ changed_task.v
+@@ -136,14 +136,17 @@
+ (** Check if a variable is in a list of triplets*)
+ Fixpoint inTriplets (v : rZ) (l : list triplet) {struct l} : Prop :=
+   match l with
+-  | nil => eqRz v (rZPlus zero)
++  | nil => eqRz v (rZPlus zero) \/ eqRz v (rZPlus (rnext zero))
+   | t :: q => inTriplet v t \/ inTriplets v q
+   end.
+ 
+ Definition inTripletsDec :
+   forall (a : rZ) (L : list triplet), {inTriplets a L} + {~ inTriplets a L}.
+ intros a L; elim L; simpl in |- *; auto with stalmarck.
+-unfold eqRz in |- *; apply rNatDec; auto with stalmarck.
++unfold eqRz in |- *.
++  destruct (rNatDec (valRz a) zero) as [H | H]; [left; auto |].
++  destruct (rNatDec (valRz a) (rnext zero)) as [H' | H'];
++    [left; auto | right; intuition].
+ intros a0 l H'; case H'; auto with stalmarck.
+ case (inTripletDec a a0); auto with stalmarck.
+ intros H'0 H'1; right; red in |- *; intros H'2; elim H'2; auto with stalmarck.
+@@ -151,7 +154,7 @@
+ 
+ Theorem inTripletsTrue : forall L : list triplet, inTriplets rZTrue L.
+ Proof.
+-intros L; elim L; simpl in |- *; auto with stalmarck.
++intros L; induction L; simpl; [left; reflexivity | right; exact IHL].
+ Qed.
+ 
+ Theorem inTripletsFalse : forall L : list triplet, inTriplets rZFalse L.

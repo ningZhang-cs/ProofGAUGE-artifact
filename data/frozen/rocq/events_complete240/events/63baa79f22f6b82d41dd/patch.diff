@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -32,7 +32,11 @@
+   simpl. right. apply List.in_map. auto.
+ Qed.
+ 
+-Theorem fin_case : forall n (f : fin (S n)),
+-  f = F0 \/ exists f', f = FS f'.
+-Proof.
+-Admitted.
++Require Import Coq.Program.Equality.
++
++Inductive fin_case_view {n} (f : fin (S n)) : Type :=
++| FinCaseZero : f = F0 -> fin_case_view f
++| FinCaseSucc : forall p : fin n, f = FS p -> fin_case_view f.
++
++Theorem fin_case : forall n (f : fin (S n)), fin_case_view f.
++Proof. Admitted.

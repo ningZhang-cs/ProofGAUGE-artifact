@@ -1,0 +1,13 @@
+{
+  "event_id": "math_classes__theory__setoids__compose_setoid_morphism__event_02",
+  "task_id": "math_classes__theory__setoids__compose_setoid_morphism",
+  "title": "Select the composed output map",
+  "intent": "Allow callers to choose either output morphism with a boolean selector.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The selected branch composed with the input morphism is a setoid morphism.",
+  "changed_symbols": [
+    "compose_setoid_morphism"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Configurable pipelines often select between two valid transformations."
+}

@@ -1,0 +1,15 @@
+{
+  "event_id": "ext_lib__theories__Data__SumN__asNth__event_02",
+  "task_id": "ext_lib__theories__Data__SumN__asNth",
+  "title": "Return a fallback on a projection mismatch",
+  "intent": "Allow callers to supply a fallback result when the requested index does not match the stored entry.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Matching projections return the stored value; mismatches return the supplied fallback.",
+  "changed_symbols": [
+    "asNth",
+    "OutOf",
+    "asNth'_get_lookup"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients of a typed heterogeneous union need a stable interface as their data and error-handling requirements evolve."
+}

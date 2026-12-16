@@ -1,0 +1,19 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -114,8 +114,14 @@
+ // File: spec/unbounded_log_refines_simplelog.rs
+ spec fn interp_log<DT: Dispatch>(global_tail: nat, log: Map<nat, LogEntry<DT>>) -> Seq<
+     DT::WriteOperation,
+-> {
+-    Seq::new(global_tail, |i| log.index(i as nat).op)
++>
++    decreases global_tail,
++{
++    if global_tail == 0 {
++        Seq::empty()
++    } else {
++        interp_log((global_tail - 1) as nat, log).push(log[(global_tail - 1) as nat].op)
++    }
+ }
+ 
+ proof fn state_at_version_refines<DT: Dispatch>(

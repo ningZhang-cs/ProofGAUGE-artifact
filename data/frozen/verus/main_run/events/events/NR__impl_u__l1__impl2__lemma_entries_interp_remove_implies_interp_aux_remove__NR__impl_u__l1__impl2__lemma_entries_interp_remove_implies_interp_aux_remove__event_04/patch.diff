@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -277,7 +277,7 @@
+         decreases self, self.entries.len() - i, 2nat
+     {
+         if i < self.entries.len() {
+-            self.interp_aux(i + 1).union_prefer_right(self.interp_of_entry(i))
++            self.interp_of_entry(i).union_prefer_right(self.interp_aux(i + 1))
+         } else { // i < self.entries.len()
+             map![]
+         }

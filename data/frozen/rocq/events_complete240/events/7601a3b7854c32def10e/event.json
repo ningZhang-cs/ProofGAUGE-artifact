@@ -1,0 +1,14 @@
+{
+  "event_id": "fourcolor__theories__color__permt_id__event_04",
+  "task_id": "fourcolor__theories__color__permt_id",
+  "title": "Implement trace permutation with a fold",
+  "intent": "Implement trace permutation as a right fold that constructs the transformed trace, retaining its identity contract.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The fold-based trace permutation preserves every trace under the identity permutation.",
+  "changed_symbols": [
+    "permt",
+    "permt_id"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A fold-based implementation provides an explicit sequence-construction interface for later fusion with other trace processing."
+}

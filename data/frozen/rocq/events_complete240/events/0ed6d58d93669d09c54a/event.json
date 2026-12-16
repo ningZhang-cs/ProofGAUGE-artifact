@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__PowerBinomial__power_div_binomial__event_04",
+  "task_id": "bertrand__theories__PowerBinomial__power_div_binomial",
+  "title": "Store the valuation terms as a list",
+  "intent": "Represent the valuation sum as a fold over a sequence of exponent indices.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The list-based aggregate computes the same central binomial valuation.",
+  "changed_symbols": [
+    "power_div_binomial",
+    "central_valuation_terms"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients need a stable, useful formulation as the arithmetic interface evolves."
+}

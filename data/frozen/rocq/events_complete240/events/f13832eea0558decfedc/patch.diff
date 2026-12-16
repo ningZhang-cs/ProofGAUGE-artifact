@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -449,7 +449,10 @@
+ by rewrite iter_next_nth ?nth_index ?index_mem ?mem_rot ?rot_uniq.
+ Qed.
+ 
++Definition backward_step (T : eqType) (reversed : seq T) : T -> T :=
++  next reversed.
++
+ Lemma prev_iter (T : eqType) (x y : T) (s : seq T) :
+-  uniq s -> x \in s -> y \in s -> exists n, iter n (prev s) x == y.
+-Proof.
+-Admitted.
++  uniq s -> x \in s -> y \in s ->
++  exists n, iter n (backward_step (rev s)) x == y.
++Proof. Admitted.

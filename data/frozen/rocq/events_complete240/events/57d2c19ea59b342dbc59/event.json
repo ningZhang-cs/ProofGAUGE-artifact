@@ -1,0 +1,14 @@
+{
+  "event_id": "hoare_tut__exgcd__Zneq_bool_true__event_02",
+  "task_id": "hoare_tut__exgcd__Zneq_bool_true",
+  "title": "Stop the subtraction loop at zero",
+  "intent": "Change the NEQ guard to stop when either operand is zero, preventing a subtraction loop that cannot make progress. Update the guard contract accordingly.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A true NEQ guard guarantees that the operands differ and both are nonzero.",
+  "changed_symbols": [
+    "Example.eval_relOP",
+    "Zneq_bool_true"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Subtraction-based GCD loops otherwise fail to progress when one operand is zero."
+}

@@ -1,0 +1,27 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -68,7 +68,9 @@
+ pub open spec fn smallest_bin_fitting_size(size: int) -> int {
+     let bytes_per_word = (usize::BITS / 8) as int;
+     let wsize = (size + bytes_per_word - 1) / bytes_per_word;
+-    if wsize <= 1 {
++    if wsize == 0 {
++        0
++    } else if wsize <= 1 {
+         1
+     } else if wsize <= 8 {
+         wsize
+@@ -85,6 +87,13 @@
+     }
+ }
+ 
++// Empty allocations use a sentinel rather than consuming a size-class bin.
++pub fn empty_request_bin() -> (bin: u64)
++    ensures bin == smallest_bin_fitting_size(0), bin == 0,
++{
++    0
++}
++
+ pub open spec fn pfd_lower(bin_idx: int) -> nat
+     recommends valid_bin_idx(bin_idx)
+ {

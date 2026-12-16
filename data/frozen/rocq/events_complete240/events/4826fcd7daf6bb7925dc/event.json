@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__InverseImage__inverse_image_surjective_singleton__event_04",
+  "task_id": "zorns_lemma__InverseImage__inverse_image_surjective_singleton",
+  "title": "Use pointwise fiber agreement",
+  "intent": "Replace the family-of-sets encoding with a pointwise predicate relating a set to its preimage.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Under surjectivity, any set agreeing pointwise with T along the function equals the image of T.",
+  "changed_symbols": [
+    "fiber_agrees",
+    "inverse_image_surjective_singleton"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients need the inverse-image API to express this behavior directly as the surrounding set-theoretic development evolves."
+}

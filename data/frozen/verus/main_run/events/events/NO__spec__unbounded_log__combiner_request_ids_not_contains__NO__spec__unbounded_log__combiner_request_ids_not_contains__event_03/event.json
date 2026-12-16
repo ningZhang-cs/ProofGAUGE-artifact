@@ -1,0 +1,15 @@
+{
+  "event_id": "NO__spec__unbounded_log__combiner_request_ids_not_contains__event_03",
+  "task": "NO__spec__unbounded_log__combiner_request_ids_not_contains",
+  "task_file": "NO__spec__unbounded_log__combiner_request_ids_not_contains.rs",
+  "title": "Support infinite combiner domains",
+  "intent": "Define aggregate membership for infinite maps and extend the freshness theorem to all maps.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Freshness is equivalent to absence from the aggregate for finite and infinite domains.",
+  "affected_items": [
+    "combiner_request_ids",
+    "combiner_request_ids_not_contains"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Abstract specifications may use infinite maps even when executable deployments have finitely many nodes."
+}

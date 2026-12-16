@@ -1,0 +1,13 @@
+{
+  "event_id": "dblib__src__DemoImplicitSystemF__term_substitution__event_01",
+  "task_id": "dblib__src__DemoImplicitSystemF__term_substitution",
+  "title": "Expose the canonical substitution bound",
+  "intent": "Return both the canonical derivation bound and any requested larger bound.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Substitution yields a derivation at m + n as well as at every supplied k above that bound.",
+  "changed_symbols": [
+    "term_substitution"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need a canonical index to compose preservation results without supplying an extra bound."
+}

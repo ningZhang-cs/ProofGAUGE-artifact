@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__leads_to_self_temp__event_03",
+  "task": "AL__leads_to_self_temp",
+  "task_file": "AL__leads_to_self_temp.rs",
+  "title": "Allow zero-length progress bounds",
+  "intent": "Add an inclusive bounded-eventuality contract, including the zero-step boundary, to the self-progress rule.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "At every point where the predicate holds, it holds within any natural-number bound, including zero.",
+  "affected_items": [
+    "eventually_within",
+    "leads_to_self_temp"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Bounded temporal checks often need to handle a deadline of zero without excluding immediate success."
+}

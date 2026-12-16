@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -192,7 +192,7 @@
+                     len,
+                     is_writable_absolute_addr_fn,
+                 )
+-            } ==> perm.check_permission(alt_crash_state),
++            } ==> condition(alt_crash_state) && perm.check_permission(alt_crash_state),
+ {
+ }
+ 

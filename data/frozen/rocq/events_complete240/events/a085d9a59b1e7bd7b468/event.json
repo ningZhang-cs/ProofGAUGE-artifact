@@ -1,0 +1,14 @@
+{
+  "event_id": "dblib__src__DemoLambda__substitution__event_04",
+  "task_id": "dblib__src__DemoLambda__substitution",
+  "title": "Expose structural term substitution",
+  "intent": "Replace the public substitution operation with a syntax-directed recursive implementation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The explicit traversal preserves typing and agrees with the generic substitution operation.",
+  "changed_symbols": [
+    "subst_term",
+    "substitution"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A language or client API can evolve while its metatheory must continue to establish type-safe substitution."
+}

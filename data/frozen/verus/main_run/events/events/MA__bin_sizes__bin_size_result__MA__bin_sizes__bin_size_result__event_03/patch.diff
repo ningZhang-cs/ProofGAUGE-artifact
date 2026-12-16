@@ -1,0 +1,19 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -95,12 +95,13 @@
+ 
+ pub proof fn bin_size_result(size: usize)
+     requires
+-        size <= 131072, //  == MEDIUM_OBJ_SIZE_MAX
++        size <= 131072 || (4194304 < size <= 4194312),
+         valid_bin_idx(smallest_bin_fitting_size(size as int)),
+     ensures
+-        131072 >= size_of_bin(smallest_bin_fitting_size(size as int) as int) >= size,
++        size_of_bin(smallest_bin_fitting_size(size as int)) >= size,
++        size <= 131072 ==> size_of_bin(smallest_bin_fitting_size(size as int)) <= 131072,
++        size > 4194304 ==> size_of_bin(smallest_bin_fitting_size(size as int)) == 4194312,
+ {
+-
+ }
+ 
+ }

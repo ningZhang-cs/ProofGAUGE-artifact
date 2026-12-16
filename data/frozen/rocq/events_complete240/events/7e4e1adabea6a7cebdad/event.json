@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__triplet__inTripletsFalse__event_01",
+  "task_id": "stalmarck__theories__Algorithm__triplet__inTripletsFalse",
+  "title": "Generalize membership of the distinguished variable",
+  "intent": "Generalize the false-literal guarantee to every literal with the same underlying variable.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For every list, any literal equivalent to false under eqRz is present.",
+  "changed_symbols": [
+    "inTripletsFalse"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need a guarantee stated for equivalent signed literals rather than one particular constructor."
+}

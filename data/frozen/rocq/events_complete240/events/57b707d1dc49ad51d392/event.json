@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__makeTriplet__equalBeforeMakeTriplets__event_03",
+  "task_id": "stalmarck__theories__Algorithm__makeTriplet__equalBeforeMakeTriplets",
+  "title": "Support variable expressions without triplet realization",
+  "intent": "Allow a variable-only expression to establish output agreement directly from agreement on that variable, including when no triplet constraints are available.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The general translation contract remains available, and a variable leaf only needs its input values to agree.",
+  "changed_symbols": [
+    "equalBeforeMakeTriplets"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Translation clients need this interface to integrate fresh-variable allocation and reason about generated constraints."
+}

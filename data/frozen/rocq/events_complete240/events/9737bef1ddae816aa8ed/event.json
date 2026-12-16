@@ -1,0 +1,13 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Q_field__add_sub_le1__event_01",
+  "task_id": "qarith_stern_brocot__theories__Q_field__add_sub_le1",
+  "title": "Support a separately bounded addend",
+  "intent": "Generalize the bound to allow the original subtrahend to be covered by a larger budget.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "If b is bounded by d and a minus b is bounded by c, then a is bounded by d plus c.",
+  "changed_symbols": [
+    "add_sub_le1"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A rational arithmetic API often needs bounds to compose across independent budget estimates."
+}

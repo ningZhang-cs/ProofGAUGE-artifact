@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__wf1__completion_s1_01",
+  "task": "AL__wf1",
+  "task_file": "AL__wf1.rs",
+  "title": "Include already completed states in progress guarantee",
+  "intent": "Strengthen wf1 so its progress guarantee also applies when the goal is already true. A state satisfying either the starting condition or the goal should lead to the goal.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Under the existing assumptions, every occurrence of p or q is followed at some time, possibly immediately, by q.",
+  "affected_items": [
+    "wf1"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need a progress rule that accepts work that has already completed, without splitting cases."
+}

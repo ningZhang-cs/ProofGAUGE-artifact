@@ -1,0 +1,16 @@
+{
+  "event_id": "AL__tla_forall_always_equality__event_03",
+  "task": "AL__tla_forall_always_equality",
+  "task_file": "AL__tla_forall_always_equality.rs",
+  "title": "Support empty finite horizons",
+  "intent": "Replace the unbounded always operator with a finite-horizon version, including a zero-length horizon. Prove that universal quantification commutes with it for every horizon.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A zero horizon checks no suffixes, and commutation holds for all finite horizons.",
+  "affected_items": [
+    "always",
+    "always_unfold",
+    "tla_forall_always_equality"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Finite trace analysis must handle an empty observation window as well as nonempty windows."
+}

@@ -1,0 +1,21 @@
+--- base_task.v
++++ changed_task.v
+@@ -337,11 +337,11 @@
+   now repeat econstructor.
+ Qed.
+ 
++Definition fiber_agrees {X Y : Type} (f : X -> Y)
++  (T : Ensemble X) (S : Ensemble Y) : Prop :=
++  forall x, In T x <-> In S (f x).
++
+ Lemma inverse_image_surjective_singleton
+-  {X Y : Type}
+-  (f : X -> Y)
+-  (T : Ensemble X) :
+-  surjective f ->
+-  Included (inverse_image (inverse_image f) (Singleton T)) (Singleton (Im T f)).
+-Proof.
+-Admitted.
++  {X Y : Type} (f : X -> Y) (T : Ensemble X) :
++  surjective f -> forall S, fiber_agrees f T S -> S = Im T f.
++Proof. Admitted.

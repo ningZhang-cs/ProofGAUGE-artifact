@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__stalmarck__stalmarckGivesValidEquation__event_03",
+  "task_id": "stalmarck__theories__Algorithm__stalmarck__stalmarckGivesValidEquation",
+  "title": "Allow a semantically neutral initial state",
+  "intent": "Support refutation runs started from an already populated state that every relevant valuation realizes.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The equation remains valid when the seed state is entailed by the triplets.",
+  "changed_symbols": [
+    "stalmarckGivesValidEquation"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often reuse a state of consequences instead of starting each check from an empty state."
+}

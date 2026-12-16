@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -164,6 +164,13 @@
+ simpl in |- *; auto.
+ Qed.
+ 
+-Theorem monO_n0 : forall m : mon 0, m = n_0.
++Fixpoint zero_exponents (d : nat) (m : mon d) : Prop :=
++  match m with
++  | n_0 => True
++  | c_n _ exponent tail => exponent = 0 /\ zero_exponents _ tail
++  end.
++
++Theorem monO_n0 : forall (d : nat) (m : mon d),
++  zero_exponents d m -> m = jj d.
+ Proof.
+ Admitted.

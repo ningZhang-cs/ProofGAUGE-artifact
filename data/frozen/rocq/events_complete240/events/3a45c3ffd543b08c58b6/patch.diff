@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -118,9 +118,14 @@
+ 
+ Definition Sing (E : Ens) := Paire E E.
+ 
++Definition OptionalSing (value : option Ens) : Ens :=
++  match value with Some E => Sing E | None => Vide end.
++
+ 
+ (* The axioms  *)
+ 
+-Theorem IN_Sing : forall E : Ens, IN E (Sing E).
++Theorem IN_Sing : forall (value : option Ens) (X : Ens),
++  IN X (OptionalSing value) <->
++  match value with Some E => EQ X E | None => False end.
+ Proof.
+ Admitted.

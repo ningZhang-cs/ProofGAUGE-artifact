@@ -1,0 +1,14 @@
+{
+  "event_id": "math_classes__theory__integers__to_ring_self__event_03",
+  "task_id": "math_classes__theory__integers__to_ring_self",
+  "title": "Support absent integer values",
+  "intent": "Extend the self-map guarantee to optional integers so callers can pass an absent value without special handling.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Mapping an integer endomorphism over an optional value preserves absence and preserves present values up to integer equivalence.",
+  "changed_symbols": [
+    "option_integer_equiv",
+    "to_ring_self"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Optional inputs are common at API boundaries where values may be missing."
+}

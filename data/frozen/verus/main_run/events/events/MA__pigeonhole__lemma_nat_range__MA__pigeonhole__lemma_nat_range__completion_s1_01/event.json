@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__pigeonhole__lemma_nat_range__completion_s1_01",
+  "task": "MA__pigeonhole__lemma_nat_range",
+  "task_file": "MA__pigeonhole__lemma_nat_range.rs",
+  "title": "Represent natural ranges by recursive insertion",
+  "intent": "Refactor the natural-number range specification to build a half-open range recursively by inserting its largest element. Repair the finiteness and cardinality proof for the new representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For every lo <= hi, the recursively represented set contains exactly the natural numbers from lo inclusive to hi exclusive, is finite, and has length hi - lo.",
+  "affected_items": [
+    "set_nat_range",
+    "lemma_nat_range"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A recursive finite-set representation supports inductive reasoning and incremental construction while preserving the range abstraction used by callers."
+}

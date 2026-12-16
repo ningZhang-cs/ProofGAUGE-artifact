@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -335,7 +335,9 @@
+         #[trigger] state.inv_sbuf_facts(c),
+         0 <= i < state.writer_sbuf().len(),
+     ensures
+-        state.writer_mem().read(state.writer_sbuf()[i].0) == (#[trigger] state.writer_sbuf()[i]).1
++        state.writer_mem().read(state.writer_sbuf()[i].0) == (#[trigger] state.writer_sbuf()[i]).1,
++        state.writes.tso.contains(state.writer_sbuf()[i].0),
++        state.writer_mem().pml4 == state.pt_mem.pml4
+ {
+ }
+ 

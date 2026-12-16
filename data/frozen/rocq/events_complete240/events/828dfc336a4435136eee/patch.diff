@@ -1,0 +1,40 @@
+--- base_task.v
++++ changed_task.v
+@@ -19,7 +19,7 @@
+                                          Laurent.Thery@inria.fr (2002)
+   *********************************************************************)
+ 
+-From Coq Require Import Wf_nat Arith ArithRing List.
++From Coq Require Import Wf_nat Arith ArithRing List Lia.
+ From Bertrand Require Import Bertrand.
+ 
+ (*** All these theorems are in coq 8.16 *)
+@@ -73,20 +73,18 @@
+ absurd (S a1 * c <= S a1 * b); auto with arith.
+ Qed.
+ 
+-Fixpoint bertrand_fun_aux (n m : nat) {struct m} : nat :=
+-  match primeb n with
+-  | true => n
+-  | false => match m with
+-             | O => 0
+-             | S m1 => bertrand_fun_aux (S n) m1
+-             end
+-  end.
++Fixpoint bertrand_fun_aux (n m : nat) {struct m} : option nat :=
++  if primeb n then Some n
++  else match m with
++       | O => None
++       | S m1 => bertrand_fun_aux (S n) m1
++       end.
+ 
+ Theorem bertrand_fun_aux_correct :
+  forall n m : nat,
+  match bertrand_fun_aux n m with
+- | O => forall p : nat, n <= p /\ p <= n + m -> ~ prime p
+- | S p => n <= S p /\ S p <= n + m /\ prime (S p)
++ | None => forall p : nat, n <= p /\ p <= n + m -> ~ prime p
++ | Some p => n <= p /\ p <= n + m /\ prime p
+  end.
+ Proof.
+ Admitted.

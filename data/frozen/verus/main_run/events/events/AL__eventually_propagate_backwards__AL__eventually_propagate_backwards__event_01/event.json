@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__eventually_propagate_backwards__event_01",
+  "task": "AL__eventually_propagate_backwards",
+  "task_file": "AL__eventually_propagate_backwards.rs",
+  "title": "Propagate to any earlier suffix",
+  "intent": "Extend the propagation guarantee to a requested earlier position as well as the original execution.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "An eventual property at position i also holds at every requested position no later than i.",
+  "affected_items": [
+    "eventually_propagate_backwards"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients resuming at a checkpoint need the temporal guarantee from that checkpoint."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "NR__definitions_u__lemma_maxphyaddr_facts__event_01",
+  "task": "NR__definitions_u__lemma_maxphyaddr_facts",
+  "task_file": "NR__definitions_u__lemma_maxphyaddr_facts.rs",
+  "title": "Expose the page-offset mask guarantee",
+  "intent": "Strengthen the physical-address facts so callers can rely on all 12 page-offset bits being set.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The existing bounds hold and the low 12 bits of MAX_PHYADDR are all one.",
+  "affected_items": [
+    "lemma_maxphyaddr_facts"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Page-table and address masking code commonly needs the page-offset bits of the physical address mask."
+}

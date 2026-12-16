@@ -1,0 +1,17 @@
+{
+  "event_id": "IR__marshal_ironsht_specific_v__impl2__lemma_serialize_injective__completion_s1_01",
+  "task": "IR__marshal_ironsht_specific_v__impl2__lemma_serialize_injective",
+  "task_file": "IR__marshal_ironsht_specific_v__impl2__lemma_serialize_injective.rs",
+  "title": "Require canonical entry agreement",
+  "intent": "Strengthen map view equality to include agreement of canonical entries, so clients can rely on both the abstract map and its canonical representation.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Equal serializations establish equal abstract maps and pairwise equal canonical entries.",
+  "affected_items": [
+    "CKeyHashMap::view_equal",
+    "CKeyHashMap::is_marshalable",
+    "CKeyHashMap::to_vec",
+    "CKeyHashMap::lemma_serialize_injective"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Canonical entry agreement is useful to clients comparing deterministic snapshots."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__verus_extra__lemma_to_set_distributes_over_addition__event_01",
+  "task": "IR__verus_extra__lemma_to_set_distributes_over_addition",
+  "task_file": "IR__verus_extra__lemma_to_set_distributes_over_addition.rs",
+  "title": "Prove the union for three concatenated segments",
+  "intent": "Extend the concatenation lemma to cover a third sequence, so clients combining three batches can obtain the complete membership set in one call.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The set of the three concatenated sequences is the union of all three input sets.",
+  "affected_items": [
+    "lemma_to_set_distributes_over_addition"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A multi-stage pipeline commonly joins a prefix, batch, and suffix."
+}

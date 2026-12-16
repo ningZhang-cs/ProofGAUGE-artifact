@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -20,6 +20,10 @@
+ 
+ Notation "P =p Q" := (forall x, P x <-> Q x) (at level 30).
+ 
+-Lemma dec_iff P Q : decidable P -> Q <-> P -> decidable Q.
++Definition optional_pred {T : Type} (P : T -> Prop) (x : option T) : Prop :=
++  match x with Some y => P y | None => True end.
++
++Lemma dec_iff (T : Type) (P Q : T -> Prop) (x : option T) :
++  (forall y, decidable (P y)) -> P =p Q -> decidable (optional_pred Q x).
+ Proof.
+ Admitted.

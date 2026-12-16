@@ -1,0 +1,13 @@
+{
+  "event_id": "math_classes__implementations__fast_rationals__bigQ_div_bigQq__event_03",
+  "task_id": "math_classes__implementations__fast_rationals__bigQ_div_bigQq",
+  "title": "Document both zero-input cases",
+  "intent": "Extend the quotient law with explicit guarantees for zero denominators and zero numerators.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A zero denominator or numerator produces rational zero, and the general quotient law still holds.",
+  "changed_symbols": [
+    "bigQ_div_bigQq"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers benefit from explicit guarantees at exceptional input values."
+}

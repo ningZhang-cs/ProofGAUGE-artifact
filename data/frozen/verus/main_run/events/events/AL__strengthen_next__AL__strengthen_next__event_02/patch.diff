@@ -1,0 +1,27 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -109,12 +109,22 @@
+ 		unimplemented!()
+ 	}
+ 
++// The runtime guard and its specification share the same decision rule.
++pub open spec fn transition_allowed_spec(next_enabled: bool, source_invariant: bool, destination_invariant: bool) -> bool {
++    next_enabled && source_invariant && destination_invariant
++}
++
++pub fn transition_allowed(next_enabled: bool, source_invariant: bool, destination_invariant: bool) -> (allowed: bool)
++    ensures allowed == transition_allowed_spec(next_enabled, source_invariant, destination_invariant),
++{
++    next_enabled && source_invariant && destination_invariant
++}
++
+ pub proof fn strengthen_next<T>(spec: TempPred<T>, next: ActionPred<T>, inv: StatePred<T>, next_and_inv: ActionPred<T>)
+     requires
+         spec.entails(always(lift_action(next))),
+         spec.entails(always(lift_state(inv))),
+-        lift_action(next_and_inv).entails(lift_action(next).and(lift_state(inv))),
+-        lift_action(next).and(lift_state(inv)).entails(lift_action(next_and_inv)),
++        forall |s: T, t: T| #[trigger] next_and_inv(s, t) == transition_allowed_spec(next(s, t), inv(s), inv(t)),
+     ensures spec.entails(always(lift_action(next_and_inv))),
+ {
+ }

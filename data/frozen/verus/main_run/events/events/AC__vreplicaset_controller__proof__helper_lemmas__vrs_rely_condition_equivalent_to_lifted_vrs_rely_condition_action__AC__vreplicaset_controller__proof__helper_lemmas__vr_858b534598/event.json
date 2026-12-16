@@ -1,0 +1,17 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__helper_lemmas__vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition_action__event_02",
+  "task": "AC__vreplicaset_controller__proof__helper_lemmas__vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition_action",
+  "task_file": "AC__vreplicaset_controller__proof__helper_lemmas__vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition_action.rs",
+  "title": "Check a two-transition scheduler batch",
+  "intent": "Change the scheduler batch size to two transitions and extend the rely action to cover the end of the batch as well as its intermediate state.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable batch advancement moves the cursor by two, and the temporal equivalence covers all three batch states.",
+  "affected_items": [
+    "rely_batch_steps",
+    "advance_rely_batch",
+    "lifted_vrs_rely_condition_action",
+    "vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition_action"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Batching scheduler transitions reduces how often rely checks are scheduled while requiring the intermediate and final states to remain protected."
+}

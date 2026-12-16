@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -132,6 +132,14 @@
+  try (intros; discriminate); auto.
+ Qed.
+ 
+-Lemma Zneq_bool_true: forall x y, Zneq_bool x y=true -> x<>y.
++Definition Zneq_opt (x y : option Z) : bool :=
++  match x, y with
++  | Some a, Some b => Zneq_bool a b
++  | _, _ => false
++  end.
++
++Lemma Zneq_bool_true: forall x y,
++  Zneq_opt x y = true <->
++  exists a b, x = Some a /\ y = Some b /\ a <> b.
+ Proof.
+ Admitted.

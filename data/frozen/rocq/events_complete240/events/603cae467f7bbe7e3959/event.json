@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__Bertrand__upper_bound__event_01",
+  "task_id": "bertrand__theories__Bertrand__upper_bound",
+  "title": "Return positivity with the strict upper bound",
+  "intent": "Expose positivity of the central binomial coefficient together with its existing strict upper bound.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Under the original hypotheses, the coefficient is positive and strictly below the established bound.",
+  "changed_symbols": [
+    "upper_bound"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers often need positivity to safely use a bound in later arithmetic."
+}

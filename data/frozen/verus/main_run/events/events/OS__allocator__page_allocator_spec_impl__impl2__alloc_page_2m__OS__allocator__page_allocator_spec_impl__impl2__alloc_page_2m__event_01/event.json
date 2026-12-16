@@ -1,0 +1,14 @@
+{
+  "event_id": "OS__allocator__page_allocator_spec_impl__impl2__alloc_page_2m__event_01",
+  "task": "OS__allocator__page_allocator_spec_impl__impl2__alloc_page_2m",
+  "task_file": "OS__allocator__page_allocator_spec_impl__impl2__alloc_page_2m.rs",
+  "title": "Expose the selected free-list head",
+  "intent": "Specify that a successful allocation returns the first free 2 MiB page and a valid 2 MiB address.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Clients can rely on FIFO selection and address validity.",
+  "affected_items": [
+    "alloc_page_2m"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Allocator clients need this information or behavior to manage scarce large pages safely."
+}

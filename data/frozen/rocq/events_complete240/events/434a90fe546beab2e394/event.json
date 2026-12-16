@@ -1,0 +1,14 @@
+{
+  "event_id": "buchberger__theories__ListProps__in_rev__event_02",
+  "task_id": "buchberger__theories__ListProps__in_rev",
+  "title": "Reverse a bounded prefix",
+  "intent": "Change the operation to reverse only the first n elements, leaving the remainder in place, and preserve the membership contract.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Reversing the selected prefix and retaining the suffix preserves precisely the original elements, including when n exceeds the list length.",
+  "changed_symbols": [
+    "reverse_prefix",
+    "in_rev"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Batch operations commonly reverse a bounded window while retaining the rest of a sequence."
+}

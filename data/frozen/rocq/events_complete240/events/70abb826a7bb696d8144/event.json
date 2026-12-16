@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__Partition__prime_2__event_03",
+  "task_id": "bertrand__theories__Partition__prime_2",
+  "title": "Include one in the parity classification",
+  "intent": "Extend the classification to inputs that are prime or equal to 1.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Every prime or 1 is either 2 or odd, including the new boundary input 1.",
+  "changed_symbols": [
+    "prime_2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A caller handling primes together with the unit can use one classification at the boundary."
+}

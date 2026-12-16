@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -86,7 +86,6 @@
+ 
+ (** Finite Types - fintype.v *)
+ 
+-Lemma sub_forall (T: finType) (p q : pred T) :
+-  subpred p q -> [forall x : T, p x] -> [forall x : T, q x].
+-Proof.
+-Admitted.
++Lemma sub_forall (T : finType) (p q : {set T}) :
++  p \subset q -> [forall x : T, x \in p] -> [forall x : T, x \in q].
++Proof. Admitted.

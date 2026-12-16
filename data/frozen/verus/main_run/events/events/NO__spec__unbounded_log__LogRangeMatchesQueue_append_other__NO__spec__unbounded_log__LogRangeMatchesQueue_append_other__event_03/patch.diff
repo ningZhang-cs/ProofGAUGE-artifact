@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -124,9 +124,8 @@
+         log_entry.node_id != node_id,
+         new_updates.contains_key(new_rid),
+         new_updates.index(new_rid) === (UpdateState::Placed { op: log_entry.op, idx: logLen }),
+-        !queue.contains(new_rid),
+         forall|rid| #[trigger]
+-            updates.contains_key(rid) && rid != new_rid ==> new_updates.contains_key(rid)
++            updates.contains_key(rid) && (rid != new_rid || queue.contains(rid)) ==> new_updates.contains_key(rid)
+                 && new_updates[rid] === updates[rid],
+         LogRangeMatchesQueue(
+             queue,

@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__seq_equal_preserved_by_add__event_03",
+  "task": "AL__seq_equal_preserved_by_add",
+  "task_file": "AL__seq_equal_preserved_by_add.rs",
+  "title": "Handle independent and empty suffixes",
+  "intent": "Extend comparison to independently supplied suffixes for equally long input sequences, including when either suffix is empty.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The concatenations are equal exactly when both the inputs and their respective suffixes are equal, including zero-length inputs and suffixes.",
+  "affected_items": [
+    "seq_equal_preserved_by_add"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Comparison code often receives separately assembled suffixes, including empty buffers at message boundaries."
+}

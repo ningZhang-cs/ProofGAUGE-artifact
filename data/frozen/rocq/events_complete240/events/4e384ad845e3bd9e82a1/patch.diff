@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -76,7 +76,8 @@
+   apply: eqv_clot_pair. by apply/mapP; exists (x,y).
+ Qed.
+ 
+-Lemma eqv_clot_iso (A B: finType) (h: bij A B) (l: pairs A):
+-  map_equiv h^-1 (eqv_clot l) =2 eqv_clot (map_pairs h l).
+-Proof.
+-Admitted.
++Lemma eqv_clot_iso (A B : finType) (f : A -> B) (g : B -> A)
++    (l : pairs A) :
++  cancel f g -> forall x y,
++  eqv_clot l x y = eqv_clot (map_pairs f l) (f x) (f y).
++Proof. Admitted.

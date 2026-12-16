@@ -1,0 +1,10 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -795,6 +795,7 @@
+                 let (ok, Ghost(net_events), Ghost(ios)) = rc;
+                 {
+                     &&& netc.ok() <==> ok
++                    &&& !ok ==> net_events == Seq::<NetEvent>::empty() && ios == Seq::<LSHTIo>::empty()
+                     &&& ok ==> {
+                         &&& all_ios_are_sends(ios)
+                         &&& (forall|i: int|

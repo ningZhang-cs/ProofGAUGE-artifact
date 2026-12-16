@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -80,9 +80,9 @@
+       sup' _
+         (fun P : A -> Prop =>
+          sup' _
+-           (fun c : depprod'' A (fun a : A => P a) =>
++           (fun c : { a : A | P a } =>
+             match c with
+-            | dep_i'' a p => f a
++            | Coq.Init.Specif.exist a p => f a
+             end))
+   end.
+ 

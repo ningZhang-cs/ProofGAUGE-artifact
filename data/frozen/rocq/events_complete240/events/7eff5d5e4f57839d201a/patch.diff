@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -441,6 +441,6 @@
+ Qed.
+ 
+ Lemma next_iter (T : eqType) (x y : T) (s : seq T) :
+-  uniq s -> x \in s -> y \in s -> exists n, iter n (next s) x == y.
+-Proof.
+-Admitted.
++  uniq s -> x \in s -> y \in s ->
++  exists n, n < size s /\ (iter n (next s) x == y).
++Proof. Admitted.

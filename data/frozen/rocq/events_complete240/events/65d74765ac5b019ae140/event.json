@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__InfiniteTypes__nat_infinite__event_01",
+  "task_id": "zorns_lemma__InfiniteTypes__nat_infinite",
+  "title": "Rule out finite enumerators",
+  "intent": "Strengthen the infinitude contract to rule out any surjection from a finite type onto the natural numbers.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "No function from a finite type enumerates every natural number.",
+  "changed_symbols": [
+    "nat_infinite"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Finite enumeration clients often need a reusable no-surjection guarantee."
+}

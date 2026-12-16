@@ -1,0 +1,31 @@
+--- base_task.v
++++ changed_task.v
+@@ -29,8 +29,7 @@
+ 
+ Section list_op.
+ 
+-Variable A: Set.
+-Variable o: A.
++Context (A : Set) (o : A).
+ 
+ (* Take the first n elements of l *)
+ Definition take n (l : list A) := firstn n l.
+@@ -283,14 +282,10 @@
+ rewrite plus_n_Sm in H4; auto with arith.
+ Qed.
+ 
+-Fixpoint list_nat_eq (l1 l2: list nat) {struct l1}: bool :=
+-  match l1, l2 with nil, nil => true
+-  | n1::l3, n2::l4 =>
+-      if Nat.eqb n1 n2 then list_nat_eq l3 l4 else false
+-  | _, _ => false
+-  end.
++(* Reuse the standard decidable list equality instead of a recursive Boolean. *)
++Definition list_nat_eq (l1 l2 : list nat) : bool :=
++  if list_eq_dec Nat.eq_dec l1 l2 then true else false.
+ 
+ Lemma list_nat_eq_correct l1 l2 :
+   if list_nat_eq l1 l2 then l1 = l2 else l1 <> l2.
+-Proof.
+-Admitted.
++Proof. Admitted.

@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -230,7 +230,8 @@
+ Definition ptrace (lc : colseq) : colseq :=
+   if lc is c :: lc' then pairmap addc c lc' else [::].
+ 
+-Definition permt (g : edge_perm) : colseq -> colseq := map g.
++Definition permt (g : edge_perm) (et : colseq) : colseq :=
++  foldr (fun c acc => g c :: acc) [::] et.
+ 
+ Definition sumt : colseq -> color := foldr addc Color0.
+ 

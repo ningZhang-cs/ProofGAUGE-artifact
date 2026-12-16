@@ -1,0 +1,33 @@
+--- base_task.v
++++ changed_task.v
+@@ -32,23 +32,23 @@
+ 
+ Definition Var:=ExVar.
+ 
+-(** An environment is just a pair of integers. First component
+-represents [VX] and second component represents [VY].  This is
++(** An environment is a record of integers. The [x_value] field
++represents [VX] and [y_value] represents [VY].  This is
+ expressed in [upd] and [get] below. *)
+-Definition Env:= (Z*Z)%type.
++Record EnvRecord := mkEnv { x_value : Z; y_value : Z }. Definition Env := EnvRecord.
+ 
+ Definition upd (A:Type): (ExVar A) -> A -> Env -> Env :=
+  fun x =>
+    match x in (ExVar A) return A -> Env -> Env with
+-   | VX => fun vx e => (vx,snd e)
+-   | VY => fun vy e => (fst e,vy)
++   | VX => fun vx e => (mkEnv vx (y_value e))
++   | VY => fun vy e => (mkEnv (x_value e) vy)
+    end.
+ 
+ Definition get (A:Type): (ExVar A) -> Env -> A :=
+  fun x =>
+    match x in (ExVar A) return Env -> A with
+-   | VX => fun e => fst e
+-   | VY => fun e => snd e
++   | VX => fun e => x_value e
++   | VY => fun e => y_value e
+    end.
+ 
+ (** I consider only two binary operators [PLUS] and [MINUS]. Their

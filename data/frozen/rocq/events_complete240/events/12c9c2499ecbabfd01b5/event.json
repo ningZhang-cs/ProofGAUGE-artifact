@@ -1,0 +1,14 @@
+{
+  "event_id": "ext_lib__theories__Data__Fin__fin_case__event_02",
+  "task_id": "ext_lib__theories__Data__Fin__fin_case",
+  "title": "Compute the predecessor when present",
+  "intent": "Provide an executable predecessor lookup and specify its result for each finite index.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The lookup returns None for zero and Some predecessor for a successor, with the result certified by fin_case.",
+  "changed_symbols": [
+    "fin_pred",
+    "fin_case"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Programs using finite indices need a computable predecessor and a theorem connecting it to the constructors."
+}

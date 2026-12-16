@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -15,7 +15,7 @@
+ /* Seq::filter is an opaque spec function. It needs to be revealed in proof code */
+ 
+ pub proof fn seq_filter_preserves_no_duplicates<A>(s: Seq<A>, pred: spec_fn(A) -> bool)
+-    requires s.no_duplicates(),
++    requires forall|i: int, j: int| 0 <= i < j < s.len() && pred(s[i]) && pred(s[j]) ==> s[i] != s[j],
+     ensures s.filter(pred).no_duplicates()
+ {
+     reveal(Seq::filter);

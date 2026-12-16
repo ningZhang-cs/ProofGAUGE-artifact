@@ -1,0 +1,21 @@
+--- base_task.v
++++ changed_task.v
+@@ -37,8 +37,15 @@
+ auto.
+ Qed.
+ 
+-Theorem pols_test5 x y z :
+-  x + y * (y + z) = 2 * z ->
+-  2 * x + y * (y + z) = (x + z) + z.
++Record balance_inputs := {
++  balance_x : Z;
++  balance_y : Z;
++  balance_z : Z
++}.
++
++Theorem pols_test5 (b : balance_inputs) :
++  balance_x b + balance_y b * (balance_y b + balance_z b) = 2 * balance_z b ->
++  2 * balance_x b + balance_y b * (balance_y b + balance_z b) =
++    (balance_x b + balance_z b) + balance_z b.
+ Proof.
+ Admitted.

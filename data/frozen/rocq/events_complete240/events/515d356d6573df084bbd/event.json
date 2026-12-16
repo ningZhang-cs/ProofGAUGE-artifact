@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__restrictState__InState__event_02",
+  "task_id": "stalmarck__theories__Algorithm__restrictState__InState",
+  "title": "Guard additions by the tracked domain",
+  "intent": "Add a guarded state update that ignores equations with untracked endpoints, and establish the support property for its result.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A guarded update preserves the tracked-domain guarantee for every nontrivial equality in its consistent result.",
+  "changed_symbols": [
+    "addSupportedEq",
+    "InState"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A solver can reject updates outside the variables being tracked while preserving existing state invariants."
+}

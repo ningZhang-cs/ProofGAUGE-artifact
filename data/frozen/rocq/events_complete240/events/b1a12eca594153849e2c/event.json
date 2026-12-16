@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__interState__interMemEqStateRz__event_01",
+  "task_id": "stalmarck__theories__Algorithm__interState__interMemEqStateRz",
+  "title": "Expose exact intersection membership",
+  "intent": "Strengthen the membership contract to characterize equality in the intersection in both directions.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "An equality holds in the computed intersection exactly when it holds in both input states.",
+  "changed_symbols": [
+    "interMemEqStateRz"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "State intersection clients benefit from an explicit and maintainable interface as requirements and data handling evolve."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qmax_min__Qle_max_r__event_03",
+  "task_id": "qarith_stern_brocot__theories__Qmax_min__Qle_max_r",
+  "title": "Support an absent optional left bound",
+  "intent": "Allow the left input to be absent when combining an optional bound with a required value.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The required value is bounded by the result whether or not an optional bound is present.",
+  "changed_symbols": [
+    "Qmax_optional",
+    "Qle_max_r"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Optional configuration bounds arise when a caller has no previous value to combine."
+}

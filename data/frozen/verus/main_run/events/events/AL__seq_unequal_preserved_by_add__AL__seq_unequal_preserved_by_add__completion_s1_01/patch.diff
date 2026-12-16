@@ -1,0 +1,15 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -7,9 +7,9 @@
+ 
+ verus! {
+ 
+-pub proof fn seq_unequal_preserved_by_add<A>(s1: Seq<A>, s2: Seq<A>, suffix: Seq<A>)
+-    requires s1 != s2
+-    ensures s1 + suffix != s2 + suffix
++pub proof fn seq_unequal_preserved_by_add<A>(s1: Seq<A>, s2: Seq<A>, suffix: Seq<A>, suffix2: Seq<A>)
++    requires s1 != s2, (s1.len() == s2.len() || suffix.len() == suffix2.len())
++    ensures s1 + suffix != s2 + suffix2
+ {
+ }
+ 

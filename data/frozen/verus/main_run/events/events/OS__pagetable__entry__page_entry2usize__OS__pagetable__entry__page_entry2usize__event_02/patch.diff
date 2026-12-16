@@ -1,0 +1,39 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -30,6 +30,10 @@
+     (v & PAGE_ENTRY_PRESENT_MASK as usize) != 0
+ }
+ 
++pub open spec fn usize2accessed(v: usize) -> bool {
++    (v & PAGE_ENTRY_ACCESSED_MASK as usize) != 0
++}
++
+ pub open spec fn usize2ps(v: usize) -> bool {
+     (v & PAGE_ENTRY_PS_MASK as usize) != 0
+ }
+@@ -76,6 +80,7 @@
+         MEM_valid(page_entry.addr),
+     ensures
+         usize2present(ret) == page_entry.perm.present,
++        usize2accessed(ret) == page_entry.perm.present,
+         usize2ps(ret) == page_entry.perm.ps,
+         usize2write(ret) == page_entry.perm.write,
+         usize2execute_disable(ret) == page_entry.perm.execute_disable,
+@@ -87,7 +92,7 @@
+ 
+     if page_entry.perm.present == true {
+ 
+-        ret = ret | 0x1u64 as usize;
++        ret = ret | 0x21u64 as usize;
+ 
+     }
+ 
+@@ -139,6 +144,8 @@
+ 
+ pub const PAGE_ENTRY_EXECUTE_SHIFT: u64 = 63;
+ 
++pub const PAGE_ENTRY_ACCESSED_MASK: u64 = 0x20;
++
+ pub const PAGE_ENTRY_PRESENT_MASK: u64 = 0x1;
+ 
+ pub const PAGE_ENTRY_WRITE_MASK: u64 = 0x1u64 << PAGE_ENTRY_WRITE_SHIFT;

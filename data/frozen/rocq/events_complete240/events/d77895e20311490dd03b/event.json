@@ -1,0 +1,15 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qpositive_sub__Qpositive_sub_simpl_r__event_03",
+  "task_id": "qarith_stern_brocot__theories__Qpositive_sub__Qpositive_sub_simpl_r",
+  "title": "Support zero differences",
+  "intent": "Represent zero differences explicitly and extend cancellation to equal operands.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "None represents zero, Some represents a positive difference, and cancellation holds for operands ordered above the base.",
+  "changed_symbols": [
+    "Qpositive_eq_dec",
+    "Qpositive_sub_with_zero",
+    "Qpositive_sub_simpl_r"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients maintaining positive rational arithmetic need this interface and its stated guarantees."
+}

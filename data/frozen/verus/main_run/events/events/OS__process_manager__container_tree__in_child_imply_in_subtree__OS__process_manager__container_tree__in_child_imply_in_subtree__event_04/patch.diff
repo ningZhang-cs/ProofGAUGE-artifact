@@ -1,0 +1,76 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -99,7 +99,7 @@
+     pub children: StaticLinkedList<ContainerPtr, CONTAINER_CHILD_LIST_LEN>,
+     pub depth: usize,
+     pub uppertree_seq: Ghost<Seq<ContainerPtr>>,
+-    pub subtree_set: Ghost<Set<ContainerPtr>>,
++    pub descendant_seq: Ghost<Seq<ContainerPtr>>,
+     pub root_process: Option<ProcPtr>,
+     pub owned_procs: StaticLinkedList<ProcPtr, CONTAINER_PROC_LIST_LEN>,
+     /// Right now we don't yet have linkedlist with unlimited length, 
+@@ -188,10 +188,10 @@
+         ) == false
+     &&& forall|c_ptr: ContainerPtr|
+         #![trigger container_perms.dom().contains(c_ptr)]
+-    // #![trigger container_perms[c_ptr].value().subtree_set@.finite()]
++    // #![trigger container_perms[c_ptr].value().descendant_seq@.no_duplicates()]
+ 
+         container_perms.dom().contains(c_ptr)
+-            ==> container_perms[c_ptr].value().subtree_set@.finite()
++            ==> container_perms[c_ptr].value().descendant_seq@.no_duplicates()
+     &&& forall|c_ptr: ContainerPtr|
+         #![trigger container_perms.dom().contains(c_ptr)]
+     // #![trigger container_perms[c_ptr].value().uppertree_seq@.len(), container_perms[c_ptr].value().depth]
+@@ -281,15 +281,15 @@
+     container_perms: Map<ContainerPtr, PointsTo<Container>>,
+ ) -> bool {
+     &&& forall|c_ptr: ContainerPtr, sub_c_ptr: ContainerPtr|
+-     // //#![trigger container_perms[c_ptr].value().subtree_set@.contains(sub_c_ptr), container_perms[sub_c_ptr].value().uppertree_seq@.len(), container_perms[c_ptr].value().depth]
+-    // //#![trigger container_perms[c_ptr].value().subtree_set@.contains(sub_c_ptr), container_perms[sub_c_ptr].value().uppertree_seq@[container_perms[c_ptr].value().depth as int]]
+-    // //#![trigger container_perms.dom().contains(c_ptr), container_perms[c_ptr].value().subtree_set@.contains(sub_c_ptr), container_perms.dom().contains(sub_c_ptr)]
+-    //#![trigger container_perms[c_ptr].value().subtree_set@.contains(sub_c_ptr)]
++     // //#![trigger container_perms[c_ptr].value().descendant_seq@.contains(sub_c_ptr), container_perms[sub_c_ptr].value().uppertree_seq@.len(), container_perms[c_ptr].value().depth]
++    // //#![trigger container_perms[c_ptr].value().descendant_seq@.contains(sub_c_ptr), container_perms[sub_c_ptr].value().uppertree_seq@[container_perms[c_ptr].value().depth as int]]
++    // //#![trigger container_perms.dom().contains(c_ptr), container_perms[c_ptr].value().descendant_seq@.contains(sub_c_ptr), container_perms.dom().contains(sub_c_ptr)]
++    //#![trigger container_perms[c_ptr].value().descendant_seq@.contains(sub_c_ptr)]
+     //#![trigger container_perms[sub_c_ptr].value().uppertree_seq@[container_perms[c_ptr].value().depth as int]]
+ 
+-        #![trigger container_perms[c_ptr].value().subtree_set@.contains(sub_c_ptr)]
++        #![trigger container_perms[c_ptr].value().descendant_seq@.contains(sub_c_ptr)]
+         container_perms.dom().contains(c_ptr)
+-            && container_perms[c_ptr].value().subtree_set@.contains(sub_c_ptr)
++            && container_perms[c_ptr].value().descendant_seq@.contains(sub_c_ptr)
+             ==> container_perms.dom().contains(sub_c_ptr)
+             && container_perms[sub_c_ptr].value().uppertree_seq@.len()
+             > container_perms[c_ptr].value().depth
+@@ -309,7 +309,7 @@
+             && container_perms[c_ptr].value().uppertree_seq@[container_perms[u_ptr].value().depth as int]
+             == u_ptr && container_perms[u_ptr].value().depth
+             == container_perms[c_ptr].value().uppertree_seq@.index_of(u_ptr)
+-            && container_perms[u_ptr].value().subtree_set@.contains(c_ptr)
++            && container_perms[u_ptr].value().descendant_seq@.contains(c_ptr)
+             && container_perms[u_ptr].value().uppertree_seq@
+             =~= container_perms[c_ptr].value().uppertree_seq@.subrange(
+             0,
+@@ -322,9 +322,9 @@
+     container_perms: Map<ContainerPtr, PointsTo<Container>>,
+ ) -> bool {
+     &&& forall|c_ptr: ContainerPtr, sub_c_ptr: ContainerPtr|
+-        #![trigger container_perms[c_ptr].value().subtree_set@.contains(sub_c_ptr), container_perms[sub_c_ptr].value().uppertree_seq@.contains(c_ptr)]
++        #![trigger container_perms[c_ptr].value().descendant_seq@.contains(sub_c_ptr), container_perms[sub_c_ptr].value().uppertree_seq@.contains(c_ptr)]
+         container_perms.dom().contains(c_ptr) && container_perms.dom().contains(sub_c_ptr) ==> (
+-        container_perms[c_ptr].value().subtree_set@.contains(sub_c_ptr)
++        container_perms[c_ptr].value().descendant_seq@.contains(sub_c_ptr)
+             == container_perms[sub_c_ptr].value().uppertree_seq@.contains(c_ptr))
+ }
+ 
+@@ -355,7 +355,7 @@
+         container_perms.dom().contains(c_ptr),
+         container_perms[c_ptr].value().children@.contains(child_ptr),
+     ensures
+-        container_perms[c_ptr].value().subtree_set@.contains(child_ptr),
++        container_perms[c_ptr].value().descendant_seq@.contains(child_ptr),
+ {    
+     
+ }

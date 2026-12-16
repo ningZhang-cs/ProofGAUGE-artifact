@@ -1,0 +1,13 @@
+{
+  "event_id": "huffman__theories__UniqueKey__unique_key_map__event_04",
+  "task_id": "huffman__theories__UniqueKey__unique_key_map",
+  "title": "Separate key and value transformations",
+  "intent": "Represent the conversion as separate functions for keys and values, so key injectivity is stated directly on the key function.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Mapping a key function and a value function independently preserves uniqueness when the key function is injective.",
+  "changed_symbols": [
+    "unique_key_map"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Association-list clients may evolve their data conversion and require a corresponding uniqueness guarantee."
+}

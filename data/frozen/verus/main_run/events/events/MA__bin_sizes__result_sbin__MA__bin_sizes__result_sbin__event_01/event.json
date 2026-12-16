@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__result_sbin__event_01",
+  "task": "MA__bin_sizes__result_sbin",
+  "task_file": "MA__bin_sizes__result_sbin.rs",
+  "title": "Prove the range check is complete",
+  "intent": "Strengthen the range-check theorem to establish that checking every size is also sufficient for the recursive check to pass.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The recursive check is equivalent to the property holding for every size in the half-open range.",
+  "affected_items": [
+    "result_sbin",
+    "check_sbin"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need the aggregate check and its pointwise interpretation to be interchangeable."
+}

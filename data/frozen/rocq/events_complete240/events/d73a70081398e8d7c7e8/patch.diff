@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -499,7 +499,9 @@
+ rewrite rArrayDef2 with (m2 := valRz a); auto with datatypes stalmarck.
+ Qed.
+ 
+-(** The initial array is well-formed *)
+-Theorem rIwF : wellFormedArray (rArrayInit vM (fun _ : rNat => class nil)).
+-Proof.
+-Admitted.
++Definition emptyMemory : rArray vM :=
++  rArrayMake vM (rEmpty vM) (fun _ : rNat => class nil).
++
++Theorem rIwF : wellFormedArray emptyMemory /\
++ forall r, rArrayGet vM emptyMemory r = class nil.
++Proof. Admitted.

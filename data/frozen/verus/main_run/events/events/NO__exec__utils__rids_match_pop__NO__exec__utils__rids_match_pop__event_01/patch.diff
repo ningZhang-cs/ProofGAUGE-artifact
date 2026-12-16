@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -51,6 +51,8 @@
+         0 <= rids_start <= rids_end <= rids.len(),
+         rids_match(bools, rids, bools_start, bools_end, rids_start, rids_end),
+     ensures
++        rids_end - rids_start <= bools_end - bools_start,
++        bools_end == bools_start ==> rids_end == rids_start,
+         bools_end == bools_start ==> {
+             rids_match(bools, rids, bools_start, bools_end, rids_start, rids_end)
+         },

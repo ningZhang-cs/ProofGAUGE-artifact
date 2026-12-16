@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__or_leads_to_combine__event_01",
+  "task": "AL__or_leads_to_combine",
+  "task_file": "AL__or_leads_to_combine.rs",
+  "title": "Combine progress with distinct outcomes",
+  "intent": "Allow the two alternatives to lead to different outcomes and guarantee progress to either outcome.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Allow the two alternatives to lead to different outcomes and guarantee progress to either outcome.",
+  "affected_items": [
+    "or_leads_to_combine"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often combine workflows whose successful outcomes differ."
+}

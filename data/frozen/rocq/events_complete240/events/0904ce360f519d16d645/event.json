@@ -1,0 +1,15 @@
+{
+  "event_id": "dblib__src__DemoExplicitSystemF__type_weakening__event_03",
+  "task_id": "dblib__src__DemoExplicitSystemF__type_weakening",
+  "title": "Zero or more type variable insertions",
+  "intent": "Support weakening by any number of fresh type variables at the same cutoff, including zero.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The unchanged zero case and every repeated-shift case preserve typing.",
+  "changed_symbols": [
+    "weaken_types_env",
+    "weaken_types_ty",
+    "type_weakening"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A typing development needs this evolution to support client programs and reusable metatheory."
+}

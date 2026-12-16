@@ -1,0 +1,14 @@
+{
+  "event_id": "huffman__theories__Ordered__ordered_map_inv__event_02",
+  "task_id": "huffman__theories__Ordered__ordered_map_inv",
+  "title": "Preserve order when mapped elements are duplicated",
+  "intent": "Extend the mapping operation to emit two copies of each mapped element, for consumers that need paired output.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Duplicating each mapped element preserves order when the target relation is reflexive.",
+  "changed_symbols": [
+    "map_twice",
+    "ordered_map_inv"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A batch consumer may require two entries per input, changing the list produced by a transformation."
+}

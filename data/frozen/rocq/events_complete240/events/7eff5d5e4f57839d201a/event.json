@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__arc__next_iter__event_01",
+  "task_id": "graph_theory__theories__core__arc__next_iter",
+  "title": "Bound the reachability witness",
+  "intent": "Require the witness to lie within one traversal of the sequence.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The returned step count is strictly less than the sequence length.",
+  "changed_symbols": [
+    "next_iter"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers often need a finite bound to allocate or search a traversal."
+}

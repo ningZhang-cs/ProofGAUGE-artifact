@@ -1,0 +1,14 @@
+{
+  "event_id": "dblib__src__Environments__defined_implies_below_length__event_02",
+  "task_id": "dblib__src__Environments__defined_implies_below_length",
+  "title": "Bound lookups by a visible prefix",
+  "intent": "Add a lookup operation restricted to a visible prefix and bound successful results by both visibility and environment size.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Lookup returns None outside the visible prefix, and success is below both limits.",
+  "changed_symbols": [
+    "lookup_prefix",
+    "defined_implies_below_length"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Prefix visibility models scoped environments in which newer or private slots must not be exposed."
+}

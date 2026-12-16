@@ -1,0 +1,17 @@
+{
+  "event_id": "AL__leads_to_shortcut_temp__event_02",
+  "task": "AL__leads_to_shortcut_temp",
+  "task_file": "AL__leads_to_shortcut_temp.rs",
+  "title": "Treat cancellation as a terminal monitor outcome",
+  "intent": "Introduce an executable terminal-outcome monitor that reports cancellation alongside completion and skip, and extend the shortcut rule to propagate cancellation.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The monitor returns true for completion, skip, or cancellation; the temporal rule reaches one of those three outcomes.",
+  "affected_items": [
+    "terminal_outcome",
+    "terminal_outcome_spec",
+    "terminal_pred",
+    "leads_to_shortcut_temp"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A monitor commonly gains cancellation as another way to finish a workflow."
+}

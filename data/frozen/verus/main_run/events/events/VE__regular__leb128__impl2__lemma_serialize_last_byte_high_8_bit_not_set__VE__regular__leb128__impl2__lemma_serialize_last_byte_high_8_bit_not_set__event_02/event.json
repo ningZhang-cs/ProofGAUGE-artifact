@@ -1,0 +1,15 @@
+{
+  "event_id": "VE__regular__leb128__impl2__lemma_serialize_last_byte_high_8_bit_not_set__event_02",
+  "task": "VE__regular__leb128__impl2__lemma_serialize_last_byte_high_8_bit_not_set",
+  "task_file": "VE__regular__leb128__impl2__lemma_serialize_last_byte_high_8_bit_not_set.rs",
+  "title": "Compute a terminal byte without allocation",
+  "intent": "Add an executable operation that computes the terminal LEB128 byte directly, and strengthen the lemma with the recursive terminal-byte relation it needs.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The new operation returns the last byte of the specification encoding, with its high bit clear.",
+  "affected_items": [
+    "UnsignedLEB128::terminal_byte",
+    "UnsignedLEB128::lemma_serialize_last_byte_high_8_bit_not_set"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers that only need the terminal byte can avoid allocating a complete encoding."
+}

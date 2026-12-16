@@ -1,0 +1,16 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -120,10 +120,10 @@
+ pub proof fn lemma_if_no_outstanding_writes_then_persistent_memory_regions_view_can_only_crash_as_committed(
+     pm_regions_view: PersistentMemoryRegionsView,
+ )
+-    requires
+-        pm_regions_view.no_outstanding_writes(),
+     ensures
+-        forall|s| pm_regions_view.can_crash_as(s) ==> s == pm_regions_view.committed(),
++        forall|s| pm_regions_view.no_outstanding_writes() && pm_regions_view.can_crash_as(s)
++            ==> s == pm_regions_view.committed(),
++        pm_regions_view.can_crash_as(pm_regions_view.committed()),
+ {
+ }
+ 

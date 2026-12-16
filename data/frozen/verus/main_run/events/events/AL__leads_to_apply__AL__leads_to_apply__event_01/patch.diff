@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -96,7 +96,9 @@
+     requires
+         spec.entails(p),
+         spec.entails(p.leads_to(q)),
+-    ensures spec.entails(eventually(q)),
++    ensures
++        spec.entails(eventually(q)),
++        spec.entails(eventually(p)),
+ {
+ }
+ 

@@ -1,0 +1,38 @@
+name: proofgauge-paper-rocq
+output_dir: ../runs/paper-rocq
+
+agent:
+  type: codex-cli
+  model: gpt-6.1-terra
+  reasoning_effort: high
+  label: codex-gpt61terra
+
+stages:
+  - id: rocq-rq1
+    ecosystem: rocq
+    command: rq1-agent
+    options:
+      config: runs/rocq-input/pipeline_config.json
+      samples: 2
+      workers: 12
+      task_timeout: 300
+
+  - id: rocq-events
+    ecosystem: rocq
+    command: rq2-events
+    options:
+      config: runs/rocq-input/pipeline_config.json
+      rq1_json: runs/paper-rocq/rocq-rq1/agent_variants.json
+      events_per_task: 4
+      target_complete_tasks: 240
+      completion_rounds: 1
+      workers: 12
+      event_timeout: 300
+
+  - id: rocq-rq2
+    ecosystem: rocq
+    command: rq2
+    options:
+      config: runs/paper-rocq/rocq-events/rq2_event_config.json
+      workers: 12
+      repair_timeout: 300

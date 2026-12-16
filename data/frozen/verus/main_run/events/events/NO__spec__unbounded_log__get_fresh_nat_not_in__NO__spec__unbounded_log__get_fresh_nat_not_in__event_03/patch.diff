@@ -1,0 +1,29 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -105,9 +105,13 @@
+ 		unimplemented!()
+ 	}
+ 
++// The node domain may be infinite if only finitely many distinct ids are queued.
++pub open spec fn queued_id_set(combiner: Map<NodeId, CombinerState>) -> Set<ReqId> {
++    Set::new(|rid: ReqId| exists|node: NodeId| combiner.contains_key(node) && combiner[node].queued_ops().contains(rid))
++}
++
+ pub closed spec fn get_fresh_nat(reqs: Set<ReqId>, combiner: Map<NodeId, CombinerState>) -> nat
+-    recommends
+-        reqs.finite() && combiner.dom().finite(),
++    recommends reqs.finite() && queued_id_set(combiner).finite(),
+ {
+     choose|n| !reqs.contains(n) && combiner_request_id_fresh(combiner, n)
+ }
+@@ -123,9 +127,7 @@
+ 	}
+ 
+ pub proof fn get_fresh_nat_not_in(reqs: Set<ReqId>, combiner: Map<NodeId, CombinerState>)
+-    requires
+-        reqs.finite(),
+-        combiner.dom().finite(),
++    requires reqs.finite(), queued_id_set(combiner).finite(),
+     ensures
+         !reqs.contains(get_fresh_nat(reqs, combiner)),
+         combiner_request_id_fresh(combiner, get_fresh_nat(reqs, combiner)),

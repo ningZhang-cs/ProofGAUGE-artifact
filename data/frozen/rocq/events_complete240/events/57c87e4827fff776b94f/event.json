@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__PrimeDirac__prod_prime_lt__event_04",
+  "task_id": "bertrand__theories__PrimeDirac__prod_prime_lt",
+  "title": "Represent the prime product as a list fold",
+  "intent": "Expose the product through a list of consecutive indices and a fold, so clients can use standard list operations.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The list-fold representation of the prime product obeys the same strict bound for n greater than one.",
+  "changed_symbols": [
+    "prime_product_list",
+    "prod_prime_lt"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "List-based representations integrate with standard sequence transformations."
+}

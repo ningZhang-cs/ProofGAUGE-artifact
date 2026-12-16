@@ -1,0 +1,16 @@
+{
+  "event_id": "IR__host_impl_v__make_empty_event_results__event_04",
+  "task": "IR__host_impl_v__make_empty_event_results",
+  "task_file": "IR__host_impl_v__make_empty_event_results.rs",
+  "title": "Group classified event logs",
+  "intent": "Group the receive, clock, and send logs into a ClassifiedEvents value inside EventResults, and update the initializer contract.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The grouped logs and the I/O log are empty, and no packets were sent.",
+  "affected_items": [
+    "EventResults",
+    "ClassifiedEvents",
+    "make_empty_event_results"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Grouping classified logs makes it easier to pass and extend the event categories together."
+}

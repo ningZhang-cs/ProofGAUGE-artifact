@@ -1,0 +1,18 @@
+{
+  "event_id": "AL__tla_exists_implies_equality1__event_04",
+  "task": "AL__tla_exists_implies_equality1",
+  "task_file": "AL__tla_exists_implies_equality1.rs",
+  "title": "Store predicates over state streams",
+  "intent": "Represent temporal predicates directly as functions of state streams and update the implication rule to accept stream predicates.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The rule retains existential implication distribution for predicates expressed directly on state streams.",
+  "affected_items": [
+    "TempPred",
+    "TempPred::new",
+    "TempPred::from_states",
+    "TempPred::satisfied_by",
+    "tla_exists_implies_equality1"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A stream-based predicate API avoids wrapping and unwrapping executions throughout temporal clients."
+}

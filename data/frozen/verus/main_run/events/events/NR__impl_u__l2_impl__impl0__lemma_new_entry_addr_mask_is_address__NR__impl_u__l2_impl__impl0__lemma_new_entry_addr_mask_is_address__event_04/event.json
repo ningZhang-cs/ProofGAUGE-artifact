@@ -1,0 +1,15 @@
+{
+  "event_id": "NR__impl_u__l2_impl__impl0__lemma_new_entry_addr_mask_is_address__event_04",
+  "task": "NR__impl_u__l2_impl__impl0__lemma_new_entry_addr_mask_is_address",
+  "task_file": "NR__impl_u__l2_impl__impl0__lemma_new_entry_addr_mask_is_address.rs",
+  "title": "Express page alignment as excluded address bits",
+  "intent": "Represent page alignment by requiring the address bits below the page-size boundary to be clear; physical-address range remains a separate requirement.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The lemma uses the revised alignment predicate and still proves all entry properties for physical addresses.",
+  "affected_items": [
+    "addr_is_zero_padded",
+    "PDE::lemma_new_entry_addr_mask_is_address"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Keeping alignment separate from physical-address validity makes the predicate reusable with independently validated address ranges."
+}

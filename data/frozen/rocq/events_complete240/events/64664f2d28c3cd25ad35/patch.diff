@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -49,6 +49,8 @@
+     c1 < b -> c2 < b -> a1 * b + c1 = a2 * b + c2 -> a1 = a2.
+ Proof. nia. Qed.
+ 
+-Theorem div_mult_comp: forall n m p, 0 < p ->  div (p * m + n) p = m + div n p.
+-Proof.
+-Admitted.
++Definition ceil_div (n p : nat) : nat := div (n + p - 1) p.
++
++Theorem div_mult_comp: forall n m p, 0 < p ->
++  ceil_div (p * m + n) p = m + ceil_div n p.
++Proof. Admitted.

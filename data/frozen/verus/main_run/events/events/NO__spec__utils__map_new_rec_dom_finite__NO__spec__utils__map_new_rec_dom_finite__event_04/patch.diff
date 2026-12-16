@@ -1,0 +1,29 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -5,17 +5,20 @@
+ verus!{
+ 
+ // File: spec/utils.rs
+-pub open spec fn map_new_rec<V>(dom: nat, val: V) -> Map<nat, V>
+-    decreases dom,
+-    when dom >= 0
++pub open spec fn map_new_count<V>(count: nat, val: V) -> Map<nat, V>
++    decreases count,
+ {
+-    if dom == 0 {
+-        map![ dom => val]
++    if count == 0 {
++        Map::empty()
+     } else {
+-        map_new_rec((dom - 1) as nat, val).insert(dom, val)
++        map_new_count((count - 1) as nat, val).insert((count - 1) as nat, val)
+     }
+ }
+ 
++pub open spec fn map_new_rec<V>(dom: nat, val: V) -> Map<nat, V> {
++    map_new_count(dom + 1, val)
++}
++
+ pub proof fn map_new_rec_dom_finite<V>(dom: nat, val: V)
+     ensures
+         map_new_rec(dom, val).dom().finite(),

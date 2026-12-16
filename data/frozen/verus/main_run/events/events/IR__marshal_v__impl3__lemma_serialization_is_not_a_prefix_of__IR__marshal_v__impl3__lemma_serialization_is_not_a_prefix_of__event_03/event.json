@@ -1,0 +1,16 @@
+{
+  "event_id": "IR__marshal_v__impl3__lemma_serialization_is_not_a_prefix_of__event_03",
+  "task": "IR__marshal_v__impl3__lemma_serialization_is_not_a_prefix_of",
+  "task_file": "IR__marshal_v__impl3__lemma_serialization_is_not_a_prefix_of.rs",
+  "title": "Mark empty option payloads explicitly",
+  "intent": "Extend the Some wire header with an empty-payload flag so zero-byte payloads can be identified explicitly.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Empty and nonempty Some payloads have distinct flags, and option encodings remain prefix-free.",
+  "affected_items": [
+    "Option::is_marshalable",
+    "Option::ghost_serialize",
+    "Option::lemma_serialization_is_not_a_prefix_of"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A decoder may need to distinguish an empty payload immediately when reading the header."
+}

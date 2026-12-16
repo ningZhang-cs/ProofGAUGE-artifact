@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__leads_to_rank_step_one_usize_help__event_01",
+  "task": "AL__leads_to_rank_step_one_usize_help",
+  "task_file": "AL__leads_to_rank_step_one_usize_help.rs",
+  "title": "Stop at a caller-selected rank",
+  "intent": "Allow callers to choose a lower target rank and require progress only above that target.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every rank n at or above the target eventually reaches the target rank.",
+  "affected_items": [
+    "leads_to_rank_step_one_usize_help"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients may stop a countdown at a threshold instead of requiring it to reach zero."
+}

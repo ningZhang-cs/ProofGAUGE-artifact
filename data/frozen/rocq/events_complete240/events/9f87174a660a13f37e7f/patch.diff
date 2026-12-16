@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -11,8 +11,11 @@
+ 
+ Context (A : Type) (N : Type) `{zero_of N} `{one_of N} `{add_of N}.
+ 
+-#[export] Instance size_seq : size_of (seq A) N := 
+-  fix size xs := if xs is x :: s then (size s + 1)%C else 0%C.
++Fixpoint size_seq_acc (xs : seq A) (acc : N) : N :=
++  if xs is _ :: s then size_seq_acc s (acc + 1)%C else acc.
++
++#[export] Instance size_seq : size_of (seq A) N :=
++  fun xs => size_seq_acc xs 0%C.
+ 
+ End size_seq.
+ Parametricity size_seq.

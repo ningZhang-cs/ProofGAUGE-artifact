@@ -1,0 +1,15 @@
+{
+  "event_id": "zfc__Constructive__Paire_sound_leftC__event_03",
+  "task_id": "zfc__Constructive__Paire_sound_leftC",
+  "title": "Missing left member",
+  "intent": "Allow the left member to be absent, representing that case as a singleton of the right member.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Matching absent members and constructively equal present members produce constructively equal sets.",
+  "changed_symbols": [
+    "Paire_optional_left",
+    "optional_EQC",
+    "Paire_sound_leftC"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Optional input is a common boundary case when assembling sets from partially available data."
+}

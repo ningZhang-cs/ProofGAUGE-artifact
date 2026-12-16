@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__entails_and_temp__event_03",
+  "task": "AL__entails_and_temp",
+  "task_file": "AL__entails_and_temp.rs",
+  "title": "Allow an absent second condition",
+  "intent": "Allow conjunction introduction when the second temporal condition is optional, including the case where no second condition was supplied.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A present condition is conjoined; an absent condition leaves the first condition unchanged.",
+  "affected_items": [
+    "TempPred::and_optional",
+    "entails_and_temp"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Configuration-driven rules may have only one enabled condition."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "reglang__theories__misc__dec_iff__event_03",
+  "task_id": "reglang__theories__misc__dec_iff",
+  "title": "Lift decisions to optional inputs",
+  "intent": "Extend pointwise decision transport to optional values, treating a missing input as satisfying the lifted predicate.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The transported predicate is decidable for both Some values and the None boundary case.",
+  "changed_symbols": [
+    "optional_pred",
+    "dec_iff"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Optional inputs occur at API boundaries, where the absent case needs an explicit policy."
+}

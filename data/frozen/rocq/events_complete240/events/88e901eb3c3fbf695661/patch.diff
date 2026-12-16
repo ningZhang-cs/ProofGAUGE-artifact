@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -354,6 +354,8 @@
+ 
+ 
+ Theorem Union_soundC :
+- forall E E' : Ens, EQC E E' -> EQC (Union E) (Union E').
++ forall E E' : Ens, EQC E E' ->
++ prod_t (EQC (Union E) (Union E'))
++        (prod_t (CINC (Union E) (Union E')) (CINC (Union E') (Union E))).
+ Proof.
+ Admitted.

@@ -1,0 +1,24 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -56,6 +56,10 @@
+     TempPred::new(|ex: Execution<T>| exists |a: A| #[trigger] a_to_temp_pred(a).satisfied_by(ex))
+ }
+ 
++pub open spec fn tla_forall<T, A>(a_to_temp_pred: spec_fn(A) -> TempPred<T>) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| forall |a: A| #[trigger] a_to_temp_pred(a).satisfied_by(ex))
++}
++
+ pub open spec fn valid<T>(temp_pred: TempPred<T>) -> bool {
+     forall |ex: Execution<T>| temp_pred.satisfied_by(ex)
+ }
+@@ -73,7 +77,9 @@
+ 	}
+ 
+ proof fn tla_exists_equality<T, A>(f: spec_fn(A, T) -> bool)
+-    ensures lift_state(|t| exists |a| #[trigger] f(a, t)) == tla_exists(|a| lift_state(|t| f(a, t))),
++    ensures
++        lift_state(|t| exists |a| #[trigger] f(a, t)) == tla_exists(|a| lift_state(|t| f(a, t))),
++        lift_state(|t| forall |a| #[trigger] f(a, t)) == tla_forall(|a| lift_state(|t| f(a, t))),
+ {
+ }
+ 

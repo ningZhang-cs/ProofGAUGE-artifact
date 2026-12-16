@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__verus_extra__map_set_finite_auto__event_04",
+  "task": "IR__verus_extra__map_set_finite_auto",
+  "task_file": "IR__verus_extra__map_set_finite_auto.rs",
+  "title": "Expose image as a membership predicate",
+  "intent": "Represent the image through an explicit existential membership predicate and guarantee that representation is finite.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For a finite source, the predicate-defined image is finite and remains extensionally equivalent to the set map.",
+  "affected_items": [
+    "image_by_membership",
+    "map_set_finite_auto"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A predicate-based representation makes image membership available directly to downstream specifications."
+}

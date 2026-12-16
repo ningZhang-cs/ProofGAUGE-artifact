@@ -1,0 +1,34 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -42,7 +42,9 @@
+     }
+ 
+     pub open spec fn leads_to(self, other: Self) -> Self {
+-        always(self.implies(eventually(other)))
++        TempPred::new(|ex: Execution<T>|
++            forall |i: nat| self.satisfied_by(#[trigger] ex.suffix(i)) ==>
++                exists |delay: nat| other.satisfied_by(#[trigger] ex.suffix(i + delay)))
+     }
+ 
+     pub open spec fn entails(self, other: Self) -> bool {
+@@ -66,13 +68,13 @@
+ 
+ 
+ // File: rules.rs
+-	#[verifier::external_body]
+-proof fn leads_to_unfold<T>(ex: Execution<T>, p: TempPred<T>, q: TempPred<T>)
+-    requires p.leads_to(q).satisfied_by(ex),
+-    ensures forall |i: nat| p.implies(eventually(q)).satisfied_by(#[trigger] ex.suffix(i)),
+-	{
+-		unimplemented!()
+-	}
++proof fn leads_to_unfold<T>(ex: Execution<T>, p: TempPred<T>, q: TempPred<T>, i: nat)
++    requires
++        p.leads_to(q).satisfied_by(ex),
++        p.satisfied_by(ex.suffix(i)),
++    ensures exists |delay: nat| q.satisfied_by(#[trigger] ex.suffix(i + delay)),
++{
++}
+ 
+ 	#[verifier::external_body]
+ proof fn implies_apply<T>(ex: Execution<T>, p: TempPred<T>, q: TempPred<T>)

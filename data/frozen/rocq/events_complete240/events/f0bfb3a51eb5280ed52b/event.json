@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__PowerDiv__power_div_inv__event_03",
+  "task_id": "bertrand__theories__PowerDiv__power_div_inv",
+  "title": "Accept zero input in the inverse specification",
+  "intent": "Remove the positive-input precondition: the maximality premises already rule out zero, whose every power divides it.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For every natural input, the maximality premises imply the reported exponent is the computed valuation.",
+  "changed_symbols": [
+    "power_div_inv"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A logically redundant precondition can exclude valid client calls and complicate composition."
+}

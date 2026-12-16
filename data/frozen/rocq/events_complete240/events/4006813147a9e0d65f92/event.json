@@ -1,0 +1,14 @@
+{
+  "event_id": "poltac__Natex__pols_test2__event_02",
+  "task_id": "poltac__Natex__pols_test2",
+  "title": "Cap the applied offset",
+  "intent": "Introduce a bounded offset operation and specify that its result never exceeds the base plus the configured cap.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable operation adds the smaller of the requested offset and the cap, so its result is at most x + cap.",
+  "changed_symbols": [
+    "add_capped_offset",
+    "pols_test2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A bounded increment is a common change when callers must enforce a resource or size limit."
+}

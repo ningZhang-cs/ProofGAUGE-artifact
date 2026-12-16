@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -112,8 +112,6 @@
+                (Iset VY (MINUS VY VX))
+                (Iset VX (MINUS VX VY)))).
+ 
+-(** A small technical lemma on the mathematical notion of gcd (called
+-[Zis_gcd]) *)
+-Lemma Zgcd_minus: forall a b d:Z, Zis_gcd a (b - a) d -> Zis_gcd a b d.
+-Proof.
+-Admitted.
++(** Preservation of the gcd across the updated subtraction step. *)
++Lemma Zgcd_minus: forall a b:Z, Z.gcd a (b - a) = Z.gcd a b.
++Proof. Admitted.

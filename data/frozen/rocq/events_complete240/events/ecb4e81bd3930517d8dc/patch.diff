@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -141,10 +141,10 @@
+ #[export] Hint Constructors unique_key : core.
+ Arguments unique_key [A B].
+  
+-(** Uniqueness is compatible with map for injective functions *)
++(** Key injectivity is required only on the input association list. *)
+ Theorem unique_key_map :
+- forall (A B C D : Type) l (f : A * B -> C * D),
++ forall (A B C D : Type) (l : list (A * B)) (f : A * B -> C * D),
+  unique_key l ->
+- (forall a b, fst (f a) = fst (f b) -> fst a = fst b) -> unique_key (map f l).
+-Proof.
+-Admitted.
++ (forall a b, In a l -> In b l -> fst (f a) = fst (f b) -> fst a = fst b) ->
++ unique_key (map f l).
++Proof. Admitted.

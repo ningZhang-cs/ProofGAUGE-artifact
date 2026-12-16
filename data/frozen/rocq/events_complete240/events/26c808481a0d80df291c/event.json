@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__state__realizeStateNil__event_02",
+  "task_id": "stalmarck__theories__Algorithm__state__realizeStateNil",
+  "title": "Add a fuel-bounded state checker",
+  "intent": "Add an executable checker that returns false when its fuel is exhausted on a nonempty state, and establish its empty-state behavior.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Every valuation realizes the empty state, and checking it succeeds with any amount of fuel.",
+  "changed_symbols": [
+    "checkState",
+    "realizeStateNil"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A bounded checker gives callers predictable resource use while preserving success for an empty workload."
+}

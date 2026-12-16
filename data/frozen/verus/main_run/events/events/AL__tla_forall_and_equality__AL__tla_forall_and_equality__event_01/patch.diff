@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -70,7 +70,9 @@
+ 	}
+ 
+ proof fn tla_forall_and_equality<T, A>(a_to_p: spec_fn(A) -> TempPred<T>, q: TempPred<T>)
+-    ensures tla_forall(|a: A| a_to_p(a).and(q)) == tla_forall(a_to_p).and(q),
++    ensures
++        tla_forall(|a: A| a_to_p(a).and(q)) == tla_forall(a_to_p).and(q),
++        tla_forall(|a: A| q.and(a_to_p(a))) == q.and(tla_forall(a_to_p)),
+ {
+ }
+ 

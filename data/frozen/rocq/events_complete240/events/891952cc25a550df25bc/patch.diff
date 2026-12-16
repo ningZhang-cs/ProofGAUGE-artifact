@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -75,7 +75,11 @@
+   singleton ∘ f = fset_map f ∘ singleton.
+ Proof (fset_extend_correct _).
+ 
+-Lemma fset_map_correct_applied `{FSet A} `{FSet B} (f : A → B) `{!Setoid_Morphism f} x :
+-  {{ f x }} = fset_map f {{ x }}.
+-Proof.
+-Admitted.
++Definition fset_map_pipeline `{FSet A} `{FSet B} `{FSet C}
++    (f : A → B) (g : B → C) (s : set_type A) : set_type C :=
++  fset_map g (fset_map f s).
++
++Lemma fset_map_correct_applied `{FSet A} `{FSet B} `{FSet C}
++    (f : A → B) (g : B → C) `{!Setoid_Morphism f} `{!Setoid_Morphism g} x :
++  {{ g (f x) }} = fset_map_pipeline f g {{ x }}.
++Proof. Admitted.

@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__NAux__Nle_le_rev__event_04",
+  "task_id": "poltac__NAux__Nle_le_rev",
+  "title": "Preserve three-way comparison",
+  "intent": "Replace the one-sided order interface with a three-way comparison result that can also distinguish equality from strict order.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Binary and unary three-way comparisons return the same result.",
+  "changed_symbols": [
+    "Nle_le_rev"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A three-way comparison interface supports equality and strict-order consumers using one representation."
+}

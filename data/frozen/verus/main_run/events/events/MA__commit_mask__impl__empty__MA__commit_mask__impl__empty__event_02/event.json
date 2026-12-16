@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__impl__empty__event_02",
+  "task": "MA__commit_mask__impl__empty",
+  "task_file": "MA__commit_mask__impl__empty.rs",
+  "title": "Initialize mask words in a loop",
+  "intent": "Initialize the storage with a loop that clears each word, making the constructor suitable for a word-by-word initialization path.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The loop clears all eight words and the resulting mask represents the empty set.",
+  "affected_items": [
+    "CommitMask::empty"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Word-by-word initialization is a common precursor to configurable storage or platform-specific initialization."
+}

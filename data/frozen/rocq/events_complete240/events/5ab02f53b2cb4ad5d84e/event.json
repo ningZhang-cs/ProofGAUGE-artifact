@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__Raux__sqr_Rsqrt__event_04",
+  "task_id": "bertrand__theories__Raux__sqr_Rsqrt",
+  "title": "Use the standard natural square root",
+  "intent": "Replace the project-specific integer square-root representation in the theorem with Coq’s standard Nat.sqrt.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The standard integer square root remains a lower bound for the real square root.",
+  "changed_symbols": [
+    "sqr_Rsqrt"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Using the standard library representation reduces dependence on a project-specific root implementation."
+}

@@ -1,0 +1,15 @@
+{
+  "event_id": "huffman__theories__WeightTree__ordered_sum_leaves_eq__event_02",
+  "task_id": "huffman__theories__WeightTree__ordered_sum_leaves_eq",
+  "title": "Include a per-tree processing charge",
+  "intent": "Account for a fixed processing charge for each tree when comparing and reporting weights. Equal ordered inventories should report the same charged totals.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The ordered projections include the fixed charge and agree for permuted inventories.",
+  "changed_symbols": [
+    "charged_sum",
+    "charged_order",
+    "ordered_sum_leaves_eq"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A queue may include fixed per-item processing costs in its scheduling key."
+}

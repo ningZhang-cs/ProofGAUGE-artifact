@@ -1,0 +1,16 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__triplet__inTripletsFalse__event_02",
+  "task_id": "stalmarck__theories__Algorithm__triplet__inTripletsFalse",
+  "title": "Reserve a second variable for membership",
+  "intent": "Treat the variable immediately after zero as reserved by the membership check, including on empty input.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Membership and its decision procedure include both reserved variables while false remains present.",
+  "changed_symbols": [
+    "inTriplets",
+    "inTripletsDec",
+    "inTripletsTrue",
+    "inTripletsFalse"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Reserved variables are commonly added when a solver adds internal inputs; membership and its decision procedure must agree."
+}

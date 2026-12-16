@@ -1,0 +1,16 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qmax_min__Qle_max_r__event_04",
+  "task_id": "qarith_stern_brocot__theories__Qmax_min__Qle_max_r",
+  "title": "Use a Boolean comparison helper",
+  "intent": "Represent the comparison used by maximum as a reusable Boolean for computational clients.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The Boolean-backed maximum preserves its upper-bound behavior.",
+  "changed_symbols": [
+    "Qleb",
+    "Qmax",
+    "Qle_max_l",
+    "Qle_max_r"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A Boolean comparison can be reused by executable code without carrying a decision proof."
+}

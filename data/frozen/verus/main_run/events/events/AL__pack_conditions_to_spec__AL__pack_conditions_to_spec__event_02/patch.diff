@@ -1,0 +1,34 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -96,9 +96,28 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn pack_conditions_to_spec<T>(spec: TempPred<T>, c: TempPred<T>, p: TempPred<T>, q: TempPred<T>)
+-    requires spec.entails(p.and(c).leads_to(q)),
+-    ensures spec.and(always(c)).entails(p.leads_to(q)),
++// The executable gate is shared with the temporal condition below.
++pub open spec fn gate_spec(request: bool, enabled: bool, blocked: bool) -> bool {
++    request && enabled && !blocked
++}
++
++pub fn condition_gate(request: bool, enabled: bool, blocked: bool) -> (result: bool)
++    ensures result == gate_spec(request, enabled, blocked),
++{
++    request && enabled && !blocked
++}
++
++pub open spec fn gated<T>(p: TempPred<T>, c: TempPred<T>, blocked: TempPred<T>) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| gate_spec(p.satisfied_by(ex), c.satisfied_by(ex), blocked.satisfied_by(ex)))
++}
++
++pub open spec fn enabled_unblocked<T>(c: TempPred<T>, blocked: TempPred<T>) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| c.satisfied_by(ex) && !blocked.satisfied_by(ex))
++}
++
++pub proof fn pack_conditions_to_spec<T>(spec: TempPred<T>, c: TempPred<T>, blocked: TempPred<T>, p: TempPred<T>, q: TempPred<T>)
++    requires spec.entails(gated(p, c, blocked).leads_to(q)),
++    ensures spec.and(always(enabled_unblocked(c, blocked))).entails(p.leads_to(q)),
+ {
+ }
+ 

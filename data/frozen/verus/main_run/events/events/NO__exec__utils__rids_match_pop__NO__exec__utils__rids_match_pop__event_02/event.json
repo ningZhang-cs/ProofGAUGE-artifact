@@ -1,0 +1,16 @@
+{
+  "event_id": "NO__exec__utils__rids_match_pop__event_02",
+  "task": "NO__exec__utils__rids_match_pop",
+  "task_file": "NO__exec__utils__rids_match_pop.rs",
+  "title": "Treat zero request IDs as absent",
+  "intent": "Reserve zero as an inactive request ID: skip both None and Some(0), and update cursor advancement and the matching lemma to agree.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Only nonzero request IDs consume an ID cursor slot and appear in the matching ID range.",
+  "affected_items": [
+    "advance_rid_cursor",
+    "rids_match",
+    "rids_match_pop"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Systems commonly reserve zero as a sentinel when transitioning to compact request identifiers."
+}

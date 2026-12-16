@@ -1,0 +1,12 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -58,8 +58,7 @@
+ 	}
+ 
+ pub proof fn spec_entails_tla_forall<T, A>(spec: TempPred<T>, a_to_p: spec_fn(A) -> TempPred<T>)
+-    requires forall |a: A| spec.entails(#[trigger] a_to_p(a)),
+-    ensures spec.entails(tla_forall(a_to_p)),
++    ensures spec.entails(tla_forall(a_to_p)) <==> (forall |a: A| spec.entails(#[trigger] a_to_p(a))),
+ {
+ }
+ 

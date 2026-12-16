@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__implies_apply_with_always__event_01",
+  "task": "AL__implies_apply_with_always",
+  "task_file": "AL__implies_apply_with_always.rs",
+  "title": "Compose two persistent implications",
+  "intent": "Support a two-stage persistent implication chain in one rule.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "If p holds always and p implies q and q implies r always, r holds always.",
+  "affected_items": [
+    "implies_apply_with_always"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Temporal specifications often layer intermediate conditions before a final guarantee."
+}

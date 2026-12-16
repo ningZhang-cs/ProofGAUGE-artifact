@@ -1,0 +1,16 @@
+{
+  "event_id": "NR__spec_t__os_invariant__lemma_map_insert_value__event_04",
+  "task": "NR__spec_t__os_invariant__lemma_map_insert_value",
+  "task_file": "NR__spec_t__os_invariant__lemma_map_insert_value.rs",
+  "title": "Expose inverse lookup witnesses",
+  "intent": "Represent inverse value lookup using an explicit key witness and strengthen insertion to expose its exact witness.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The inserted value is in the inverse-lookup representation, witnessed by the inserted key, and remains in the values set.",
+  "affected_items": [
+    "maps_value_at",
+    "has_mapped_value",
+    "lemma_map_insert_value"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An inverse-lookup interface can expose the key witnessing a value, which clients need when they must locate the corresponding entry."
+}

@@ -1,0 +1,44 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -11,19 +11,23 @@
+ 
+ #[verifier(reject_recursive_types(T))]
+ pub struct TempPred<T> {
+-    pub pred: spec_fn(Execution<T>) -> bool,
++    pub pred: spec_fn(spec_fn(nat) -> T) -> bool,
+ }
+ 
+ impl<T> TempPred<T> {
+ 
+     pub open spec fn new(pred: spec_fn(Execution<T>) -> bool) -> Self {
+         TempPred {
+-            pred: pred,
++            pred: |states: spec_fn(nat) -> T| pred(Execution { nat_to_state: states }),
+         }
+     }
+ 
++    pub open spec fn from_states(pred: spec_fn(spec_fn(nat) -> T) -> bool) -> Self {
++        TempPred { pred }
++    }
++
+     pub open spec fn satisfied_by(self, execution: Execution<T>) -> bool {
+-        (self.pred)(execution)
++        (self.pred)(execution.nat_to_state)
+     }
+ 
+     pub open spec fn or(self, other: Self) -> Self {
+@@ -80,8 +84,12 @@
+ 		unimplemented!()
+ 	}
+ 
+-proof fn tla_exists_implies_equality1<T, A>(p: TempPred<T>, a_to_q: spec_fn(A) -> TempPred<T>)
+-    ensures tla_exists(|a: A| p.implies(a_to_q(a))) == p.implies(tla_exists(a_to_q)),
++proof fn tla_exists_implies_equality1<T, A>(p_states: spec_fn(spec_fn(nat) -> T) -> bool, q_states: spec_fn(A) -> spec_fn(spec_fn(nat) -> T) -> bool)
++    ensures ({
++        let p = TempPred::from_states(p_states);
++        let a_to_q = |a: A| TempPred::from_states(q_states(a));
++        tla_exists(|a: A| p.implies(a_to_q(a))) == p.implies(tla_exists(a_to_q))
++    }),
+ {
+ }
+ 

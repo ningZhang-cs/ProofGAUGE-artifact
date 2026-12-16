@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -4317,6 +4317,8 @@
+             ==> spec.entails(always(lift_state(#[trigger] vrs_rely(other_id)))),
+     ensures
+         spec.entails(vrs_eventually_stable_reconciliation()),
++        forall |vrs: VReplicaSetView| vrs.spec.replicas is None ==> spec.entails(#[trigger] vrs_eventually_stable_reconciliation_per_cr(vrs)),
++        forall |vrs: VReplicaSetView, state: ClusterState| vrs.spec.replicas is None ==> (#[trigger] current_state_matches(vrs)(state) <==> matching_pods(vrs, state.resources()).len() == 0),
+ {
+ }
+ 

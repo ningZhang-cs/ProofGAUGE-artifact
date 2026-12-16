@@ -1,0 +1,14 @@
+{
+  "event_id": "buchberger__theories__Bar__monGRBarAux__event_02",
+  "task_id": "buchberger__theories__Bar__monGRBarAux",
+  "title": "Insert a stack in pop order",
+  "intent": "Interpret the inserted segment as a stack and consume it in reverse order.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The resulting bar uses the reversed inserted segment between the existing prefix and suffix.",
+  "changed_symbols": [
+    "insertStack",
+    "monGRBarAux"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Stack-backed worklists naturally process a batch in last-in-first-out order."
+}

@@ -1,0 +1,10 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -229,6 +229,7 @@
+             self.wf(),
+             self@ =~= Seq::empty(),
+             self.len() == 0,
++            forall|i: int| 0 <= i < N ==> #[trigger] self.arr_seq@[i].value == None::<T>,
+     {
+         self.spec_seq = Ghost(Seq::empty());
+ 

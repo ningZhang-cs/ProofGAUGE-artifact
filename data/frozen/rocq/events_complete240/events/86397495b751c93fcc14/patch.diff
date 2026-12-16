@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -290,6 +290,6 @@
+ 
+ Theorem restrictStateInZeroL :
+  forall (S : State) (L : list rNat) (a b : rZ),
+- In zero L -> In (a, b) (restrictState S L) -> In (valRz a) L.
+-Proof.
+-Admitted.
++ In zero L -> In (a, b) (restrictState S L) ->
++ In (valRz a) L /\ In (valRz b) L.
++Proof. Admitted.

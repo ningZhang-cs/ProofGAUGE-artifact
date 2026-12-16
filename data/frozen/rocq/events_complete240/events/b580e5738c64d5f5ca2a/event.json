@@ -1,0 +1,14 @@
+{
+  "event_id": "graph_theory__theories__planar__hmap_ops__genus_walkupN_eq__event_02",
+  "task_id": "graph_theory__theories__planar__hmap_ops__genus_walkupN_eq",
+  "title": "Guard unsafe node walkups",
+  "intent": "Make node walkup leave the map unchanged when the chosen dart fails the non-crossing check, and guarantee genus preservation unconditionally.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The guarded operation performs WalkupN when safe and otherwise returns the original map; its genus is always unchanged.",
+  "changed_symbols": [
+    "guarded_walkupN",
+    "genus_walkupN_eq"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An editor can safely skip an operation when a local topological precondition is not met."
+}

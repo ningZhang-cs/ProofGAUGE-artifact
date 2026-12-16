@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -24,6 +24,7 @@
+ Qed.
+ 
+ Lemma map_rev :
+- forall (A B : Type) (f : A -> B) (l : list A), map f (rev l) = rev (map f l).
+-Proof.
+-Admitted.
++ forall (A B : Type) (f : A -> B) (input : option (list A)),
++ option_map (map f) (option_map (@rev A) input) =
++ option_map (@rev B) (option_map (map f) input).
++Proof. Admitted.

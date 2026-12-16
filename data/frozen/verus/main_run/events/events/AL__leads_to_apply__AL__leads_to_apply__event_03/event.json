@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__leads_to_apply__event_03",
+  "task": "AL__leads_to_apply",
+  "task_file": "AL__leads_to_apply.rs",
+  "title": "Allow a delayed premise",
+  "intent": "Allow the premise to become true later instead of requiring it at the initial state. Preserve the eventual conclusion guarantee.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "If p eventually occurs and p leads to q, q eventually occurs.",
+  "affected_items": [
+    "leads_to_apply"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A workflow may start before its triggering condition becomes true."
+}

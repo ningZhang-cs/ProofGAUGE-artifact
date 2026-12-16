@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -98,7 +98,7 @@
+ 
+ pub proof fn pack_conditions_to_spec<T>(spec: TempPred<T>, c: TempPred<T>, p: TempPred<T>, q: TempPred<T>)
+     requires spec.entails(p.and(c).leads_to(q)),
+-    ensures spec.and(always(c)).entails(p.leads_to(q)),
++    ensures spec.and(always(c)).entails(p.leads_to(q).and(always(c))),
+ {
+ }
+ 

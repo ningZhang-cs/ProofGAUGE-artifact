@@ -1,0 +1,13 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qpositive_plus_mult__Qpositive_mult_assoc__event_01",
+  "task_id": "qarith_stern_brocot__theories__Qpositive_plus_mult__Qpositive_mult_assoc",
+  "title": "Strengthen multiplication monoid contract",
+  "intent": "Require the associativity theorem to also expose both unit laws so callers can use one stable multiplication contract.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The theorem proves associativity and both left and right identity for positive rationals.",
+  "changed_symbols": [
+    "Qpositive_mult_assoc"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A consolidated algebraic contract makes the unit laws available alongside associativity to downstream proofs."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Ordinal_theory__mon_Vee__event_02",
+  "task_id": "zfc__Ordinal_theory__mon_Vee",
+  "title": "Monotonicity of the successor stage",
+  "intent": "Expose the successor-stage operation as the powerset of a Vee level and establish monotonicity for this new operation.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Taking the powerset of each Vee level preserves inclusion of hierarchy bounds.",
+  "changed_symbols": [
+    "Vee_step",
+    "mon_Vee"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Hierarchy clients need this interface to express and preserve bounds as their requirements evolve."
+}

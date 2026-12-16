@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__restrictState__contradictoryAddEq__event_03",
+  "task_id": "stalmarck__theories__Algorithm__restrictState__contradictoryAddEq",
+  "title": "Support optional equation updates",
+  "intent": "Allow an update to contain no equation and extend the contradiction inversion contract to cover both cases.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A conflicting present equation has complementary endpoints in the input state; an absent equation leaves the original contradiction intact.",
+  "changed_symbols": [
+    "addOptionalEq",
+    "contradictoryAddEq"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "The state update API must retain a usable correctness guarantee as callers and data handling evolve."
+}

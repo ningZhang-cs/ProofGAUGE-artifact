@@ -1,0 +1,14 @@
+{
+  "event_id": "huffman__theories__AuxLib__fold_left_permutation__event_03",
+  "task_id": "huffman__theories__AuxLib__fold_left_permutation",
+  "title": "Handle empty folds without an identity",
+  "intent": "Support a fold that seeds its accumulator from the first input and returns None when there are no inputs.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The optional result is permutation-invariant, including for empty lists.",
+  "changed_symbols": [
+    "fold_left_permutation",
+    "fold_left_unseeded"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A first-element seed supports aggregation when no neutral value exists, while an option represents an empty input."
+}

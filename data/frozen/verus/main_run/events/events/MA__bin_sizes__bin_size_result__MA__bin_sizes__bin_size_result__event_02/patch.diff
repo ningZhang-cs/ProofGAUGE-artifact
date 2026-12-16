@@ -1,0 +1,25 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -93,14 +93,18 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn bin_size_result(size: usize)
++// Round requests to whole words before handing them to the bin allocator.
++pub fn bin_size_result(size: usize) -> (rounded: usize)
+     requires
+-        size <= 131072, //  == MEDIUM_OBJ_SIZE_MAX
++        size <= 131072,
+         valid_bin_idx(smallest_bin_fitting_size(size as int)),
+     ensures
+-        131072 >= size_of_bin(smallest_bin_fitting_size(size as int) as int) >= size,
++        rounded == size + (8 - size % 8) % 8,
++        rounded % 8 == 0,
++        131072 >= size_of_bin(smallest_bin_fitting_size(size as int)) >= rounded,
+ {
+-
++    let rounded = size + (8 - size % 8) % 8;
++    rounded
+ }
+ 
+ }

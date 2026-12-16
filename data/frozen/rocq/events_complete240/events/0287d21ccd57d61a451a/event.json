@@ -1,0 +1,13 @@
+{
+  "event_id": "reglang__theories__misc__card_set__event_04",
+  "task_id": "reglang__theories__misc__card_set",
+  "title": "Represent subsets as finite boolean functions",
+  "intent": "Replace the finite-set representation of selections with finite boolean characteristic functions and retain the cardinality guarantee.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "There are 2 raised to the carrier cardinality finite boolean characteristic functions.",
+  "changed_symbols": [
+    "card_set"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Characteristic functions are a natural executable representation of finite sets."
+}

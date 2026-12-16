@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -116,7 +116,7 @@
+ (* The singleton set  *)
+ (* Note that we could define it directly using the base type Un *)
+ 
+-Definition Sing (E : Ens) := Paire E E.
++Definition Sing (E : Ens) := sup Un (fun _ => E).
+ 
+ 
+ (* The axioms  *)

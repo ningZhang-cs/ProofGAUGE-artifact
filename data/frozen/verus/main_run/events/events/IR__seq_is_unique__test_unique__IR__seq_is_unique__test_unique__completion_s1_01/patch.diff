@@ -1,0 +1,18 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -38,10 +38,14 @@
+ 
+ pub fn test_unique(endpoints: &Vec<EndPoint>) -> (unique: bool)
+     ensures
+-        unique == seq_is_unique(abstractify_end_points(*endpoints)),
++        unique == (seq_is_unique(abstractify_end_points(*endpoints))
++            && forall|k: int| 0 <= k < endpoints.len() ==> #[trigger] endpoints@[k]@.id.len() > 0),
+ {
+     let mut i: usize = 0;
+     while i < endpoints.len() {
++        if endpoints[i].id.len() == 0 {
++            return false;
++        }
+         let mut j: usize = 0;
+         while j < endpoints.len() {
+             if i != j && do_end_points_match(&endpoints[i], &endpoints[j]) {

@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__lemma_bitmask_to_is_bit_set__event_03",
+  "task": "MA__commit_mask__lemma_bitmask_to_is_bit_set",
+  "task_file": "MA__commit_mask__lemma_bitmask_to_is_bit_set.rs",
+  "title": "Support a full-word mask",
+  "intent": "Extend the mask lemma to accept a width of 64, producing the all-ones mask at offset zero.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Widths from zero through 64 are supported, and each bit is set exactly in the requested range.",
+  "affected_items": [
+    "lemma_bitmask_to_is_bit_set"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A field occupying the entire machine word is a natural boundary case for bit-mask APIs."
+}

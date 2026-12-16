@@ -1,0 +1,14 @@
+{
+  "model": "gpt-6.1-terra",
+  "codex_cli_version": "codex-cli 0.174.0",
+  "reasoning_effort": "high",
+  "arms": [
+    "verus",
+    "rocq"
+  ],
+  "rows": {
+    "verus": 485,
+    "rocq": 678,
+    "total": 1163
+  }
+}

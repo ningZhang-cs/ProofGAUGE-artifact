@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -257,6 +257,5 @@
+ 
+ Theorem interMemEqStateRz :
+  forall (S1 S2 : State) (a b : rZ),
+- eqStateRz S1 a b -> eqStateRz S2 a b -> eqStateRz (interState S1 S2) a b.
+-Proof.
+-Admitted.
++ eqStateRz (interState S1 S2) a b <-> eqStateRz S1 a b /\ eqStateRz S2 a b.
++Proof. Admitted.

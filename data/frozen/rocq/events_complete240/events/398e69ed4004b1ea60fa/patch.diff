@@ -1,0 +1,19 @@
+--- base_task.v
++++ changed_task.v
+@@ -153,8 +153,13 @@
+   constructor. apply traverse_my_term_var_is_identity.
+ Qed.
+ 
++Definition lift_abs_body (w k : nat) (t : my_term) : my_term :=
++  match w with
++  | 0 => t
++  | S _ => lift w (1 + k) t
++  end.
++
+ Lemma lift_MyVAbs:
+   forall w k t,
+-  lift w k (MyVAbs t) = MyVAbs (lift w (1 + k) t).
+-Proof.
+-Admitted.
++  lift w k (MyVAbs t) = MyVAbs (lift_abs_body w k t).
++Proof. Admitted.

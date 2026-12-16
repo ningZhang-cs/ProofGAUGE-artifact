@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around__event_01",
+  "task": "NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around",
+  "task_file": "NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around.rs",
+  "title": "Specify wraparound in both directions and over two laps",
+  "intent": "Strengthen the wraparound guarantee to cover backward traversal and restoration after two full laps.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For any positive buffer size, one lap in either direction flips the alive value and two forward laps restore it.",
+  "affected_items": [
+    "log_entry_alive_value_wrap_around"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers traversing a cyclic log backwards or comparing successive generations need these guarantees."
+}

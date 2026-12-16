@@ -1,0 +1,37 @@
+--- base_task.v
++++ changed_task.v
+@@ -52,17 +52,20 @@
+     | _ , _ => fun _ => None
+   end.
+ 
+-Definition asNth {ts : pmap Type} (p : positive) (oe : OneOf ts)
++Definition asNth {ts : pmap Type} (p : positive) (oe : option (OneOf ts))
+ : option (match pmap_lookup' ts p with
+             | None => Empty_set
+             | Some T => T
+           end) :=
+-  @asNth' ts p oe.(index ts) oe.(value ts).
++  match oe with
++  | None => None
++  | Some entry => @asNth' ts p entry.(index ts) entry.(value ts)
++  end.
+ 
+ Definition OutOf {ts} {T : Type} (n : positive)
+            (pf : pmap_lookup' ts n = Some T)
+-: OneOf ts -> option T :=
+-  match pf in _ = X return OneOf ts -> option match X with
++: option (OneOf ts) -> option T :=
++  match pf in _ = X return option (OneOf ts) -> option match X with
+                                               | None => Empty_set:Type
+                                               | Some T => T
+                                               end
+@@ -70,6 +73,8 @@
+   | eq_refl => @asNth ts n
+   end.
+ 
+-Lemma asNth'_get_lookup : forall p ts v, asNth' (ts:=ts) p p v = Some v.
++Lemma asNth'_get_lookup : forall p ts v,
++    asNth p (Some (@mkOneOf ts p v)) = Some v /\
++    asNth p (@None (OneOf ts)) = None.
+ Proof.
+ Admitted.

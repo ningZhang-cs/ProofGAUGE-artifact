@@ -1,0 +1,15 @@
+{
+  "event_id": "zorns_lemma__Ordinals__ord_lt_le__event_02",
+  "task_id": "zorns_lemma__Ordinals__ord_lt_le",
+  "title": "Support finite-step ordinal advancement",
+  "intent": "Add an executable finite-step successor operation and allow strict comparisons to request any positive number of steps.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "If a positive finite advancement of an ordinal is bounded above, the original ordinal is bounded above as well.",
+  "changed_symbols": [
+    "ord_advance",
+    "ord_lt_steps",
+    "ord_lt_le"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Ordinal algorithms often advance by a finite number of successor steps before checking an upper bound."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__impl__clear__completion_s1_01",
+  "task": "MA__commit_mask__impl__clear",
+  "task_file": "MA__commit_mask__impl__clear.rs",
+  "title": "Report removal of the root commit",
+  "intent": "Return a flag from clear so callers tracking the distinguished root commit at position zero can detect its removal.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The result is true exactly when position zero was present in both inputs; the resulting set is the original set minus the other mask.",
+  "affected_items": [
+    "CommitMask::clear"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A caller that treats the first commit as a root can react when it is removed without a separate membership query."
+}

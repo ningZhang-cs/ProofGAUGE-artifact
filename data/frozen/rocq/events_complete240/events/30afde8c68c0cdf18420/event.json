@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__sTactic__Contradict3__event_03",
+  "task_id": "bertrand__theories__sTactic__Contradict3",
+  "title": "Support empty and multiple collections of premises",
+  "intent": "Extend the helper to establish double negation for every proposition in a list, including an empty list.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A list whose propositions all hold also satisfies double negation for each member, even when the list is empty.",
+  "changed_symbols": [
+    "Contradict3"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Batch processing of premises must include empty as well as nonempty collections."
+}

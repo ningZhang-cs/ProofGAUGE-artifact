@@ -1,0 +1,47 @@
+You are optimizing an already verified Verus proof for maintainability.
+
+Files:
+- ./task.rs is the file you may edit.
+- ./original.rs is the immutable baseline for comparison.
+- The Verus binary is at: {verus_path}
+
+Primary objective:
+Produce a verifying proof-only patch that makes the proof smaller, simpler,
+more local, or cheaper for the verifier.
+
+Hard constraints:
+1. Do NOT change function signatures.
+2. Do NOT change requires clauses, ensures clauses, spec fn bodies, or type
+   definitions used as the specification surface.
+3. Do NOT change executable behavior. Exec code should remain unchanged.
+4. Do NOT use assume(), admit(), or any unsound escape hatch.
+5. If you cannot find a safe improvement, leave task.rs unchanged.
+
+Allowed edits:
+- Remove redundant asserts, reveals, broadcasts, proof blocks, ghost variables,
+  or loop invariants.
+- Replace verbose proof steps with shorter equivalent proof steps.
+- Strengthen locality by moving proof facts closer to their use.
+- Simplify proof helper bodies when their signatures and specifications stay
+  unchanged.
+- Reorder proof-only facts if that makes verification more stable.
+
+Success criteria:
+- `task.rs` verifies with Verus.
+- The diff from `original.rs` is proof-only.
+- The specification is preserved.
+- The proof burden or verifier cost improves, measured by proof-line deltas,
+  invariant/assert/lemma deltas, SMT time, or rlimit.
+
+Recommended loop:
+1. Read task.rs and original.rs.
+2. Run:
+   `{verus_path} --output-json --error-format=json --time task.rs`
+3. Inspect proof-heavy or SMT-heavy locations.
+4. Apply one small proof-only simplification.
+5. Re-run Verus.
+6. Keep the best verifying version.
+
+Time budget:
+You have at most 15 minutes. Try at most 3-4 distinct simplification
+strategies. Stop with a verifying task.rs; no written report is required.

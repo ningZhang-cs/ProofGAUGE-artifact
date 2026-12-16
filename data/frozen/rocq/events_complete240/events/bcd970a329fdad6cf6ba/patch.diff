@@ -1,0 +1,22 @@
+--- base_task.v
++++ changed_task.v
+@@ -817,11 +817,14 @@
+ (* If two environments that agree up to [k] are extended with a new variable,
+    then they agree up to [k+1]. *)
+ 
++(* A disabled insertion leaves the environment unchanged. *)
++Definition insert_when A (enabled : bool) x (o : option A) (e : env A) : env A :=
++  if enabled then raw_insert x o e else e.
++
+ Lemma agree_insert:
+   forall A (e1 e2 : env A) k,
+-  agree e1 e2 k ->
+-  forall x o,
++  agree e1 e2 k -> forall enabled x o,
+   x <= k ->
+-  agree (raw_insert x o e1) (raw_insert x o e2) (1 + k).
+-Proof.
+-Admitted.
++  agree (insert_when enabled x o e1) (insert_when enabled x o e2)
++        (if enabled then 1 + k else k).
++Proof. Admitted.

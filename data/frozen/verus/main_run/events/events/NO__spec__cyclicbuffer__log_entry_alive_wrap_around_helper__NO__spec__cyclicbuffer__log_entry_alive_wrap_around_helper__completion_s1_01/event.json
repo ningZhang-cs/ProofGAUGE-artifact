@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__spec__cyclicbuffer__log_entry_alive_wrap_around_helper__completion_s1_01",
+  "task": "NO__spec__cyclicbuffer__log_entry_alive_wrap_around_helper",
+  "task_file": "NO__spec__cyclicbuffer__log_entry_alive_wrap_around_helper.rs",
+  "title": "Expose the live generation before wraparound",
+  "intent": "Strengthen the helper contract to also guarantee that entries in the original interval are alive when their next-generation counterparts are not.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Both the original interval is alive and the translated interval is not alive.",
+  "affected_items": [
+    "log_entry_alive_wrap_around_helper"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need both sides of a generation transition when validating a ring buffer."
+}

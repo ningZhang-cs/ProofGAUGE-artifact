@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__host_impl_v__make_send_only_event_results__event_01",
+  "task": "IR__host_impl_v__make_send_only_event_results",
+  "task_file": "IR__host_impl_v__make_send_only_event_results.rs",
+  "title": "Record the number of sends",
+  "intent": "Add a send count to event results and guarantee that the send-only constructor records the input length.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The result exposes a send count equal to the number of supplied send events.",
+  "affected_items": [
+    "EventResults",
+    "make_send_only_event_results"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A count is useful to clients that summarize or check batches without deriving it from the event sequence."
+}

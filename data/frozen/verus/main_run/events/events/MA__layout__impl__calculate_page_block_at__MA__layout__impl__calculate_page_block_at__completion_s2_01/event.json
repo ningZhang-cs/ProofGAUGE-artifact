@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__layout__impl__calculate_page_block_at__completion_s2_01",
+  "task": "MA__layout__impl__calculate_page_block_at",
+  "task_file": "MA__layout__impl__calculate_page_block_at.rs",
+  "title": "Expose bounds and progress for computed block addresses",
+  "intent": "Strengthen the block address contract so callers can establish that a computed address stays within the segment's upper boundary and that a positive index and block size advance past the page's first block.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The returned address is at most the segment end, and it is strictly greater than the supplied first-block address whenever both the block index and block size are positive. Existing address and input guarantees remain in force.",
+  "affected_items": [
+    "calculate_page_block_at"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Allocator callers need explicit bounds and progress guarantees to reason about block traversal without repeating the address arithmetic."
+}

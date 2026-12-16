@@ -1,0 +1,14 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -353,9 +353,9 @@
+         container_perms_wf(container_perms),
+         container_tree_wf(root_container, container_perms),
+         container_perms.dom().contains(c_ptr),
+-        container_perms[c_ptr].value().children@.contains(child_ptr),
++        child_ptr == c_ptr || container_perms[c_ptr].value().children@.contains(child_ptr),
+     ensures
+-        container_perms[c_ptr].value().subtree_set@.contains(child_ptr),
++        child_ptr == c_ptr || container_perms[c_ptr].value().subtree_set@.contains(child_ptr),
+ {    
+     
+ }

@@ -1,0 +1,31 @@
+--- a/base_task.v
++++ b/changed_task.v
+@@ -52,8 +52,25 @@
+ 
+ #[export] Hint Resolve monGoodR1 : core.
+ 
++Definition GoodRDecomp (A : Type) (R : Rel A) (xs : list A) : Type :=
++ { pre : list A & { a : A & { tail : list A &
++   ((xs = pre ++ a :: tail) * ExistsL A (fun x => R x a) tail)%type } } }.
++
++Lemma good_to_decomp : forall A R xs, GoodR A R xs -> GoodRDecomp A R xs.
++Proof.
++ intros A R xs H; induction H as [a l E | a l G IH].
++ - exists nil, a, l. split; [reflexivity | exact E].
++ - destruct IH as [pre [b [tail [Eq E]]]].
++   exists (a :: pre), b, tail. split; [simpl; now rewrite Eq | exact E].
++Qed.
++
++Lemma decomp_to_good : forall A R xs, GoodRDecomp A R xs -> GoodR A R xs.
++Proof.
++ intros A R xs [pre [a [tail [Eq E]]]]. subst xs.
++ apply monGoodR1. apply FoundG. exact E.
++Qed.
++
+ Lemma monGoodR :
+  forall (A : Type) (R : Rel A) (xs bs cs : list A),
+-  GoodR A R (xs ++ bs) -> GoodR A R (xs ++ cs ++ bs).
+-Proof.
+-Admitted.
++ GoodRDecomp A R (xs ++ bs) -> GoodRDecomp A R (xs ++ cs ++ bs).
++Proof. Admitted.

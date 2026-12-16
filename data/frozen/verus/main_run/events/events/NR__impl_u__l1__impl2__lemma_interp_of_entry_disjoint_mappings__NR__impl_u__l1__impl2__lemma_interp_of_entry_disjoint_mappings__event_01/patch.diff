@@ -1,0 +1,10 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -309,6 +309,7 @@
+             forall|va| self.interp_of_entry(i).contains_key(va) ==> !self.interp_of_entry(j).contains_key(va),
+             forall|va, pte| self.interp_of_entry(j).contains_pair(va, pte) ==> !self.interp_of_entry(i).contains_pair(va, pte),
+             forall|va| self.interp_of_entry(j).contains_key(va) ==> !self.interp_of_entry(i).contains_key(va),
++            forall|va: nat, pte: PTE, vb: nat| self.interp_of_entry(i).contains_pair(va, pte) && self.interp_of_entry(j).contains_key(vb) ==> va + pte.frame.size <= vb,
+     {
+     }
+ 

@@ -1,0 +1,18 @@
+--- a/base_task.v
++++ b/changed_task.v
+@@ -229,6 +229,12 @@
+  intros x y z t Hz Ht; field; split; trivial.
+ Defined.
+ 
+-Lemma Rplus_Rdiv:forall x y z t, z<>R0 -> t<>R0 -> (x/z + y/t = (x*t+y*z)/(z*t))%R.
+-Proof.
+-Admitted.
++Definition checked_Rplus_Rdiv (x y z t : R) : option R :=
++  if Req_EM_T z 0 then None
++  else if Req_EM_T t 0 then None
++  else Some ((x * t + y * z) / (z * t)).
++
++Lemma Rplus_Rdiv : forall x y z t,
++  (z <> 0 -> t <> 0 -> checked_Rplus_Rdiv x y z t = Some (x / z + y / t)) /\
++  (z = 0 \/ t = 0 -> checked_Rplus_Rdiv x y z t = None).
++Proof. Admitted.

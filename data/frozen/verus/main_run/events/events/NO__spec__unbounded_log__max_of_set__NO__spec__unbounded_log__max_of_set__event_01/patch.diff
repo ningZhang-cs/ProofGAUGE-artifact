@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -9,6 +9,8 @@
+         s.finite(),
+     ensures
+         forall|x: nat| #[trigger] s.contains(x) ==> x <= r,
++        s.len() > 0 ==> s.contains(r),
++        s.len() == 0 ==> r == 0,
+ {
+     arbitrary() // TODO - replace with correct return value and proof
+ }

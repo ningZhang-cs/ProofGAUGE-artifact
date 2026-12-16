@@ -1,0 +1,30 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -149,6 +149,14 @@
+         self.free_pages_4k@.to_set()
+     }
+ 
++    pub closed spec fn free_pages_2m(&self) -> Set<PagePtr> {
++        self.free_pages_2m@.to_set()
++    }
++
++    pub closed spec fn free_pages_1g(&self) -> Set<PagePtr> {
++        self.free_pages_1g@.to_set()
++    }
++
+     pub closed spec fn mapped_pages_4k(&self) -> Set<PagePtr> {
+         self.mapped_pages_4k@
+     }
+@@ -535,6 +543,12 @@
+                 #![trigger self.free_pages_4k().contains(page_ptr)]
+                 #![trigger self.page_is_mapped(page_ptr)]
+                 self.free_pages_4k().contains(page_ptr) ==> self.page_is_mapped(page_ptr) == false,
++            forall|page_ptr: PagePtr|
++                #![trigger self.free_pages_2m().contains(page_ptr)]
++                self.free_pages_2m().contains(page_ptr) ==> !self.page_is_mapped(page_ptr),
++            forall|page_ptr: PagePtr|
++                #![trigger self.free_pages_1g().contains(page_ptr)]
++                self.free_pages_1g().contains(page_ptr) ==> !self.page_is_mapped(page_ptr),
+     {
+     }
+ 

@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -76,6 +76,5 @@
+ Proof (fset_extend_correct _).
+ 
+ Lemma fset_map_correct_applied `{FSet A} `{FSet B} (f : A → B) `{!Setoid_Morphism f} x :
+-  {{ f x }} = fset_map f {{ x }}.
+-Proof.
+-Admitted.
++  fset_map f ∅ = ∅ ∧ {{ f x }} = fset_map f {{ x }}.
++Proof. Admitted.

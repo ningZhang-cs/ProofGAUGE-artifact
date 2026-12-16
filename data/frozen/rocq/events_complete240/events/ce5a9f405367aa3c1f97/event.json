@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__zfc__IN_Paire_left__event_03",
+  "task_id": "zfc__zfc__IN_Paire_left",
+  "title": "Characterize membership of a collapsed pair",
+  "intent": "Handle the duplicate-component boundary case by characterizing all members of a pair whose two entries coincide.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A set belongs to a pair with identical entries exactly when it is extensionally equal to that entry.",
+  "changed_symbols": [
+    "IN_Paire_left"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Pairs with repeated elements represent singletons, a common boundary case for set constructions."
+}

@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -58,6 +58,5 @@
+   repeat rewrite <- div_mod_correct; auto with arith.
+ Qed.
+ 
+-Theorem mod_small: forall n m, n < m -> mod n m = n.
+-Proof.
+-Admitted.
++Theorem mod_small: forall n m k, n < m -> mod (k * m + n) m = n.
++Proof. Admitted.

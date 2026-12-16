@@ -1,0 +1,31 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -175,7 +175,7 @@
+         decreases self, 0nat, 0nat
+     {
+         match self {
+-            NodeEntry::Page(p)      => map![base => p],
++            NodeEntry::Page(p)      => Map::new(|va: nat| va == base, |va: nat| p),
+             NodeEntry::Directory(d) => d.interp_aux(0),
+             NodeEntry::Invalid      => map![],
+         }
+@@ -300,11 +300,19 @@
+ 	}
+ 
+ 
++    /// Virtual byte addresses covered by mappings in an entry.
++    pub open spec fn entry_footprint(self, entry: nat) -> Set<nat> {
++        Set::new(|addr: nat| exists|va: nat, pte: PTE|
++            self.interp_of_entry(entry).contains_pair(va, pte)
++                && va <= addr < va + pte.frame.size)
++    }
++
+     pub proof fn lemma_interp_of_entry_disjoint_mappings(self, i: nat, j: nat)
+         requires
+             i < j < self.entries.len(),
+             self.inv(),
+         ensures
++            self.entry_footprint(i).disjoint(self.entry_footprint(j)),
+             forall|va, pte| self.interp_of_entry(i).contains_pair(va, pte) ==> !self.interp_of_entry(j).contains_pair(va, pte),
+             forall|va| self.interp_of_entry(i).contains_key(va) ==> !self.interp_of_entry(j).contains_key(va),
+             forall|va, pte| self.interp_of_entry(j).contains_pair(va, pte) ==> !self.interp_of_entry(i).contains_pair(va, pte),

@@ -1,0 +1,22 @@
+--- base_task.v
++++ changed_task.v
+@@ -18,7 +18,8 @@
+     Proof of Bertrand's conjecture: Product.v
+                                          Laurent.Thery@inria.fr (2002)
+   *********************************************************************)
+-From Coq Require Import Arith ArithRing.
++From Coq Require Import Arith ArithRing Lia List.
++Import ListNotations.
+ From Bertrand Require Export Misc.
+ From Bertrand Require Import Power.
+ 
+@@ -170,6 +171,8 @@
+ Theorem prod_nm_le :
+  forall (n m : nat) (f g : nat -> nat),
+  (forall x : nat, n <= x -> x <= n + m -> f x <= g x) ->
+- prod_nm n m f <= prod_nm n m g.
++ prod_nm n m f <= prod_nm n m g /\
++ ((forall x : nat, n <= x -> x <= n + m -> f x = g x) ->
++  prod_nm n m f = prod_nm n m g).
+ Proof.
+ Admitted.

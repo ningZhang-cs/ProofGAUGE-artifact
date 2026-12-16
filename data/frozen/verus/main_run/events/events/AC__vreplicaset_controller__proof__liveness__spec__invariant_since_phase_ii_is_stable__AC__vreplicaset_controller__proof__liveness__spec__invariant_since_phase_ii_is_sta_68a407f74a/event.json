@@ -1,0 +1,15 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__spec__invariant_since_phase_ii_is_stable__event_03",
+  "task": "AC__vreplicaset_controller__proof__liveness__spec__invariant_since_phase_ii_is_stable",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__spec__invariant_since_phase_ii_is_stable.rs",
+  "title": "Support an idle controller without a selected resource",
+  "intent": "Allow the phase-II invariant and stability theorem to handle an absent replica set when the controller is idle.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A missing replica set yields a vacuous invariant, while a present replica set retains all three existing checks.",
+  "affected_items": [
+    "invariants_since_phase_ii",
+    "invariants_since_phase_ii_is_stable"
+  ],
+  "difficulty": "small",
+  "why_realistic": "An idle controller can have no current resource to reconcile, and should not require a fabricated object."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__leading_zeros_powers_of_2__completion_s1_01",
+  "task": "MA__bin_sizes__leading_zeros_powers_of_2",
+  "task_file": "MA__bin_sizes__leading_zeros_powers_of_2.rs",
+  "title": "Return the leading-zero count at runtime",
+  "intent": "Provide an executable operation for powers of two that returns the leading-zero count, while retaining the exponent-based guarantee.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For a u64 equal to 2 raised to the ghost exponent below 64, the function returns its u64 leading-zero count, equal to 63 minus the exponent.",
+  "affected_items": [
+    "leading_zeros_powers_of_2"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A caller needs a runtime count as well as the existing mathematical guarantee."
+}

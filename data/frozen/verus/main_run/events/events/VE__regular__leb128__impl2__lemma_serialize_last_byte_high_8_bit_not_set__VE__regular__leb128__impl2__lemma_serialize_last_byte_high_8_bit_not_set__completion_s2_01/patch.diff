@@ -1,0 +1,10 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -96,6 +96,7 @@
+     proof fn lemma_serialize_last_byte_high_8_bit_not_set(&self, v: UInt)
+         ensures
+             !is_high_8_bit_set!(self.spec_serialize(v).last()),
++            self.spec_serialize(v).last() == 0 <==> v == 0,
+     {
+     }
+ 

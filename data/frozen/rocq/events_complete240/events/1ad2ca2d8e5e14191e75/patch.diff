@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -341,7 +341,10 @@
+     limit_ordinal alpha -> alpha == beta ->
+     limit_ordinal beta.
+ 
++Definition ord_zero : Ordinal := ord_sup (fun x:Empty_set => match x with end).
++
+ Lemma ord_successor_or_limit: forall alpha:Ordinal,
+-  successor_ordinal alpha \/ limit_ordinal alpha.
++  (alpha == ord_zero -> limit_ordinal alpha) /\
++  (successor_ordinal alpha \/ limit_ordinal alpha).
+ Proof.
+ Admitted.

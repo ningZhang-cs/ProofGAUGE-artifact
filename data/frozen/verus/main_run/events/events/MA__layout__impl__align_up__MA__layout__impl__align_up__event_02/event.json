@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__layout__impl__align_up__event_02",
+  "task": "MA__layout__impl__align_up",
+  "task_file": "MA__layout__impl__align_up.rs",
+  "title": "Round using the existing remainder",
+  "intent": "Replace the mask and division paths with a remainder-based adjustment.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Aligned inputs are unchanged; other inputs advance by y minus their remainder, with the original contract retained.",
+  "affected_items": [
+    "align_up"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A single remainder-based implementation makes the adjustment explicit and removes the power-of-two branch."
+}

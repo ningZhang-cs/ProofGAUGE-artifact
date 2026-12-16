@@ -1,0 +1,15 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__spec__next_with_wf_is_stable__event_01",
+  "task": "AC__vreplicaset_controller__proof__liveness__spec__next_with_wf_is_stable",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__spec__next_with_wf_is_stable.rs",
+  "title": "Require fair controller restarts",
+  "intent": "Extend the liveness contract to require weak fairness for every controller restart action. Repair the stability proof for the stronger contract.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every suffix of a run satisfying the expanded next-with-fairness contract also satisfies it.",
+  "affected_items": [
+    "next_with_wf",
+    "next_with_wf_is_stable"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A liveness argument that relies on eventual recovery must record a scheduler assumption for restart actions."
+}

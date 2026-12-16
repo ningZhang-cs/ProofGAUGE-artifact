@@ -1,0 +1,13 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qhomographic_sign_properties__sg_neg_1__event_01",
+  "task_id": "qarith_stern_brocot__theories__Qhomographic_sign_properties__sg_neg_1",
+  "title": "Strengthen the negative-sign contract",
+  "intent": "Provide an arithmetic certificate that the returned numerator and denominator sums have a negative product and are both nonzero.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A negative result certifies a strictly negative product and excludes zero for each returned sum.",
+  "changed_symbols": [
+    "sg_neg_1"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Downstream arithmetic consumers often need nonzero evidence and a product inequality instead of an orientation case split."
+}

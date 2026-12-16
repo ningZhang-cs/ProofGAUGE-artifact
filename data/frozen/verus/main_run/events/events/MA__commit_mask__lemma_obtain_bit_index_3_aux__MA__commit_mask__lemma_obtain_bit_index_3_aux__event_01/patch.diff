@@ -1,0 +1,10 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -29,6 +29,7 @@
+         i < hi,
+         !is_bit_set!(a, i),
+         is_bit_set!(b, i),
++        forall|j: u64| j < i ==> is_bit_set!(a, j) || !is_bit_set!(b, j),
+ {
+     proof_from_false() // TODO: replace with appropriate return value
+ }

@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__delegation_map_v__impl3__new__event_02",
+  "task": "IR__delegation_map_v__impl3__new",
+  "task_file": "IR__delegation_map_v__impl3__new.rs",
+  "title": "Reserve value storage at construction",
+  "intent": "Allow callers to request an initial value-vector capacity while constructing an empty map.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The constructor reserves value-vector storage for the requested capacity and returns a valid, empty map.",
+  "affected_items": [
+    "StrictlyOrderedMap::new"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Expected map sizes are often known at initialization and reserving space avoids reallocations."
+}

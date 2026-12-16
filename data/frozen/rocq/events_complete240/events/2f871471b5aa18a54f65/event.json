@@ -1,0 +1,14 @@
+{
+  "event_id": "math_classes__theory__strong_setoids__projected_strong_setoid__event_04",
+  "task_id": "math_classes__theory__strong_setoids__projected_strong_setoid",
+  "title": "Bundle projection correspondences",
+  "intent": "Package the equality and apartness correspondence laws in a reusable projection specification.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A projection specification supplies both laws needed to construct the source strong setoid.",
+  "changed_symbols": [
+    "projected_strong_setoid",
+    "projection_spec"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Bundling paired correspondence laws makes them reusable as an API evolves."
+}

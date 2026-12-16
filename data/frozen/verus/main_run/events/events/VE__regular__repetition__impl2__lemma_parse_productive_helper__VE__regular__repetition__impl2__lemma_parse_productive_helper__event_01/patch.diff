@@ -1,0 +1,10 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -127,6 +127,7 @@
+             self.0.is_productive(),
+         ensures
+             n > 0 ==> (self.spec_parse_helper(s, n) matches Some((consumed, _)) ==> consumed > 0),
++            self.spec_parse_helper(s, n) matches Some((_, values)) ==> values.len() == n,
+     {
+     }
+ 

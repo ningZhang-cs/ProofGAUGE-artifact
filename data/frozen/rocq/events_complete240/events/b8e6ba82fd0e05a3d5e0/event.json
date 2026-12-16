@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__Raux__INR_power__event_01",
+  "task_id": "bertrand__theories__Raux__INR_power",
+  "title": "Expose exponent addition in the conversion contract",
+  "intent": "Strengthen the conversion theorem to also describe how powers split across an exponent sum.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The conversion holds for a single exponent and for an exponent sum as a product of real powers.",
+  "changed_symbols": [
+    "INR_power"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients need conversion and exponent composition together when translating arithmetic expressions."
+}

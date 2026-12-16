@@ -1,0 +1,15 @@
+{
+  "event_id": "NR__spec_t__mmu__pt_mem__impl0__lemma_write_seq_read__completion_s1_01",
+  "task": "NR__spec_t__mmu__pt_mem__impl0__lemma_write_seq_read",
+  "task_file": "NR__spec_t__mmu__pt_mem__impl0__lemma_write_seq_read.rs",
+  "title": "Represent write sequences by their final write",
+  "intent": "Refactor the page-table write sequence specification to process a prefix and its final write recursively. Repair the read-after-write lemma for the new representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Writes still take effect in sequence order, so a uniquely addressed write can be read back at its address.",
+  "affected_items": [
+    "PTMem::write_seq",
+    "PTMem::lemma_write_seq_read"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A recursive prefix-and-final-write specification exposes the most recent update directly and supports inductive reasoning about page-table memory updates."
+}

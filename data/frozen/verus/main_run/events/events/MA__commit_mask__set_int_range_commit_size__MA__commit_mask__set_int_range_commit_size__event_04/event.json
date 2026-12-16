@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__commit_mask__set_int_range_commit_size__event_04",
+  "task": "MA__commit_mask__set_int_range_commit_size",
+  "task_file": "MA__commit_mask__set_int_range_commit_size.rs",
+  "title": "Represent covered bytes as block intervals",
+  "intent": "Express the byte view as the union of intervals for committed blocks.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The byte view contains exactly addresses lying in the interval of a committed block.",
+  "affected_items": [
+    "CommitMask::bytes",
+    "set_int_range_commit_size"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Interval-based byte views make range-oriented clients easier to specify."
+}

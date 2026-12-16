@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__layout__is_block_ptr_mult4__event_04",
+  "task": "MA__layout__is_block_ptr_mult4",
+  "task_file": "MA__layout__is_block_ptr_mult4.rs",
+  "title": "Represent block size as a positive word count",
+  "intent": "Represent the block-size constraint using an explicit positive count of machine words, and expose that count from the alignment lemma.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A valid block size is a positive whole number of Node-sized words; the alignment lemma returns that fact as well as four-byte alignment.",
+  "affected_items": [
+    "is_block_ptr1",
+    "is_block_ptr_mult4"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A word-count representation lets downstream allocator proofs use the count directly for indexing and capacity calculations."
+}

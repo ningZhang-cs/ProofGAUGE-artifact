@@ -1,0 +1,14 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -111,9 +111,9 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn leads_to_framed_by_or<T>(spec: TempPred<T>, p: TempPred<T>, q: TempPred<T>, r: TempPred<T>)
++pub proof fn leads_to_framed_by_or<T>(spec: TempPred<T>, p: TempPred<T>, q: TempPred<T>, r: TempPred<T>, s: TempPred<T>)
+     requires spec.entails(p.leads_to(q)),
+-    ensures spec.entails(p.or(r).leads_to(q.or(r))),
++    ensures spec.entails(p.or(r.or(s)).leads_to(q.or(r.or(s)))),
+ {
+ }
+ 

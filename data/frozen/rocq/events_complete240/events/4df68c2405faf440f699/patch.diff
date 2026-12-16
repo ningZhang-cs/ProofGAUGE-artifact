@@ -1,0 +1,21 @@
+--- base_task.v
++++ changed_task.v
+@@ -308,7 +308,14 @@
+  rewrite positive_to_Qpositive_to_positive_i; trivial.
+ Defined.
+ 
+-(** And hence [Q] is denumerable: *)
+-Theorem Q_is_denumerable: is_denumerable Q.
+-Proof.
+-Admitted.
++Definition optional_Q_encode (q : option Q) : nat :=
++  match q with None => 0 | Some x => S (Z_to_nat_i (Q_to_Z_i x)) end.
++Definition optional_Q_decode (n : nat) : option Q :=
++  match n with 0 => None | S k => Some (Z_to_Q_i (nat_to_Z_i k)) end.
++
++Theorem Q_is_denumerable :
++  (forall n, optional_Q_encode (optional_Q_decode n) = n) /\
++  (forall q, optional_Q_decode (optional_Q_encode q) = q) /\
++  optional_Q_encode None = 0 /\
++  (forall q, 0 < optional_Q_encode (Some q)).
++Proof. Admitted.

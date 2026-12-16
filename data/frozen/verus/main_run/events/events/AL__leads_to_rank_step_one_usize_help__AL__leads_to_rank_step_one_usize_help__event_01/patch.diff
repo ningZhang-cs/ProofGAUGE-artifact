@@ -1,0 +1,19 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -84,11 +84,13 @@
+ 		unimplemented!()
+ 	}
+ 
+-proof fn leads_to_rank_step_one_usize_help<T>(spec: TempPred<T>, p: spec_fn(usize) -> TempPred<T>, n: usize)
++proof fn leads_to_rank_step_one_usize_help<T>(spec: TempPred<T>, p: spec_fn(usize) -> TempPred<T>, n: usize, target: usize)
+     requires
+-        forall |n: usize| #![trigger p(n)] (n > 0 ==> spec.entails(p(n).leads_to(p((n - 1) as usize)))),
++        target <= n,
++        forall |k: usize| #![trigger p(k)] (k > target ==> spec.entails(p(k).leads_to(p((k - 1) as usize)))),
+     ensures
+-        spec.entails(p(n).leads_to(p(0))),
++        spec.entails(p(n).leads_to(p(target))),
++    decreases n - target,
+ {
+ }
+ 

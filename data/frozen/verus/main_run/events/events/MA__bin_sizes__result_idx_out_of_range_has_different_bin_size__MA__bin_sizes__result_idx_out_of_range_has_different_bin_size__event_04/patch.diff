@@ -1,0 +1,39 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -108,24 +108,24 @@
+     smallest_bin_fitting_size(wsize * INTPTR_SIZE) != bin_idx
+ }
+ 
+-spec fn check_idx_out_of_range_has_different_bin_size(bin_idx: int, wsize_start:int, wsize_end:int) -> bool
+-    decreases wsize_end - wsize_start,
++spec fn check_idx_out_of_range_has_different_bin_size(bin_idx: int, wsize_start: int, count: nat) -> bool
++    decreases count,
+ {
+-   if wsize_start >= wsize_end {
+-       true
+-   } else {
+-          property_idx_out_of_range_has_different_bin_size(bin_idx, wsize_start)
+-       && check_idx_out_of_range_has_different_bin_size(bin_idx, wsize_start + 1, wsize_end)
+-   }
++    if count == 0 {
++        true
++    } else {
++        property_idx_out_of_range_has_different_bin_size(bin_idx, wsize_start)
++        && check_idx_out_of_range_has_different_bin_size(bin_idx, wsize_start + 1, (count - 1) as nat)
++    }
+ }
+ 
+-proof fn result_idx_out_of_range_has_different_bin_size(bin_idx: int, wsize_start:int, wsize_end:int)
++proof fn result_idx_out_of_range_has_different_bin_size(bin_idx: int, wsize_start: int, count: nat)
+     ensures
+-        check_idx_out_of_range_has_different_bin_size(bin_idx, wsize_start, wsize_end) ==>
+-            (forall |wsize| wsize_start <= wsize < wsize_end ==>
++        check_idx_out_of_range_has_different_bin_size(bin_idx, wsize_start, count) ==>
++            (forall |wsize: int| wsize_start <= wsize < wsize_start + count ==>
+                  property_idx_out_of_range_has_different_bin_size(bin_idx, wsize)),
++    decreases count,
+ {
+-
+ }
+ 
+ }

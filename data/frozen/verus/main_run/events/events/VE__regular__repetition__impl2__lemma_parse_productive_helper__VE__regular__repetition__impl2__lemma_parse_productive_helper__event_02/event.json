@@ -1,0 +1,15 @@
+{
+  "event_id": "VE__regular__repetition__impl2__lemma_parse_productive_helper__event_02",
+  "task": "VE__regular__repetition__impl2__lemma_parse_productive_helper",
+  "task_file": "VE__regular__repetition__impl2__lemma_parse_productive_helper.rs",
+  "title": "Allow increasing the repetition count",
+  "intent": "Add an operation that increases a configured repetition count and guarantees the number of results from a successful parse.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The operation increments the count and successful parses produce that many values.",
+  "affected_items": [
+    "RepeatN::add_repetition",
+    "RepeatN::lemma_parse_productive_helper"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A caller may extend a configured repeat count as a parsing plan grows."
+}

@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -52,6 +52,6 @@
+ Qed.
+ 
+ Lemma shiftl_spec_from_int_pow `{SemiRing A} `{!PropHolds ((2:A) ≠ 0)} `{SemiRing B} `{!IntPowSpec A B ip} (sl : ShiftL A B) :
+-  (∀ x n, x ≪ n = x * 2 ^ n) → ShiftLSpec A B sl.
+-Proof.
+-Admitted.
++  (∀ n, 1 ≪ n = 2 ^ n) →
++  (∀ x n, x ≪ n = x * (1 ≪ n)) → ShiftLSpec A B sl.
++Proof. Admitted.

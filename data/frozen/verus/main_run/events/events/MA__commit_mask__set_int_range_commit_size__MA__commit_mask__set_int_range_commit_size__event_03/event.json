@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__set_int_range_commit_size__event_03",
+  "task": "MA__commit_mask__set_int_range_commit_size",
+  "task_file": "MA__commit_mask__set_int_range_commit_size.rs",
+  "title": "Allow empty and partial first-block ranges",
+  "intent": "Support any prefix of the first block, including an empty prefix without requiring that block to be committed.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A prefix of length zero is always covered; a nonempty prefix is covered when the first block is committed.",
+  "affected_items": [
+    "set_int_range_commit_size"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Range consumers often request partial or empty spans at allocation boundaries."
+}

@@ -1,0 +1,62 @@
+--- base_task.v
++++ changed_task.v
+@@ -417,35 +417,33 @@
+ Qed.
+ 
+ 
+-Definition Succ (E : Ens) := Comp (Power E) Ord.
++Definition OrdinalSubset (E X : Ens) := Ord X /\ INC X E.
+ 
+-Lemma Ord_Succ : forall E : Ens, Ord E -> Ord (Succ E).
+-unfold Succ in |- *; intros E o.
+-apply Ord_intro.
+-intros.
+-apply IN_Comp_P with (Power E).
+-intros w1 w2 o1 e; apply Ord_sound with w1; auto with zfc.
+-
+-auto with zfc.
+-
+-intros E1 E2 o1 o2 i inc.
+-apply IN_P_Comp; auto with zfc.
+-intros w1 w2 ow1 e; apply Ord_sound with w1; auto with zfc.
+-
+-apply INC_IN_Power.
+-apply INC_tran with E1; auto with zfc.
+-cut (IN E1 (Power E)).
+-intros i1.
+-apply IN_Power_INC; try trivial with zfc.
+-
+-cut (INC (Comp (Power E) Ord) (Power E)).
+-intros inc1.
+-apply inc1; try trivial with zfc.
++Lemma OrdinalSubset_sound : forall E X Y : Ens,
++  OrdinalSubset E X -> EQ X Y -> OrdinalSubset E Y.
++Proof.
++intros E X Y [o inc] eq; split.
++- apply Ord_sound with X; assumption.
++- apply INC_sound_left with X; assumption.
++Qed.
+ 
+-apply Comp_INC; try trivial with zfc.
++Definition Succ (E : Ens) := Comp (Power E) (OrdinalSubset E).
+ 
++Lemma Ord_Succ : forall E : Ens, Ord E -> Ord (Succ E).
++Proof.
++intros E o. apply Ord_intro.
++- intros X i. unfold Succ in i.
++  apply (IN_Comp_P (Power E) X (OrdinalSubset E)) in i.
++  + exact (proj1 i).
++  + intros; eapply OrdinalSubset_sound; eassumption.
++- intros X Y ox oy i inc. unfold Succ in *.
++  apply IN_P_Comp.
++  + intros; eapply OrdinalSubset_sound; eassumption.
++  + apply INC_IN_Power. apply INC_tran with X; [exact inc|].
++    apply IN_Power_INC. apply (Comp_INC (Power E) (OrdinalSubset E)); exact i.
++  + split; [exact oy|]. apply INC_tran with X; [exact inc|].
++    apply IN_Power_INC. apply (Comp_INC (Power E) (OrdinalSubset E)); exact i.
+ Qed.
+ 
+ Lemma Succ_incr : forall E : Ens, Ord E -> IN E (Succ E).
+-Proof.
+-Admitted.
++Proof. Admitted.

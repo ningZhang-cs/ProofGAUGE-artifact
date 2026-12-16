@@ -1,0 +1,21 @@
+--- base_task.v
++++ changed_task.v
+@@ -26,6 +26,15 @@
+ intuition.
+ Qed.
+ 
+-Theorem Contradict2 : forall a b : Prop, b -> ~ b -> a.
+-Proof.
+-Admitted.
++Require Import Coq.Lists.List.
++
++Definition batch_contradiction_goal (a : Prop) (facts : list Prop) : Prop :=
++  match facts with
++  | nil => True
++  | _ :: _ => a
++  end.
++
++Theorem Contradict2 : forall (a : Prop) (facts : list Prop),
++  Forall (fun b => b) facts -> Forall (fun b => ~ b) facts ->
++  batch_contradiction_goal a facts.
++Proof. Admitted.

@@ -1,0 +1,16 @@
+{
+  "event_id": "IR__host_impl_v__impl2__effect_of_delegation_map_set__completion_s1_02",
+  "task": "IR__host_impl_v__impl2__effect_of_delegation_map_set",
+  "task_file": "IR__host_impl_v__impl2__effect_of_delegation_map_set.rs",
+  "title": "Use a fallback for an empty destination",
+  "intent": "When the requested destination has an empty ID, select a supplied fallback destination before applying the delegation update.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Nonempty destinations are used directly; empty destinations delegate to the fallback.",
+  "affected_items": [
+    "EndPoint::effective_destination",
+    "AbstractEndPoint::effective_destination",
+    "effect_of_delegation_map_set"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An empty endpoint can represent an omitted destination in a request, allowing the host to apply a configured default."
+}

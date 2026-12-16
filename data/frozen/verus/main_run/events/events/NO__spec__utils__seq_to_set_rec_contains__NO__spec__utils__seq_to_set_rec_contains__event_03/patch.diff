@@ -1,0 +1,21 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -25,9 +25,16 @@
+     }
+ }
+ 
+-proof fn seq_to_set_rec_contains<A>(seq: Seq<A>)
++
++spec fn clipped_suffix<A>(seq: Seq<A>, start: int) -> Seq<A> {
++    if start <= 0 { seq }
++    else if start >= seq.len() { Seq::empty() }
++    else { seq.subrange(start, seq.len() as int) }
++}
++
++proof fn seq_to_set_rec_contains<A>(seq: Seq<A>, start: int)
+     ensures
+-        forall|a| #[trigger] seq.contains(a) <==> seq_to_set_rec(seq).contains(a),
++        forall|a| #[trigger] clipped_suffix(seq, start).contains(a) <==> seq_to_set_rec(clipped_suffix(seq, start)).contains(a),
+ {
+ }
+ 

@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__mul_ordering__event_02",
+  "task": "MA__bin_sizes__mul_ordering",
+  "task_file": "MA__bin_sizes__mul_ordering.rs",
+  "title": "Return the computed bin capacity",
+  "intent": "Provide an executable capacity calculation for positive 32-bit bin dimensions and retain the ordering guarantee. Return the exact product in a 64-bit result.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable function returns the exact product, and that capacity is greater than the first dimension.",
+  "affected_items": [
+    "mul_ordering"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A client that formerly used a mathematical lemma now needs a concrete, overflow-safe capacity value."
+}

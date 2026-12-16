@@ -1,0 +1,15 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_pending_req_in_flight_or_resp_in_flight_at_all_create_to_create_n__event_01",
+  "task": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_pending_req_in_flight_or_resp_in_flight_at_all_create_to_create_n",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_pending_req_in_flight_or_resp_in_flight_at_all_create_to_create_n.rs",
+  "title": "Prove the invariant for a bounded set of create counts",
+  "intent": "Expose the request-or-response invariant for every create count up to the current bound.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For every counter k at most n, the create-state request invariant holds throughout executions satisfying the specification.",
+  "affected_items": [
+    "lemma_from_pending_req_in_flight_or_resp_in_flight_at_all_create_to_create_n",
+    "all_create_steps"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A termination argument can consume a whole countdown range without invoking the temporal lemma separately for each count."
+}

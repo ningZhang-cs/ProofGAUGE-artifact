@@ -1,0 +1,17 @@
+{
+  "event_id": "NO__spec__unbounded_log__combiner_request_ids_finite__event_02",
+  "task": "NO__spec__unbounded_log__combiner_request_ids_finite",
+  "task_file": "NO__spec__unbounded_log__combiner_request_ids_finite.rs",
+  "title": "Exclude reserved request IDs",
+  "intent": "Reserve request IDs above the 32-bit range and expose an executable validity check. Collect only IDs accepted by this check.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The combined set contains only valid 32-bit request IDs, and the executable check agrees with the specification.",
+  "affected_items": [
+    "request_id_is_valid",
+    "is_valid_request_id",
+    "combiner_request_ids",
+    "combiner_request_ids_finite"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A bounded wire protocol commonly reserves IDs outside its supported range."
+}

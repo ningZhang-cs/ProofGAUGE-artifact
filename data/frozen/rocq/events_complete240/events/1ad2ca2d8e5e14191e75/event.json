@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__Ordinals__ord_successor_or_limit__event_03",
+  "task_id": "zorns_lemma__Ordinals__ord_successor_or_limit",
+  "title": "Handle zero explicitly",
+  "intent": "Introduce the empty supremum as ordinal zero and guarantee its limit classification alongside the general classification.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Anything equivalent to zero is a limit, and every ordinal remains a successor or a limit.",
+  "changed_symbols": [
+    "ord_zero",
+    "ord_successor_or_limit"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Ordinal APIs commonly give zero a name and guarantee its behavior at the empty-supremum boundary."
+}

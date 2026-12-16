@@ -1,0 +1,15 @@
+{
+  "event_id": "NR__impl_u__l1__impl2__lemma_entries_interp_remove_implies_interp_aux_remove__event_04",
+  "task": "NR__impl_u__l1__impl2__lemma_entries_interp_remove_implies_interp_aux_remove",
+  "task_file": "NR__impl_u__l1__impl2__lemma_entries_interp_remove_implies_interp_aux_remove.rs",
+  "title": "Prefer the suffix in the interpretation union",
+  "intent": "Represent the directory interpretation with suffix-preferred map union and repair removal reasoning for that representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Entry removal continues to remove the same address from affected suffixes.",
+  "affected_items": [
+    "Directory::interp_aux",
+    "Directory::lemma_entries_interp_remove_implies_interp_aux_remove"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A representation change in map-combining order can make suffix-first consumers easier to implement while well-formed entry ranges remain disjoint."
+}

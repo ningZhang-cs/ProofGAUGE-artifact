@@ -1,0 +1,24 @@
+--- base_task.v
++++ changed_task.v
+@@ -153,8 +153,17 @@
+   constructor. apply traverse_my_term_var_is_identity.
+ Qed.
+ 
++Record abstraction := {
++  abstraction_body : my_term
++}.
++
++Definition pack_abstraction (a : abstraction) : my_value :=
++  MyVAbs (abstraction_body a).
++
++Definition lift_abstraction (w k : nat) (a : abstraction) : abstraction :=
++  {| abstraction_body := lift w (1 + k) (abstraction_body a) |}.
++
+ Lemma lift_MyVAbs:
+-  forall w k t,
+-  lift w k (MyVAbs t) = MyVAbs (lift w (1 + k) t).
+-Proof.
+-Admitted.
++  forall w k a,
++  lift w k (pack_abstraction a) = pack_abstraction (lift_abstraction w k a).
++Proof. Admitted.

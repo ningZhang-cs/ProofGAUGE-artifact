@@ -1,0 +1,71 @@
+--- a/base_task.v
++++ b/changed_task.v
+@@ -27,7 +27,7 @@
+ Section ordered.
+ 
+ (* The type of the elements in the list *)
+-Variable A: Set.
++Context (A: Set).
+ 
+ (* Comparison values *)
+ Inductive cmp : Set := lt | eq | gt.
+@@ -36,15 +36,15 @@
+ Definition opp v := match v with lt => gt | eq => eq | gt => lt end.
+ 
+ (* Weight function *)
+-Variable weight: A -> A -> cmp.
++Context (weight: A -> A -> cmp).
+ 
+ (* Transitivity *)
+-Hypothesis weight_trans:
+-  forall a b c, weight a b = weight b c -> weight a c = weight a b.
++Context (weight_trans:
++  forall a b c, weight a b = weight b c -> weight a c = weight a b).
+ 
+ (* Anti symmetry *)
+-Hypothesis weight_anti_sym:
+-  forall a b, weight b a = opp (weight a b).
++Context (weight_anti_sym:
++  forall a b, weight b a = opp (weight a b)).
+ 
+ (* Reflexivity *)
+ Theorem weight_refl: forall a, weight a a = eq.
+@@ -53,8 +53,8 @@
+ Qed.
+ 
+ (* Compatibility left *)
+-Hypothesis weight_compat_l:
+-  forall a b c, weight a b = eq -> weight a c = weight b c.
++Context (weight_compat_l:
++  forall a b c, weight a b = eq -> weight a c = weight b c).
+ 
+ (* Compatibility right *)
+ Theorem weight_compat_r:
+@@ -64,8 +64,8 @@
+ Qed.
+ 
+ (* No collision *)
+-Hypothesis weight_exact:
+-  forall a b, weight a b = eq -> a = b.
++Context (weight_exact:
++  forall a b, weight a b = eq -> a = b).
+ 
+ Theorem weight_equiv:
+   forall a b, weight a b = eq <-> a = b.
+@@ -658,6 +658,14 @@
+ intros n1 Rec n2; elim n2; simpl; auto; clear n2.
+ Qed.
+ 
+-Theorem test_exact: forall n1 n2, test n1 n2 = eq -> n1 = n2.
++(* Equality of the original three-way comparison. *)
++Lemma test_nat_exact: forall n m, test n m = eq -> n = m.
+ Proof.
+-Admitted.
++  induction n as [|n IH]; destruct m; simpl; intros H; try discriminate; auto.
++Qed.
++
++Definition test_equal (n m: nat) : bool :=
++  match test n m with eq => true | _ => false end.
++
++Theorem test_exact: forall n m, test_equal n m = true <-> n = m.
++Proof. Admitted.

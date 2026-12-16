@@ -1,0 +1,15 @@
+{
+  "event_id": "qarith_stern_brocot__theories__R_addenda__Rplus_Rdiv__event_04",
+  "task_id": "qarith_stern_brocot__theories__R_addenda__Rplus_Rdiv",
+  "title": "Represent fractions as numerator-denominator pairs",
+  "intent": "Move fraction addition to a pair-based representation and prove that addition preserves the interpreted real value for valid inputs.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The value of the pair produced by cross multiplication equals the sum of the two input values when both denominators are nonzero.",
+  "changed_symbols": [
+    "fraction_value",
+    "fraction_add",
+    "Rplus_Rdiv"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A structured fraction representation makes construction and interpretation reusable across an API."
+}

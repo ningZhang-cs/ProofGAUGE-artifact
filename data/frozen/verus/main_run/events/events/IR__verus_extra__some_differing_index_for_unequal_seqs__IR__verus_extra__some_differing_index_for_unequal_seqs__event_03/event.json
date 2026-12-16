@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__verus_extra__some_differing_index_for_unequal_seqs__event_03",
+  "task": "IR__verus_extra__some_differing_index_for_unequal_seqs",
+  "task_file": "IR__verus_extra__some_differing_index_for_unequal_seqs.rs",
+  "title": "Support unequal sequence lengths",
+  "intent": "Allow unequal sequences of any lengths and report either a differing element or the first position missing from one side.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The returned index is present in at least one sequence and either is missing from the other or has unequal values.",
+  "affected_items": [
+    "some_differing_index_for_unequal_seqs"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Comparisons must handle truncated or extended inputs, including empty sequences."
+}

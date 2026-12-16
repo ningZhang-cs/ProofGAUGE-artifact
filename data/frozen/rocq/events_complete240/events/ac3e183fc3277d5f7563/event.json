@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__doTriplets__doTripletsMonotoneEx__event_03",
+  "task_id": "stalmarck__theories__Algorithm__doTriplets__doTripletsMonotoneEx",
+  "title": "Allow propagation with an extended triplet set",
+  "intent": "Support replaying a derivation against a larger list of available triplets, including the empty source list.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "When every original triplet occurs in the new list, monotonicity holds from a larger state using the new list.",
+  "changed_symbols": [
+    "doTripletsMonotoneEx"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Incremental constraint discovery can add triplets while an existing derivation is being replayed."
+}

@@ -1,0 +1,38 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -2401,7 +2401,7 @@
+ 
+ pub open spec fn reconcile_error(state: VReplicaSetReconcileState) -> bool {
+     match state.reconcile_step {
+-        VReplicaSetRecStepView::Error => true,
++        VReplicaSetRecStepView::Error | VReplicaSetRecStepView::PermissionDenied => true,
+         _ => false,
+     }
+ }
+@@ -2494,7 +2494,9 @@
+             let diff = *diff;
+             let predicate1 = ( resp_o is Some && resp_o.unwrap().is_KResponse() && resp_o.unwrap().get_KResponse_0().is_CreateResponse() );
+             let predicate2 = resp_o.unwrap().get_KResponse_0().get_CreateResponse_0().res;
+-            if !(predicate1 && predicate2 is Ok) {
++            if predicate1 && predicate2 is Err && predicate2->Err_0 == APIError::Forbidden {
++                (VReplicaSetReconcileState { reconcile_step: VReplicaSetRecStepView::PermissionDenied, ..state }, None)
++            } else if !(predicate1 && predicate2 is Ok) {
+                 (error_state(state), None)
+             } else if diff == 0 {
+                 let state_prime = VReplicaSetReconcileState {
+@@ -2700,6 +2702,7 @@
+     AfterDeletePod(nat),
+     Done,
+     Error,
++    PermissionDenied,
+ }
+ 
+ 
+@@ -4448,6 +4451,7 @@
+         ||| at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::AfterCreatePod(diff))(s)
+         // There may have been an error as well.
+         ||| at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::Error)(s)
++        ||| at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::PermissionDenied)(s)
+     }
+ }
+ 

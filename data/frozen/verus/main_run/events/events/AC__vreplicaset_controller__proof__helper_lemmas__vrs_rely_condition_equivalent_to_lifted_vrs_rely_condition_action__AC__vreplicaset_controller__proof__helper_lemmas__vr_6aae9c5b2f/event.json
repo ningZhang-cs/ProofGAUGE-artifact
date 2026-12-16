@@ -1,0 +1,16 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__helper_lemmas__vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition_action__event_03",
+  "task": "AC__vreplicaset_controller__proof__helper_lemmas__vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition_action",
+  "task_file": "AC__vreplicaset_controller__proof__helper_lemmas__vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition_action.rs",
+  "title": "Check the singleton-controller boundary",
+  "intent": "When there are no other registered controllers, check the selected controller instead of allowing the rely condition to hold vacuously.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Nonempty peer sets retain their existing scope; an empty peer set checks the selected controller in both sides of the equivalence.",
+  "affected_items": [
+    "rely_scope",
+    "lifted_vrs_rely_condition_action",
+    "vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition_action"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "When there are no other registered controllers, check the selected controller instead of allowing the rely condition to hold vacuously."
+}

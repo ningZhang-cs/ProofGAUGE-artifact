@@ -1,0 +1,24 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -850,6 +850,12 @@
+ }
+ 
+ // File: controllers/vreplicaset_controller/proof/helper_lemmas.rs
++pub open spec fn own_vrs_rely_action(controller_id: int) -> TempPred<ClusterState> {
++    lift_action(|s: ClusterState, next: ClusterState|
++        vrs_rely(controller_id)(s) && vrs_rely(controller_id)(next))
++}
++
++
+ pub proof fn vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition_action(
+     spec: TempPred<ClusterState>, cluster: Cluster, controller_id: int,
+ )
+@@ -858,6 +864,8 @@
+             ==> spec.entails(always(lift_state(#[trigger] vrs_rely(other_id)))))
+         <==>
+             spec.entails(always(lifted_vrs_rely_condition_action(cluster, controller_id))),
++        spec.entails(always(lift_state(vrs_rely(controller_id))))
++            <==> spec.entails(always(own_vrs_rely_action(controller_id))),
+ {
+ }
+ 

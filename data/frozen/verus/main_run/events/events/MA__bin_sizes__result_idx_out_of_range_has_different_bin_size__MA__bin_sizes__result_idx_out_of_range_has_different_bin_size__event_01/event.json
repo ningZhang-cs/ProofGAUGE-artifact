@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__result_idx_out_of_range_has_different_bin_size__event_01",
+  "task": "MA__bin_sizes__result_idx_out_of_range_has_different_bin_size",
+  "task_file": "MA__bin_sizes__result_idx_out_of_range_has_different_bin_size.rs",
+  "title": "Certify every checked suffix",
+  "intent": "Expose reusable certificates for suffixes of a checked size interval.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A successful range check also certifies every suffix, including the empty suffix.",
+  "affected_items": [
+    "result_idx_out_of_range_has_different_bin_size"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Downstream proofs often need to reuse a completed scan from an intermediate point."
+}

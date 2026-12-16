@@ -1,0 +1,14 @@
+{
+  "event_id": "NR__spec_t__mmu__pt_mem__impl0__lemma_write_seq_read__event_01",
+  "task": "NR__spec_t__mmu__pt_mem__impl0__lemma_write_seq_read",
+  "task_file": "NR__spec_t__mmu__pt_mem__impl0__lemma_write_seq_read.rs",
+  "title": "Guarantee the written address is mapped",
+  "intent": "Strengthen the read lemma to guarantee that the selected written address is in the resulting memory domain.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The selected address is present in the memory domain and maps to the written value.",
+  "affected_items": [
+    "PTMem::lemma_write_seq_read"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers need a domain membership guarantee before using map entries safely."
+}

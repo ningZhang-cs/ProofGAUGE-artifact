@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__Rex__pols_test1__event_04",
+  "task_id": "poltac__Rex__pols_test1",
+  "title": "Represent doubling by a scalar product",
+  "intent": "Represent the doubled input as multiplication by two in the public comparison.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For x < y, the scalar-product representation 2 * x is less than y + x.",
+  "changed_symbols": [
+    "pols_test1"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Polynomial clients commonly normalize repeated addition into scalar multiplication before comparing expressions."
+}

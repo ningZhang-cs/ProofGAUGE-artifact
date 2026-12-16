@@ -1,0 +1,148 @@
+use vstd::prelude::*;
+
+use vstd::std_specs::bits::u64_leading_zeros;
+fn main() {}
+
+verus! {
+
+/*
+Definitions from vstd
+-----
+vstd::std_specs::bits
+-----
+#[verifier::opaque]
+pub open spec fn u64_leading_zeros(i: u64) -> int
+    decreases i,
+{
+    if i == 0 {
+        64
+    } else {
+        u64_leading_zeros(i / 2) - 1
+    }
+}
+-----
+*/
+
+pub const BIN_HUGE: u64 = 73;
+
+global size_of usize == 8;
+
+pub open spec fn valid_bin_idx(bin_idx: int) -> bool {
+    1 <= bin_idx <= BIN_HUGE
+}
+
+pub open spec fn pow2(i: int) -> nat
+    decreases i
+{
+    if i <= 0 {
+        1
+    } else {
+        pow2(i - 1) * 2
+    }
+}
+
+#[verifier::opaque]
+pub open spec fn size_of_bin(bin_idx: int) -> nat
+    recommends valid_bin_idx(bin_idx)
+{
+    if 1 <= bin_idx <= 8 {
+       (usize::BITS / 8) as nat * (bin_idx as nat)
+    } else if bin_idx == BIN_HUGE {
+        // the "real" upper bound on this bucket is infinite
+        // the lemmas on bin sizes assume each bin has a lower bound and upper bound
+        // so we pretend this is the upper bound
+
+        8 * (524288 + 1)
+        //8 * (MEDIUM_OBJ_WSIZE_MAX as nat + 1)
+    } else {
+        let group = (bin_idx - 9) / 4;
+        let inner = (bin_idx - 9) % 4;
+
+        ((usize::BITS / 8) * (inner + 5) * pow2( (group + 1))) as nat
+    }
+}
+
+pub open spec fn smallest_bin_fitting_size(size: int) -> int {
+    let bytes_per_word = (usize::BITS / 8) as int;
+    let wsize = (size + bytes_per_word - 1) / bytes_per_word;
+    if wsize <= 1 {
+        1
+    } else if wsize <= 8 {
+        wsize
+    } else if wsize > 524288 {
+        BIN_HUGE as int
+    } else {
+        let w = (wsize - 1) as u64;
+        //let lz = w.leading_zeros();
+        let lz = u64_leading_zeros(w);
+        let b = (usize::BITS - 1 - lz) as u8;
+        let shifted = (w >> (b - 2) as u64) as u8;
+        let bin_idx = ((b * 4) + (shifted & 0x03)) - 3;
+        bin_idx
+    }
+}
+
+spec fn property_bin(size:int) -> bool
+{
+    131072 >= size_of_bin(smallest_bin_fitting_size(size)) >= size
+}
+
+spec fn check_bin(size_start:int, size_end:int) -> bool
+    decreases size_end - size_start + 8,
+{
+   if size_start >= size_end {
+       true
+   } else {
+          property_bin(size_start)
+       && check_bin(size_start + 8, size_end)
+   }
+}
+
+spec fn id(i:int) -> bool { true }
+
+proof fn check_bin_at(start: int, end: int, size: int)
+    requires
+        start % 8 == 0,
+        size % 8 == 0,
+        start <= size < end,
+        check_bin(start, end),
+    ensures property_bin(size),
+    decreases size - start,
+{
+    if size != start {
+        assert(size >= start + 8);
+        check_bin_at(start + 8, end, size);
+    }
+}
+
+proof fn prove_bin_range(size_start:int, size_end:int)
+    requires size_start % 8 == 0,
+    ensures
+        check_bin(size_start, size_end) ==>
+            (forall |size: int| size_start <= size < size_end && size % 8 == 0 ==>
+                 #[trigger] id(size) && property_bin(size)),
+{
+    if check_bin(size_start, size_end) {
+        assert forall |size: int| size_start <= size < size_end && size % 8 == 0 implies
+            #[trigger] id(size) && property_bin(size) by {
+            check_bin_at(size_start, size_end, size);
+        }
+    }
+}
+
+
+fn result_bin(size_start: u64, size_end: u64) -> (count: u64)
+    requires size_start % 8 == 0, size_start <= size_end,
+    ensures
+        count as int == (size_end as int - size_start as int + 7) / 8,
+        check_bin(size_start as int, size_end as int) ==>
+            (forall |size: int| size_start as int <= size < size_end as int && size % 8 == 0 ==>
+                 #[trigger] id(size) && property_bin(size)),
+{
+    proof { prove_bin_range(size_start as int, size_end as int); }
+    let distance = size_end - size_start;
+    let whole = distance / 8;
+    if distance % 8 == 0 { whole } else { whole + 1 }
+}
+
+}

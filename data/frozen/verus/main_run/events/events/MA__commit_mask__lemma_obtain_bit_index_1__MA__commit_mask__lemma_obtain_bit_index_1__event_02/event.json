@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__commit_mask__lemma_obtain_bit_index_1__event_02",
+  "task": "MA__commit_mask__lemma_obtain_bit_index_1",
+  "task_file": "MA__commit_mask__lemma_obtain_bit_index_1.rs",
+  "title": "Return the lowest set bit at runtime",
+  "intent": "Make bit-index selection executable and deterministic by scanning from the least significant bit.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable function returns the lowest set bit of every nonzero mask.",
+  "affected_items": [
+    "lemma_obtain_bit_index_1",
+    "lemma_bit_witness"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Runtime mask processing often needs a stable lowest-index choice."
+}

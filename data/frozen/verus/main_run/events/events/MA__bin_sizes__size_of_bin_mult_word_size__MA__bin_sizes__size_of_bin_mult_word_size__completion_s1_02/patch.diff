@@ -1,0 +1,23 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -34,7 +34,7 @@
+         // the lemmas on bin sizes assume each bin has a lower bound and upper bound
+         // so we pretend this is the upper bound
+ 
+-        8 * (524288 + 1)
++        8 * 524288
+         //8 * (MEDIUM_OBJ_WSIZE_MAX as nat + 1)
+     } else {
+         let group = (bin_idx - 9) / 4;
+@@ -57,4 +57,11 @@
+ {
+ }
+ 
++// Return the finite upper bound used for the huge allocation bucket.
++pub fn huge_bin_size_bytes() -> (size: usize)
++    ensures size as nat == size_of_bin(BIN_HUGE as int),
++{
++    8 * 524288
++}
++
+ }

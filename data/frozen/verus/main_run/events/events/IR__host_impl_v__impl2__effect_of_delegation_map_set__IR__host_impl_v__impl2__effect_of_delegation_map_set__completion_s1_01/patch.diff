@@ -1,0 +1,12 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -226,6 +226,9 @@
+             KeyRange::<AbstractKey> { lo: *lo, hi: *hi },
+             dst@,
+         ),
++        AbstractDelegationMap(post@).update(
++            KeyRange::<AbstractKey> { lo: *lo, hi: *hi }, dst@,
++        ) == AbstractDelegationMap(post@),
+ {
+ }
+ 

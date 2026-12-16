@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__sTactic__Contradict1__event_02",
+  "task_id": "stalmarck__theories__Algorithm__sTactic__Contradict1",
+  "title": "Gate contradiction on detected evidence",
+  "intent": "Add a Boolean check that reports a contradiction only when both evidence flags are set, and prove its result sound.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A successful check, together with sound interpretations of the flags, excludes a.",
+  "changed_symbols": [
+    "contradiction_check",
+    "Contradict1"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A tactic can use a cheap Boolean precheck before invoking a proof that the detected evidence is inconsistent."
+}

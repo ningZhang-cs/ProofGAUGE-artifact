@@ -1,0 +1,13 @@
+{
+  "event_id": "reglang__theories__wmso__sat_leq__event_03",
+  "task_id": "reglang__theories__wmso__sat_leq",
+  "title": "Support an empty right operand",
+  "intent": "Document and verify the behavior of the order formula when the right set is empty.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "When the right set is empty, the formula holds exactly when the left set is empty.",
+  "changed_symbols": [
+    "sat_leq"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A formula API evolves as clients need a clearer contract or a different supported representation of order."
+}

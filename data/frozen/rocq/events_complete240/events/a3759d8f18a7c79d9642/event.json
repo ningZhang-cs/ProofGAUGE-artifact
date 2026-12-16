@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__PrimeDirac__prod_prime_lt__event_01",
+  "task_id": "bertrand__theories__PrimeDirac__prod_prime_lt",
+  "title": "Expose an inclusive numeric interval",
+  "intent": "Strengthen the bound to provide both positivity and an inclusive upper bound for consumers using natural-number subtraction.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For every n greater than one, the product lies between 1 and 4^n - 1.",
+  "changed_symbols": [
+    "prod_prime_lt"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need a closed interval and natural-number bounds instead of a strict inequality."
+}

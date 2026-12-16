@@ -1,0 +1,19 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -88,13 +88,13 @@
+     ensures b == (self@ == Set::new(|i: int| 0 <= i < COMMIT_MASK_BITS))
+     {
+ 
+-        let mut i = 0;
+-        while i < 8
++        let mut i = 8;
++        while i > 0
+         {
++            i = i - 1;
+             if self.mask[i] != (!0usize) {
+                 return false;
+             }
+-            i = i + 1;
+         }
+ 
+         return true;

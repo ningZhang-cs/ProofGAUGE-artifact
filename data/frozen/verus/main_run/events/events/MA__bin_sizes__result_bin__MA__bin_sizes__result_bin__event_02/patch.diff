@@ -1,0 +1,31 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -100,7 +100,7 @@
+ 
+ spec fn id(i:int) -> bool { true }
+ 
+-proof fn result_bin(size_start:int, size_end:int)
++proof fn prove_bin_range(size_start:int, size_end:int)
+     requires size_start % 8 == 0,
+     ensures
+         check_bin(size_start, size_end) ==>
+@@ -109,4 +109,19 @@
+ {
+ }
+ 
++
++fn result_bin(size_start: u64, size_end: u64) -> (count: u64)
++    requires size_start % 8 == 0, size_start <= size_end,
++    ensures
++        count as int == (size_end as int - size_start as int + 7) / 8,
++        check_bin(size_start as int, size_end as int) ==>
++            (forall |size: int| size_start as int <= size < size_end as int && size % 8 == 0 ==>
++                 #[trigger] id(size) && property_bin(size)),
++{
++    proof { prove_bin_range(size_start as int, size_end as int); }
++    let distance = size_end - size_start;
++    let whole = distance / 8;
++    if distance % 8 == 0 { whole } else { whole + 1 }
++}
++
+ }

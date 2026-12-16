@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__impl__create__completion_s1_01",
+  "task": "MA__commit_mask__impl__create",
+  "task_file": "MA__commit_mask__impl__create.rs",
+  "title": "Overwrite an existing commit mask",
+  "intent": "Allow create to replace a previously populated commit mask. Clear the old bits before setting the requested range.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For any prior mask and any in-bounds range, the result contains exactly that range, including an empty range.",
+  "affected_items": [
+    "CommitMask::create"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A caller can reuse a mask without first constructing an empty one."
+}

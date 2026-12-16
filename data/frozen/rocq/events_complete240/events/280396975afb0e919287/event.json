@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__stateDec__eqConstrStateRef__event_02",
+  "task_id": "stalmarck__theories__Algorithm__stateDec__eqConstrStateRef",
+  "title": "Skip trivial equations when extending a state",
+  "intent": "Avoid storing equations whose two sides are identical, and update the reflexivity guarantee for the resulting state.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The insertion function drops self-equations, retains other equations, and preserves reflexivity.",
+  "changed_symbols": [
+    "addNontrivialEq",
+    "eqConstrStateRef"
+  ],
+  "difficulty": "small",
+  "why_realistic": "State builders commonly avoid retaining redundant self-equations to reduce state growth."
+}

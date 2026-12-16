@@ -1,0 +1,13 @@
+{
+  "event_id": "buchberger__theories__ListProps__map_rev__event_01",
+  "task_id": "buchberger__theories__ListProps__map_rev",
+  "title": "Preserve a mapped suffix when reversing",
+  "intent": "Strengthen map_rev so callers can retain a suffix after the reversed input.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Mapping a reversed list followed by a suffix equals the reversed mapped list followed by the mapped suffix.",
+  "changed_symbols": [
+    "map_rev"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers often concatenate a remaining segment and benefit from a law covering the entire expression."
+}

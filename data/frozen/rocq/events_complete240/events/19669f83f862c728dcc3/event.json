@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__algoTrace__rIwF__event_03",
+  "task_id": "stalmarck__theories__Algorithm__algoTrace__rIwF",
+  "title": "Accept extensionally empty backing arrays",
+  "intent": "Allow initialization from any backing array whose reads all return empty classes.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Any array with empty-class reads, including non-canonical sparse backings, is well formed.",
+  "changed_symbols": [
+    "rIwF"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Memory initialization is an integration boundary between the executable array implementation and its correctness invariants."
+}

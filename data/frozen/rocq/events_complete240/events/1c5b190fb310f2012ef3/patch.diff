@@ -1,0 +1,36 @@
+--- base_task.v
++++ changed_task.v
+@@ -1,3 +1,4 @@
++Require Import Lia.
+ Set Implicit Arguments.
+ Require Export Coq.Program.Equality.
+ Require Import Dblib.DblibTactics.
+@@ -206,7 +207,7 @@
+   eauto with lookup_insert insert_insert map_insert.
+ Qed.
+ 
+-Lemma type_weakening:
++Lemma type_weakening_one:
+   forall E t T,
+   j E t T ->
+   forall x E' T',
+@@ -214,4 +215,18 @@
+   shift x T = T' ->
+   j E' t T'.
+ Proof.
+-Admitted.
++  induction 1; intros; subst; simpl_lift_goal; econstructor;
++  eauto 8 using lookup_map_some, map_lift_map_lift with map_insert lift_lift lift_subst.
++  - eapply IHj1; [ reflexivity | simpl_lift_goal; reflexivity ].
++  - eapply IHj with (x := S x); [ | reflexivity ].
++    change (map (lift 1 (S x)) (map (lift 1 0) E) =
++            map (lift 1 0) (map (lift 1 x) E)).
++    symmetry. apply map_lift_map_lift with (k := 0) (s := x) (wk := 1) (ws := 1); [ typeclasses eauto | lia ].
++  - eapply IHj; [ reflexivity | simpl_lift_goal; reflexivity ].
++Qed.
++
++Lemma type_weakening:
++  forall E t T, j E t T ->
++  forall x y U,
++  j (insert y U (map (shift x) E)) (shift y t) (shift x T).
++Proof. Admitted.

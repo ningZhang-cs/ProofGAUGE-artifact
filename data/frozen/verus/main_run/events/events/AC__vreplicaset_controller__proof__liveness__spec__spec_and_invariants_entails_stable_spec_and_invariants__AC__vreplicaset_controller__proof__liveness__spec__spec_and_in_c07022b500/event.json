@@ -1,0 +1,15 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__spec__spec_and_invariants_entails_stable_spec_and_invariants__event_04",
+  "task": "AC__vreplicaset_controller__proof__liveness__spec__spec_and_invariants_entails_stable_spec_and_invariants",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__spec__spec_and_invariants_entails_stable_spec_and_invariants.rs",
+  "title": "Represent peer rely as temporal quantification",
+  "intent": "Represent the stable rely bundle as one temporal predicate per peer controller, enabling clients to select individual peers directly.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The stable specification exposes per-controller always-rely predicates while retaining the same peer exclusion rule.",
+  "affected_items": [
+    "stable_spec",
+    "spec_and_invariants_entails_stable_spec_and_invariants"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Temporal clients often consume a per-controller guarantee instead of a state predicate with a nested universal quantifier."
+}

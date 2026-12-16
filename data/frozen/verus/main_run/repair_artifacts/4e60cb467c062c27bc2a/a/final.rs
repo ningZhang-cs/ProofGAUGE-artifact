@@ -1,0 +1,25 @@
+use vstd::prelude::*;
+fn main() {}
+verus! {
+
+proof fn fold_sum_nonnegative<A>(s: Seq<A>, low: nat, f: spec_fn(A) -> nat)
+    ensures
+        s.fold_left(low as int, |acc: int, x: A| acc + f(x)) >= low as int,
+    decreases s.len(),
+{
+    if s.len() > 0 {
+        fold_sum_nonnegative(s.drop_last(), low, f);
+    }
+    reveal(Seq::fold_left);
+}
+
+pub proof fn lemma_seq_fold_left_sum_len_int_positive<A>(
+    s: Seq<A>, low: nat, f: spec_fn(A) -> nat,
+)
+    ensures
+        s.fold_left(low as int, |acc: int, x: A| acc + f(x)) >= low as int,
+{
+    fold_sum_nonnegative(s, low, f);
+}
+
+} // verus!

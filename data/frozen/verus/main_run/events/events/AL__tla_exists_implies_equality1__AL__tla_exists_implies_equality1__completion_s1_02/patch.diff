@@ -1,0 +1,38 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -54,6 +54,21 @@
+ }
+ 
+ 
++// The runtime monitor can disable the antecedent guard for a check.
++pub open spec fn guarded_implication(enabled: bool, antecedent: bool, consequent: bool) -> bool {
++    (enabled && antecedent) ==> consequent
++}
++
++pub fn evaluate_guarded_implication(enabled: bool, antecedent: bool, consequent: bool) -> (result: bool)
++    ensures result == guarded_implication(enabled, antecedent, consequent),
++{
++    if enabled && antecedent { consequent } else { true }
++}
++
++pub open spec fn guarded_implies<T>(enabled: bool, p: TempPred<T>, q: TempPred<T>) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| guarded_implication(enabled, p.satisfied_by(ex), q.satisfied_by(ex)))
++}
++
+ // File: rules.rs
+ 	#[verifier::external_body]
+ pub proof fn temp_pred_equality<T>(p: TempPred<T>, q: TempPred<T>)
+@@ -80,10 +95,10 @@
+ 		unimplemented!()
+ 	}
+ 
+-proof fn tla_exists_implies_equality1<T, A>(p: TempPred<T>, a_to_q: spec_fn(A) -> TempPred<T>)
+-    ensures tla_exists(|a: A| p.implies(a_to_q(a))) == p.implies(tla_exists(a_to_q)),
++proof fn tla_exists_implies_equality1<T, A>(enabled: bool, p: TempPred<T>, a_to_q: spec_fn(A) -> TempPred<T>)
++    ensures tla_exists(|a: A| guarded_implies(enabled, p, a_to_q(a)))
++        == guarded_implies(enabled, p, tla_exists(a_to_q)),
+ {
+ }
+ 
+-
+ }

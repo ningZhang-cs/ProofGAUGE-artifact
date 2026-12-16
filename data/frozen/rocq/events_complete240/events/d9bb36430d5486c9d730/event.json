@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__NAux__Nle_le_rev__event_01",
+  "task_id": "poltac__NAux__Nle_le_rev",
+  "title": "Make order conversion bidirectional",
+  "intent": "Expose order preservation and reflection together so callers can move inequalities in either direction.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Binary and unary comparisons agree in both directions.",
+  "changed_symbols": [
+    "Nle_le_rev"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need a reusable equivalence to transport comparisons across representations."
+}

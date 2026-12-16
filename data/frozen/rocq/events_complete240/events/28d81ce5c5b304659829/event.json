@@ -1,0 +1,14 @@
+{
+  "event_id": "math_classes__varieties__monoids__encode_morphism_only__event_03",
+  "task_id": "math_classes__varieties__monoids__encode_morphism_only",
+  "title": "Support the constant unit map",
+  "intent": "Provide an encoding for the constant map to the target monoid unit, including nontrivial source and target monoids.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Mapping every source element to the target unit defines a universal-algebra homomorphism.",
+  "changed_symbols": [
+    "unit_map",
+    "encode_morphism_only"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Monoid encodings are used at API boundaries, where callers need stable contracts and support for common map constructions."
+}

@@ -1,0 +1,13 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Q_ordered_field_properties__Qle_Zero_Qminus__event_01",
+  "task_id": "qarith_stern_brocot__theories__Q_ordered_field_properties__Qle_Zero_Qminus",
+  "title": "Expose both directions of the order contract",
+  "intent": "Strengthen the difference lemma into an equivalence so clients can rewrite order constraints in either direction.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For every x and y, x <= y exactly when Zero <= y-x.",
+  "changed_symbols": [
+    "Qle_Zero_Qminus"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need both directions of a characterization for rewriting and decision procedures."
+}

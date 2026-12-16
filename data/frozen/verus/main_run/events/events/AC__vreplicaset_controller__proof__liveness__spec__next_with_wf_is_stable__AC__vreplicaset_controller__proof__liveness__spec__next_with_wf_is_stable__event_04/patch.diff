@@ -1,0 +1,20 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -3588,10 +3588,15 @@
+ 
+ 
+ // File: controllers/vreplicaset_controller/proof/liveness/spec.rs
++pub open spec fn network_scheduler_wf(cluster: Cluster) -> TempPred<ClusterState> {
++    tla_forall(|input| cluster.api_server_next().weak_fairness(input))
++    .and(tla_forall(|input| cluster.builtin_controllers_next().weak_fairness(input)))
++    .and(tla_forall(|input| cluster.drop_req().weak_fairness(input)))
++}
++
+ pub open spec fn next_with_wf(cluster: Cluster, controller_id: int) -> TempPred<ClusterState> {
+     always(lift_action(cluster.next()))
+-    .and(tla_forall(|input| cluster.api_server_next().weak_fairness(input)))
+-    .and(tla_forall(|input| cluster.builtin_controllers_next().weak_fairness(input)))
++    .and(network_scheduler_wf(cluster))
+     .and(tla_forall(|input: (Option<Message>, Option<ObjectRef>)| cluster.controller_next().weak_fairness((controller_id, input.0, input.1))))
+     .and(tla_forall(|input| cluster.schedule_controller_reconcile().weak_fairness((controller_id, input))))
+     .and(tla_forall(|input| cluster.disable_crash().weak_fairness(input)))

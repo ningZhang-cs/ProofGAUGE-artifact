@@ -1,0 +1,41 @@
+--- base_task.v
++++ changed_task.v
+@@ -842,19 +842,19 @@
+ 
+ Section Subsume.
+ 
+-  Variable A : Type.
++  Context (A : Type).
+ 
+-  Variable sub : A -> A -> Prop.
++  Context (sub : A -> A -> Prop).
+ 
+-  Variable sub_reflexive:
++  Context (sub_reflexive :
+     forall a,
+-    sub a a.
++    sub a a).
+ 
+-  Variable sub_transitive:
++  Context (sub_transitive :
+     forall a1 a2 a3,
+     sub a1 a2 ->
+     sub a2 a3 ->
+-    sub a1 a3.
++    sub a1 a3).
+ 
+   (* Subsumption is first extended to options. *)
+ 
+@@ -1117,8 +1117,7 @@
+ 
+ Lemma insert_concat:
+   forall (A : Type) n x nx (o : option A) e1 e2,
+-  length e2 = n ->
+-  n + x = nx ->
+-  raw_insert nx o (concat e1 e2) = concat (raw_insert x o e1) e2.
+-Proof.
+-Admitted.
++  length e2 = n -> n + x = nx ->
++  raw_insert nx o (concat e1 e2) = concat (raw_insert x o e1) e2 /\
++  lookup nx (concat (raw_insert x o e1) e2) = o.
++Proof. Admitted.

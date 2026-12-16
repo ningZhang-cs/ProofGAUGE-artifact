@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__spec__unbounded_log__LogRangeMatchesQueue_append_other_augment__completion_s1_03",
+  "task": "NO__spec__unbounded_log__LogRangeMatchesQueue_append_other_augment",
+  "task_file": "NO__spec__unbounded_log__LogRangeMatchesQueue_append_other_augment.rs",
+  "title": "Allow reused IDs in consumed queue prefix",
+  "intent": "Allow the new request ID to occur in the already-consumed queue prefix while keeping it absent from the unconsumed suffix.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Appending a remote entry preserves matching even when the new ID appears before queueIndex.",
+  "affected_items": [
+    "LogRangeMatchesQueue_append_other_augment"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A request identifier may be reused after its earlier occurrence has already been consumed from the queue."
+}

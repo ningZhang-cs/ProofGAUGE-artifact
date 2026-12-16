@@ -1,0 +1,15 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -78,8 +78,11 @@
+ 
+ pub proof fn entails_preserved_by_always<T>(p: TempPred<T>, q: TempPred<T>)
+     requires p.entails(q),
+-    ensures always(p).entails(always(q)),
++    ensures
++        always(p).entails(always(q)),
++        always(p).entails(q),
+ {
++    // Proof must be repaired for this evolution.
+ }
+ 
+ 

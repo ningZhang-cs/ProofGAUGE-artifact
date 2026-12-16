@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -237,7 +237,6 @@
+ Qed.
+ 
+ Theorem ulist_list_prod:
+-  forall (A : Set) (l1 l2 : list A),
+-    ulist l1 -> ulist l2 ->  ulist (list_prod l1 l2).
+-Proof.
+-Admitted.
++  forall (A : Set) (keep : A * A -> bool) (l1 l2 : list A),
++    ulist l1 -> ulist l2 -> ulist (filter keep (list_prod l1 l2)).
++Proof. Admitted.

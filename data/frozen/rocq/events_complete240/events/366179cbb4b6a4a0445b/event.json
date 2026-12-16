@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__Rex__pols_test1__event_01",
+  "task_id": "poltac__Rex__pols_test1",
+  "title": "Strengthen translation to an equivalence",
+  "intent": "Expose both directions of the translation law so callers can recover the original ordering from the shifted comparison.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For real x and y, x + x < y + x holds exactly when x < y.",
+  "changed_symbols": [
+    "pols_test1"
+  ],
+  "difficulty": "small",
+  "why_realistic": "The reverse direction is useful when a normalized comparison must be converted back to the original inputs."
+}

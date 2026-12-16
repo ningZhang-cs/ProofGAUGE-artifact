@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__Partition__bertrand_fun_aux_correct__event_04",
+  "task_id": "bertrand__theories__Partition__bertrand_fun_aux_correct",
+  "title": "Represent failure with an option",
+  "intent": "Replace the numeric zero sentinel with an explicit option result.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The search returns Some prime on success and None when the inclusive interval contains no prime.",
+  "changed_symbols": [
+    "bertrand_fun_aux",
+    "bertrand_fun_aux_correct"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An explicit failure constructor removes reliance on a special numeric sentinel."
+}

@@ -1,0 +1,18 @@
+{
+  "event_id": "NO__spec__unbounded_log__combiner_request_ids_not_contains__event_02",
+  "task": "NO__spec__unbounded_log__combiner_request_ids_not_contains",
+  "task_file": "NO__spec__unbounded_log__combiner_request_ids_not_contains.rs",
+  "title": "Exclude reserved control request IDs",
+  "intent": "Reserve request ID zero for control messages and track only positive request IDs in combiner queues.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable classifier and the aggregate freshness contract agree that zero is never a tracked request.",
+  "affected_items": [
+    "request_id_is_tracked",
+    "is_tracked_request",
+    "combiner_request_ids",
+    "combiner_request_id_fresh",
+    "combiner_request_ids_not_contains"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A system may reserve a sentinel ID for control traffic while continuing to aggregate ordinary requests."
+}

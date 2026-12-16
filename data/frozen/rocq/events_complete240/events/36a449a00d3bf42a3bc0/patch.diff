@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -264,7 +264,9 @@
+ auto with zfc.
+ Qed.
+ 
+-Lemma Ord_trans :
+- forall E : Ens, Ord E -> forall E' : Ens, IN E' E -> INC E' E.
++Definition Transitive (E : Ens) : Prop :=
++  forall x y : Ens, IN x E -> IN y x -> IN y E.
++
++Lemma Ord_trans : forall E : Ens, Ord E -> Transitive E.
+ Proof.
+ Admitted.

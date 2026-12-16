@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__layout__bitand_with_mask_gives_rounding__event_04",
+  "task": "MA__layout__bitand_with_mask_gives_rounding",
+  "task_file": "MA__layout__bitand_with_mask_gives_rounding.rs",
+  "title": "Accept the low-bit mask directly",
+  "intent": "Change the rounding lemma to accept the low-bit mask rather than the corresponding power-of-two alignment.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For a representable low-bit mask, clearing those bits rounds down to a multiple of mask plus one.",
+  "affected_items": [
+    "bitand_with_mask_gives_rounding"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Low-bit masks are commonly stored directly in allocators and address translation code."
+}

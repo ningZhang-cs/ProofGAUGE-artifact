@@ -1,0 +1,14 @@
+{
+  "event_id": "VE__regular__repetition__impl15__lemma_serialize_add__event_01",
+  "task": "VE__regular__repetition__impl15__lemma_serialize_add",
+  "task_file": "VE__regular__repetition__impl15__lemma_serialize_add.rs",
+  "title": "Expose append and length guarantees",
+  "intent": "Strengthen the repetition serialization lemma so callers can reason about appending an item and allocating the exact output length.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The lemma proves prepend and append decomposition and the corresponding prepend byte length.",
+  "affected_items": [
+    "Repeat::lemma_serialize_add"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need append and byte-length guarantees to reserve output buffers and compose serialized batches."
+}

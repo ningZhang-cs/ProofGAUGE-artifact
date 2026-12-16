@@ -1,0 +1,13 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Q_ordered_field_properties__Qle_Zero_Qminus__event_03",
+  "task_id": "qarith_stern_brocot__theories__Q_ordered_field_properties__Qle_Zero_Qminus",
+  "title": "Allow a rational tolerance at the order boundary",
+  "intent": "Generalize the zero-difference criterion to include a rational slack, including a zero slack and exact equality at the tolerance boundary.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The adjusted difference is nonnegative exactly when x is at most y plus the slack; zero slack recovers the original boundary.",
+  "changed_symbols": [
+    "Qle_Zero_Qminus"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Numerical comparisons commonly allow slack while retaining the equality and zero-slack cases."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__triplet__realizeTripletIncl__event_02",
+  "task_id": "stalmarck__theories__Algorithm__triplet__realizeTripletIncl",
+  "title": "Remove duplicate triplets from the transferred batch",
+  "intent": "Normalize the destination batch by removing duplicate triplets before returning it from the inclusion result.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The duplicate-free destination batch remains realized whenever it is included in a realized source batch.",
+  "changed_symbols": [
+    "normalizeTriplets",
+    "realizeTripletIncl"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A preprocessing pipeline may deduplicate batches to avoid repeated work while preserving satisfaction."
+}

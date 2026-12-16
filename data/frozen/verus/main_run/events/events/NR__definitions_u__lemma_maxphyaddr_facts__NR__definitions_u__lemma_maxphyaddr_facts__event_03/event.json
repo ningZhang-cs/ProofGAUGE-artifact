@@ -1,0 +1,16 @@
+{
+  "event_id": "NR__definitions_u__lemma_maxphyaddr_facts__event_03",
+  "task": "NR__definitions_u__lemma_maxphyaddr_facts",
+  "task_file": "NR__definitions_u__lemma_maxphyaddr_facts.rs",
+  "title": "Support a 31-bit physical address width",
+  "intent": "Allow platforms with a 31-bit physical address width and adjust the minimum address-mask guarantee.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Widths from 31 through 52 are supported, including the 0x7FFFFFFF mask at the new lower boundary.",
+  "affected_items": [
+    "axiom_max_phyaddr_width_facts",
+    "MAX_PHYADDR",
+    "lemma_maxphyaddr_facts"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A narrower physical address space can occur in a constrained platform configuration."
+}

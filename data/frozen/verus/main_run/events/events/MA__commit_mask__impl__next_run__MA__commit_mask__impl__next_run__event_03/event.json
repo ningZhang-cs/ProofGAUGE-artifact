@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__impl__next_run__event_03",
+  "task": "MA__commit_mask__impl__next_run",
+  "task_file": "MA__commit_mask__impl__next_run.rs",
+  "title": "Accept the end-of-mask cursor",
+  "intent": "Allow the cursor to equal the mask length and return an empty terminal run at that position.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A cursor of 512 returns (512, 0); existing in-range searches continue to work.",
+  "affected_items": [
+    "CommitMask::next_run"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Iterators naturally advance their cursor to the end after consuming the last run."
+}

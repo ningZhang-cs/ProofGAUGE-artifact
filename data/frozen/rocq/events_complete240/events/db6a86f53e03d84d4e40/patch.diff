@@ -1,0 +1,58 @@
+--- base_task.v
++++ changed_task.v
+@@ -17,7 +17,7 @@
+ (*  gtree_mem t w <=> t : gtree contains the partial chromogram w.            *)
+ (*     spec_ctree := pred colseq, the type of ctree specifications.           *)
+ (*     spec_gtree := pred chromogram, the type of gtree specifications.       *)
+-(*  has_match bs ct w <=> there exists a partial trace et, satisfying ct :    *)
++(*  has_match_raw bs ct w <=> there exists a partial trace et, satisfying ct :    *)
+ (*                 spec_ctree and such that matchpg bs et w, i.e., matching w *)
+ (*                 in the open chord context represented by bs : bit_stack.   *)
+ (*  match_count st bs et == the number of partial chromograms w satisfying    *)
+@@ -91,31 +91,34 @@
+ 
+ Definition spec_ctree := pred colseq.
+ 
+-Fixpoint has_match bs (ct : spec_ctree) (w : chromogram) {struct w} :=
++Fixpoint has_match_raw bs (ct : spec_ctree) (w : chromogram) {struct w} :=
+   let sct e et := ct (e :: et) in
+   match w with
+   | [::] =>
+     ct [::]
+   | Gpush :: w' =>
+-    has_match (Bpush0 bs) (sct Color2) w'
+-    || has_match (Bpush1 bs) (sct Color3) w'
++    has_match_raw (Bpush0 bs) (sct Color2) w'
++    || has_match_raw (Bpush1 bs) (sct Color3) w'
+   | Gskip :: w' =>
+-    has_match bs (sct Color1) w'
++    has_match_raw bs (sct Color1) w'
+   | Gpop0 :: w' =>
+     match bs with
+-    | Bpush0 bs' => has_match bs' (sct Color2) w'
+-    | Bpush1 bs' => has_match bs' (sct Color3) w'
++    | Bpush0 bs' => has_match_raw bs' (sct Color2) w'
++    | Bpush1 bs' => has_match_raw bs' (sct Color3) w'
+     | _ => false
+     end
+   | Gpop1 :: w' =>
+     match bs with
+-    | Bpush0 bs' => has_match bs' (sct Color3) w'
+-    | Bpush1 bs' => has_match bs' (sct Color2) w'
++    | Bpush0 bs' => has_match_raw bs' (sct Color3) w'
++    | Bpush1 bs' => has_match_raw bs' (sct Color2) w'
+     | _ => false
+     end
+   end.
+ 
+-Lemma has_matchP bs (ct : spec_ctree) w :
+-  reflect (exists2 et, ct et & matchpg bs et w) (has_match bs ct w).
+-Proof.
+-Admitted.
++Definition has_match bs (ct : spec_ctree) w (suffix : colseq) :=
++  has_match_raw bs (fun et => ct (et ++ suffix)) w.
++
++Lemma has_matchP bs (ct : spec_ctree) w suffix :
++  reflect (exists2 et, ct (et ++ suffix) & matchpg bs et w)
++          (has_match bs ct w suffix).
++Proof. Admitted.

@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__Gcd__gcd_correct__event_02",
+  "task_id": "bertrand__theories__Gcd__gcd_correct",
+  "title": "Fast paths for zero inputs",
+  "intent": "Make gcd return the other argument directly when either input is zero, while retaining the existing subtraction-based algorithm for positive inputs.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The optimized gcd still satisfies gcd_spec for all natural numbers.",
+  "changed_symbols": [
+    "gcd",
+    "gcd_correct"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Zero inputs are common and should avoid the general well-founded computation."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__Ordinals__ord_lt_irrefl__event_02",
+  "task_id": "zorns_lemma__Ordinals__ord_lt_irrefl",
+  "title": "Iterate ordinal successors",
+  "intent": "Add an executable successor-iteration operation and guarantee that its result is never strictly below its input.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For every ordinal and natural number of successor steps, the resulting ordinal is not strictly less than the original.",
+  "changed_symbols": [
+    "ord_advance",
+    "ord_lt_irrefl"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients commonly advance an ordinal by a computed number of successor steps and need an ordering guarantee."
+}

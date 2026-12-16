@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__PowerBinomial__power_div_binomial__event_01",
+  "task_id": "bertrand__theories__PowerBinomial__power_div_binomial",
+  "title": "Expose maximal divisibility",
+  "intent": "Return both the valuation formula and the corresponding divisibility witness.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The computed power divides the central binomial coefficient.",
+  "changed_symbols": [
+    "power_div_binomial"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients need a stable, useful formulation as the arithmetic interface evolves."
+}

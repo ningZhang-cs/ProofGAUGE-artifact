@@ -1,0 +1,20 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -69,9 +69,14 @@
+ 		unimplemented!()
+ 	}
+ 
+-proof fn eventually_propagate_backwards<T>(ex: Execution<T>, p: TempPred<T>, i: nat)
+-    requires eventually(p).satisfied_by(ex.suffix(i)),
+-    ensures eventually(p).satisfied_by(ex),
++// A deadline of zero permits a witness at the current instant.
++pub open spec fn eventually_within<T>(p: TempPred<T>, limit: nat) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| exists |j: nat| j <= limit && #[trigger] p.satisfied_by(ex.suffix(j)))
++}
++
++proof fn eventually_propagate_backwards<T>(ex: Execution<T>, p: TempPred<T>, i: nat, limit: nat)
++    requires eventually_within(p, limit).satisfied_by(ex.suffix(i)),
++    ensures eventually_within(p, i + limit).satisfied_by(ex),
+ {
+ }
+ 

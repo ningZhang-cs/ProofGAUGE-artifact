@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__unpack_conditions_from_spec__event_03",
+  "task": "AL__unpack_conditions_from_spec",
+  "task_file": "AL__unpack_conditions_from_spec.rs",
+  "title": "Support specifications that are not globally stable",
+  "intent": "Allow arbitrary specifications by requiring their persistence only on executions where the unpacked result is used.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The rule applies to any specification when it and its always condition hold on the current execution.",
+  "affected_items": [
+    "unpack_conditions_from_spec"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A specification may be transient globally but known to persist on the particular executions under analysis."
+}

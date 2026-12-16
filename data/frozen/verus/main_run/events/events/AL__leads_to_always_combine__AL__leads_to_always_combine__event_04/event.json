@@ -1,0 +1,19 @@
+{
+  "event_id": "AL__leads_to_always_combine__event_04",
+  "task": "AL__leads_to_always_combine",
+  "task_file": "AL__leads_to_always_combine.rs",
+  "title": "Represent temporal negation with a polarity bit",
+  "intent": "Store temporal predicate polarity separately and expose the combined guarantee as absence of either violation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Negation flips polarity and eventually neither condition is violated again.",
+  "affected_items": [
+    "TempPred",
+    "TempPred::new",
+    "TempPred::satisfied_by",
+    "TempPred::negate",
+    "TempPred::or",
+    "leads_to_always_combine"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A polarity bit provides a compact representation for complemented temporal predicates."
+}

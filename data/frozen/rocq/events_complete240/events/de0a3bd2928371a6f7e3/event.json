@@ -1,0 +1,13 @@
+{
+  "event_id": "reglang__theories__wmso__prj_glue__event_01",
+  "task_id": "reglang__theories__wmso__prj_glue",
+  "title": "Specify the projection padding length",
+  "intent": "Expose the precise number of zero columns appended by projection.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Projection appends exactly size bs - size v zero columns.",
+  "changed_symbols": [
+    "prj_glue"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Projection clients need a reliable interface when translating quantified formulas and handling padded words."
+}

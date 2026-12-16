@@ -1,0 +1,76 @@
+{
+  "arms": {
+    "verus": {
+      "pairs": 32,
+      "repeats_found": 4,
+      "metrics": {
+        "ple": {
+          "winner_agreement": 0.8608695652173913,
+          "agreements": 99,
+          "non_tied_rerun_comparisons": 115,
+          "rerun_vs_rerun_agreement": 0.8588957055214724,
+          "rerun_vs_rerun_agreements": 140,
+          "rerun_vs_rerun_comparisons": 163,
+          "median_cv": 0.056493907612592945,
+          "cv_instances": 56
+        },
+        "seconds": {
+          "winner_agreement": 0.6771653543307087,
+          "agreements": 86,
+          "non_tied_rerun_comparisons": 127,
+          "rerun_vs_rerun_agreement": 0.6931216931216931,
+          "rerun_vs_rerun_agreements": 131,
+          "rerun_vs_rerun_comparisons": 189,
+          "median_cv": 0.1262807706358336,
+          "cv_instances": 56
+        },
+        "tokens": {
+          "winner_agreement": 0.6692913385826772,
+          "agreements": 85,
+          "non_tied_rerun_comparisons": 127,
+          "rerun_vs_rerun_agreement": 0.7301587301587301,
+          "rerun_vs_rerun_agreements": 138,
+          "rerun_vs_rerun_comparisons": 189,
+          "median_cv": 0.18745960600060263,
+          "cv_instances": 56
+        }
+      }
+    },
+    "rocq": {
+      "pairs": 32,
+      "repeats_found": 4,
+      "metrics": {
+        "ple": {
+          "winner_agreement": 0.743801652892562,
+          "agreements": 90,
+          "non_tied_rerun_comparisons": 121,
+          "rerun_vs_rerun_agreement": 0.75,
+          "rerun_vs_rerun_agreements": 129,
+          "rerun_vs_rerun_comparisons": 172,
+          "median_cv": 0.3383131452015364,
+          "cv_instances": 62
+        },
+        "seconds": {
+          "winner_agreement": 0.6875,
+          "agreements": 88,
+          "non_tied_rerun_comparisons": 128,
+          "rerun_vs_rerun_agreement": 0.5520833333333334,
+          "rerun_vs_rerun_agreements": 106,
+          "rerun_vs_rerun_comparisons": 192,
+          "median_cv": 0.11872469110924569,
+          "cv_instances": 62
+        },
+        "tokens": {
+          "winner_agreement": 0.6484375,
+          "agreements": 83,
+          "non_tied_rerun_comparisons": 128,
+          "rerun_vs_rerun_agreement": 0.5989583333333334,
+          "rerun_vs_rerun_agreements": 115,
+          "rerun_vs_rerun_comparisons": 192,
+          "median_cv": 0.16369417905550215,
+          "cv_instances": 62
+        }
+      }
+    }
+  }
+}

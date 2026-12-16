@@ -1,0 +1,15 @@
+{
+  "event_id": "math_classes__theory__setoids__compose_setoid_morphism__event_03",
+  "task_id": "math_classes__theory__setoids__compose_setoid_morphism",
+  "title": "Compose morphisms over optional values",
+  "intent": "Extend composition to optional inputs, preserving absence and comparing present values by their underlying equivalence.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Mapping the composition over optional values is a morphism for the lifted equivalence.",
+  "changed_symbols": [
+    "compose_setoid_morphism",
+    "option_equiv",
+    "option_setoid"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Optional values model missing input in otherwise setoid-aware pipelines."
+}

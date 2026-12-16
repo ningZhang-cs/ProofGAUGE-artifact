@@ -1,0 +1,43 @@
+--- base_task.v
++++ changed_task.v
+@@ -10,7 +10,7 @@
+ 
+ Section BigSetOps.
+ 
+-Variables T I : finType.
++Context (T I : finType).
+ Implicit Types (U : {pred T}) (P : pred I) (A B : {set I}) (F :  I -> {set T}).
+ 
+ Lemma bigcup0P P F : 
+@@ -40,7 +40,7 @@
+ Qed.
+ 
+ Section partition.
+-Variable (T : finType) (P : {set {set T}}) (D : {set T}).
++Context (T : finType) (P : {set {set T}}) (D : {set T}).
+ Implicit Types (A B S : {set T}).
+ 
+ Lemma partition0 : partition P D -> set0 \in P = false.
+@@ -109,7 +109,7 @@
+ Qed.
+ 
+ Section Image.
+-Variables (T' : finType) (f : T -> T') (inj_f : injective f).
++Context (T' : finType) (f : T -> T') (inj_f : injective f).
+ Let fP := [set f @: (S : {set T}) | S in P].
+ 
+ Lemma imset_inj : injective (fun A : {set T} => f @: A).
+@@ -174,8 +174,8 @@
+ End partition.
+ 
+ Lemma indexed_partition (I T : finType) (J : {pred I}) (B : I -> {set T}) :
+-  let P := [set B i | i in J] in
+-  {in J &, forall i j : I, j != i -> [disjoint B i & B j]} -> 
+-  (forall i : I, J i -> B i != set0) -> partition P (cover P) /\ {in J&, injective B}.
+-Proof.
+-Admitted.
++  let K := [pred i | J i && (B i != set0)] in
++  let P := [set B i | i in K] in
++  {in J &, forall i j : I, j != i -> [disjoint B i & B j]} ->
++  partition P (cover P) /\ {in K &, injective B}.
++Proof. Admitted.

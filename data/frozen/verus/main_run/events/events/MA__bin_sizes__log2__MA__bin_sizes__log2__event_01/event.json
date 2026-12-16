@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__log2__event_01",
+  "task": "MA__bin_sizes__log2",
+  "task_file": "MA__bin_sizes__log2.rs",
+  "title": "Bound the logarithm by the word width",
+  "intent": "Guarantee that the logarithm of a nonzero u64 fits in the range of bit positions of a u64.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The original logarithm bounds hold and the returned exponent is at most 63.",
+  "affected_items": [
+    "log2"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients use the result as a bit position or shift amount and need a word-width bound."
+}

@@ -1,0 +1,19 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -28,12 +28,11 @@
+     proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self)
+         requires
+             !self.view_equal(other),
+-            self.ghost_serialize().len() <= other.ghost_serialize().len(),
+         ensures
+-            self.ghost_serialize() != other.ghost_serialize().subrange(
+-                0,
+-                self.ghost_serialize().len() as int,
+-            ),
++            self.ghost_serialize().len() <= other.ghost_serialize().len() ==> self.ghost_serialize() != other.ghost_serialize().subrange(
++                0, self.ghost_serialize().len() as int),
++            other.ghost_serialize().len() <= self.ghost_serialize().len() ==> other.ghost_serialize() != self.ghost_serialize().subrange(
++                0, other.ghost_serialize().len() as int),
+     {
+         unimplemented!()
+     }

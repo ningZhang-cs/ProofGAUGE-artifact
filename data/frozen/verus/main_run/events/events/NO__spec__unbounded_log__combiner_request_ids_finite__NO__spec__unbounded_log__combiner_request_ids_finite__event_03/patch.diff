@@ -1,0 +1,25 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -64,7 +64,6 @@
+ 
+ pub open spec fn combiner_request_ids(combiners: Map<NodeId, CombinerState>) -> Set<ReqId>
+     decreases combiners.dom().len(),
+-    when (combiners.dom().finite() && combiners.dom().len() >= 0)
+     via combiner_request_ids_decreases
+ {
+     if combiners.dom().finite() {
+@@ -76,13 +75,11 @@
+             req_ids + seq_to_set(combiners[node_id].queued_ops())
+         }
+     } else {
+-        arbitrary()
++        Set::empty()
+     }
+ }
+ 
+ pub proof fn combiner_request_ids_finite(combiners: Map<NodeId, CombinerState>)
+-    requires
+-        combiners.dom().finite(),
+     ensures
+         combiner_request_ids(combiners).finite(),
+ {

@@ -1,0 +1,14 @@
+{
+  "event_id": "NR__impl_u__indexing__lemma_entry_base_from_index__event_03",
+  "task": "NR__impl_u__indexing__lemma_entry_base_from_index",
+  "task_file": "NR__impl_u__indexing__lemma_entry_base_from_index.rs",
+  "title": "Support zero-sized entries",
+  "intent": "Allow zero entry sizes, preserving strict ordering for positive sizes and specifying the degenerate result.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Zero-sized entries start and end at base; positive-size guarantees remain available.",
+  "affected_items": [
+    "lemma_entry_base_from_index"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An empty configuration can naturally yield a zero-sized region."
+}

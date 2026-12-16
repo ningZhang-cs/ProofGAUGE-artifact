@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -159,6 +159,8 @@
+ apply lt_Nlt; repeat rewrite N2Nat.id; auto.
+ Qed.
+ 
+-Theorem Nlt_mult_0 a b : 0 < a -> 0 < b -> 0 < a * b.
++Definition N_positive_product (a b : positive) : N := N.pos (Pos.mul a b).
++
++Theorem Nlt_mult_0 (a b : positive) : 0 < N_positive_product a b.
+ Proof.
+ Admitted.

@@ -1,0 +1,20 @@
+--- base_task.v
++++ changed_task.v
+@@ -115,9 +115,12 @@
+ Qed.
+ 
+ (** It is monotone *)
++(** Seed equations are installed before propagation starts. *)
++Definition stalmarckSeededP (seed input : State) (L : list triplet) (output : State) : Prop :=
++ stalmarckP (unionState seed input) L output.
++
+ Theorem stalmarckMonotoneEx :
+- forall (S1 S2 S3 : State) (L : list triplet),
+- stalmarckP S1 L S3 ->
+- inclState S1 S2 -> exists S4 : State, stalmarckP S2 L S4 /\ inclState S3 S4.
+-Proof.
+-Admitted.
++ forall (S1 S2 S3 seed : State) (L : list triplet),
++ stalmarckP S1 L S3 -> inclState S1 S2 ->
++ exists S4 : State, stalmarckSeededP seed S2 L S4 /\ inclState S3 S4.
++Proof. Admitted.

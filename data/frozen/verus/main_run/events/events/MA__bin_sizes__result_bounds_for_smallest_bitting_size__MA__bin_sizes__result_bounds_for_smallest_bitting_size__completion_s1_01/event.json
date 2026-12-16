@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__result_bounds_for_smallest_bitting_size__completion_s1_01",
+  "task": "MA__bin_sizes__result_bounds_for_smallest_bitting_size",
+  "task_file": "MA__bin_sizes__result_bounds_for_smallest_bitting_size.rs",
+  "title": "Build the range check from its upper endpoint",
+  "intent": "Refactor the range-checking specification to extend a checked prefix with the final size, so clients can reason about an existing prefix when the upper bound grows. Repair the range bounds proof for this representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For a nonempty half-open range, the check combines the check for the prefix ending one size earlier with the property at the final size; the bounds lemma still establishes the property for every size in a checked range.",
+  "affected_items": [
+    "check_bounds_for_smallest_bitting_size",
+    "result_bounds_for_smallest_bitting_size"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A prefix-oriented representation supports incremental checks when an upper limit is extended and exposes the preceding prefix directly to specifications that use it."
+}

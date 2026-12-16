@@ -1,0 +1,15 @@
+{
+  "event_id": "dblib__src__DeBruijn__translate_lift__event_04",
+  "task_id": "dblib__src__DeBruijn__translate_lift",
+  "title": "Package translated cutoffs in a frame",
+  "intent": "Represent a translation origin and its local cutoff together, and expose lifting through that frame.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Lifting through a frame yields its origin plus the lift at its local cutoff.",
+  "changed_symbols": [
+    "translation_frame",
+    "frame_lift",
+    "translate_lift"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Compiler passes often carry a scope origin and local cutoff together as a single environment."
+}

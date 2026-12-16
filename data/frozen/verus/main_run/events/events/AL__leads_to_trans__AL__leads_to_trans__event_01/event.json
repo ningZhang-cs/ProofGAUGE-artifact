@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__leads_to_trans__event_01",
+  "task": "AL__leads_to_trans",
+  "task_file": "AL__leads_to_trans.rs",
+  "title": "Compose progress from two entry conditions",
+  "intent": "Extend transitivity to cover two independent starting conditions that converge on the same intermediate condition.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Both starting conditions lead to the final condition under the shared specification.",
+  "affected_items": [
+    "leads_to_trans"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A protocol can enter the same phase through normal and recovery paths."
+}

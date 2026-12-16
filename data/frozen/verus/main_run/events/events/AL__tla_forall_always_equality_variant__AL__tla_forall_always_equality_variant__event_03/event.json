@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__tla_forall_always_equality_variant__event_03",
+  "task": "AL__tla_forall_always_equality_variant",
+  "task_file": "AL__tla_forall_always_equality_variant.rs",
+  "title": "Support an absent-index fallback",
+  "intent": "Add a fallback temporal predicate for a missing index, without requiring it to be equivalent to an always predicate.",
+  "expected_behavior": "The equality remains valid for present indices, and the fallback predicate holds on every suffix when its stronger temporal condition holds.",
+  "affected_items": [
+    "tla_forall_always_equality_variant"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A monitor needs a default condition when a resource index is unavailable, even if that condition has stronger assumptions than the regular family.",
+  "change_type": "boundary-case-support"
+}

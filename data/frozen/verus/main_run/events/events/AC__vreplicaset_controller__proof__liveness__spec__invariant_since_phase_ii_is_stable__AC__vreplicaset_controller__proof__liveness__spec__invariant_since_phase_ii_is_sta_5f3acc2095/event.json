@@ -1,0 +1,14 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__spec__invariant_since_phase_ii_is_stable__completion_s1_01",
+  "task": "AC__vreplicaset_controller__proof__liveness__spec__invariant_since_phase_ii_is_stable",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__spec__invariant_since_phase_ii_is_stable.rs",
+  "title": "Establish stability for two reconciliation invariant bundles",
+  "intent": "Extend the stability lemma so clients can reason about the phase-II invariants of two controller and VReplicaSet pairs together. Preserve the existing single-pair guarantee.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For arbitrary controller/resource pairs, the first phase-II invariant bundle is stable and the conjunction of both bundles is stable.",
+  "affected_items": [
+    "invariants_since_phase_ii_is_stable"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A caller coordinating two reconciliations needs a stable combined invariant over their shared cluster execution."
+}

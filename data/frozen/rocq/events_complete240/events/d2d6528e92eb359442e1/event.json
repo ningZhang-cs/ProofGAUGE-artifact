@@ -1,0 +1,14 @@
+{
+  "event_id": "dblib__src__Environments__length_empty__event_03",
+  "task_id": "dblib__src__Environments__length_empty",
+  "title": "Support padded empty environments",
+  "intent": "Allow an empty environment to include any number of absent slots and specify its exact length bound.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A padded empty environment satisfies a bound exactly when its padding count satisfies that bound.",
+  "changed_symbols": [
+    "padded_empty",
+    "length_empty"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Sparse environments commonly contain explicit absent slots, including at initialization boundaries."
+}

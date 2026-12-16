@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -847,6 +847,8 @@
+             ==> spec.entails(always(lift_state(#[trigger] vrs_rely(other_id)))))
+         <==>
+             spec.entails(always(lifted_vrs_rely_condition(cluster, controller_id))),
++        spec.entails(always(lifted_vrs_rely_condition(cluster, controller_id)))
++            ==> spec.entails(lifted_vrs_rely_condition(cluster, controller_id)),
+ {
+ }
+ 

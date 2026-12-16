@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__leading_zeros_monotonic__event_03",
+  "task": "MA__bin_sizes__leading_zeros_monotonic",
+  "task_file": "MA__bin_sizes__leading_zeros_monotonic.rs",
+  "title": "Support the zero and equal endpoints",
+  "intent": "Extend the monotonicity guarantee to inclusive comparisons and establish the zero endpoint and its upper bound.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For every x <= w, the leading-zero count lies between that of w and 64, and the count at zero is 64.",
+  "affected_items": [
+    "leading_zeros_monotonic"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers using inclusive ranges should not need a separate equality case."
+}

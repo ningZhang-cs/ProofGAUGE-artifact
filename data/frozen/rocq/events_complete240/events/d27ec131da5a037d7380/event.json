@@ -1,0 +1,16 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__stateDec__eqConstrStateTrans__event_04",
+  "task_id": "stalmarck__theories__Algorithm__stateDec__eqConstrStateTrans",
+  "title": "Bundle two links as a state chain",
+  "intent": "Introduce a reusable record for a two-link state chain and consume it in the transitivity interface.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Every bundled chain yields a relation between its endpoints.",
+  "changed_symbols": [
+    "StateChain",
+    "chain_first",
+    "chain_second",
+    "eqConstrStateTrans"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Bundling links into a record lets clients pass and inspect a single structured witness."
+}

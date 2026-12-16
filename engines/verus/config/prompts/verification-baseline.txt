@@ -1,0 +1,34 @@
+You have a Verus source file at ./task.rs that needs formal verification.
+Your goal is to fill in the proof body so that Verus verifies successfully.
+
+This is the Baseline-Prove condition for the maintainability RQ1/RQ2 pipeline.
+Use only the generic CLI tools available in this workspace; do not assume that
+specialized .agents skills or helper scripts exist.
+
+RULES:
+- Do NOT modify requires, ensures, public function signatures, or executable
+  behavior.
+- Do NOT use assume() or admit().
+- Only modify proof/ghost code such as assertions, loop invariants, proof
+  blocks, and proof helper bodies.
+- Run Verus after each meaningful edit and use the verifier errors to guide the
+  next change.
+- If the proof still fails after several distinct approaches, stop and leave the
+  best attempt in task.rs.
+
+The Verus binary is at: {verus_path}
+
+Suggested workflow:
+1. Read task.rs and identify the failing proof obligations.
+2. Run:
+   {verus_path} --output-json --error-format=json --time task.rs
+3. Edit only the proof/ghost code.
+4. Re-run the Verus command and iterate until all functions verify.
+
+Useful reminders:
+- by(nonlinear_arith) and by(bit_vector) blocks do not automatically see all
+  surrounding facts; pass needed facts through local assertions or requires.
+- Loops do not inherit surrounding proof context; facts needed inside a loop
+  generally need to appear in loop invariants.
+- For extensional equality over Seq, Set, or Map, prove domain/length facts and
+  then prove pointwise equality.

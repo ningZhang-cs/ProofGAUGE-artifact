@@ -1,0 +1,14 @@
+{
+  "event_id": "OS__allocator__page_allocator_spec_impl__impl1__free_pages_are_not_mapped__event_03",
+  "task": "OS__allocator__page_allocator_spec_impl__impl1__free_pages_are_not_mapped",
+  "task_file": "OS__allocator__page_allocator_spec_impl__impl1__free_pages_are_not_mapped.rs",
+  "title": "Cover free huge pages in disjointness lemma",
+  "intent": "Extend the free-page disjointness guarantee to 2 MiB and 1 GiB free-list entries as well as 4 KiB pages.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A free page of any supported size is absent from all mapped sets.",
+  "affected_items": [
+    "free_pages_are_not_mapped"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Allocators with huge-page pools need the same safety guarantee at each supported size."
+}

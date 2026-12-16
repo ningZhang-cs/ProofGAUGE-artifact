@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__idx_out_of_range_has_different_bin_size__completion_s1_01",
+  "task": "MA__bin_sizes__idx_out_of_range_has_different_bin_size",
+  "task_file": "MA__bin_sizes__idx_out_of_range_has_different_bin_size.rs",
+  "title": "Extend the checked allocation range",
+  "intent": "Extend the out-of-range guarantee to cover allocations up to 256 words, including the next power-of-two boundary.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For every valid bin and word size from 0 through 256, a size outside that bin’s range selects a different bin.",
+  "affected_items": [
+    "idx_out_of_range_has_different_bin_size",
+    "property_idx_out_of_range_has_different_bin_size"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Consumers need the same exclusion guarantee for a larger common allocation range."
+}

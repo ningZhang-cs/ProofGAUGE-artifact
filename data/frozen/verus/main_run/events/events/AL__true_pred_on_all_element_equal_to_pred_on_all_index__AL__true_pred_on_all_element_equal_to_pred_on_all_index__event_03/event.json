@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__true_pred_on_all_element_equal_to_pred_on_all_index__event_03",
+  "task": "AL__true_pred_on_all_element_equal_to_pred_on_all_index",
+  "task_file": "AL__true_pred_on_all_element_equal_to_pred_on_all_index.rs",
+  "title": "Support empty and bounded windows",
+  "intent": "Generalize the equivalence to an arbitrary valid half-open window, including empty windows at either boundary.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Membership in the selected window satisfies the predicate exactly when all original indices in that window do.",
+  "affected_items": [
+    "true_pred_on_all_element_equal_to_pred_on_all_index"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers processing slices need the same property for empty windows and windows ending at the sequence length."
+}

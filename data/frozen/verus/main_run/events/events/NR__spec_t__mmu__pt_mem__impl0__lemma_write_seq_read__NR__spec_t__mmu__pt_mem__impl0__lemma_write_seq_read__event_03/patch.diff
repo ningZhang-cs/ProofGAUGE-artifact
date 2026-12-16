@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -26,7 +26,7 @@
+     pub proof fn lemma_write_seq_read(self, writes: Seq<(usize, usize)>, i: int)
+         requires
+             0 <= i < writes.len(),
+-            forall|j| #![auto] 0 <= j < writes.len() && writes[j].0 == writes[i].0 ==> i == j,
++            forall|j| #![auto] i < j < writes.len() ==> writes[j].0 != writes[i].0,
+         ensures
+             self.write_seq(writes).mem[writes[i].0] == writes[i].1
+     {

@@ -1,0 +1,56 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -11,6 +11,19 @@
+ }
+ 
+ impl PersistentMemoryByte {
++    pub open spec fn flushed(self) -> PersistentMemoryByte {
++        PersistentMemoryByte { state_at_last_flush: self.flush_byte(), outstanding_write: None }
++    }
++
++    pub fn flush(&mut self)
++        ensures *self == old(self).flushed(),
++    {
++        if let Some(b) = self.outstanding_write {
++            self.state_at_last_flush = b;
++        }
++        self.outstanding_write = None;
++    }
++
+     pub open spec fn flush_byte(self) -> u8 {
+         match self.outstanding_write {
+             None => self.state_at_last_flush,
+@@ -28,6 +41,10 @@
+         self.state.len()
+     }
+ 
++    pub open spec fn flushed(self) -> PersistentMemoryRegionView {
++        PersistentMemoryRegionView { state: self.state.map(|_i, b: PersistentMemoryByte| b.flushed()) }
++    }
++
+     pub open spec fn no_outstanding_writes_in_range(self, i: int, j: int) -> bool {
+         forall|k| i <= k < j ==> (#[trigger] self.state[k].outstanding_write).is_none()
+     }
+@@ -79,6 +96,10 @@
+         self.regions.len()
+     }
+ 
++    pub open spec fn flushed(self) -> PersistentMemoryRegionsView {
++        PersistentMemoryRegionsView { regions: self.regions.map(|_i, r: PersistentMemoryRegionView| r.flushed()) }
++    }
++
+     pub open spec fn spec_index(self, i: int) -> PersistentMemoryRegionView {
+         self.regions[i]
+     }
+@@ -120,10 +141,8 @@
+ pub proof fn lemma_if_no_outstanding_writes_then_persistent_memory_regions_view_can_only_crash_as_committed(
+     pm_regions_view: PersistentMemoryRegionsView,
+ )
+-    requires
+-        pm_regions_view.no_outstanding_writes(),
+     ensures
+-        forall|s| pm_regions_view.can_crash_as(s) ==> s == pm_regions_view.committed(),
++        forall|s| pm_regions_view.flushed().can_crash_as(s) ==> s == pm_regions_view.flushed().committed(),
+ {
+ }
+ 

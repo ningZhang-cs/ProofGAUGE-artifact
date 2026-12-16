@@ -1,0 +1,19 @@
+{
+  "event_id": "AL__entails_and_temp__event_04",
+  "task": "AL__entails_and_temp",
+  "task_file": "AL__entails_and_temp.rs",
+  "title": "Store predicate conjunction as guarded clauses",
+  "intent": "Represent temporal predicates with separate guard and body clauses, and expose the conjunction guard in the introduction rule.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A predicate holds when its guard and body hold; conjunction stores its operands as clauses and the rule establishes its guard.",
+  "affected_items": [
+    "TempPred",
+    "TempPred::new",
+    "TempPred::satisfied_by",
+    "TempPred::and",
+    "TempPred::guard_holds",
+    "entails_and_temp"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Separating a guard from a body allows clients to inspect the activation condition without unpacking a closure."
+}

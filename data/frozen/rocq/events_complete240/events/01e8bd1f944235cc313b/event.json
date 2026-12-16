@@ -1,0 +1,14 @@
+{
+  "event_id": "math_classes__theory__jections__bijective_cancel_inverse_left__event_02",
+  "task_id": "math_classes__theory__jections__bijective_cancel_inverse_left",
+  "title": "Return a normalized value when decoding",
+  "intent": "Extend decoding to return the forward image alongside the inverse result, and establish its relationship to the input.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "When decoding yields y, the returned normalized value equals both f y and the original input.",
+  "changed_symbols": [
+    "bijective_cancel_inverse_left",
+    "decode_and_normalize"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A decoder may return a normalized value together with its decoded result to avoid recomputation."
+}

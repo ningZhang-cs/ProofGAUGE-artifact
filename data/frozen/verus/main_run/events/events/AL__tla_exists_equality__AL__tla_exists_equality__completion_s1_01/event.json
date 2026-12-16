@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__tla_exists_equality__completion_s1_01",
+  "task": "AL__tla_exists_equality",
+  "task_file": "AL__tla_exists_equality.rs",
+  "title": "Distribute state lifting over universal quantification",
+  "intent": "Extend the lifting law to guarantee that universal quantification commutes with lifting as well as existential quantification.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The theorem establishes both existential and universal distribution laws for every predicate.",
+  "affected_items": [
+    "tla_forall",
+    "tla_exists_equality"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients of temporal logic often need both existential and universal lifting laws."
+}

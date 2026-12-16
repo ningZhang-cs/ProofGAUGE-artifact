@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__interState__interStateSym__event_02",
+  "task_id": "stalmarck__theories__Algorithm__interState__interStateSym",
+  "title": "Short-circuit a contradictory right operand",
+  "intent": "Add an intersection operation that returns the left operand immediately when the right operand is contradictory, and preserve semantic symmetry.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The optimized operation is symmetric up to state equivalence in both branches.",
+  "changed_symbols": [
+    "interStateFast",
+    "interStateSym"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A contradictory right input is a common special case where enumerating candidate equations is unnecessary."
+}

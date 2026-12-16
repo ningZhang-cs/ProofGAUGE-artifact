@@ -1,0 +1,15 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__spec__assumption_and_invariants_of_all_phases_is_stable__event_01",
+  "task": "AC__vreplicaset_controller__proof__liveness__spec__assumption_and_invariants_of_all_phases_is_stable",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__spec__assumption_and_invariants_of_all_phases_is_stable.rs",
+  "title": "Require controller crash protection across the cluster",
+  "intent": "Require crash protection for every controller throughout all phases.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The all-phase contract includes permanent crash disablement for every controller.",
+  "affected_items": [
+    "assumption_and_invariants_of_all_phases",
+    "assumption_and_invariants_of_all_phases_is_stable"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Operators may require all controllers to remain protected from crashes during convergence."
+}

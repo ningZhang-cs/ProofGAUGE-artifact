@@ -1,0 +1,29 @@
+--- base_task.v
++++ changed_task.v
+@@ -125,9 +125,22 @@
+ intros A R H' l; elim l; auto.
+ Qed.
+ 
++Fixpoint insertAt {A : Type} (n : nat) (bs l : list A) : list A :=
++ match n, l with
++ | O, _ => bs ++ l
++ | S _, nil => bs
++ | S k, a :: tl => a :: insertAt k bs tl
++ end.
++
++Lemma insertAt_spec : forall (A : Type) n (bs l : list A),
++ insertAt n bs l = firstn n l ++ bs ++ skipn n l.
++Proof.
++ intros A n; induction n as [|n IH]; intros bs [|a l]; simpl;
++ try rewrite app_nil_r; auto.
++ now rewrite IH.
++Qed.
++
+ Lemma monGRBarAux :
+  forall (A : Type) (R : Rel A) (l : list A),
+- GRBar A R l ->
+- forall xs bs cs : list A, l = xs ++ cs -> GRBar A R (xs ++ bs ++ cs).
+-Proof.
+-Admitted.
++ GRBar A R l -> forall n bs, GRBar A R (insertAt n bs l).
++Proof. Admitted.

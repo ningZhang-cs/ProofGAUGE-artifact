@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -60,8 +60,10 @@
+   eapply IHn. lia.
+ Qed.
+ 
++Definition drop_through {T} (n : nat) (xs : list T) : list T :=
++  skipn (S n) xs.
++
+ Lemma skipn_app_L : forall T n (a b : list T),
+-  n <= length a ->
+-  skipn n (a ++ b) = (skipn n a) ++ b.
+-Proof.
+-Admitted.
++  n < length a ->
++  drop_through n (a ++ b) = drop_through n a ++ b.
++Proof. Admitted.

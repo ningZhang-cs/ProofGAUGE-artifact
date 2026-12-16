@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -939,6 +939,8 @@
+ Qed.
+ 
+ 
+-Lemma Zmin_cancel_Zlt : forall x y : Z, (- x < - y)%Z -> (y < x)%Z.
+-Proof.
+-Admitted.
++Definition Zneg_ltb (x y : Z) : bool := Z.ltb (- x) (- y).
++
++Lemma Zmin_cancel_Zlt : forall x y : Z,
++ Zneg_ltb x y = true <-> (y < x)%Z.
++Proof. Admitted.

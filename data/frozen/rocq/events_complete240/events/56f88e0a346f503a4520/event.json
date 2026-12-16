@@ -1,0 +1,15 @@
+{
+  "event_id": "hoare_tut__exgcd__gcd_total_proof__event_03",
+  "task_id": "hoare_tut__exgcd__gcd_total_proof",
+  "title": "Handle nonnegative inputs",
+  "intent": "Wrap the subtraction loop with zero checks so inputs with either operand zero also terminate.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Every pair of nonnegative inputs, including two zeros, terminates with a gcd in X.",
+  "changed_symbols": [
+    "gcd_nonnegative",
+    "gcd_positive_total",
+    "gcd_total_proof"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Zero is a standard input to gcd but the subtraction loop alone cannot terminate on a single zero."
+}

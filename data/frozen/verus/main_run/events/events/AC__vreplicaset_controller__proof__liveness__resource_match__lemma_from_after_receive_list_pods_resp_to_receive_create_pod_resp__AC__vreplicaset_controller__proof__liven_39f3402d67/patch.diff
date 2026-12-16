@@ -1,0 +1,34 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -4902,7 +4902,7 @@
+ 
+ 
+ pub proof fn lemma_from_after_receive_list_pods_resp_to_receive_create_pod_resp(
+-    vrs: VReplicaSetView, spec: TempPred<ClusterState>, cluster: Cluster, controller_id: int, diff: int
++    vrs: VReplicaSetView, spec: TempPred<ClusterState>, cluster: Cluster, controller_id: int, remaining: nat
+ )
+     requires
+         spec.entails(always(lift_action(cluster.next()))),
+@@ -4930,19 +4930,18 @@
+         spec.entails(always(lift_state(Cluster::etcd_is_finite()))),
+         spec.entails(always(lift_state(vrs_in_ongoing_reconciles_does_not_have_deletion_timestamp(vrs, controller_id)))),
+         spec.entails(always(lift_state(no_other_pending_request_interferes_with_vrs_reconcile(vrs, controller_id)))),
+-        diff < 0,
+     ensures
+         spec.entails(
+             lift_state(
+                 |s: ClusterState| {
+                     &&& exists_resp_in_flight_at_after_list_pods_step(vrs, controller_id)(s)
+-                    &&& num_diff_pods_is(vrs, diff)(s)
++                    &&& num_diff_pods_is(vrs, -((remaining as int) + 1))(s)
+                 }
+             ).leads_to(
+                 lift_state(
+                     |s: ClusterState| {
+-                        &&& exists_ok_resp_in_flight_at_after_create_pod_step(vrs, controller_id, (abs(diff) - 1) as nat)(s)
+-                        &&& num_diff_pods_is(vrs, diff + 1)(s)
++                        &&& exists_ok_resp_in_flight_at_after_create_pod_step(vrs, controller_id, remaining)(s)
++                        &&& num_diff_pods_is(vrs, -(remaining as int))(s)
+                     }
+                 )
+             )

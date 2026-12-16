@@ -1,0 +1,27 @@
+--- base_task.v
++++ changed_task.v
+@@ -248,11 +248,22 @@
+ (* The typing judgement is compatible with substitution, i.e., substituting a
+    well-typed term for a term variable. *)
+ 
+-Lemma substitution:
++Lemma substitution_single:
+   forall E x t2 T1 T2,
+   j (insert x T1 E) t2 T2 ->
+   forall t1,
+   j E t1 T1 ->
+   j E (subst t1 x t2) T2.
+ Proof.
+-Admitted.
++  do 5 intro; intro h; dependent induction h; intros; simpl_subst_goal;
++  try solve [ econstructor; eauto using weakening with insert_insert ].
++  unfold subst_idx. dblib_by_cases; lookup_insert_all; eauto with j.
++Qed.
++
++Lemma substitution:
++  forall E x t2 u2 T1 T2 U2,
++  j (insert x T1 E) t2 T2 ->
++  j (insert x T1 E) u2 U2 ->
++  forall t1, j E t1 T1 ->
++  j E (subst t1 x t2) T2 /\ j E (subst t1 x u2) U2.
++Proof. Admitted.

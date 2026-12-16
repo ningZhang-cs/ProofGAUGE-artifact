@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__Cardinals__le_cardinal_antisym__event_02",
+  "task_id": "zorns_lemma__Cardinals__le_cardinal_antisym",
+  "title": "Expose the canonical Cantor–Schröder–Bernstein map",
+  "intent": "Return the library’s specific constructed map as the bijection, so downstream clients can refer to its pointwise behavior.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The canonical CSB map is bijective and witnesses equality of the input types’ cardinals.",
+  "changed_symbols": [
+    "le_cardinal_antisym"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients inspecting the constructed equivalence need a stable named map rather than an arbitrary existential witness."
+}

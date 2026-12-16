@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__Rex__polf_test2__event_03",
+  "task_id": "poltac__Rex__polf_test2",
+  "title": "Handle a zero scaling input",
+  "intent": "Extend the cancellation result to nonnegative inputs, explicitly accounting for the zero case.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "If x is nonnegative and x <= x*y, then x is zero or the multiplier is at least one.",
+  "changed_symbols": [
+    "polf_test2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A nonnegative input naturally includes zero, where cancellation cannot constrain the multiplier."
+}

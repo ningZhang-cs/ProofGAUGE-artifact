@@ -1,0 +1,28 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -719,12 +719,24 @@
+ 
+ 
+ // File: controllers/vreplicaset_controller/proof/predicate.rs
++// The runtime scheduler batches two transitions per rely check.
++pub open spec fn rely_batch_steps() -> nat { 2 }
++pub fn advance_rely_batch(cursor: u64) -> (next: u64)
++    requires cursor <= u64::MAX - 2,
++    ensures next as nat == cursor as nat + rely_batch_steps(),
++{ cursor + 2 }
++
+ pub open spec fn lifted_vrs_rely_condition_action(cluster: Cluster, controller_id: int) -> TempPred<ClusterState> {
+-    lift_action(|s, s_prime| {
++    TempPred::new(|ex: Execution<ClusterState>| {
++        let s = ex.head();
++        let s_prime = ex.head_next();
++        let s_last = (ex.nat_to_state)(rely_batch_steps());
+         (forall |other_id| cluster.controller_models.remove(controller_id).contains_key(other_id)
+             ==> #[trigger] vrs_rely(other_id)(s))
+         && (forall |other_id| cluster.controller_models.remove(controller_id).contains_key(other_id)
+                 ==> #[trigger] vrs_rely(other_id)(s_prime))
++        && (forall |other_id| cluster.controller_models.remove(controller_id).contains_key(other_id)
++                ==> #[trigger] vrs_rely(other_id)(s_last))
+     })
+ }
+ 

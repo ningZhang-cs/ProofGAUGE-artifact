@@ -1,0 +1,17 @@
+{
+  "event_id": "MA__commit_mask__impl__create_empty__event_04",
+  "task": "MA__commit_mask__impl__create_empty",
+  "task_file": "MA__commit_mask__impl__create_empty.rs",
+  "title": "Store logical bits in sixteen half words",
+  "intent": "Replace eight 64-bit logical chunks with sixteen 32-bit logical chunks while retaining the 512-slot abstract view. Update the view mapping and reset loop to use the new layout.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "All sixteen words are cleared and the resulting abstract set is empty; slot indices are mapped in 32-bit chunks.",
+  "affected_items": [
+    "CommitMask::mask",
+    "CommitMask::view",
+    "CommitMask::lemma_view",
+    "CommitMask::create_empty"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A bitmap may use narrower logical chunks to match an external storage layout while preserving its logical capacity."
+}

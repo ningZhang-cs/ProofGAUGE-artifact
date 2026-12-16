@@ -1,0 +1,14 @@
+{
+  "event_id": "sudoku__theories__Div__mod_mult_comp__event_04",
+  "task_id": "sudoku__theories__Div__mod_mult_comp",
+  "title": "Return quotient and remainder together",
+  "intent": "Introduce a paired division result and state the shift law over that representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Adding p*m increases the quotient by m while preserving the remainder, returned as one pair.",
+  "changed_symbols": [
+    "div_mod_pair",
+    "mod_mult_comp"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Division APIs commonly package quotient and remainder together for consumers."
+}

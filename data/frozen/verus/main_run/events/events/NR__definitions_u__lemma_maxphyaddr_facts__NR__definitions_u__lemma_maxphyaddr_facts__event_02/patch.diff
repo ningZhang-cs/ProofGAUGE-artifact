@@ -1,0 +1,28 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -15,7 +15,7 @@
+         32 <= MAX_PHYADDR_WIDTH <= 52,
+         ;
+ 
+-pub spec const MAX_PHYADDR_SPEC: usize = ((1usize << MAX_PHYADDR_WIDTH) - 1usize) as usize;
++pub spec const MAX_PHYADDR_SPEC: usize = ((1usize << MAX_PHYADDR_WIDTH) - 0x1000usize) as usize;
+ 
+ #[verifier::when_used_as_spec(MAX_PHYADDR_SPEC)]
+ pub exec const MAX_PHYADDR: usize ensures MAX_PHYADDR == MAX_PHYADDR_SPEC {
+@@ -24,12 +24,14 @@
+     }
+     assert(1usize << 32 == 0x100000000) by (compute);
+     assert(forall|m:usize,n:usize|  n < m < 64 ==> 1usize << n < 1usize << m) by (bit_vector);
+-    (1usize << MAX_PHYADDR_WIDTH) - 1usize
++    (1usize << MAX_PHYADDR_WIDTH) - 0x1000usize
+ }
+ 
+ // File: definitions_u.rs
+ pub proof fn lemma_maxphyaddr_facts()
+-    ensures 0xFFFFFFFF <= MAX_PHYADDR <= 0xFFFFFFFFFFFFF
++    ensures
++        0xFFFFF000 <= MAX_PHYADDR <= 0xFFFFFFFFFF000,
++        MAX_PHYADDR & 0xFFF == 0,
+ {
+ }
+ 

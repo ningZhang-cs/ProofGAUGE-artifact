@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__restrictState__contradictoryAddEq__event_02",
+  "task_id": "stalmarck__theories__Algorithm__restrictState__contradictoryAddEq",
+  "title": "Reject a conflicting insertion",
+  "intent": "Change equation insertion to reject an equation that would introduce a contradiction. Specify how contradiction in the returned state relates to the original state.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The guarded insertion returns the original state on conflict and otherwise inserts the equation; its result is contradictory exactly when the input was.",
+  "changed_symbols": [
+    "addEqChecked",
+    "contradictoryAddEq"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "The state update API must retain a usable correctness guarantee as callers and data handling evolve."
+}

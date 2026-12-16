@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__sTactic__Contradict1__event_04",
+  "task_id": "bertrand__theories__sTactic__Contradict1",
+  "title": "Package conflict evidence",
+  "intent": "Represent the evidence and its incompatibility with a candidate together in a conflict record.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A conflict record for a proposition is sufficient to refute that proposition.",
+  "changed_symbols": [
+    "conflict_evidence",
+    "Contradict1"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Packaging related evidence and its incompatibility makes conflict witnesses easier to pass between tactics and lemmas."
+}

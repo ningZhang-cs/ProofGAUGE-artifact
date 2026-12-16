@@ -1,0 +1,13 @@
+{
+  "event_id": "huffman__theories__Ordered__ordered_map_inv__event_03",
+  "task_id": "huffman__theories__Ordered__ordered_map_inv",
+  "title": "Allow a terminal upper bound after mapping",
+  "intent": "Support adding a final sentinel after the mapped list, including when the input is empty.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The mapped list followed by the sentinel is ordered when every input maps below the sentinel.",
+  "changed_symbols": [
+    "ordered_map_inv"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Appending a sentinel is common when terminating an ordered stream or preparing a merge boundary."
+}

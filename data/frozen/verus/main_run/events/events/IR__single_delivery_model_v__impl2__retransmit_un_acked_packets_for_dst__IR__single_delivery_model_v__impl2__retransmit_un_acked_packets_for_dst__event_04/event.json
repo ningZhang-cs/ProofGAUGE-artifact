@@ -1,0 +1,16 @@
+{
+  "event_id": "IR__single_delivery_model_v__impl2__retransmit_un_acked_packets_for_dst__event_04",
+  "task": "IR__single_delivery_model_v__impl2__retransmit_un_acked_packets_for_dst",
+  "task_file": "IR__single_delivery_model_v__impl2__retransmit_un_acked_packets_for_dst.rs",
+  "title": "Wrap pending messages in a queue",
+  "intent": "Move the unacknowledged message vector into a dedicated pending-queue representation and update retransmission to use it.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Retransmission reads pending messages from the queue wrapper while preserving the same abstract packets and ordering.",
+  "affected_items": [
+    "PendingQueue",
+    "CAckState",
+    "CSingleDelivery::retransmit_un_acked_packets_for_dst"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A dedicated queue type provides a place to evolve pending-message storage without exposing a raw vector as the entire state."
+}

@@ -1,0 +1,16 @@
+{
+  "event_id": "VE__regular__repetition__impl15__lemma_serialize_add__event_04",
+  "task": "VE__regular__repetition__impl15__lemma_serialize_add",
+  "task_file": "VE__regular__repetition__impl15__lemma_serialize_add.rs",
+  "title": "Model repeated serialization from the first item",
+  "intent": "Refactor the repetition serialization model into a head-recursive sequence function.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The serializer still concatenates item encodings in order, and its prepend law is proved against the new representation.",
+  "affected_items": [
+    "serialize_items",
+    "RepeatN::spec_serialize",
+    "Repeat::lemma_serialize_add"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A head-recursive model mirrors streaming serialization and supports proofs by consuming the first item."
+}

@@ -1,0 +1,19 @@
+--- base_task.v
++++ changed_task.v
+@@ -44,6 +44,15 @@
+ Qed.
+ 
+ 
+-Lemma Qle_Zero_Qminus: forall x y: Q,  Zero <= y-x -> x <= y.
++Record Qoffset := {
++  offset_origin : Q;
++  offset_delta : Q
++}.
++
++Definition Qoffset_end (span : Qoffset) : Q :=
++  offset_origin span + offset_delta span.
++
++Lemma Qle_Zero_Qminus: forall span : Qoffset,
++  Zero <= offset_delta span <-> offset_origin span <= Qoffset_end span.
+ Proof.
+ Admitted.

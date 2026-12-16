@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__Gcd__gcd_inv_Or_aux__event_02",
+  "task_id": "bertrand__theories__Gcd__gcd_inv_Or_aux",
+  "title": "Stop subtraction when operands are equal",
+  "intent": "Add an equal-input terminal rule and restrict the right subtraction step to strictly larger left operands.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Equal inputs terminate directly, while unequal positive inputs continue through the subtraction rules; the zero-right result remains correct.",
+  "changed_symbols": [
+    "gcd_spec",
+    "gcd_inv_Or_aux"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients and implementations of gcd traces need stable, explicit behavior as the interface and execution rules evolve."
+}

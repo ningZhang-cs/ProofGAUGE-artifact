@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__verus_extra__lemma_to_set_distributes_over_addition__event_03",
+  "task": "IR__verus_extra__lemma_to_set_distributes_over_addition",
+  "task_file": "IR__verus_extra__lemma_to_set_distributes_over_addition.rs",
+  "title": "Support splits at either endpoint",
+  "intent": "Extend the lemma to characterize a concatenation split at any valid index, including zero and the full length.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For every split index from zero through the total length, the union of the two slice sets is the concatenated set.",
+  "affected_items": [
+    "lemma_to_set_distributes_over_addition"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Partitioning a buffer must handle empty prefixes and suffixes without special client preconditions."
+}

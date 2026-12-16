@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__unionState__unionStatePEq__event_03",
+  "task_id": "stalmarck__theories__Algorithm__unionState__unionStatePEq",
+  "title": "Support absent union operands",
+  "intent": "Allow optional operands and interpret a missing state as the empty equation list; preserve union equality across equivalent normalized operands.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Unions remain semantically equal when either operand is absent or represented by an equivalent state.",
+  "changed_symbols": [
+    "stateOrEmpty",
+    "unionStatePEq"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Optional operands naturally arise when collecting equations from an absent branch."
+}

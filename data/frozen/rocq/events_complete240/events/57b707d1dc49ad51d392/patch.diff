@@ -1,0 +1,20 @@
+--- base_task.v
++++ changed_task.v
+@@ -281,10 +281,11 @@
+ Qed.
+ 
+ Theorem equalBeforeMakeTriplets :
+- forall (f g : rNat -> bool) (e : rExpr) (l : list triplet) 
++ forall (f g : rNat -> bool) (e : rExpr) (l : list triplet)
+    (n : rNat) (s : rZ),
+- equalBefore (rnext (maxVar e)) f g ->
+- realizeTriplets f l ->
+- realizeTriplets g l -> makeTriplets e = tRC l s n -> rZEval f s = rZEval g s.
+-Proof.
+-Admitted.
++ makeTriplets e = tRC l s n ->
++ ((equalBefore (rnext (maxVar e)) f g /\
++   realizeTriplets f l /\ realizeTriplets g l) \/
++  (exists i, e = rV i /\ f i = g i)) ->
++ rZEval f s = rZEval g s.
++Proof. Admitted.

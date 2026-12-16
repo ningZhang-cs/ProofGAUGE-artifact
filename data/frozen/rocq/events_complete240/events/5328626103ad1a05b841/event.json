@@ -1,0 +1,15 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Zaux__Zgt_mult_reg_absorb_l__event_03",
+  "task_id": "qarith_stern_brocot__theories__Zaux__Zgt_mult_reg_absorb_l",
+  "title": "Handle zero as a nonnegative factor",
+  "intent": "Extend the cancellation characterization to nonnegative factors, including zero.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For a nonnegative factor, a strict scaled comparison holds exactly when the factor is positive and x is greater than y.",
+  "changed_symbols": [
+    "projP1",
+    "projP2",
+    "Zgt_mult_reg_absorb_l"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Integer comparison helpers evolve as clients require stronger guarantees, executable checks, boundary cases, or more precise factor types."
+}

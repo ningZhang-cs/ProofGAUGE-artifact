@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__leads_to_stable__event_03",
+  "task": "AL__leads_to_stable",
+  "task_file": "AL__leads_to_stable.rs",
+  "title": "Accept an initially global invariant",
+  "intent": "Allow the theorem to apply when q already holds globally, even if a separate leads-to assumption is unavailable.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Either global q or the original progress condition suffices to establish eventual stable q.",
+  "affected_items": [
+    "leads_to_stable"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Systems initialized in the target invariant should not need to establish a separate progress hypothesis."
+}

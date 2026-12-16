@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__tla_forall_leads_to_equality1__event_03",
+  "task": "AL__tla_forall_leads_to_equality1",
+  "task_file": "AL__tla_forall_leads_to_equality1.rs",
+  "title": "Support an empty finite trigger set",
+  "intent": "Specialize the rule to a finite indexed trigger family and explicitly guarantee vacuous progress when the family is empty.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The distribution law holds for every length, including zero, where progress is true for any execution.",
+  "affected_items": [
+    "tla_forall_leads_to_equality1"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A dynamically sized collection can have no active members during startup or shutdown."
+}

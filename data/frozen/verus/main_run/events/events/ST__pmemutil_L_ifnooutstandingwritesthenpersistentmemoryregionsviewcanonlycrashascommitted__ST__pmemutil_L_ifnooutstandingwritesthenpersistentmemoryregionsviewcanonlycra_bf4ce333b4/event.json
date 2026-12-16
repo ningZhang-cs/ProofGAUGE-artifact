@@ -1,0 +1,15 @@
+{
+  "event_id": "ST__pmemutil_L_ifnooutstandingwritesthenpersistentmemoryregionsviewcanonlycrashascommitted__event_03",
+  "task": "ST__pmemutil_L_ifnooutstandingwritesthenpersistentmemoryregionsviewcanonlycrashascommitted",
+  "task_file": "ST__pmemutil_L_ifnooutstandingwritesthenpersistentmemoryregionsviewcanonlycrashascommitted.rs",
+  "title": "Permit omitted empty trailing regions",
+  "intent": "Allow crash snapshots to omit a trailing suffix of empty regions, and adapt the uniqueness guarantee to the represented prefix.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A snapshot may omit only empty trailing regions and, without pending writes, equals the corresponding prefix of the committed collection.",
+  "affected_items": [
+    "PersistentMemoryRegionsView::can_crash_as",
+    "lemma_if_no_outstanding_writes_then_persistent_memory_regions_view_can_only_crash_as_committed"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Snapshot serializers often omit empty trailing storage regions to avoid redundant entries."
+}

@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -39,6 +39,7 @@
+ intros H'2; elim H'2.
+ Qed.
+ 
+-Lemma in_rev : forall (A : Type) (a : A) (l : list A), In a l -> In a (rev l).
++Lemma in_rev : forall (A : Type) (a : A) (l : list A),
++ In a l <-> In a (rev l).
+ Proof.
+ Admitted.

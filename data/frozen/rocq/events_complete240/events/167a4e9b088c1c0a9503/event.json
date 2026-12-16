@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__Check128__prime_between_correct__event_02",
+  "task_id": "bertrand__theories__Check128__prime_between_correct",
+  "title": "Search a half-open interval",
+  "intent": "Change the search length to count candidates in a half-open interval.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The Boolean indicates whether a prime exists from n inclusive to n + m exclusive, including an empty interval when m is zero.",
+  "changed_symbols": [
+    "prime_between",
+    "prime_between_correct"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A search API can evolve as callers need clearer interval semantics and usable guarantees."
+}

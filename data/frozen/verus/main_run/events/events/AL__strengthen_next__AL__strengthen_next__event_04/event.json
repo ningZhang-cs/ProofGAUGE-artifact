@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__strengthen_next__event_04",
+  "task": "AL__strengthen_next",
+  "task_file": "AL__strengthen_next.rs",
+  "title": "Represent strengthened transitions with an action combinator",
+  "intent": "Construct the strengthened transition directly from the action and invariant instead of passing an independently defined predicate and equivalence assumptions.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The rule establishes the canonical action that conjoins each transition with its source-state invariant.",
+  "affected_items": [
+    "action_with_invariant",
+    "strengthen_next"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A shared action combinator eliminates duplicated predicate definitions and makes the strengthened relation explicit to clients."
+}

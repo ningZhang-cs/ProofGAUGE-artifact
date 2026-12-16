@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Ordinal_theory__IN_Vee_Succ__event_04",
+  "task_id": "zfc__Ordinal_theory__IN_Vee_Succ",
+  "title": "Represent bounded ordinal witnesses by successor membership",
+  "intent": "Package a bounded ordinal witness as membership in Succ E and update the introduction theorem to consume that representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A successor member Y whose Vee stage contains X as a subset witnesses membership of X in Vee (Succ E).",
+  "changed_symbols": [
+    "IN_Vee_Succ",
+    "BoundedOrdinal"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Bundling related ordinal and inclusion conditions in a single membership predicate simplifies passing witnesses between APIs."
+}

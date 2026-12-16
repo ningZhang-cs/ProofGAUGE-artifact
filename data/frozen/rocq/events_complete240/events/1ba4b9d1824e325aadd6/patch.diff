@@ -1,0 +1,21 @@
+--- base_task.v
++++ changed_task.v
+@@ -272,9 +272,13 @@
+   intros a l H; rewrite app_length, length_map, H; auto.
+ Qed.
+ 
++Definition list_prod_where {A B : Set} (keep : A * B -> bool)
++    (l1 : list A) (l2 : list B) : list (A * B) :=
++  filter keep (list_prod l1 l2).
++
+ Theorem in_list_prod_inv:
+- forall (A B : Set) a l1 l2,
+- In a (list_prod l1 l2) ->
+-  (exists b : A , exists c : B , a = (b, c) /\ (In b l1 /\ In c l2)  ).
+-Proof.
+-Admitted.
++ forall (A B : Set) (keep : A * B -> bool) (a : A * B) l1 l2,
++ In a (list_prod_where keep l1 l2) ->
++ exists b : A, exists c : B,
++   a = (b, c) /\ In b l1 /\ In c l2 /\ keep (b, c) = true.
++Proof. Admitted.

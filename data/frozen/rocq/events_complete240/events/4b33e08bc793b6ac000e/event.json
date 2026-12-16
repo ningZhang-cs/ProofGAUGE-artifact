@@ -1,0 +1,13 @@
+{
+  "event_id": "reglang__theories__wmso__mso_dec__event_02",
+  "task_id": "reglang__theories__wmso__mso_dec",
+  "title": "Expose an executable satisfiability check",
+  "intent": "Expose the DFA inhabitation result as a Boolean check with a reflection theorem.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The Boolean check returns true exactly for satisfiable formulas.",
+  "changed_symbols": [
+    "mso_dec"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers can run a Boolean automaton check directly and use reflection in proofs."
+}

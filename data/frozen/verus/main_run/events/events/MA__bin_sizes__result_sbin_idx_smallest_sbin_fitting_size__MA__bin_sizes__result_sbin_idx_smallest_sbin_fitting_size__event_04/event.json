@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__result_sbin_idx_smallest_sbin_fitting_size__event_04",
+  "task": "MA__bin_sizes__result_sbin_idx_smallest_sbin_fitting_size",
+  "task_file": "MA__bin_sizes__result_sbin_idx_smallest_sbin_fitting_size.rs",
+  "title": "Check the range from its upper end",
+  "intent": "Represent the same half-open range check by peeling off the last size instead of the first.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The check covers the same half-open interval, and its pointwise guarantee remains valid with the new recursion.",
+  "affected_items": [
+    "check_sbin_idx_smallest_sbin_fitting_size",
+    "result_sbin_idx_smallest_sbin_fitting_size"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A reverse traversal matches clients that process sizes from largest to smallest."
+}

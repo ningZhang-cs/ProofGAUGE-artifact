@@ -1,0 +1,15 @@
+{
+  "event_id": "NR__extra__lemma_set_of_first_n_nat_is_finite__event_02",
+  "task": "NR__extra__lemma_set_of_first_n_nat_is_finite",
+  "task_file": "NR__extra__lemma_set_of_first_n_nat_is_finite.rs",
+  "title": "Build a prefix index vector",
+  "intent": "Add an executable operation that produces the indices below a machine-sized bound, and strengthen the finiteness lemma with the upper bound needed to relate the mathematical set to the vector length.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The vector contains each index from zero to n exclusively, in order; the corresponding set is finite and its cardinality is at most the vector length.",
+  "affected_items": [
+    "lemma_set_of_first_n_nat_is_finite",
+    "prefix_indices"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Code that materializes a bounded range needs both executable indices and a connection to the finite set used by specifications."
+}

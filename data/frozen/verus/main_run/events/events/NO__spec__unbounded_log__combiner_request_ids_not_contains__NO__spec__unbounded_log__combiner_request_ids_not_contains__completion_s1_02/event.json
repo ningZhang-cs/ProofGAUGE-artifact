@@ -1,0 +1,15 @@
+{
+  "event_id": "NO__spec__unbounded_log__combiner_request_ids_not_contains__completion_s1_02",
+  "task": "NO__spec__unbounded_log__combiner_request_ids_not_contains",
+  "task_file": "NO__spec__unbounded_log__combiner_request_ids_not_contains.rs",
+  "title": "Represent request IDs by direct map membership",
+  "intent": "Define the collected IDs directly from the queued operations of all map entries, and support the freshness lemma for infinite as well as finite maps.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A request ID is collected exactly when some combiner queues it; freshness is equivalent to absence for any map.",
+  "affected_items": [
+    "combiner_request_ids",
+    "combiner_request_ids_not_contains"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A direct set comprehension removes dependence on recursive map traversal and permits specifications over maps without a finiteness assumption."
+}

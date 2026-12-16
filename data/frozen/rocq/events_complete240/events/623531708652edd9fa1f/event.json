@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__restrictState__contradictoryAddEq__event_01",
+  "task_id": "stalmarck__theories__Algorithm__restrictState__contradictoryAddEq",
+  "title": "Characterize contradictory insertions",
+  "intent": "Strengthen the insertion contract to characterize exactly when adding an equation makes a state contradictory.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "An insertion is contradictory if and only if its endpoints were already related as complements.",
+  "changed_symbols": [
+    "contradictoryAddEq"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "The state update API must retain a usable correctness guarantee as callers and data handling evolve."
+}

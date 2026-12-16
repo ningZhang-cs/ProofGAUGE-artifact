@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -17,6 +17,10 @@
+ End size_seq.
+ Parametricity size_seq.
+ 
+-Lemma size_seqE T (s : seq T) : (@size_seq _ _ 0%N 1%N addn) s = size s.
++Definition size_seq_option T (s : option (seq T)) : nat :=
++  if s is Some xs then (@size_seq _ _ 0%N 1%N addn) xs else 0%N.
++
++Lemma size_seqE T (s : option (seq T)) :
++  @size_seq_option T s = size (odflt [::] s).
+ Proof.
+ Admitted.

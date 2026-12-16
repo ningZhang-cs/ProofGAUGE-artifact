@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__leads_to_always_combine__event_03",
+  "task": "AL__leads_to_always_combine",
+  "task_file": "AL__leads_to_always_combine.rs",
+  "title": "Handle already-stable initial executions",
+  "intent": "Expose the zero-wait case where both properties already hold forever, even if the trigger never occurs.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A specification with both invariants entails their combined invariant immediately.",
+  "affected_items": [
+    "always_combine_initial",
+    "leads_to_always_combine"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An invariant can hold from the initial state without any triggering event."
+}

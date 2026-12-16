@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -109,8 +109,11 @@
+ unfold GRBar in H'3; apply H'3; auto.
+ Qed.
+ 
++Definition pushTwice {A : Type} (a : A) (l : list A) : list A :=
++  a :: a :: l.
++
+ Lemma consGRBar :
+  forall (A : Type) (R : Rel A) (l : list A),
+- GRBar A R l -> forall a : A, GRBar A R (a :: l).
++ GRBar A R l -> forall a : A, GRBar A R (pushTwice a l).
+ Proof.
+ Admitted.

@@ -1,0 +1,10 @@
+{
+  "artifact": "ProofGAUGE frozen paper artifacts",
+  "index": "data/frozen/proofgauge-v1/manifest.json",
+  "datasets": {
+    "verus": "data/frozen/verus/main_run",
+    "rocq": "data/frozen/rocq"
+  },
+  "results": "data/frozen/paper-results",
+  "description": "Unified symmetric Verus + Rocq benchmark rerun (gpt-6.1-terra, strict 300s budget, zero extra skills)."
+}

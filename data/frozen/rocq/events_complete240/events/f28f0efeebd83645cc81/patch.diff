@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -18,6 +18,5 @@
+ 
+ Lemma monExistsL1 :
+  forall (A : Type) (P : Pred A) (xs bs : list A),
+- ExistsL A P bs -> ExistsL A P (xs ++ bs).
+-Proof.
+-Admitted.
++ (ExistsL A P xs + ExistsL A P bs)%type -> ExistsL A P (xs ++ bs).
++Proof. Admitted.

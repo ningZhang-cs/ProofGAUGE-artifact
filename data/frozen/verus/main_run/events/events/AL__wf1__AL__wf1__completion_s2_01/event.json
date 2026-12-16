@@ -1,0 +1,16 @@
+{
+  "event_id": "AL__wf1__completion_s2_01",
+  "task": "AL__wf1",
+  "task_file": "AL__wf1.rs",
+  "title": "Group transition relations and require progress steps to be system steps",
+  "intent": "Represent the system and progress relations together in a TransitionRules value. Require progress steps to be system steps and state the progress-to-goal premise directly over that relation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "wf1 accepts well-formed transition rules whose forward relation is contained in next, and establishes that p leads to q under the revised transition and fairness premises.",
+  "affected_items": [
+    "TransitionRules",
+    "TransitionRules::well_formed",
+    "wf1"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A transition-system API can package related relations and make explicit that designated progress steps are valid system transitions, avoiding inconsistent relation pairs at call sites."
+}

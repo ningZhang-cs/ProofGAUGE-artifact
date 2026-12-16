@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__verus_extra__lemma_seq_fold_left_sum_le__event_04",
+  "task": "IR__verus_extra__lemma_seq_fold_left_sum_le",
+  "task_file": "IR__verus_extra__lemma_seq_fold_left_sum_le.rs",
+  "title": "Represent totals as mapped prefix sums",
+  "intent": "Expose a recursive sum of mapped values and prove bounds for every prefix.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Each mapped prefix sum is at most init plus its length times high.",
+  "affected_items": [
+    "mapped_sum",
+    "lemma_seq_fold_left_sum_le"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A reusable mapped-sum representation lets clients refer to intermediate prefix totals."
+}

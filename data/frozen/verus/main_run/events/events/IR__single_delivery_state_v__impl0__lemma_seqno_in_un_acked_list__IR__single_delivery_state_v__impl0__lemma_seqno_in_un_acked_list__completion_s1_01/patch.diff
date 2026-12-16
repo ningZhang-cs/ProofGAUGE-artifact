@@ -1,0 +1,31 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -219,8 +219,8 @@
+     {
+         forall|i: int, j: int|
+             #![auto]
+-            0 <= i && j == i + 1 && j < list.len() ==> list[i].arrow_Message_seqno() as int + 1
+-                == list[j].arrow_Message_seqno() as int
++            0 <= i && j == i + 1 && j < list.len() ==> list[i].arrow_Message_seqno() as int
++                == list[j].arrow_Message_seqno() as int + 1
+     }
+ 
+     pub open spec fn un_acked_valid(msg: &CSingleMessage) -> bool {
+@@ -250,7 +250,7 @@
+         &&& Self::un_acked_list_valid_for_dst(msgs, dst)
+         &&& num_packets_acked as int + msgs.len() as int
+             <= AbstractParameters::static_params().max_seqno
+-        &&& (msgs.len() > 0 ==> msgs[0].arrow_Message_seqno() == num_packets_acked + 1)
++        &&& (msgs.len() > 0 ==> msgs[msgs.len() - 1].arrow_Message_seqno() == num_packets_acked + 1)
+     }
+ 
+     pub open spec fn valid(&self, dst: AbstractEndPoint) -> bool {
+@@ -263,7 +263,7 @@
+             self.valid(dst),
+             0 <= k < self.un_acked@.len(),
+         ensures
+-            self.un_acked@[k].arrow_Message_seqno() == self.num_packets_acked + k + 1,
++            self.un_acked@[k].arrow_Message_seqno() == self.num_packets_acked + self.un_acked@.len() - k,
+     {
+     }
+ }

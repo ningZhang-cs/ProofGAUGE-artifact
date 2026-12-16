@@ -1,0 +1,13 @@
+{
+  "event_id": "ext_lib__theories__Data__Prop__forall_impl__event_02",
+  "task_id": "ext_lib__theories__Data__Prop__forall_impl",
+  "title": "Transport over a filtered list",
+  "intent": "Restrict universal transport to the elements selected by a boolean filter. The implication is only required for selected elements.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Every element retained by filter satisfies Q when all input elements satisfy P and the selected elements map from P to Q.",
+  "changed_symbols": [
+    "forall_impl"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A list-processing API can introduce a boolean selection step and require guarantees only for retained records."
+}

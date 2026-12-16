@@ -1,0 +1,16 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -134,10 +134,10 @@
+ 
+ proof fn always_p_or_eventually_q<T>(ex: Execution<T>, next: TempPred<T>, p: TempPred<T>, q: TempPred<T>)
+     requires
+-        always(p.and(next).implies(later(p).or(later(q)))).satisfied_by(ex),
++        always(p.and(next).implies(q.or(later(p)).or(later(q)))).satisfied_by(ex),
+         always(next).satisfied_by(ex),
+     ensures always(p.implies(always(p).or(eventually(q)))).satisfied_by(ex),
+ {
+ }
+ 
+-}
++}
+\ No newline at end of file

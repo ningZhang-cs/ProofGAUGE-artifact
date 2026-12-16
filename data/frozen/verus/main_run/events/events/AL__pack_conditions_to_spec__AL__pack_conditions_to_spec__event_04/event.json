@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__pack_conditions_to_spec__event_04",
+  "task": "AL__pack_conditions_to_spec",
+  "task_file": "AL__pack_conditions_to_spec.rs",
+  "title": "Represent progress with absolute witness positions",
+  "intent": "Express leads-to using an absolute witness index at or after each antecedent position.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Each antecedent occurrence has a consequent witness at an absolute position no earlier than that occurrence, and the packing rule proves this representation.",
+  "affected_items": [
+    "TempPred::leads_to",
+    "pack_conditions_to_spec"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Absolute positions let progress specifications share indices with other execution properties."
+}

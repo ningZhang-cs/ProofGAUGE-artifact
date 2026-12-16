@@ -1,0 +1,14 @@
+{
+  "event_id": "sudoku__theories__Div__div_lt__event_04",
+  "task_id": "sudoku__theories__Div__div_lt",
+  "title": "Return division results as a pair",
+  "intent": "Package quotient and remainder together and adapt div_lt to the quotient projection.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The first component of divmod remains below c when a is below b times c.",
+  "changed_symbols": [
+    "divmod",
+    "div_lt"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A combined quotient and remainder interface makes both outputs available through one result value."
+}

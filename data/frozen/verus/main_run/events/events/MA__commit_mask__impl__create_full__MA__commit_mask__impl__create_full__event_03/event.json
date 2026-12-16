@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__impl__create_full__event_03",
+  "task": "MA__commit_mask__impl__create_full",
+  "task_file": "MA__commit_mask__impl__create_full.rs",
+  "title": "Initialize a bounded prefix of mask words",
+  "intent": "Allow callers to choose how many complete words are committed, including an empty prefix and all eight words. Clear the remaining words.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The mask contains exactly the first 64 times word_count bits for any word_count from zero through eight.",
+  "affected_items": [
+    "CommitMask::create_full"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Partial segment initialization needs to support empty and full boundaries without stale bits."
+}

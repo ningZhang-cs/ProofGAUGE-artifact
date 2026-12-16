@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__NAux__Nlt_mult_0__event_03",
+  "task_id": "poltac__NAux__Nlt_mult_0",
+  "title": "Characterize zero products",
+  "intent": "Extend the multiplication API to expose exactly the zero-factor boundary while retaining the positivity guarantee.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Positive factors still yield a positive product, and a product is zero exactly when a factor is zero.",
+  "changed_symbols": [
+    "Nlt_mult_0"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers often need to handle zero inputs explicitly rather than assume strict positivity."
+}

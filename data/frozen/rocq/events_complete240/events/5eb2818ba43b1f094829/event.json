@@ -1,0 +1,15 @@
+{
+  "event_id": "zfc__Hierarchy__IN_Big_small__event_03",
+  "task_id": "zfc__Hierarchy__IN_Big_small",
+  "title": "Add a distinguished empty-set entry",
+  "intent": "Support a direct empty-set entry in Big in addition to injected small sets.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The empty entry and every injected entry have small extensional representatives.",
+  "changed_symbols": [
+    "Big",
+    "Big_is_big",
+    "IN_Big_small"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A distinguished empty case is useful when an enumeration needs an explicit base entry."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__Powerset_facts__Intersection_Full_set__event_04",
+  "task_id": "zorns_lemma__Powerset_facts__Intersection_Full_set",
+  "title": "Use pointwise conjunction for intersection",
+  "intent": "Represent intersection as a predicate combining membership in both operands and preserve the full-set identity.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The pointwise intersection of the full ensemble and U equals U.",
+  "changed_symbols": [
+    "intersection_predicate",
+    "Intersection_Full_set"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Predicate-based sets let clients reason directly with conjunction while preserving extensional set laws."
+}

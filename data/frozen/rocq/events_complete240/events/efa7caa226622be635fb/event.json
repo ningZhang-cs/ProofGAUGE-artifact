@@ -1,0 +1,13 @@
+{
+  "event_id": "ext_lib__theories__Data__Prop__forall_impl__event_01",
+  "task_id": "ext_lib__theories__Data__Prop__forall_impl",
+  "title": "Transport universal equivalence",
+  "intent": "Strengthen the universal transport contract to provide both directions when predicates are pointwise equivalent.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Pointwise equivalence yields an equivalence between the two universally quantified propositions.",
+  "changed_symbols": [
+    "forall_impl"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients that replace one predicate with an equivalent formulation need transport in both directions."
+}

@@ -1,0 +1,17 @@
+{
+  "event_id": "AL__tla_forall_a_p_leads_to_q_a_is_stable__event_02",
+  "task": "AL__tla_forall_a_p_leads_to_q_a_is_stable",
+  "task_file": "AL__tla_forall_a_p_leads_to_q_a_is_stable.rs",
+  "title": "Clamp cursor advancement at the trace boundary",
+  "intent": "Add a cursor that clamps advances at the end and update the stability rule to cover the resulting positions.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable cursor returns the capped position and a family of stable properties remains stable at every capped position.",
+  "affected_items": [
+    "advance_cursor",
+    "capped_advance",
+    "stable_through",
+    "tla_forall_a_p_leads_to_q_a_is_stable"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Trace consumers often cap navigation at a finite inspection horizon."
+}

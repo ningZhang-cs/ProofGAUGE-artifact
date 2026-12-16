@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__NatAux__mult_ge_compat_rev_l__event_03",
+  "task_id": "poltac__NatAux__mult_ge_compat_rev_l",
+  "title": "Account for a zero multiplier",
+  "intent": "Extend cancellation to accept every natural multiplier and report the zero-multiplier case explicitly.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A product ordering implies either that the multiplier is zero or that the original ordering holds.",
+  "changed_symbols": [
+    "mult_ge_compat_rev_l"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A zero multiplier is a common edge case when validating inequalities over natural numbers."
+}

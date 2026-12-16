@@ -1,0 +1,16 @@
+{
+  "event_id": "ext_lib__theories__Data__SumN__asNth__event_04",
+  "task_id": "ext_lib__theories__Data__SumN__asNth",
+  "title": "Store union entries as dependent pairs",
+  "intent": "Replace the custom OneOf record with a standard dependent pair and update projection and injection.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Projection of a dependent pair at its stored index returns its payload.",
+  "changed_symbols": [
+    "OneOf",
+    "Into",
+    "asNth",
+    "asNth'_get_lookup"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients of a typed heterogeneous union need a stable interface as their data and error-handling requirements evolve."
+}

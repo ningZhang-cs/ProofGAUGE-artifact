@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__marshal_v__impl1__lemma_serialization_is_not_a_prefix_of__event_04",
+  "task": "IR__marshal_v__impl1__lemma_serialization_is_not_a_prefix_of",
+  "task_file": "IR__marshal_v__impl1__lemma_serialization_is_not_a_prefix_of.rs",
+  "title": "Add a wire-format type tag",
+  "intent": "Represent usize encodings as a type tag followed by the existing integer bytes.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The tagged serialization retains the distinct-value non-prefix guarantee.",
+  "affected_items": [
+    "usize::ghost_serialize",
+    "usize::lemma_serialization_is_not_a_prefix_of"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A leading type tag lets a decoder distinguish integer records from other wire representations."
+}

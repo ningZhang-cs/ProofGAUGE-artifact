@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__result_sbin__event_02",
+  "task": "MA__bin_sizes__result_sbin",
+  "task_file": "MA__bin_sizes__result_sbin.rs",
+  "title": "Report whether a checked range has entries",
+  "intent": "Make the range result callable at runtime and return whether the supplied half-open range contains any sizes, while retaining its verification guarantee.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The function returns true exactly for a nonempty range and preserves the pointwise guarantee when the check holds.",
+  "affected_items": [
+    "result_sbin"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A caller can distinguish an empty validation range from a range that actually contains work."
+}

@@ -1,0 +1,12 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -134,7 +134,8 @@
+ 
+ proof fn always_p_or_eventually_q<T>(ex: Execution<T>, next: TempPred<T>, p: TempPred<T>, q: TempPred<T>)
+     requires
+-        always(p.and(next).implies(later(p).or(later(q)))).satisfied_by(ex),
++        forall |idx: nat| p.satisfied_by(ex.suffix(idx)) && next.satisfied_by(ex.suffix(idx))
++            ==> p.satisfied_by(ex.suffix(idx + 1)) || q.satisfied_by(ex.suffix(idx + 1)),
+         always(next).satisfied_by(ex),
+     ensures always(p.implies(always(p).or(eventually(q)))).satisfied_by(ex),
+ {

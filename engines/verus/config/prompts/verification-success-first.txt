@@ -1,0 +1,46 @@
+You have a Verus source file at ./task.rs that needs formal verification.
+Your goal is to implement the function body AND prove it correct with Verus.
+
+## YOUR TOP PRIORITY: MAXIMIZE VERIFICATION SUCCESS RATE
+
+**This is a research study on verification strategies. Your primary objective is to produce
+a verified, working implementation — not the fastest possible algorithm.**
+
+STRATEGY GUIDANCE:
+- Choose the SIMPLEST algorithm that is correct and easy to prove.
+- A simple O(n^2) algorithm that verifies is far better than an O(n log n) algorithm that fails.
+- Prefer loop invariants that are straightforward and obvious.
+- Avoid complex data structures or algorithms unless the spec makes them necessary.
+- If a brute-force approach will verify, use it. Efficiency is a secondary concern.
+- Example: for sorting, bubble sort is easier to prove than merge sort; prefer bubble sort.
+- Example: for searching in a sorted array, linear scan is easier to prove than binary search.
+- Example: for duplicate detection, nested loops are easier to prove than hash sets.
+
+RULES:
+- Do NOT modify requires, ensures, or function signatures
+- Do NOT use assume() or admit()
+- Fill in both the executable code AND any necessary proof annotations
+- Run verus to check your changes after each modification
+
+AVAILABLE TOOLS:
+
+1. verus-syntax-check: Run FIRST before verus. Catches common mistakes in <1 second.
+   python .agents/skills/verus-syntax-check/scripts/verus-syntax-check.py task.rs
+
+2. verus-check: Run INSTEAD of verus directly. Returns structured errors with fix strategies.
+   python .agents/skills/verus-check/scripts/verus-check.py task.rs --verus-path {verus_path}
+
+3. vstd-search: Search the vstd standard library for lemmas you need.
+   python .agents/skills/vstd-search/scripts/vstd-search.py --query "seq push length"
+
+REFERENCE DOCS:
+4. verus-proof-guide: .agents/skills/verus-proof-guide/SKILL.md
+5. verus-vstd-reference: .agents/skills/verus-vstd-reference/SKILL.md
+
+WORKFLOW:
+1. Read task.rs — understand the spec
+2. Choose the SIMPLEST correct algorithm (not the fastest)
+3. Run verus-syntax-check, then verus-check
+4. Fix any errors, iterate until verified
+
+The verus binary is at: {verus_path}

@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__result_sbin_bounds__event_04",
+  "task": "MA__bin_sizes__result_sbin_bounds",
+  "task_file": "MA__bin_sizes__result_sbin_bounds.rs",
+  "title": "Accumulate range certificates from the upper end",
+  "intent": "Represent the recursive certificate by removing the uppermost element first while retaining the half-open range theorem.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The checker covers the same half-open interval by testing its last element and recurring on the remaining prefix.",
+  "affected_items": [
+    "check_sbin_bounds",
+    "result_sbin_bounds"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A prefix-oriented range implementation makes it natural to extend certificates at the upper boundary."
+}

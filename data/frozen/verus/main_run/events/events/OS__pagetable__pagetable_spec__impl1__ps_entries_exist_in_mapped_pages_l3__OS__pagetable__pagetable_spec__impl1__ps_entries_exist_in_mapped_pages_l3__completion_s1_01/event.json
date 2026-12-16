@@ -1,0 +1,16 @@
+{
+  "event_id": "OS__pagetable__pagetable_spec__impl1__ps_entries_exist_in_mapped_pages_l3__completion_s1_01",
+  "task": "OS__pagetable__pagetable_spec__impl1__ps_entries_exist_in_mapped_pages_l3",
+  "task_file": "OS__pagetable__pagetable_spec__impl1__ps_entries_exist_in_mapped_pages_l3.rs",
+  "title": "Group L3 reverse links by L4 parent",
+  "intent": "Store L3 reverse links as sets of table pointers grouped by parent L4 index. Update the well-formedness condition and repair the L3 page-size proof to find the parent through this representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Every registered L3 table has a recorded valid L4 parent whose resolved entry points to it; present page-size entries still correspond to 1 GiB mappings and present non-page-size entries still reference L2 tables.",
+  "affected_items": [
+    "PageTable::l3_rev_map",
+    "PageTable::wf_l3",
+    "PageTable::ps_entries_exist_in_mapped_pages_l3"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Grouping reverse links by parent supports inspecting all L3 tables associated with an L4 slot and changes how clients recover a table's parent."
+}

@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -5,6 +5,9 @@
+ Theorem Rplus_eq_compat_l a b c : b = c -> a + b = a + c.
+ Proof. congruence. Qed.
+ 
+-Theorem Rplus_neg_compat_l a b c : b <> c -> a + b <> a + c.
+-Proof.
+-Admitted.
++Definition signed_translate (forward : bool) (a x : R) : R :=
++  if forward then a + x else (- a) + x.
++
++Theorem Rplus_neg_compat_l forward a b c :
++  b <> c -> signed_translate forward a b <> signed_translate forward a c.
++Proof. Admitted.

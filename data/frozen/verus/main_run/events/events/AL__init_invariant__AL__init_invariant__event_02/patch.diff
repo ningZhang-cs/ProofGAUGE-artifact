@@ -1,0 +1,29 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -109,12 +109,22 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn init_invariant<T>(spec: TempPred<T>, init: StatePred<T>, next: ActionPred<T>, inv: StatePred<T>)
++pub open spec fn counter_next(current: u64, limit: u64) -> u64 {
++    if current < limit { (current + 1) as u64 } else { limit }
++}
++
++pub fn advance_counter(current: u64, limit: u64) -> (result: u64)
++    ensures result == counter_next(current, limit), result <= limit,
++{
++    if current < limit { current + 1 } else { limit }
++}
++
++pub proof fn init_invariant(spec: TempPred<u64>, init: StatePred<u64>, limit: u64, inv: StatePred<u64>)
+     requires
+-        forall |s: T| #[trigger] init(s) ==> inv(s),
+-        forall |s, s_prime: T| inv(s) && #[trigger] next(s, s_prime) ==> inv(s_prime),
++        forall |s: u64| #[trigger] init(s) ==> inv(s),
++        forall |s: u64| #[trigger] inv(s) ==> inv(counter_next(s, limit)),
+         spec.entails(lift_state(init)),
+-        spec.entails(always(lift_action(next))),
++        spec.entails(always(lift_action(|s: u64, s_prime: u64| s_prime == counter_next(s, limit)))),
+     ensures spec.entails(always(lift_state(inv))),
+ {
+ }

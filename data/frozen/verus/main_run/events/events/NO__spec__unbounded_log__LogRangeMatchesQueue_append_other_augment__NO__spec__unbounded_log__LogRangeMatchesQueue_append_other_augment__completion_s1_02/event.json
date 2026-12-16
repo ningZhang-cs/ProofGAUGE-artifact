@@ -1,0 +1,15 @@
+{
+  "event_id": "NO__spec__unbounded_log__LogRangeMatchesQueue_append_other_augment__completion_s1_02",
+  "task": "NO__spec__unbounded_log__LogRangeMatchesQueue_append_other_augment",
+  "task_file": "NO__spec__unbounded_log__LogRangeMatchesQueue_append_other_augment.rs",
+  "title": "Append remote entries as a batch",
+  "intent": "Extend the executable node-log append operation and the abstract append lemma to process two consecutive remote entries.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Both remote entries are appended in order and the existing local queue remains matched.",
+  "affected_items": [
+    "append_remote_node_batch",
+    "LogRangeMatchesQueue_append_other_augment"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Replicas can receive remote entries in batches and should append both entries without consuming local requests."
+}

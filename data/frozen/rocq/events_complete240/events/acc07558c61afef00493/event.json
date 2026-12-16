@@ -1,0 +1,15 @@
+{
+  "event_id": "dblib__src__DemoExplicitSystemF__type_weakening__event_04",
+  "task_id": "dblib__src__DemoExplicitSystemF__type_weakening",
+  "title": "Represent type environment shifting explicitly",
+  "intent": "Introduce a recursive environment-shifting operation and use it in the typing rule for type abstraction and the weakening contract.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The recursive operation preserves sparse entries and weakening remains valid under type abstraction.",
+  "changed_symbols": [
+    "shift_env",
+    "j",
+    "type_weakening"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A typing development needs this evolution to support client programs and reusable metatheory."
+}

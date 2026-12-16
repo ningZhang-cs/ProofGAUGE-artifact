@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__leads_to_self_temp__completion_s1_01",
+  "task": "AL__leads_to_self_temp",
+  "task_file": "AL__leads_to_self_temp.rs",
+  "title": "Express leads-to using absolute execution indices",
+  "intent": "Represent leads-to with absolute positions in the original execution and make its definition opaque to control unfolding. Update the reflexivity proof for the new representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "At every position where the antecedent holds, the consequent holds at some position no earlier than that position; every temporal predicate still leads to itself.",
+  "affected_items": [
+    "TempPred::leads_to",
+    "leads_to_self_temp"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A temporal logic library may use absolute indices to make ordering explicit and opaque definitions to avoid expensive unfolding in downstream proofs."
+}

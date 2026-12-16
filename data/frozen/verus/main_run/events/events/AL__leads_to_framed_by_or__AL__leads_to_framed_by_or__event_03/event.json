@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__leads_to_framed_by_or__event_03",
+  "task": "AL__leads_to_framed_by_or",
+  "task_file": "AL__leads_to_framed_by_or.rs",
+  "title": "Expose the zero-delay frame case",
+  "intent": "Guarantee that an already satisfied frame reaches the framed target within zero steps.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "In addition to eventual progress, the frame case has an explicit zero-step bound.",
+  "affected_items": [
+    "eventually_within",
+    "leads_to_framed_by_or"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients checking immediate recovery need a bounded guarantee rather than an unspecified eventual witness."
+}

@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -302,6 +302,8 @@
+ #[export] Hint Resolve interStateEq : stalmarck.
+ 
+ Theorem interStateSym :
+- forall S1 S2 : State, eqState (interState S1 S2) (interState S2 S1).
+-Proof.
+-Admitted.
++ forall S1 S2 : State,
++ eqState (interState S1 S2) (interState S2 S1) /\
++ (forall a b, eqStateRz (interState S1 S2) a b <->
++              eqStateRz S1 a b /\ eqStateRz S2 a b).
++Proof. Admitted.

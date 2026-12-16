@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__Cardinals__P_neq_not_P__event_02",
+  "task_id": "zorns_lemma__Cardinals__P_neq_not_P",
+  "title": "Add a switch for conditional negation",
+  "intent": "Introduce a boolean switch controlling whether a proposition is negated, and characterize both switch settings.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The disabled switch preserves P; the enabled switch produces a proposition distinct from P.",
+  "changed_symbols": [
+    "conditional_negation",
+    "P_neq_not_P"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A configuration flag can turn a negation step on or off while clients need guarantees for both modes."
+}

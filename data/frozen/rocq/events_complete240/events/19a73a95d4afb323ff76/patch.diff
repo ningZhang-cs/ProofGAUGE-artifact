@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -35,6 +35,5 @@
+ Lemma bool_Rxx b : bool_R b b.
+ Proof. by case: b. Qed.
+ 
+-Lemma nat_Rxx n : nat_R n n.
+-Proof.
+-Admitted.
++Lemma nat_Rxx n m : nat_R n m -> n = m.
++Proof. Admitted.

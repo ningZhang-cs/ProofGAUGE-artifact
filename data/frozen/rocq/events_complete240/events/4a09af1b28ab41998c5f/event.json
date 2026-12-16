@@ -1,0 +1,14 @@
+{
+  "event_id": "buchberger__theories__Bar__monGoodR__event_03",
+  "task_id": "buchberger__theories__Bar__monGoodR",
+  "title": "Recognize self-related singleton witnesses",
+  "intent": "Allow an element related to itself to witness goodness even when no later element exists.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Singleton lists are good when their element is self-related, and insertion still preserves goodness.",
+  "changed_symbols": [
+    "GoodR",
+    "monGoodR"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Reflexive relations commonly count a single element as a valid pair witness."
+}

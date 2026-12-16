@@ -1,0 +1,13 @@
+{
+  "event_id": "coqeal__refinements__seqmx_complements__ord_1_0__event_03",
+  "task_id": "coqeal__refinements__seqmx_complements__ord_1_0",
+  "title": "Support empty and singleton bounds",
+  "intent": "Generalize the ordinal value guarantee to all bounds at most one, including the empty bound.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For any ordinal whose bound is at most one, its natural value is zero; the empty case is vacuous.",
+  "changed_symbols": [
+    "ord_1_0"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Generic code often handles zero-sized and singleton structures through one bound-sensitive lemma."
+}

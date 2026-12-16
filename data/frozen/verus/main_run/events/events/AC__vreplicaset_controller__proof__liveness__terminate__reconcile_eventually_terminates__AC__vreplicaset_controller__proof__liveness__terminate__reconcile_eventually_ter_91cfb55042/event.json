@@ -1,0 +1,14 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__terminate__reconcile_eventually_terminates__event_01",
+  "task": "AC__vreplicaset_controller__proof__liveness__terminate__reconcile_eventually_terminates",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__terminate__reconcile_eventually_terminates.rs",
+  "title": "Guarantee message uniqueness at termination",
+  "intent": "Strengthen the object-level termination guarantee to retain in-flight message ID uniqueness when the reconcile has ended.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every VReplicaSet eventually has no ongoing reconcile at a state with unique in-flight message IDs.",
+  "affected_items": [
+    "reconcile_eventually_terminates"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Controller deployments evolve and their liveness guarantees must track the resulting operational requirements."
+}

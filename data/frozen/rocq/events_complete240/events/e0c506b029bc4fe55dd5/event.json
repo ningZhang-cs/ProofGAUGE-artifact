@@ -1,0 +1,14 @@
+{
+  "event_id": "dblib__src__Environments__insert_concat__event_02",
+  "task_id": "dblib__src__Environments__insert_concat",
+  "title": "Concatenate bindings in list order",
+  "intent": "Add ordered concatenation where the first supplied binding occupies index zero, and adapt the insertion law.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Insertion commutes with ordered concatenation after shifting by the batch length.",
+  "changed_symbols": [
+    "concat_ordered",
+    "insert_concat"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Environment extensions need stable insertion laws as client requirements and representations evolve."
+}

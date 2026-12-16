@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__layout__impl__align_up__event_04",
+  "task": "MA__layout__impl__align_up",
+  "task_file": "MA__layout__impl__align_up.rs",
+  "title": "Express alignment as a padding specification",
+  "intent": "Expose the alignment specification as the input plus its remainder-based padding.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The public helper describes the same aligned result, and the existing executable implementation satisfies it.",
+  "affected_items": [
+    "align_up_spec",
+    "align_up"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A reusable padding-based specification lets layout clients reason directly about the bytes added."
+}

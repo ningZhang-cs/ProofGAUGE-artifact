@@ -1,0 +1,15 @@
+{
+  "event_id": "VE__regular__leb128__impl2__lemma_spec_serialize_length__event_02",
+  "task": "VE__regular__leb128__impl2__lemma_spec_serialize_length",
+  "task_file": "VE__regular__leb128__impl2__lemma_spec_serialize_length.rs",
+  "title": "Add a one-byte encoding fast path",
+  "intent": "Provide an executable encoder for values that fit in one LEB128 byte and certify its length.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The new fast path returns the canonical single-byte encoding and its length is covered by the length lemma.",
+  "affected_items": [
+    "encode_one_byte",
+    "lemma_spec_serialize_length"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A dedicated fast path avoids general-purpose encoding work for common small values."
+}

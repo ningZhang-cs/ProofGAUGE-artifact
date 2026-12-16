@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__NatAux__mult_lt_compat_rev_l2__event_01",
+  "task_id": "poltac__NatAux__mult_lt_compat_rev_l2",
+  "title": "Characterize strict scaled ordering",
+  "intent": "Strengthen the cancellation contract to characterize exactly when two products are strictly ordered. Include the positivity condition on the shared multiplier in the result.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The product inequality holds exactly when the multiplier is positive and the operands are strictly ordered.",
+  "changed_symbols": [
+    "mult_lt_compat_rev_l2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers often need both cancellation and the conditions under which scaling preserves a strict comparison."
+}

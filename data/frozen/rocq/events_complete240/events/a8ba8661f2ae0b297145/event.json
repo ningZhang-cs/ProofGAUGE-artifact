@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__Nex__pols_test2__event_01",
+  "task_id": "poltac__Nex__pols_test2",
+  "title": "Characterize strictly increasing unsigned addition",
+  "intent": "Replace the impossible negative-input premise with an exact contract for when adding an unsigned value strictly increases the accumulator.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For all unsigned x and y, x < x + y exactly when y is positive.",
+  "changed_symbols": [
+    "pols_test2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "The old premise cannot hold for N; clients need an actionable condition for strict growth."
+}

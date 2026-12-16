@@ -1,0 +1,13 @@
+{
+  "event_id": "sudoku__theories__Div__mod_mult_comp__event_02",
+  "task_id": "sudoku__theories__Div__mod_mult_comp",
+  "title": "Preserve block offsets over a longer period",
+  "intent": "Extend the modular calculation to a period of p times q, retaining the block index as well as the offset.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "When n is within a block and q is positive, reducing p*m+n modulo p*q returns p*(m mod q)+n.",
+  "changed_symbols": [
+    "mod_mult_comp"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Periodic block layouts need to retain the block position when the wraparound period spans several blocks."
+}

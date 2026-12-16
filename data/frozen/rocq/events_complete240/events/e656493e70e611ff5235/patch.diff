@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -144,6 +144,7 @@
+ symmetry; assumption.
+ Qed.
+ 
+-Lemma nat_infinite: ~ FiniteT nat.
+-Proof.
+-Admitted.
++Require Import List.
++
++Lemma nat_infinite: ~ FiniteT (list unit).
++Proof. Admitted.

@@ -1,0 +1,14 @@
+{
+  "event_id": "sudoku__theories__ListAux__in_list_prod_inv__event_02",
+  "task_id": "sudoku__theories__ListAux__in_list_prod_inv",
+  "title": "Recover witnesses from a filtered product",
+  "intent": "Filter the generated pairs with a boolean predicate and expose the predicate result in the membership contract.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Every surviving pair has components in the input lists and satisfies the filter.",
+  "changed_symbols": [
+    "list_prod_where",
+    "in_list_prod_inv"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Applications commonly prune generated combinations before consuming them."
+}

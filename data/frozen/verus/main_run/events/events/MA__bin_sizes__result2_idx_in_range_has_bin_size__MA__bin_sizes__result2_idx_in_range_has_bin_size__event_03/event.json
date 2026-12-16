@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__result2_idx_in_range_has_bin_size__event_03",
+  "task": "MA__bin_sizes__result2_idx_in_range_has_bin_size",
+  "task_file": "MA__bin_sizes__result2_idx_in_range_has_bin_size.rs",
+  "title": "Include the last bin in checked ranges",
+  "intent": "Change the bin interval to include its upper endpoint, including singleton bin ranges. Keep word-size ranges half-open.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Checking bins from start through end covers both endpoints; a reversed bin interval remains empty.",
+  "affected_items": [
+    "check2_idx_in_range_has_bin_size",
+    "result2_idx_in_range_has_bin_size"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Configuration often specifies first and last bin inclusively, and singleton ranges must be checked."
+}

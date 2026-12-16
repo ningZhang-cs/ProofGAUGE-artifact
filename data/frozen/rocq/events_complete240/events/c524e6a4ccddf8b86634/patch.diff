@@ -1,0 +1,21 @@
+--- base_task.v
++++ changed_task.v
+@@ -438,11 +438,11 @@
+ Arguments find_min [A].
+ Arguments find_max [A].
+ 
+-(** Permutation is compatible with fold_left *)
++(** Only elements of the input list need to commute. *)
+ Theorem fold_left_permutation :
+- forall (A B : Type) (f : A -> B -> A),
+- (forall (a : A) (b1 b2 : B), f (f a b1) b2 = f (f a b2) b1) ->
+- forall (a : A) (l1 l2 : list B),
+- Permutation l1 l2 -> fold_left f l1 a = fold_left f l2 a.
+-Proof.
+-Admitted.
++ forall (A B : Type) (f : A -> B -> A) (l1 l2 : list B),
++ Permutation l1 l2 ->
++ (forall (a : A) (b1 b2 : B), In b1 l1 -> In b2 l1 ->
++    f (f a b1) b2 = f (f a b2) b1) ->
++ forall a, fold_left f l1 a = fold_left f l2 a.
++Proof. Admitted.

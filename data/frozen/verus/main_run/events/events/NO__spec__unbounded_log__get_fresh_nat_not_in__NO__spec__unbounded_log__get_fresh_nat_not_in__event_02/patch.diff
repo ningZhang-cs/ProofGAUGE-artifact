@@ -1,0 +1,47 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -105,11 +105,10 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub closed spec fn get_fresh_nat(reqs: Set<ReqId>, combiner: Map<NodeId, CombinerState>) -> nat
+-    recommends
+-        reqs.finite() && combiner.dom().finite(),
++pub closed spec fn get_fresh_nat(reqs: Set<ReqId>, combiner: Map<NodeId, CombinerState>, probe: nat) -> nat
++    recommends reqs.finite() && combiner.dom().finite(),
+ {
+-    choose|n| !reqs.contains(n) && combiner_request_id_fresh(combiner, n)
++    choose|n| !reqs.contains(n) && combiner_request_id_fresh(combiner, n) && n != probe
+ }
+ 
+ 	#[verifier::external_body]
+@@ -122,13 +121,23 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn get_fresh_nat_not_in(reqs: Set<ReqId>, combiner: Map<NodeId, CombinerState>)
+-    requires
+-        reqs.finite(),
+-        combiner.dom().finite(),
++pub proof fn get_fresh_nat_not_in(reqs: Set<ReqId>, combiner: Map<NodeId, CombinerState>, probe: nat)
++    requires reqs.finite(), combiner.dom().finite(),
+     ensures
+-        !reqs.contains(get_fresh_nat(reqs, combiner)),
+-        combiner_request_id_fresh(combiner, get_fresh_nat(reqs, combiner)),
++        !reqs.contains(get_fresh_nat(reqs, combiner, probe)),
++        combiner_request_id_fresh(combiner, get_fresh_nat(reqs, combiner, probe)),
++        get_fresh_nat(reqs, combiner, probe) != probe,
++{
++}
++
++// Advance the probe and reserve it before choosing a fresh mathematical id.
++pub fn advance_probe(current: u64, Ghost(reqs): Ghost<Set<ReqId>>, Ghost(combiner): Ghost<Map<NodeId, CombinerState>>) -> (next: u64)
++    requires current < u64::MAX, reqs.finite(), combiner.dom().finite(),
++    ensures next == current + 1,
++        get_fresh_nat(reqs, combiner, next as nat) != next as nat,
+ {
++    let next = current + 1;
++    proof { get_fresh_nat_not_in(reqs, combiner, next as nat); }
++    next
+ }
+ }

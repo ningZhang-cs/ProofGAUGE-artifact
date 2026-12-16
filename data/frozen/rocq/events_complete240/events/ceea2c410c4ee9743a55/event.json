@@ -1,0 +1,15 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__interState__interStateSym__event_03",
+  "task_id": "stalmarck__theories__Algorithm__interState__interStateSym",
+  "title": "Support an implicit top state",
+  "intent": "Allow an absent state to represent the universal-equations top element when computing intersections.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Intersection on optional states is symmetric under a lifted state equivalence, including absent operands.",
+  "changed_symbols": [
+    "interStateOpt",
+    "eqStateOpt",
+    "interStateSym"
+  ],
+  "difficulty": "small",
+  "why_realistic": "An optional state lets callers represent the top element without constructing an explicit contradictory state."
+}

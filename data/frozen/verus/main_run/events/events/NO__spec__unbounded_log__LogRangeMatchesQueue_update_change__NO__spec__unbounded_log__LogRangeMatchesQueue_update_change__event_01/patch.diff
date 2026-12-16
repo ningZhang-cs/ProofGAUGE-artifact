@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -128,8 +128,8 @@
+         ),
+         forall|rid| #[trigger]
+             updates1.contains_key(rid) ==> updates1[rid] is Placed && logIndexLower
+-                <= updates1[rid].arrow_Placed_idx() < logIndexUpper ==> updates2.contains_key(rid)
+-                && updates2[rid] === updates1[rid],
++                <= updates1[rid].arrow_Placed_idx() < logIndexUpper ==> updates2.contains_key(rid) && updates2[rid] is Placed
++                && updates2[rid].arrow_Placed_idx() == updates1[rid].arrow_Placed_idx(),
+     ensures
+         LogRangeMatchesQueue(
+             queue,

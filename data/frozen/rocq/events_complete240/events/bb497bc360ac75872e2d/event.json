@@ -1,0 +1,14 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qquadratic_sign_properties__inside_square_1_inf__event_03",
+  "task_id": "qarith_stern_brocot__theories__Qquadratic_sign_properties__inside_square_1_inf",
+  "title": "Include threshold coordinates",
+  "intent": "Introduce a closed-region predicate that admits coordinates at positive or negative two, and classify its two regions constructively.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Pairs on the same signed threshold boundary are accepted and classified with non-strict inequalities.",
+  "changed_symbols": [
+    "inside_square_1_closed",
+    "inside_square_1_inf"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Threshold values arise when callers move from open to closed square regions."
+}

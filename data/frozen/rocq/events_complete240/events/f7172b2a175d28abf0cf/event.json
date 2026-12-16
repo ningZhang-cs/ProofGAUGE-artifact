@@ -1,0 +1,15 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qquadratic_sign_properties__inside_square_1_inf__event_04",
+  "task_id": "qarith_stern_brocot__theories__Qquadratic_sign_properties__inside_square_1_inf",
+  "title": "Classify paired square coordinates",
+  "intent": "Represent the two coordinates as a named record and expose a reusable region predicate over that record. Adapt the constructive classifier to the new representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The record-based predicate admits exactly the original same-sign regions, and classification yields the corresponding coordinate bounds.",
+  "changed_symbols": [
+    "square_coordinates",
+    "inside_square_1_at",
+    "inside_square_1_inf"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A coordinate record makes paired inputs explicit and enables APIs to evolve together."
+}

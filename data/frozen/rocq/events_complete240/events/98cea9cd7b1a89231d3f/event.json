@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__bij__option_sum_unit__event_03",
+  "task_id": "graph_theory__theories__core__bij__option_sum_unit",
+  "title": "Encode two kinds of absence",
+  "intent": "Extend the encoding to nested options so both levels of absence remain distinguishable.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Some (Some x), Some None, and None have distinct encodings in A + bool.",
+  "changed_symbols": [
+    "option_sum_unit"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Nested optional fields arise when distinguishing an omitted field from an explicitly empty value."
+}

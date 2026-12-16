@@ -1,0 +1,17 @@
+{
+  "event_id": "AL__unpack_conditions_from_spec__event_02",
+  "task": "AL__unpack_conditions_from_spec",
+  "task_file": "AL__unpack_conditions_from_spec.rs",
+  "title": "Evaluate and unpack two runtime gates",
+  "intent": "Evaluate both condition gates together at runtime and update the temporal rule to unpack their combined condition.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable check enables the condition exactly when both gates hold, and the temporal rule carries that combined condition into its antecedent.",
+  "affected_items": [
+    "condition_pair",
+    "conditions_hold",
+    "combined_conditions",
+    "unpack_conditions_from_spec"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Systems commonly combine separate authorization or readiness gates before applying a temporal guarantee."
+}

@@ -1,0 +1,17 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__resource_match__lemma_from_after_receive_list_pods_resp_to_receive_create_pod_resp__event_02",
+  "task": "AC__vreplicaset_controller__proof__liveness__resource_match__lemma_from_after_receive_list_pods_resp_to_receive_create_pod_resp",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__resource_match__lemma_from_after_receive_list_pods_resp_to_receive_create_pod_resp.rs",
+  "title": "Count the in-flight pod in the create counter",
+  "intent": "Change the reconciler create counter to include the in-flight request, and update the liveness interfaces for the new counter convention.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A deficit of n starts at AfterCreatePod(n), and the controller finishes when the acknowledged count is one.",
+  "affected_items": [
+    "reconcile_core",
+    "lemma_from_after_receive_list_pods_resp_to_send_create_pod_req",
+    "lemma_from_after_send_create_pod_req_to_receive_ok_resp",
+    "lemma_from_after_receive_list_pods_resp_to_receive_create_pod_resp"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Controller clients and proofs must track the evolving reconciliation semantics and report useful progress guarantees."
+}

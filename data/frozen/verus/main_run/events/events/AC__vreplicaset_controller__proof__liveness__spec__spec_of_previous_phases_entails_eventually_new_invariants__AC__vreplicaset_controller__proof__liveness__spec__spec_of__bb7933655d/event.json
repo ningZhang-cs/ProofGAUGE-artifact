@@ -1,0 +1,15 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__spec__spec_of_previous_phases_entails_eventually_new_invariants__event_03",
+  "task": "AC__vreplicaset_controller__proof__liveness__spec__spec_of_previous_phases_entails_eventually_new_invariants",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__spec__spec_of_previous_phases_entails_eventually_new_invariants.rs",
+  "title": "Support bootstrap phase zero",
+  "intent": "Allow the phase theorem to cover the bootstrap phase when the base invariants and desired state are stable.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Phase zero is accepted and its stable bootstrap assumptions entail eventual phase-zero invariants; phases one through five retain their contracts.",
+  "affected_items": [
+    "spec_before_phase_n",
+    "spec_of_previous_phases_entails_eventually_new_invariants"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients that iterate from zero need a meaningful initial phase rather than a special case."
+}

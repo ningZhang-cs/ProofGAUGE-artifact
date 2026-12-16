@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__seq_equal_preserved_by_add__event_02",
+  "task": "AL__seq_equal_preserved_by_add",
+  "task_file": "AL__seq_equal_preserved_by_add.rs",
+  "title": "Construct appended vectors",
+  "intent": "Provide an executable operation that copies two input vectors and appends a shared element to each, while preserving the equality guarantee.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Both returned vectors contain their respective inputs followed by the shared element, and they are equal exactly when the inputs are equal.",
+  "affected_items": [
+    "seq_equal_preserved_by_add"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An executable adapter can use the sequence equality property while producing buffers for downstream consumers."
+}

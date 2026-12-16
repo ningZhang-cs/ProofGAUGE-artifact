@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__PowerDiv__div_dirac_power_div__event_03",
+  "task_id": "bertrand__theories__PowerDiv__div_dirac_power_div",
+  "title": "Support zero as the dividend",
+  "intent": "Extend the prefix-count theorem to zero, where every positive power divides the dividend.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The sum is the prefix length for zero and the bounded valuation otherwise.",
+  "changed_symbols": [
+    "div_dirac_power_div"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Zero is a natural input whose divisibility behavior differs from positive inputs."
+}

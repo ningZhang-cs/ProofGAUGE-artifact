@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -28,6 +28,8 @@
+ proof fn seq_to_set_rec_contains<A>(seq: Seq<A>)
+     ensures
+         forall|a| #[trigger] seq.contains(a) <==> seq_to_set_rec(seq).contains(a),
++        seq_to_set_rec(seq).finite(),
++        seq_to_set_rec(seq).len() <= seq.len(),
+ {
+ }
+ 

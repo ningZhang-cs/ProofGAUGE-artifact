@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__verus_extra__lemma_set_map_insert__event_03",
+  "task": "IR__verus_extra__lemma_set_map_insert",
+  "task_file": "IR__verus_extra__lemma_set_map_insert.rs",
+  "title": "Support an optional insertion",
+  "intent": "Allow the insertion argument to be absent, preserving the source image in that case.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Some inserts its value before mapping; None leaves the image unchanged.",
+  "affected_items": [
+    "lemma_set_map_insert"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers often receive optional updates and need the no-update case specified explicitly."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "ext_lib__theories__Data__Prop__and_True_iff__event_03",
+  "task_id": "ext_lib__theories__Data__Prop__and_True_iff",
+  "title": "Support a list of side conditions",
+  "intent": "Extend the identity to a possibly empty list of propositions already implied by P.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A conjunction of P and all listed conditions is equivalent to P whenever P implies each list member, including for the empty list.",
+  "changed_symbols": [
+    "and_True_iff",
+    "all_conditions"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Aggregating zero or more validation conditions should retain the empty case as a valid identity."
+}

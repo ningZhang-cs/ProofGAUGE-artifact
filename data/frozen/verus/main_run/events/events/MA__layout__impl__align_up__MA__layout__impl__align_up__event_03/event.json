@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__layout__impl__align_up__event_03",
+  "task": "MA__layout__impl__align_up",
+  "task_file": "MA__layout__impl__align_up.rs",
+  "title": "Accept rounding near the address limit",
+  "intent": "Allow inputs whenever the actual rounded result fits, including already aligned values near usize::MAX.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The routine returns the same mathematical rounding result for the expanded safe input domain.",
+  "affected_items": [
+    "align_up"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "The prior worst-case overflow guard rejects valid allocations near the address-space limit."
+}

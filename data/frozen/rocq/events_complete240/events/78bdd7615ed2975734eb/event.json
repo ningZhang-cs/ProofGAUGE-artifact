@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__FiniteTypes__injection_preserves_cardinal__event_01",
+  "task_id": "zorns_lemma__FiniteTypes__injection_preserves_cardinal",
+  "title": "Restrict injectivity to the counted set",
+  "intent": "Allow functions that are injective on the source ensemble even when they collide elsewhere.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "An image has the same cardinality as its source when the map is injective on the source.",
+  "changed_symbols": [
+    "injection_preserves_cardinal"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often only know injectivity for the values they actually count."
+}

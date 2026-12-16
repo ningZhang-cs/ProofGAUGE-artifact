@@ -1,0 +1,13 @@
+{
+  "event_id": "reglang__theories__misc__forall_consT__event_01",
+  "task_id": "reglang__theories__misc__forall_consT",
+  "title": "Split a concatenated sequence contract",
+  "intent": "Generalize the universal membership contract to a sequence assembled from two segments. Callers should obtain evidence for each segment independently.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Evidence over a concatenation is equivalent to a pair of evidence functions for its two segments.",
+  "changed_symbols": [
+    "forall_consT"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A reusable sequence helper needs to track the data and contracts used by its callers as those APIs evolve."
+}

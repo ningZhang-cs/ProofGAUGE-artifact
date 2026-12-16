@@ -1,0 +1,14 @@
+{
+  "event_id": "qarith_stern_brocot__theories__R_addenda__Rplus_Rdiv__event_02",
+  "task_id": "qarith_stern_brocot__theories__R_addenda__Rplus_Rdiv",
+  "title": "Reject invalid fraction additions",
+  "intent": "Add a checked fraction-sum operation that reports an invalid denominator instead of returning a real value. Prove its success and failure behavior.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The operation returns Some of the combined fraction for nonzero denominators and None if either denominator is zero.",
+  "changed_symbols": [
+    "checked_Rplus_Rdiv",
+    "Rplus_Rdiv"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A checked interface lets callers handle malformed fraction inputs explicitly."
+}

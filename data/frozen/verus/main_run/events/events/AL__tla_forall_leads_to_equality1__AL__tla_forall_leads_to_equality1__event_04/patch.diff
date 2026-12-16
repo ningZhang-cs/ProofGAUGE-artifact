@@ -1,0 +1,16 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -41,8 +41,12 @@
+         TempPred::new(|ex: Execution<T>| self.satisfied_by(ex) ==> other.satisfied_by(ex))
+     }
+ 
++    pub open spec fn unless(self, other: Self) -> Self {
++        TempPred::new(|ex: Execution<T>| !self.satisfied_by(ex) || other.satisfied_by(ex))
++    }
++
+     pub open spec fn leads_to(self, other: Self) -> Self {
+-        always(self.implies(eventually(other)))
++        always(self.unless(eventually(other)))
+     }
+ 
+     pub open spec fn entails(self, other: Self) -> bool {

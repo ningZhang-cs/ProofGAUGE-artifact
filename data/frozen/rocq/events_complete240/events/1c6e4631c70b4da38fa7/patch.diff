@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -433,6 +433,6 @@
+ Qed.
+ 
+ Lemma ctree_mem_cons_rot t et :
+-  ctree_mem (ctree_cons_rot t) et = ctree_mem t (ttail et).
+-Proof.
+-Admitted.
++  ctree_mem (ctree_cons_rot t) et =
++    if et is _ :: _ then ctree_mem t (ttail et) else false.
++Proof. Admitted.

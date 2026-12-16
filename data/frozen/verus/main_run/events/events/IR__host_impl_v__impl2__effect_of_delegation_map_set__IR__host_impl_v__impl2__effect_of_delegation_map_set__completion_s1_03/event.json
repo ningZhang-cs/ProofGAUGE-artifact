@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__host_impl_v__impl2__effect_of_delegation_map_set__completion_s1_03",
+  "task": "IR__host_impl_v__impl2__effect_of_delegation_map_set",
+  "task_file": "IR__host_impl_v__impl2__effect_of_delegation_map_set.rs",
+  "title": "Support an unbounded lower range endpoint",
+  "intent": "Interpret an end iterator in the lower bound as an unbounded lower endpoint, while retaining the existing exclusive upper bound.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A range with no lower endpoint covers every key below its upper endpoint; an end upper endpoint remains unbounded.",
+  "affected_items": [
+    "KeyRange::contains",
+    "effect_of_delegation_map_set"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Range operations often need to cover all keys from the start of the keyspace without constructing a minimum key."
+}

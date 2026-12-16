@@ -1,0 +1,13 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Q_to_R__Z_to_Q_to_R_IZR__event_01",
+  "task_id": "qarith_stern_brocot__theories__Q_to_R__Z_to_Q_to_R_IZR",
+  "title": "Preserve integer sums through the embedding",
+  "intent": "Strengthen the conversion contract to cover both individual integers and their sums.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The real embedding agrees with IZR and preserves addition of integer inputs.",
+  "changed_symbols": [
+    "Z_to_Q_to_R_IZR"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Consumers often need a homomorphism contract to reason about arithmetic across embeddings."
+}

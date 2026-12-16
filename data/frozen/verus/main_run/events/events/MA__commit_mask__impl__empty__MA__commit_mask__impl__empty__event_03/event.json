@@ -1,0 +1,17 @@
+{
+  "event_id": "MA__commit_mask__impl__empty__event_03",
+  "task": "MA__commit_mask__impl__empty",
+  "task_file": "MA__commit_mask__impl__empty.rs",
+  "title": "Support empty masks with zero to 512 active bits",
+  "intent": "Allow callers to choose an active bit capacity, including the zero-capacity and full-capacity boundaries. Bits outside that capacity must not appear in the view.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The constructor accepts every capacity from 0 through 512, returns that capacity, and has an empty view.",
+  "affected_items": [
+    "CommitMask::view",
+    "CommitMask::lemma_view",
+    "CommitMask::capacity",
+    "CommitMask::empty"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A fixed backing allocation can serve clients with different valid ranges, including an empty range."
+}

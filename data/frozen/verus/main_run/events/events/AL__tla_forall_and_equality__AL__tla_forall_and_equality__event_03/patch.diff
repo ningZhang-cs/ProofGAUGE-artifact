@@ -1,0 +1,28 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -45,6 +45,11 @@
+     TempPred::new(|ex: Execution<T>| forall |a: A| #[trigger] a_to_temp_pred(a).satisfied_by(ex))
+ }
+ 
++
++pub open spec fn tla_forall_where<T, A>(selected: spec_fn(A) -> bool, p: spec_fn(A) -> TempPred<T>) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| forall |a: A| #[trigger] selected(a) ==> p(a).satisfied_by(ex))
++}
++
+ pub open spec fn valid<T>(temp_pred: TempPred<T>) -> bool {
+     forall |ex: Execution<T>| temp_pred.satisfied_by(ex)
+ }
+@@ -69,8 +74,11 @@
+ 		unimplemented!()
+ 	}
+ 
+-proof fn tla_forall_and_equality<T, A>(a_to_p: spec_fn(A) -> TempPred<T>, q: TempPred<T>)
+-    ensures tla_forall(|a: A| a_to_p(a).and(q)) == tla_forall(a_to_p).and(q),
++proof fn tla_forall_and_equality<T, A>(a_to_p: spec_fn(A) -> TempPred<T>, q: TempPred<T>, selected: spec_fn(A) -> bool)
++    ensures
++        tla_forall(|a: A| a_to_p(a).and(q)) == tla_forall(a_to_p).and(q),
++        tla_forall_where(selected, |a: A| a_to_p(a).and(q)) ==
++            tla_forall_where(selected, a_to_p).and(TempPred::new(|ex: Execution<T>| (exists |a: A| #[trigger] selected(a)) ==> q.satisfied_by(ex))),
+ {
+ }
+ 

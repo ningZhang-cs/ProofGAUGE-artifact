@@ -1,0 +1,16 @@
+{
+  "event_id": "NO__spec__unbounded_log__combiner_request_ids_not_contains__completion_s1_01",
+  "task": "NO__spec__unbounded_log__combiner_request_ids_not_contains",
+  "task_file": "NO__spec__unbounded_log__combiner_request_ids_not_contains.rs",
+  "title": "Guarantee a finite set of queued request IDs",
+  "intent": "Strengthen the request-ID collection lemma so callers can rely on the collected set being finite whenever the combiner map is finite.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For a finite combiner map, the collected request IDs are finite and freshness remains equivalent to absence from the collected set.",
+  "affected_items": [
+    "combiner_request_ids_not_contains",
+    "combiner_request_ids",
+    "seq_to_set"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Consumers performing finite-set operations need a finiteness guarantee alongside the existing freshness characterization."
+}

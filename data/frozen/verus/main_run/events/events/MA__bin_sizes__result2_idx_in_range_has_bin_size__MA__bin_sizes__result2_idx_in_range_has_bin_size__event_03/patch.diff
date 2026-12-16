@@ -1,0 +1,25 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -131,9 +131,9 @@
+ 	}
+ 
+ spec fn check2_idx_in_range_has_bin_size(bin_idx_start: int, bin_idx_end: int, wsize_start:int, wsize_end:int) -> bool
+-    decreases bin_idx_end - bin_idx_start,
++    decreases bin_idx_end - bin_idx_start + 1,
+ {
+-    if bin_idx_start >= bin_idx_end {
++    if bin_idx_start > bin_idx_end {
+         true
+     } else {
+         check_idx_in_range_has_bin_size(bin_idx_start, wsize_start, wsize_end)
+@@ -144,8 +144,9 @@
+ proof fn result2_idx_in_range_has_bin_size(bin_idx_start: int, bin_idx_end: int, wsize_start:int, wsize_end:int)
+     ensures
+         check2_idx_in_range_has_bin_size(bin_idx_start, bin_idx_end, wsize_start, wsize_end) ==>
+-            (forall |bin_idx,wsize| bin_idx_start <= bin_idx < bin_idx_end && wsize_start <= wsize < wsize_end ==>
++            (forall |bin_idx,wsize| bin_idx_start <= bin_idx <= bin_idx_end && wsize_start <= wsize < wsize_end ==>
+                      property_idx_in_range_has_bin_size(bin_idx, wsize)),
++    decreases bin_idx_end - bin_idx_start + 1,
+ {
+ 
+ }

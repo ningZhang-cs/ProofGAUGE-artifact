@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Plump__IN_Ord_Ord__event_04",
+  "task_id": "zfc__Plump__IN_Ord_Ord",
+  "title": "Use indexed membership evidence",
+  "intent": "Represent membership by an explicit index into the underlying set and update the ordinal theorem to consume that evidence.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Ordinalhood is preserved for every member described by the indexed membership constructor.",
+  "changed_symbols": [
+    "IndexedMember",
+    "IN_Ord_Ord"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An indexed witness lets later constructions retain the generating element without unpacking the membership encoding."
+}

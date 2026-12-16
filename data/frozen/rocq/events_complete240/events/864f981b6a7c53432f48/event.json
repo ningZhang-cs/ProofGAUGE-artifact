@@ -1,0 +1,15 @@
+{
+  "event_id": "ext_lib__theories__Data__Prop__and_True_iff__event_04",
+  "task_id": "ext_lib__theories__Data__Prop__and_True_iff",
+  "title": "Package a guarded proposition",
+  "intent": "Represent the proposition and its side condition as fields of a guard record.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A guard whose side-condition field is True holds exactly when its payload holds.",
+  "changed_symbols": [
+    "and_True_iff",
+    "guarded_prop",
+    "guard_holds"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A shared record lets clients pass guarded propositions as a single structured value."
+}

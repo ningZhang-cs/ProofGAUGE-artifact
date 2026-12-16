@@ -1,0 +1,14 @@
+{
+  "event_id": "ext_lib__theories__Tactics__BoolTac__negb_true__event_02",
+  "task_id": "ext_lib__theories__Tactics__BoolTac__negb_true",
+  "title": "Support a configurable inversion switch",
+  "intent": "Make Boolean inversion conditional on an enable flag and update the success characterization.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The gated negation returns true exactly when its input equals the negation of the enable flag.",
+  "changed_symbols": [
+    "gated_negb",
+    "negb_true"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A configurable inversion flag is useful when a Boolean signal may be active-high or active-low."
+}

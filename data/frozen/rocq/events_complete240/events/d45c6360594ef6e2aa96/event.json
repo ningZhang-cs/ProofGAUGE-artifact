@@ -1,0 +1,13 @@
+{
+  "event_id": "math_classes__interfaces__additional_operations__shiftl_spec_from_int_pow__event_03",
+  "task_id": "math_classes__interfaces__additional_operations__shiftl_spec_from_int_pow",
+  "title": "Support zero shifts without a nonzero base",
+  "intent": "Expose the properness and zero-shift laws even when two may equal zero; retain the full shift specification when two is nonzero.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The zero-shift law holds unconditionally, and the full ShiftLSpec follows under an explicit nonzero condition.",
+  "changed_symbols": [
+    "shiftl_spec_from_int_pow"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients need zero shifts even in degenerate algebraic structures."
+}

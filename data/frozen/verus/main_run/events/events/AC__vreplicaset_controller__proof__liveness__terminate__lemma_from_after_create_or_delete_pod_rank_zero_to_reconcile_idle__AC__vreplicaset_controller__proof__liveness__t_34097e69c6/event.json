@@ -1,0 +1,14 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_after_create_or_delete_pod_rank_zero_to_reconcile_idle__event_03",
+  "task": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_after_create_or_delete_pod_rank_zero_to_reconcile_idle",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_after_create_or_delete_pod_rank_zero_to_reconcile_idle.rs",
+  "title": "Cover one remaining pod operation",
+  "intent": "Extend termination guarantees to the boundary case with one remaining create or delete operation.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Rank-one create and delete states also eventually reach idle.",
+  "affected_items": [
+    "lemma_from_after_create_or_delete_pod_rank_zero_to_reconcile_idle"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "One remaining operation is a common boundary between iterative work and completion."
+}

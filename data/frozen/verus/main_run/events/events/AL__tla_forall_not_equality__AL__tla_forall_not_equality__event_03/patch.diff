@@ -1,0 +1,16 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -73,8 +73,11 @@
+ 		unimplemented!()
+ 	}
+ 
+-proof fn tla_forall_not_equality<T, A>(a_to_p: spec_fn(A) -> TempPred<T>)
+-    ensures tla_forall(|a: A| not(a_to_p(a))) == not(tla_exists(a_to_p)),
++proof fn tla_forall_not_equality<T>(a_to_p: spec_fn(nat) -> TempPred<T>, limit: nat)
++    ensures
++        tla_forall(|a: nat| TempPred::new(|ex: Execution<T>| a < limit ==> !a_to_p(a).satisfied_by(ex)))
++            == not(tla_exists(|a: nat| TempPred::new(|ex: Execution<T>| a < limit && a_to_p(a).satisfied_by(ex)))),
++        limit == 0 ==> valid(tla_forall(|a: nat| TempPred::new(|ex: Execution<T>| a < limit ==> !a_to_p(a).satisfied_by(ex)))),
+ {
+ }
+ 

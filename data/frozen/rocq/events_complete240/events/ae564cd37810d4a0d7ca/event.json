@@ -1,0 +1,14 @@
+{
+  "event_id": "poltac__NAux__Nle_le_rev__event_02",
+  "task_id": "poltac__NAux__Nle_le_rev",
+  "title": "Convert capped values consistently",
+  "intent": "Add an executable cap operation and characterize its converted value and upper bound.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Capping a binary value agrees with unary minimum and never exceeds the cap.",
+  "changed_symbols": [
+    "N_cap",
+    "Nle_le_rev"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Applications cap numeric inputs and need a conversion guarantee for the executable operation."
+}

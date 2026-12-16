@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__planar__hmap_ops__genus_walkupN_eq__event_01",
+  "task_id": "graph_theory__theories__planar__hmap_ops__genus_walkupN_eq",
+  "title": "Expose planarity preservation in the contract",
+  "intent": "Extend the genus preservation contract to expose the corresponding equivalence of planarity for downstream clients.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For a non-crossing node walkup, genus is preserved and the result is planar exactly when the input is planar.",
+  "changed_symbols": [
+    "genus_walkupN_eq"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need a stable planarity guarantee in addition to a numerical invariant."
+}

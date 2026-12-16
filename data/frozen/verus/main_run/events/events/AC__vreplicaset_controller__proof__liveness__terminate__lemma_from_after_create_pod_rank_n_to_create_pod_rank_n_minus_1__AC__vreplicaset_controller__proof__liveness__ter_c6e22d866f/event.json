@@ -1,0 +1,14 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_after_create_pod_rank_n_to_create_pod_rank_n_minus_1__event_03",
+  "task": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_after_create_pod_rank_n_to_create_pod_rank_n_minus_1",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_after_create_pod_rank_n_to_create_pod_rank_n_minus_1.rs",
+  "title": "Prove termination at zero remaining creations",
+  "intent": "Extend the progress lemma to zero, where the last response leads to Done or Error.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "At rank zero the controller eventually finishes or reports an error; positive ranks still decrease.",
+  "affected_items": [
+    "lemma_from_after_create_pod_rank_n_to_create_pod_rank_n_minus_1"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A caller handling the final create response needs the boundary case in the same liveness contract."
+}

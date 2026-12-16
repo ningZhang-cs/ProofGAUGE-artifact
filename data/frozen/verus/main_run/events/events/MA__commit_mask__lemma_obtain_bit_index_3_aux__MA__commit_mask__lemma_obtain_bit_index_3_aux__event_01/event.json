@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__lemma_obtain_bit_index_3_aux__event_01",
+  "task": "MA__commit_mask__lemma_obtain_bit_index_3_aux",
+  "task_file": "MA__commit_mask__lemma_obtain_bit_index_3_aux.rs",
+  "title": "Return the lowest missing bit",
+  "intent": "Require the witness to be the lowest bit set in b but clear in a.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The returned index is a missing bit and every smaller index is not missing.",
+  "affected_items": [
+    "lemma_obtain_bit_index_3_aux"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers need deterministic lowest-priority bit selection."
+}

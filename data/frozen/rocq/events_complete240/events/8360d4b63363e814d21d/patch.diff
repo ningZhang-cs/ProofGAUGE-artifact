@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -440,7 +440,10 @@
+   by rewrite /k rot_i -cat_cons arc1 index_cat (negbTE yNarc1) /= ?eqxx ?addn0.
+ Qed.
+ 
++Definition next_distance (T : eqType) (s : seq T) (x y : T) : nat :=
++  index y (rot (index x s) s).
++
+ Lemma next_iter (T : eqType) (x y : T) (s : seq T) :
+-  uniq s -> x \in s -> y \in s -> exists n, iter n (next s) x == y.
+-Proof.
+-Admitted.
++  uniq s -> x \in s -> y \in s ->
++  iter (next_distance s x y) (next s) x = y.
++Proof. Admitted.

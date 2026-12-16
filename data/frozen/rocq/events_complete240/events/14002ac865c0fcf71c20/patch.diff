@@ -1,0 +1,19 @@
+--- base_task.v
++++ changed_task.v
+@@ -38,6 +38,13 @@
+   intros E. now rewrite <-E, (surjective_applied f).
+ Qed.
+ 
+-Lemma bijective_applied `{Equiv A} `{Equiv B} (f : A → B) `{!Inverse f} `{!Bijective f} x: f⁻¹ (f x) = x.
+-Proof.
+-Admitted.
++Record inverse_pair (A B : Type) := {
++  pair_forward : A → B;
++  pair_backward : B → A;
++  pair_injective : ∀ x y, @eq B (pair_forward x) (pair_forward y) → @eq A x y;
++  pair_section : ∀ y, @eq B (pair_forward (pair_backward y)) y
++}.
++
++Lemma bijective_applied {A B : Type} (p : inverse_pair A B) (x : A) :
++  @eq A (pair_backward _ _ p (pair_forward _ _ p x)) x.
++Proof. Admitted.

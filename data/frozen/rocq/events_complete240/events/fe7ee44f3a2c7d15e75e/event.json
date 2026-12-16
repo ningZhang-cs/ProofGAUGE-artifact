@@ -1,0 +1,15 @@
+{
+  "event_id": "hoare_tut__exgcd__Zneq_bool_false__event_02",
+  "task_id": "hoare_tut__exgcd__Zneq_bool_false",
+  "title": "Compare integer magnitudes in the loop guard",
+  "intent": "Change the NEQ expression to compare operand magnitudes, and update its false-result contract.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The NEQ test is false exactly when the two magnitudes agree, including opposite signed inputs.",
+  "changed_symbols": [
+    "Example.magnitude_neq_bool",
+    "Example.eval_relOP",
+    "Zneq_bool_false"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A signed-input variant can regard opposite signs as the same magnitude in its termination guard."
+}

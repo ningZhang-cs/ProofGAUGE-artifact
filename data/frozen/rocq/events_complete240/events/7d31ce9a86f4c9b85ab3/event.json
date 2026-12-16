@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Ordinal_theory__ex_rk__event_04",
+  "task_id": "zfc__Ordinal_theory__ex_rk",
+  "title": "Use the standard dependent pair",
+  "intent": "Replace the custom depprod1 result with Coq’s standard sigT witness so callers can use standard projections and dependent-pair tooling.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The rank witness is returned as a sigT with the original ordinal and membership guarantees.",
+  "changed_symbols": [
+    "ex_rk"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Standard dependent pairs integrate with ordinary Coq projections and libraries."
+}

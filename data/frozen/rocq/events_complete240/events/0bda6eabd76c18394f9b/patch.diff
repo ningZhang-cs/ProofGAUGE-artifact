@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -83,9 +83,10 @@
+ apply unionStateAssoc; auto with stalmarck.
+ Qed.
+ 
+-(** The state always grows *)
++(** Propagation preserves the input and admits an accumulated-equations witness. *)
+ Theorem doTripletsIncl :
+  forall (S1 S2 : State) (L : list triplet),
+- doTripletsP S1 L S2 -> inclState S1 S2.
++ doTripletsP S1 L S2 ->
++ inclState S1 S2 /\ exists added : State, eqState S2 (unionState added S1).
+ Proof.
+ Admitted.

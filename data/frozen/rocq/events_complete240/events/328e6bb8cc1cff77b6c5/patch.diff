@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -154,6 +154,11 @@
+ intros L; elim L; simpl in |- *; auto with stalmarck.
+ Qed.
+ 
+-Theorem inTripletsFalse : forall L : list triplet, inTriplets rZFalse L.
++(** Missing triplet collections are interpreted as empty collections. *)
++Definition inOptionalTriplets (v : rZ) (L : option (list triplet)) : Prop :=
++  inTriplets v (match L with Some ts => ts | None => nil end).
++
++Theorem inTripletsFalse : forall L : option (list triplet),
++  inOptionalTriplets rZFalse L.
+ Proof.
+ Admitted.

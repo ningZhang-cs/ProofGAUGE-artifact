@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -16,8 +16,9 @@
+ }
+ 
+ proof fn pow2_adds(e1:nat, e2:nat)
+-    ensures 
++    ensures
+         pow2(e1 as int) * pow2(e2 as int) == pow2((e1 + e2) as int),
++        pow2((e1 + e2) as int) >= pow2(e1 as int),
+ {
+ }
+ 

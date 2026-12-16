@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__result_idx_out_of_range_has_different_bin_size__event_04",
+  "task": "MA__bin_sizes__result_idx_out_of_range_has_different_bin_size",
+  "task_file": "MA__bin_sizes__result_idx_out_of_range_has_different_bin_size.rs",
+  "title": "Represent checked ranges by start and count",
+  "intent": "Represent a checked size interval by its first size and number of sizes instead of an exclusive end.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A check over count elements establishes the property on the half-open interval from start to start plus count.",
+  "affected_items": [
+    "check_idx_out_of_range_has_different_bin_size",
+    "result_idx_out_of_range_has_different_bin_size"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Count-based ranges fit callers that receive a starting offset and an item count."
+}

@@ -1,0 +1,10 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -30,6 +30,7 @@
+         x <= res <= x + y - 1,
+         res % y == 0,
+         (res / y * y) == res,
++        x % y == 0 ==> res == x,
+ {
+     let mask = y - 1;
+ 

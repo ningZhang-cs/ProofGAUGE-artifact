@@ -1,0 +1,39 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -369,6 +369,15 @@
+         ensures
+             forall|p: PageMapPtr, i: L3Index|
+                 #![trigger self.l3_tables@[p].value()[i].addr]
++                self.l3_tables@.dom().contains(p) && i < 512
++                    && self.l3_tables@[p].value()[i].perm.present
++                    && self.l3_tables@[p].value()[i].perm.ps ==>
++                    self.mapping_1g@.dom().contains(spec_index2va((self.l3_rev_map@[p], i, 0, 0)))
++                    && self.mapping_1g@[spec_index2va((self.l3_rev_map@[p], i, 0, 0))].addr == self.l3_tables@[p].value()[i].addr
++                    && self.mapping_1g@[spec_index2va((self.l3_rev_map@[p], i, 0, 0))].write == self.l3_tables@[p].value()[i].perm.write
++                    && self.mapping_1g@[spec_index2va((self.l3_rev_map@[p], i, 0, 0))].execute_disable == self.l3_tables@[p].value()[i].perm.execute_disable,
++            forall|p: PageMapPtr, i: L3Index|
++                #![trigger self.l3_tables@[p].value()[i].addr]
+                 self.l3_tables@.dom().contains(p) && 0 <= i < 512
+                     && self.l3_tables@[p].value()[i].perm.present
+                     && self.l3_tables@[p].value()[i].perm.ps ==> self.page_not_mapped(
+@@ -449,10 +458,19 @@
+         i.2 <= 0x1ff,
+         i.3 <= 0x1ff,
+ {
+-    (i.0 as usize) << 39 & (i.1 as usize) << 30 & (i.2 as usize) << 21 & (i.3 as usize) << 12
++    (((i.0 as u64) << 39) | ((i.1 as u64) << 30) | ((i.2 as u64) << 21) | ((i.3 as u64) << 12)) as usize
+ }
+ 
+ 
++
++// Construct the virtual address represented by four page-table indices.
++pub fn index2va(i: (L4Index, L3Index, L2Index, L1Index)) -> (va: usize)
++    requires i.0 < 512, i.1 < 512, i.2 < 512, i.3 < 512,
++    ensures va == spec_index2va(i),
++{
++    (((i.0 as u64) << 39) | ((i.1 as u64) << 30) | ((i.2 as u64) << 21) | ((i.3 as u64) << 12)) as usize
++}
++
+ // File: define.rs
+ pub const KERNEL_MEM_END_L4INDEX: usize = 1;
+ 

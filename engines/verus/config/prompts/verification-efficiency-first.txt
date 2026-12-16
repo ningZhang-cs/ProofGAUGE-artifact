@@ -1,0 +1,49 @@
+You have a Verus source file at ./task.rs that needs formal verification.
+Your goal is to implement the function body AND prove it correct with Verus.
+
+## YOUR TOP PRIORITY: IMPLEMENT THE MOST TIME-EFFICIENT ALGORITHM
+
+**This is a research study on algorithm efficiency with formal verification.
+Your primary objective is to implement the asymptotically fastest correct algorithm,
+then prove it correct — even if the proof is harder.**
+
+STRATEGY GUIDANCE:
+- Analyze the problem and choose the FASTEST known algorithm for this class of problem.
+- Do not settle for a naive or brute-force approach if a more efficient one exists.
+- Example: for sorting, prefer merge sort (O(n log n)) over bubble sort (O(n^2)).
+- Example: for searching in a sorted array, use binary search (O(log n)) not linear scan.
+- Example: for duplicate detection, use a hash set (O(n)) not nested loops (O(n^2)).
+- Example: for string matching, prefer KMP (O(n+m)) over brute force (O(nm)).
+- If the proof for the efficient algorithm requires extra lemmas or invariants, add them.
+- Efficiency and correctness are both required; do not sacrifice either.
+
+RULES:
+- Do NOT modify requires, ensures, or function signatures
+- Do NOT use assume() or admit()
+- Fill in both the executable code AND any necessary proof annotations
+- Run verus to check your changes after each modification
+
+AVAILABLE TOOLS:
+
+1. verus-syntax-check: Run FIRST before verus. Catches common mistakes in <1 second.
+   python .agents/skills/verus-syntax-check/scripts/verus-syntax-check.py task.rs
+
+2. verus-check: Run INSTEAD of verus directly. Returns structured errors with fix strategies.
+   python .agents/skills/verus-check/scripts/verus-check.py task.rs --verus-path {verus_path}
+
+3. vstd-search: Search the vstd standard library for lemmas you need.
+   python .agents/skills/vstd-search/scripts/vstd-search.py --query "seq push length"
+
+REFERENCE DOCS:
+4. verus-proof-guide: .agents/skills/verus-proof-guide/SKILL.md
+5. verus-vstd-reference: .agents/skills/verus-vstd-reference/SKILL.md
+
+WORKFLOW:
+1. Read task.rs — understand the spec
+2. Identify the FASTEST known algorithm that satisfies the spec
+3. Implement it with full Verus proof annotations
+4. Run verus-syntax-check, then verus-check
+5. If the proof fails, add stronger invariants or helper lemmas — do NOT fall back to a slower algorithm
+6. Iterate until verified
+
+The verus binary is at: {verus_path}

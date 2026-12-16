@@ -1,0 +1,38 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -83,7 +83,7 @@
+ 
+ pub struct ArchLayerExec {
+     /// Address space size mapped by a single entry at this layer
+-    pub entry_size: usize,
++    pub entry_size_pages: usize,
+     /// Number of entries of at this layer
+     pub num_entries: usize,
+ }
+@@ -112,7 +112,7 @@
+ 
+     pub open spec fn view(self) -> ArchLayer {
+         ArchLayer {
+-            entry_size: self.entry_size as nat,
++            entry_size: (self.entry_size_pages as nat) * 4096,
+             num_entries: self.num_entries as nat,
+         }
+     }
+@@ -127,13 +127,12 @@
+         }
+     }
+ 
+-	#[verifier::external_body]
+     pub fn entry_size(&self, layer: usize) -> (res: usize)
+-        requires layer < self@.layers.len()
++        requires self@.inv(), layer < self@.layers.len()
+         ensures  res == self@.entry_size(layer as nat)
+-	{
+-		unimplemented!()
+-	}
++    {
++        self.layers[layer].entry_size_pages * 4096
++    }
+ 
+     pub fn entry_base(&self, layer: usize, base: usize, idx: usize) -> (res: usize)
+         requires

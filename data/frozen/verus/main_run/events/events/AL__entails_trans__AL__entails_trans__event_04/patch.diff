@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -30,8 +30,9 @@
+         TempPred::new(|ex: Execution<T>| self.satisfied_by(ex) ==> other.satisfied_by(ex))
+     }
+ 
++    #[verifier::opaque]
+     pub open spec fn entails(self, other: Self) -> bool {
+-        valid(self.implies(other))
++        forall |ex: Execution<T>| self.satisfied_by(ex) ==> other.satisfied_by(ex)
+     }
+ 
+ }

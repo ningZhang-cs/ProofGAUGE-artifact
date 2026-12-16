@@ -1,0 +1,14 @@
+{
+  "event_id": "reglang__theories__wmso__sat_orI__event_04",
+  "task_id": "reglang__theories__wmso__sat_orI",
+  "title": "Build disjunctions from formula lists",
+  "intent": "Represent finite disjunctions with a recursive formula-list constructor and adapt the introduction rule.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The mapped formula list is satisfied whenever a member of the source sequence has a satisfied formula.",
+  "changed_symbols": [
+    "or_forms",
+    "sat_orI"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A reusable formula-list constructor lets producers assemble formulas independently of the original index sequence."
+}

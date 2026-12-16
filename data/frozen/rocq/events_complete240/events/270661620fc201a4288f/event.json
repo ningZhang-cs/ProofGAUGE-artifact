@@ -1,0 +1,14 @@
+{
+  "event_id": "reglang__theories__wmso__satNNPP__event_03",
+  "task_id": "reglang__theories__wmso__satNNPP",
+  "title": "Support empty and finite formula batches",
+  "intent": "Extend stability from one formula to a finite collection, including the empty collection.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "If it is impossible for a batch not to be satisfied, every member of the batch is satisfied, vacuously for an empty batch.",
+  "changed_symbols": [
+    "satisfies_all",
+    "satNNPP"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Verification clients often check finite batches of obligations, including empty batches."
+}

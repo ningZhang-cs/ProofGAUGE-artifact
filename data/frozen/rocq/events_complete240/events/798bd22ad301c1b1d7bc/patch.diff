@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -463,6 +463,10 @@
+ 
+ Notation "x '=m' y" := (eqm x y) (at level 70, no associativity).
+ 
+-Lemma eqm_sym G G': G =m G' -> G' =m G.
++(* The guard is executable and rejects either input above the limit. *)
++Definition eqm_bounded (limit : nat) (G G' : hypermap) : Prop :=
++  if (#|G| <= limit) && (#|G'| <= limit) then G =m G' else False.
++
++Lemma eqm_sym limit G G' : eqm_bounded limit G G' -> eqm_bounded limit G' G.
+ Proof.
+ Admitted.

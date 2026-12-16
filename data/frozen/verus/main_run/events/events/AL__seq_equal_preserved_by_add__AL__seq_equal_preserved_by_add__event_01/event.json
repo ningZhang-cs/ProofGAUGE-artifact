@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__seq_equal_preserved_by_add__event_01",
+  "task": "AL__seq_equal_preserved_by_add",
+  "task_file": "AL__seq_equal_preserved_by_add.rs",
+  "title": "Frame equality with a prefix and a suffix",
+  "intent": "Extend the cancellation guarantee to sequences surrounded by the same prefix as well as the same suffix.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Equality of the framed sequences holds exactly when the original sequences are equal.",
+  "affected_items": [
+    "seq_equal_preserved_by_add"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers frequently compare payloads embedded between common headers and trailers."
+}

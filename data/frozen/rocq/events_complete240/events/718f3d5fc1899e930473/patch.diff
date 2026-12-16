@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -28,9 +28,12 @@
+ (* unpleasant.                                                    *)
+ 
+ 
+-Definition Couple (E E' : Ens) := Paire (Sing E) (Paire Vide (Sing E')).
++(* A missing second component is encoded as the empty set. *)
++Definition Couple (E : Ens) (E' : option Ens) :=
++  Paire (Sing E) (Paire Vide (Sing (match E' with Some x => x | None => Vide end))).
+ 
+ Theorem Couple_inj_left :
+- forall A A' B B' : Ens, EQ (Couple A A') (Couple B B') -> EQ A B.
++ forall (A B : Ens) (A' B' : option Ens),
++   EQ (Couple A A') (Couple B B') -> EQ A B.
+ Proof.
+ Admitted.

@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__host_impl_v__impl2__effect_of_delegation_map_set__completion_s1_01",
+  "task": "IR__host_impl_v__impl2__effect_of_delegation_map_set",
+  "task_file": "IR__host_impl_v__impl2__effect_of_delegation_map_set.rs",
+  "title": "Guarantee repeat delegation is idempotent",
+  "intent": "Strengthen the delegation-set contract to guarantee that applying the same range and destination again leaves the resulting map unchanged.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The result equals the original range update and is unchanged by repeating that update.",
+  "affected_items": [
+    "effect_of_delegation_map_set"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers can safely retry a delegation operation without separately proving that the retry preserves state."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "dblib__src__Environments__insert_concat__event_03",
+  "task_id": "dblib__src__Environments__insert_concat",
+  "title": "Concatenate vacant slots",
+  "intent": "Support batches of optional entries, including vacant slots, in the insertion law.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The theorem holds for arbitrary batches of Some and None entries, including the empty batch.",
+  "changed_symbols": [
+    "concat_slots",
+    "insert_concat"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Environment extensions need stable insertion laws as client requirements and representations evolve."
+}

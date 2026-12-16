@@ -1,0 +1,24 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -19,7 +19,7 @@
+     }
+ }
+ 
+-proof fn lemma_obtain_bit_index_3_aux(a: u64, b: u64, hi: u64) -> (i: u64)
++fn lemma_obtain_bit_index_3_aux(a: u64, b: u64, hi: u64) -> (i: u64)
+     requires
+         a & b != b,
+         hi <= 64,
+@@ -30,7 +30,11 @@
+         !is_bit_set!(a, i),
+         is_bit_set!(b, i),
+ {
+-    proof_from_false() // TODO: replace with appropriate return value
++    let mut i: u64 = 0;
++    while i < hi && (is_bit_set!(a, i) || !is_bit_set!(b, i)) {
++        i = i + 1;
++    }
++    i
+ }
+ 
+ }

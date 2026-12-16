@@ -1,0 +1,24 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -57,9 +57,18 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn spec_entails_tla_forall<T, A>(spec: TempPred<T>, a_to_p: spec_fn(A) -> TempPred<T>)
+-    requires forall |a: A| spec.entails(#[trigger] a_to_p(a)),
+-    ensures spec.entails(tla_forall(a_to_p)),
++// A fallback obligation makes an empty selection meaningful to callers.
++pub open spec fn selected_forall_or_fallback<T, A>(selected: spec_fn(A) -> bool, p: spec_fn(A) -> TempPred<T>, fallback: TempPred<T>) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>|
++        (forall |a: A| selected(a) ==> #[trigger] p(a).satisfied_by(ex))
++        && (!(exists |a: A| #[trigger] selected(a)) ==> fallback.satisfied_by(ex)))
++}
++
++pub proof fn spec_entails_tla_forall<T, A>(spec: TempPred<T>, selected: spec_fn(A) -> bool, a_to_p: spec_fn(A) -> TempPred<T>, fallback: TempPred<T>)
++    requires
++        forall |a: A| selected(a) ==> spec.entails(#[trigger] a_to_p(a)),
++        !(exists |a: A| #[trigger] selected(a)) ==> spec.entails(fallback),
++    ensures spec.entails(selected_forall_or_fallback(selected, a_to_p, fallback)),
+ {
+ }
+ 

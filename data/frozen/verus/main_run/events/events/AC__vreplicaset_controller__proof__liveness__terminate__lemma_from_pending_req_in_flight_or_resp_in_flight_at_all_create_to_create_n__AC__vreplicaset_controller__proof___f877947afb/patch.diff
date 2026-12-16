@@ -1,0 +1,39 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -869,25 +869,22 @@
+ 
+ 
+ // File: controllers/vreplicaset_controller/proof/liveness/terminate.rs
++
++pub open spec fn all_create_steps() -> spec_fn(ReconcileLocalState) -> bool {
++    unwrap_local_state_closure(|s: VReplicaSetReconcileState| s.reconcile_step.is_AfterCreatePod())
++}
++
+ pub proof fn lemma_from_pending_req_in_flight_or_resp_in_flight_at_all_create_to_create_n(
+     spec: TempPred<ClusterState>, vrs: VReplicaSetView, cluster: Cluster, controller_id: int, n: nat
+ )
+     requires
+-        spec.entails(always(
+-            lift_state(Cluster::pending_req_in_flight_or_resp_in_flight_at_reconcile_state(
+-                controller_id,
+-                vrs.object_ref(),
+-                unwrap_local_state_closure(
+-                    |s: VReplicaSetReconcileState| s.reconcile_step.is_AfterCreatePod()
+-                )
+-            )))),
++        spec.entails(always(lift_state(Cluster::pending_req_in_flight_or_resp_in_flight_at_reconcile_state(
++            controller_id, vrs.object_ref(), all_create_steps()
++        )))),
+     ensures
+-        spec.entails(always(
+-            lift_state(Cluster::pending_req_in_flight_or_resp_in_flight_at_reconcile_state(
+-                controller_id,
+-                vrs.object_ref(),
+-                at_step_closure(VReplicaSetRecStepView::AfterCreatePod(n))
+-            )))),
++        forall |k: nat| k <= n ==> #[trigger] spec.entails(always(lift_state(Cluster::pending_req_in_flight_or_resp_in_flight_at_reconcile_state(
++            controller_id, vrs.object_ref(), at_step_closure(VReplicaSetRecStepView::AfterCreatePod(k))
++        )))),
+ {
+ }
+ 

@@ -1,0 +1,16 @@
+{
+  "event_id": "MA__bin_sizes__leading_zeros_monotonic__event_02",
+  "task": "MA__bin_sizes__leading_zeros_monotonic",
+  "task_file": "MA__bin_sizes__leading_zeros_monotonic.rs",
+  "title": "Expose executable binary width",
+  "intent": "Add an executable binary-width calculation and guarantee that the calculated width is monotonic with the input.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "bin_width returns 64 minus the leading-zero count, and the lemma establishes that its specification is nonnegative and nondecreasing.",
+  "affected_items": [
+    "bin_width",
+    "bin_width_spec",
+    "leading_zeros_monotonic"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Size-class selection needs a runtime bit-width value and a corresponding ordering guarantee."
+}

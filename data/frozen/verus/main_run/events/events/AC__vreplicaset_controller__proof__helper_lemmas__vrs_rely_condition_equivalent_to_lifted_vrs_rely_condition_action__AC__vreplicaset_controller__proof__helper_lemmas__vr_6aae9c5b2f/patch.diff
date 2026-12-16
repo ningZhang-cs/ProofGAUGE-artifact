@@ -1,0 +1,31 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -719,11 +719,17 @@
+ 
+ 
+ // File: controllers/vreplicaset_controller/proof/predicate.rs
++pub open spec fn rely_scope(cluster: Cluster, controller_id: int, other_id: int) -> bool {
++    let peers = cluster.controller_models.remove(controller_id);
++    peers.contains_key(other_id) || (peers.dom().is_empty() && other_id == controller_id)
++}
++
++
+ pub open spec fn lifted_vrs_rely_condition_action(cluster: Cluster, controller_id: int) -> TempPred<ClusterState> {
+     lift_action(|s, s_prime| {
+-        (forall |other_id| cluster.controller_models.remove(controller_id).contains_key(other_id)
++        (forall |other_id| rely_scope(cluster, controller_id, other_id)
+             ==> #[trigger] vrs_rely(other_id)(s))
+-        && (forall |other_id| cluster.controller_models.remove(controller_id).contains_key(other_id)
++        && (forall |other_id| rely_scope(cluster, controller_id, other_id)
+                 ==> #[trigger] vrs_rely(other_id)(s_prime))
+     })
+ }
+@@ -854,7 +860,7 @@
+     spec: TempPred<ClusterState>, cluster: Cluster, controller_id: int,
+ )
+     ensures
+-        (forall |other_id| cluster.controller_models.remove(controller_id).contains_key(other_id)
++        (forall |other_id| rely_scope(cluster, controller_id, other_id)
+             ==> spec.entails(always(lift_state(#[trigger] vrs_rely(other_id)))))
+         <==>
+             spec.entails(always(lifted_vrs_rely_condition_action(cluster, controller_id))),

@@ -1,0 +1,34 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -86,22 +86,23 @@
+     smallest_bin_fitting_size(size_of_bin(bin_idx) as int) == bin_idx
+ }
+ 
++// Represent the range check by peeling the upper endpoint instead of the lower.
+ spec fn check_smallest_bin_fitting_size_size_of_bin(bin_idx_start:int, bin_idx_end:int) -> bool
+     decreases bin_idx_end - bin_idx_start,
+ {
+-   if bin_idx_start >= bin_idx_end {
+-       true
+-   } else {
+-          property_smallest_bin_fitting_size_size_of_bin(bin_idx_start)
+-       && check_smallest_bin_fitting_size_size_of_bin(bin_idx_start + 1, bin_idx_end)
+-   }
++    if bin_idx_start >= bin_idx_end {
++        true
++    } else {
++        check_smallest_bin_fitting_size_size_of_bin(bin_idx_start, bin_idx_end - 1)
++        && property_smallest_bin_fitting_size_size_of_bin(bin_idx_end - 1)
++    }
+ }
+ 
+ proof fn result_smallest_bin_fitting_size_size_of_bin(bin_idx_start:int, bin_idx_end:int)
+     ensures
+         check_smallest_bin_fitting_size_size_of_bin(bin_idx_start, bin_idx_end) ==>
+-            (forall |bin_idx| bin_idx_start <= bin_idx < bin_idx_end ==>
+-                 property_smallest_bin_fitting_size_size_of_bin(bin_idx)),
++            (forall |bin_idx: int| bin_idx_start <= bin_idx < bin_idx_end ==> property_smallest_bin_fitting_size_size_of_bin(bin_idx)),
++    decreases bin_idx_end - bin_idx_start,
+ {
+ 
+ }

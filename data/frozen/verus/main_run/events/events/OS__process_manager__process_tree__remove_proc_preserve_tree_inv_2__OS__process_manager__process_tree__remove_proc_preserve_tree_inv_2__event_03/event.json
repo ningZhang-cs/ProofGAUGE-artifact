@@ -1,0 +1,15 @@
+{
+  "event_id": "OS__process_manager__process_tree__remove_proc_preserve_tree_inv_2__event_03",
+  "task": "OS__process_manager__process_tree__remove_proc_preserve_tree_inv_2",
+  "task_file": "OS__process_manager__process_tree__remove_proc_preserve_tree_inv_2.rs",
+  "title": "Allow removal of a singleton root",
+  "intent": "Support removing the root when it is the only process in the tree, in addition to existing non-root leaf removal.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The parent-child invariant holds for the empty tree after removing its only root.",
+  "affected_items": [
+    "remove_proc_ensures",
+    "remove_proc_preserve_tree_inv_2"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Shutdown must be able to remove the last process without inventing a parent."
+}

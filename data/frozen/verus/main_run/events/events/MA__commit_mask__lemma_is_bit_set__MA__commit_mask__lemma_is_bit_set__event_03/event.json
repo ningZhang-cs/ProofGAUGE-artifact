@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__commit_mask__lemma_is_bit_set__event_03",
+  "task": "MA__commit_mask__lemma_is_bit_set",
+  "task_file": "MA__commit_mask__lemma_is_bit_set.rs",
+  "title": "Treat out-of-range bit indexes as unset",
+  "intent": "Define bit queries outside the word as false and update the lemma to cover those indexes.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "All indexes at least 64 are unset, and an all-ones word has every in-range bit set.",
+  "affected_items": [
+    "is_bit_set",
+    "lemma_is_bit_set"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers may receive unchecked bit positions and need predictable out-of-range behavior."
+}

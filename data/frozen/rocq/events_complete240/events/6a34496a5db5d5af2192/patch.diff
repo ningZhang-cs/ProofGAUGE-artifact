@@ -1,0 +1,19 @@
+--- base_task.v
++++ changed_task.v
+@@ -31,6 +31,13 @@
+ apply map_app; auto.
+ Qed.
+ 
+-Lemma rev_in : forall (A : Type) (a : A) (l : list A), In a (rev l) -> In a l.
+-Proof.
+-Admitted.
++Definition rev_optional (A : Type) (input : option (list A)) : list A :=
++  match input with
++  | Some l => rev l
++  | None => nil
++  end.
++
++Lemma rev_in : forall (A : Type) (a : A) (input : option (list A)),
++  In a (rev_optional A input) ->
++  match input with Some l => In a l | None => False end.
++Proof. Admitted.

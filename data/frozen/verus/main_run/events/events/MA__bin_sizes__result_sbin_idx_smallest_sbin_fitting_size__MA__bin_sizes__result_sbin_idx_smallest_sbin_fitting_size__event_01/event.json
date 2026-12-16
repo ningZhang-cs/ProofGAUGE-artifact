@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__result_sbin_idx_smallest_sbin_fitting_size__event_01",
+  "task": "MA__bin_sizes__result_sbin_idx_smallest_sbin_fitting_size",
+  "task_file": "MA__bin_sizes__result_sbin_idx_smallest_sbin_fitting_size.rs",
+  "title": "Characterize the range check exactly",
+  "intent": "Strengthen the range theorem to characterize the recursive check in both directions.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The range check holds exactly when every size in the half-open interval has a valid bin index.",
+  "affected_items": [
+    "result_sbin_idx_smallest_sbin_fitting_size"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A caller needs to build a range check from separately established per-size facts."
+}

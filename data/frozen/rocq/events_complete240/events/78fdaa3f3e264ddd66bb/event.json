@@ -1,0 +1,14 @@
+{
+  "event_id": "poltac__NAux__Nlt_mult_0__event_02",
+  "task_id": "poltac__NAux__Nlt_mult_0",
+  "title": "Support capped multiplication",
+  "intent": "Introduce capped multiplication and update the positivity theorem for its result.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A positive cap and two positive factors produce a positive capped product.",
+  "changed_symbols": [
+    "N_capped_mul",
+    "Nlt_mult_0"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Capping arithmetic is useful for bounded counters while preserving positivity under a nonzero cap."
+}

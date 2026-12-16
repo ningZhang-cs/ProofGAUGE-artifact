@@ -1,0 +1,28 @@
+name: proofgauge-paper-verus
+output_dir: ../runs/paper-verus
+
+agent:
+  type: codex-cli
+  model: gpt-6.1-terra
+  reasoning_effort: high
+  label: codex-gpt61terra
+
+stages:
+  - id: verus-paper
+    ecosystem: verus
+    command: paper
+    options:
+      stage: all
+      dataset_dir: benchmarks/verusage-maintainability-full-849
+      samples: 2
+      candidate_budget: 6
+      completion_task_limit: 240
+      min_unique_verified: 2
+      max_pairs_per_task: 1
+      events_per_task: 4
+      rq1_parallel: 20
+      rq2_parallel: 20
+      task_timeout: 300
+      event_timeout: 300
+      repair_timeout: 300
+      verus_timeout: 90

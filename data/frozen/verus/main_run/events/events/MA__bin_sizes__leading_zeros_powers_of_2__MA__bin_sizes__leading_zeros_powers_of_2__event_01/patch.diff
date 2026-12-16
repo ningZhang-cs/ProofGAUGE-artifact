@@ -1,0 +1,10 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -51,6 +51,7 @@
+         exp < 64
+     ensures
+         u64_leading_zeros(i) == 64 - exp - 1,
++        exp > 0 ==> u64_leading_zeros(i / 2) == 64 - exp,
+ {
+ }
+ 

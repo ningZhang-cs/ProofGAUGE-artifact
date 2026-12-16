@@ -1,0 +1,27 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -52,8 +52,13 @@
+     TempPred::new(|ex: Execution<T>| state_pred(ex.head()))
+ }
+ 
+-pub open spec fn tla_exists<T, A>(a_to_temp_pred: spec_fn(A) -> TempPred<T>) -> TempPred<T> {
+-    TempPred::new(|ex: Execution<T>| exists |a: A| #[trigger] a_to_temp_pred(a).satisfied_by(ex))
++// Existentially quantified values are carried in a dedicated witness type.
++pub struct ExistsWitness<A> {
++    pub value: A,
++}
++
++pub open spec fn tla_exists<T, A>(a_to_temp_pred: spec_fn(ExistsWitness<A>) -> TempPred<T>) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| exists |w: ExistsWitness<A>| #[trigger] a_to_temp_pred(w).satisfied_by(ex))
+ }
+ 
+ pub open spec fn valid<T>(temp_pred: TempPred<T>) -> bool {
+@@ -73,7 +78,7 @@
+ 	}
+ 
+ proof fn tla_exists_equality<T, A>(f: spec_fn(A, T) -> bool)
+-    ensures lift_state(|t| exists |a| #[trigger] f(a, t)) == tla_exists(|a| lift_state(|t| f(a, t))),
++    ensures lift_state(|t| exists |a| #[trigger] f(a, t)) == tla_exists(|w: ExistsWitness<A>| lift_state(|t| f(w.value, t))),
+ {
+ }
+ 

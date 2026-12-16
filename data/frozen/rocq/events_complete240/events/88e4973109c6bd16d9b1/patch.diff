@@ -1,0 +1,20 @@
+--- base_task.v
++++ changed_task.v
+@@ -23,7 +23,14 @@
+ intros a l H' l2; rewrite H'; auto.
+ Qed.
+ 
++Fixpoint map_rev_acc {A B : Type} (f : A -> B) (l : list A)
++  (acc : list B) : list B :=
++  match l with
++  | nil => acc
++  | x :: xs => map_rev_acc f xs (f x :: acc)
++  end.
++
+ Lemma map_rev :
+- forall (A B : Type) (f : A -> B) (l : list A), map f (rev l) = rev (map f l).
+-Proof.
+-Admitted.
++ forall (A B : Type) (f : A -> B) (l : list A) (acc : list B),
++ map_rev_acc f l acc = rev (map f l) ++ acc.
++Proof. Admitted.

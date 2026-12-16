@@ -1,0 +1,13 @@
+{
+  "event_id": "ext_lib__theories__Tactics__BoolTac__negb_true__event_01",
+  "task_id": "ext_lib__theories__Tactics__BoolTac__negb_true",
+  "title": "Characterize successful negation in both directions",
+  "intent": "Strengthen the negation lemma so callers can use it in either direction as an equivalence.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Negating a Boolean yields true exactly when the input is false.",
+  "changed_symbols": [
+    "negb_true"
+  ],
+  "difficulty": "small",
+  "why_realistic": "An equivalence exposes the reverse implication needed by rewriting and decision procedures."
+}

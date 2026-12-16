@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__pack_conditions_to_spec__event_01",
+  "task": "AL__pack_conditions_to_spec",
+  "task_file": "AL__pack_conditions_to_spec.rs",
+  "title": "Preserve the persistent condition",
+  "intent": "Strengthen the packing rule so callers retain the persistent condition along with the leads-to result.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The packed specification entails both the leads-to property and the invariant supplied to it.",
+  "affected_items": [
+    "pack_conditions_to_spec"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers often need to reuse the invariant after deriving progress."
+}

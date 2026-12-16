@@ -1,0 +1,15 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -125,10 +125,12 @@
+ pub proof fn transform_leads_to_with_until<T>(spec: TempPred<T>, next: TempPred<T>, p1: TempPred<T>, q1: TempPred<T>, p2: TempPred<T>, q2: TempPred<T>)
+     requires
+         spec.entails(p1.leads_to(q1)),
++        spec.entails(p1.leads_to(q1.and(p2))),
+         spec.entails(always(p2.and(next).implies(later(p2).or(later(q2))))),
+         spec.entails(always(next)),
+     ensures
+         spec.entails(p1.and(p2).leads_to((q1.and(p2)).or(q2))),
++        spec.entails(p1.and(p2).leads_to(q1.and(p2))),
+ {
+ }
+ 

@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__impl__lemma_change_one_entry__event_01",
+  "task": "MA__commit_mask__impl__lemma_change_one_entry",
+  "task_file": "MA__commit_mask__impl__lemma_change_one_entry.rs",
+  "title": "Allow monotone updates to occupied entries",
+  "intent": "Allow an entry update to preserve existing set bits instead of requiring the old word to be empty.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The updated view is the union of the old view and the updated entry’s bits.",
+  "affected_items": [
+    "CommitMask::lemma_change_one_entry"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Commit masks evolve as their callers and supported platforms change; the specification must continue to describe the actual bit positions."
+}

@@ -1,0 +1,23 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -137,7 +137,7 @@
+     if bin_idx_start >= bin_idx_end {
+         true
+     } else {
+-        check_idx_out_of_range_has_different_bin_size(bin_idx_start, wsize_start, wsize_end)
++        check_idx_out_of_range_has_different_bin_size(bin_idx_start, wsize_start, wsize_end + 1)
+         && check2_idx_out_of_range_has_different_bin_size(bin_idx_start + 1, bin_idx_end, wsize_start, wsize_end)
+     }
+ }
+@@ -145,8 +145,9 @@
+ proof fn result2_idx_out_of_range_has_different_bin_size(bin_idx_start: int, bin_idx_end: int, wsize_start:int, wsize_end:int)
+     ensures
+         check2_idx_out_of_range_has_different_bin_size(bin_idx_start, bin_idx_end, wsize_start, wsize_end) ==>
+-            (forall |bin_idx,wsize| bin_idx_start <= bin_idx < bin_idx_end && wsize_start <= wsize < wsize_end ==>
+-                     property_idx_out_of_range_has_different_bin_size(bin_idx, wsize)),
++            (forall |bin_idx,wsize| bin_idx_start <= bin_idx < bin_idx_end && wsize_start <= wsize <= wsize_end ==>
++                property_idx_out_of_range_has_different_bin_size(bin_idx, wsize)),
++    decreases bin_idx_end - bin_idx_start,
+ {
+ 
+ }

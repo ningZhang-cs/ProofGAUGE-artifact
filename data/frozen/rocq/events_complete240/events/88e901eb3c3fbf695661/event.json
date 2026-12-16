@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Constructive__Union_soundC__event_01",
+  "task_id": "zfc__Constructive__Union_soundC",
+  "title": "Strengthen union congruence with transport maps",
+  "intent": "Return the equality of unions together with constructive inclusion maps in both directions.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For equivalent inputs, callers receive union equality and membership transport in each direction.",
+  "changed_symbols": [
+    "Union_soundC"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need reusable constructive membership transports along with extensional equality."
+}

@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -173,8 +173,9 @@
+ Qed.
+ 
+ Theorem stalmarckGivesValidEquation :
+- forall (L : list triplet) (a b : rZ) (S : State),
+- stalmarckP (addEq (a, rZComp b) nil) L S ->
++ forall (L : list triplet) (a b : rZ) (S0 S : State),
++ (forall f, realizeTriplets f L -> f zero = true -> realizeState f S0) ->
++ stalmarckP (addEq (a, rZComp b) S0) L S ->
+  contradictory S -> validEquation L a b.
+ Proof.
+ Admitted.

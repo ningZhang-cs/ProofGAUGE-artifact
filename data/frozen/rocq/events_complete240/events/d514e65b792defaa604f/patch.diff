@@ -1,0 +1,21 @@
+--- base_task.v
++++ changed_task.v
+@@ -240,10 +240,14 @@
+  auto with stalmarck.
+ Qed.
+ 
+-(** It is monotone *)
++(** A propagation step followed by recording an externally supplied fact. *)
++Inductive doTripletWithFactP (fact : rZ * rZ) (S : State) (t : triplet) : State -> Prop :=
++| doTripletWithFact : forall result,
++    doTripletP S t result -> doTripletWithFactP fact S t (addEq fact result).
++
+ Theorem doTripletMonotoneEx :
+- forall (S1 S2 S3 : State) (t : triplet),
+- doTripletP S1 t S3 ->
+- inclState S1 S2 -> exists S4 : State, doTripletP S2 t S4 /\ inclState S3 S4.
++ forall (fact : rZ * rZ) (S1 S2 S3 : State) (t : triplet),
++ doTripletWithFactP fact S1 t S3 -> inclState S1 S2 ->
++ exists S4 : State, doTripletWithFactP fact S2 t S4 /\ inclState S3 S4.
+ Proof.
+ Admitted.

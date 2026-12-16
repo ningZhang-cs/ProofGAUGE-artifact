@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__always_double_equality__completion_s1_02",
+  "task": "AL__always_double_equality",
+  "task_file": "AL__always_double_equality.rs",
+  "title": "Support temporal properties from an inclusive offset",
+  "intent": "Allow always properties to begin at a specified trace offset, including that offset itself, and extend the double-always law to this boundary.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For every natural start offset, including zero, nesting always at and after the offset is equivalent to the single offset-aware property.",
+  "affected_items": [
+    "always_from",
+    "always_double_equality"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Trace consumers commonly start checking at a checkpoint and must include the checkpoint state."
+}

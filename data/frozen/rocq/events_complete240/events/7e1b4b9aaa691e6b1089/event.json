@@ -1,0 +1,16 @@
+{
+  "event_id": "zorns_lemma__CountableTypes__Q_countable__event_04",
+  "task_id": "zorns_lemma__CountableTypes__Q_countable",
+  "title": "Count a named rational-parts record",
+  "intent": "Represent rational data using a named numerator and positive denominator record, with conversions to and from Q.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The record is countable and both conversions round-trip exactly.",
+  "changed_symbols": [
+    "rational_parts",
+    "parts_to_Q",
+    "Q_to_parts",
+    "Q_countable"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A named record gives clients stable field names and explicit conversions while retaining the original data."
+}

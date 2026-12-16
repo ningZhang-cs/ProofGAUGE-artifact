@@ -1,0 +1,17 @@
+{
+  "event_id": "NO__spec__unbounded_log__combiner_request_ids_finite__event_04",
+  "task": "NO__spec__unbounded_log__combiner_request_ids_finite",
+  "task_file": "NO__spec__unbounded_log__combiner_request_ids_finite.rs",
+  "title": "Represent queued request IDs as sets",
+  "intent": "Store queued request IDs as sets and require each registered node’s queue to be finite when proving the aggregate finite.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Aggregation unions each node’s set of queued request IDs, and the combined set is finite when each queue is finite.",
+  "affected_items": [
+    "CombinerState",
+    "CombinerState::queued_ops",
+    "combiner_request_ids",
+    "combiner_request_ids_finite"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A membership-oriented combiner can represent queues as sets when request order and duplicates are irrelevant."
+}

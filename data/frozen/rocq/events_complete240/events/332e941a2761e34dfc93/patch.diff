@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -85,8 +85,10 @@
+     move => {x y} x y /=. by rewrite !bijK -surjective_pairing.
+ Qed.
+ 
+-(* TOTHINK: eliminate? *)
++Definition undirected_edges (T : finType) (e : rel T) : rel T :=
++  [rel x y | e x y || e y x].
++
+ Lemma equiv_of_sub (T : finType) (e1 e2 : rel T) :
+-  subrel e1 e2 -> reflexive e2 -> symmetric e2 -> transitive e2 -> subrel (equiv_of e1) e2.
+-Proof.
+-Admitted.
++  subrel e1 e2 -> reflexive e2 -> symmetric e2 -> transitive e2 ->
++  subrel (equiv_of (undirected_edges e1)) e2.
++Proof. Admitted.

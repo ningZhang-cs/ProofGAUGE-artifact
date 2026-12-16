@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -29,7 +29,9 @@
+ 
+ // File: definitions_u.rs
+ pub proof fn lemma_maxphyaddr_facts()
+-    ensures 0xFFFFFFFF <= MAX_PHYADDR <= 0xFFFFFFFFFFFFF
++    ensures
++        0xFFFFFFFF <= MAX_PHYADDR <= 0xFFFFFFFFFFFFF,
++        MAX_PHYADDR & 0xFFF == 0xFFF,
+ {
+ }
+ 

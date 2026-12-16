@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -49,7 +49,9 @@
+ 
+ 
+ pub open spec fn always<T>(temp_pred: TempPred<T>) -> TempPred<T> {
+-    TempPred::new(|ex: Execution<T>| forall |i: nat| #[trigger] temp_pred.satisfied_by(ex.suffix(i)))
++    TempPred::new(|ex: Execution<T>|
++        temp_pred.satisfied_by(ex)
++        && forall |i: nat| i > 0 ==> #[trigger] temp_pred.satisfied_by(ex.suffix(i)))
+ }
+ 
+ pub open spec fn valid<T>(temp_pred: TempPred<T>) -> bool {

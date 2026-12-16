@@ -1,0 +1,13 @@
+{
+  "event_id": "buchberger__theories__Bar__monGoodR__event_01",
+  "task_id": "buchberger__theories__Bar__monGoodR",
+  "title": "Preserve witnesses under relation widening",
+  "intent": "Allow insertion while widening the relation from R to S.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Any R witness remains valid for S when R implies S.",
+  "changed_symbols": [
+    "monGoodR"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers can migrate to a less restrictive relation without a separate witness conversion."
+}

@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -8,6 +8,6 @@
+ Local Existing Instance injective_mor.
+ Local Existing Instance surjective_mor.
+ 
+-Lemma equal_because_sole `{Setoid T} (P: T → Prop) x: is_sole P x → forall y z, P y → P z → y = z.
+-Proof.
+-Admitted.
++Lemma equal_because_sole `{Setoid T} (P: T → Prop) x:
++  is_sole P x → P x ∧ forall y z, P y → P z → y = z.
++Proof. Admitted.

@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__pow2_positive__event_04",
+  "task": "MA__bin_sizes__pow2_positive",
+  "task_file": "MA__bin_sizes__pow2_positive.rs",
+  "title": "Represent powers using two-bit steps",
+  "intent": "Refactor the power specification to consume two exponent steps per recursive call, with explicit zero and one base cases.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The specification retains powers of two while its recursive representation advances in pairs; positivity is proved using the new recursion.",
+  "affected_items": [
+    "pow2",
+    "pow2_positive"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Pairwise recursion matches implementations that process exponent bits or steps in groups."
+}

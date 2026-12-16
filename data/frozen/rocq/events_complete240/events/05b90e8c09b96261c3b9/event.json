@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__sTactic__Contradict2__event_01",
+  "task_id": "stalmarck__theories__Algorithm__sTactic__Contradict2",
+  "title": "Handle either contradiction branch",
+  "intent": "Extend the contradiction contract to accept either of two established propositions, together with a refutation of each.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A caller can derive any goal when either supported branch holds and both branches are refuted.",
+  "changed_symbols": [
+    "Contradict2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers may learn which of two conflicting branches holds only as a disjunction, so the elimination contract must cover both."
+}

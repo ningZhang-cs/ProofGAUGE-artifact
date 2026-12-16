@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__verus_extra__lemma_fold_left_append_merge__event_04",
+  "task": "IR__verus_extra__lemma_fold_left_append_merge",
+  "task_file": "IR__verus_extra__lemma_fold_left_append_merge.rs",
+  "title": "Expose front-recursive flattening",
+  "intent": "Represent flattened output through a named helper that consumes the sequence from the front. Re-establish the merge law for that public representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The front-recursive flatten helper distributes over concatenation in the same order.",
+  "affected_items": [
+    "lemma_fold_left_append_merge",
+    "flatten"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A front-recursive representation is useful to clients that reason about streaming from the first element."
+}

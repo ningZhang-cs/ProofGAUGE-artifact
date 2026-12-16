@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__sTactic__Contradict2__event_03",
+  "task_id": "stalmarck__theories__Algorithm__sTactic__Contradict2",
+  "title": "Support empty contradiction batches",
+  "intent": "Generalize contradiction elimination to batches of asserted and refuted propositions, returning a trivial obligation for an empty batch.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Empty batches are accepted; every nonempty batch whose members are both asserted and refuted entails the requested goal.",
+  "changed_symbols": [
+    "batch_contradiction_goal",
+    "Contradict2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Batch processing commonly encounters an empty input, which needs a meaningful result without inventing a contradictory element."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "NR__extra__mod_mult_zero_implies_mod_zero__event_03",
+  "task": "NR__extra__mod_mult_zero_implies_mod_zero",
+  "task_file": "NR__extra__mod_mult_zero_implies_mod_zero.rs",
+  "title": "Support a zero multiplier for the zero address",
+  "intent": "Allow a zero second multiplier when the address is zero, while retaining the positive first-factor requirement.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The lemma proves b alignment for the original positive-factor inputs and for address zero with c equal to zero.",
+  "affected_items": [
+    "mod_mult_zero_implies_mod_zero"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Zero-length regions commonly use a zero multiplier and a zero base as their empty sentinel."
+}

@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -61,6 +61,8 @@
+ Theorem mod_small: forall n m, n < m -> mod n m = n.
+ Proof. now intros; apply Nat.mod_small. Qed.
+ 
+-Theorem mod_mult_comp: forall n m p, 0 < p ->  mod (p * m + n) p = mod n p.
+-Proof.
+-Admitted.
++Definition div_mod_pair (n p : nat) : nat * nat := (div n p, mod n p).
++
++Theorem mod_mult_comp: forall n m p, 0 < p ->
++  div_mod_pair (p * m + n) p = (m + div n p, mod n p).
++Proof. Admitted.

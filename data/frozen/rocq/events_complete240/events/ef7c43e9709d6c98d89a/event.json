@@ -1,0 +1,15 @@
+{
+  "event_id": "graph_theory__theories__core__cp_minor__igraph_K4F_add_node__event_04",
+  "task_id": "graph_theory__theories__core__cp_minor__igraph_K4F_add_node",
+  "title": "Bundle interval endpoints",
+  "intent": "Represent the two interval endpoints as one pair throughout the interval construction and its K4-free contract.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The edge-closed interval selected by a pair of checkpoints is K4-free.",
+  "changed_symbols": [
+    "igraph_K4F_add_node",
+    "paired_interval",
+    "paired_interval_closure"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Bundling endpoints makes interval requests easier to store and pass through graph algorithms."
+}

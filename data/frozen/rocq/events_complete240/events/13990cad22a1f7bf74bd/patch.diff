@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -92,10 +92,14 @@
+ 
+ #[export] Hint Unfold GRBar WR : core.
+ 
++Definition seededMap (A B : Type) (f : A -> B) (seed : B)
++  (history : list A) : list B := seed :: map f history.
++
+ Lemma subRelGRBar :
+  forall (A B : Type) (R : Rel A) (S : Rel B) (f : A -> B),
+  (forall a b : A, R a b -> S (f a) (f b)) ->
+  (forall b : B, {a : A | b = f a}) ->
+- forall l : list A, GRBar A R l -> GRBar B S (map f l).
++ forall (l : list A) (seed : B), GRBar A R l ->
++ GRBar B S (seededMap A B f seed l).
+ Proof.
+ Admitted.

@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__spec__unbounded_log__max_of_set__event_04",
+  "task": "NO__spec__unbounded_log__max_of_set",
+  "task_file": "NO__spec__unbounded_log__max_of_set.rs",
+  "title": "Represent log values as a sequence",
+  "intent": "Change the abstract collection of log values from a finite set to a sequence, preserving an upper bound for every represented entry.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The result bounds each indexed element of the input sequence, including duplicates.",
+  "affected_items": [
+    "max_of_set"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A sequence preserves log order and duplicates that a set discards."
+}

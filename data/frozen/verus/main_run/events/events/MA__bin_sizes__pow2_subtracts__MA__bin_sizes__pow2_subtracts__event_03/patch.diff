@@ -1,0 +1,15 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -31,9 +31,9 @@
+ }
+ 
+ proof fn pow2_subtracts(e1:nat, e2:nat)
+-    requires e1 <= e2,
+-    ensures 
+-        pow2(e2 as int) / pow2(e1 as int) == pow2((e2 - e1) as int),
++    ensures
++        e1 <= e2 ==> pow2(e2 as int) / pow2(e1 as int) == pow2((e2 - e1) as int),
++        e1 > e2 ==> pow2(e2 as int) / pow2(e1 as int) == 0,
+ {
+ }
+ 

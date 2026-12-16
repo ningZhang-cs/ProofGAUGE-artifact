@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__eventually_propagate_backwards__event_03",
+  "task": "AL__eventually_propagate_backwards",
+  "task_file": "AL__eventually_propagate_backwards.rs",
+  "title": "Support inclusive temporal deadlines",
+  "intent": "Propagate bounded eventuality backwards, including deadlines of zero.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A witness within limit steps after i is within i + limit steps of the start, including when either bound is zero.",
+  "affected_items": [
+    "eventually_within",
+    "eventually_propagate_backwards"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Deadline-sensitive temporal assertions must include properties already true at the current instant."
+}
