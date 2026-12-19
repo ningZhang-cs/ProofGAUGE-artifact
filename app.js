@@ -1,6 +1,6 @@
 /* ProofGAUGE interactive modules:
  * 1. Real Case Explorer (Verus CommitMask::set, Verus empty_filter, Rocq Bertrand::power_div_inv)
- * 2. Interactive Table II / RQ2 Leaderboard (Verus/Rocq x PLE/Tokens/Seconds + sorting)
+ * 2. Interactive Table 2 / RQ2 leaderboard (Verus/Rocq x PLE/Tokens/Seconds + sorting)
  * 3. Results tabs, figure lightbox, and copy button
  */
 
@@ -146,7 +146,7 @@ const CASES = {
 
   power_div_inv: {
     id: "power_div_inv",
-    title: "Rocq · Bertrand::power_div_inv (Section VI-C)",
+    title: "Rocq · Bertrand::power_div_inv (Section 6.3)",
     subtitle: "CoqStoq Bertrand number-theory library · Both variants break (event_04)",
     eventType: "Representation Refactoring",
     costBadgeWin: "Variant B: 2 PLE",
@@ -233,7 +233,7 @@ const ENDPOINT_META = {
     fmt: (v) => v.toFixed(1) + " s",
     takeaways: {
       verus: "Verus Repair Time: Greedy is again slower than Random (32.0 s vs. 31.6 s; -8.3% recovery). Learned classifiers consistently reduce elapsed repair time, led by HGB clf. (31.0 s, +13.1% recovery).",
-      rocq: "Rocq Repair Time: Elapsed time is noisier across reruns (Figure 5) and serves as an auxiliary diagnostic; HGB reg., Ridge reg., and ExtraTrees clf. tie for the lowest mean repair time at 35.7 s vs. Random 35.9 s."
+      rocq: "Rocq Repair Time: Elapsed time is noisier across reruns and serves as an auxiliary diagnostic; HGB reg., Ridge reg., and ExtraTrees clf. tie for the lowest mean repair time at 35.7 s vs. Random 35.9 s."
     }
   }
 };
@@ -242,10 +242,51 @@ function escapeHtml(str) {
   return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
+// Each source line is "<marker><space><indented code>". The marker goes in its
+// own gutter column and the indentation becomes a hanging indent, so long
+// lines wrap under their own code instead of being clipped.
 function renderLines(lines) {
   return lines
-    .map((ln) => `<span class="diff-line ${ln.t}">${escapeHtml(ln.s)}</span>`)
+    .map((ln) => {
+      const marker = ln.s.charAt(0).trim();
+      const rest = ln.s.slice(2);
+      const code = rest.trimStart();
+      const indent = rest.length - code.length;
+      return (
+        `<span class="diff-line ${ln.t}" style="--indent:${indent}">` +
+        `<span class="diff-mark">${marker}</span>` +
+        `<span class="diff-code">${escapeHtml(code)}</span></span>`
+      );
+    })
     .join("");
+}
+
+// Mark one tab in a group as selected (ARIA state + roving tabindex).
+function selectTab(buttons, isSelected) {
+  buttons.forEach((btn) => {
+    const on = isSelected(btn);
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-selected", on ? "true" : "false");
+    btn.tabIndex = on ? 0 : -1;
+  });
+}
+
+// Arrow / Home / End keys move between tabs and activate the focused one.
+function enableTabKeys(tablist) {
+  tablist.addEventListener("keydown", (e) => {
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    const i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    let next = null;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = tabs[(i + 1) % tabs.length];
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = tabs[(i - 1 + tabs.length) % tabs.length];
+    else if (e.key === "Home") next = tabs[0];
+    else if (e.key === "End") next = tabs[tabs.length - 1];
+    if (!next) return;
+    e.preventDefault();
+    next.focus();
+    next.click();
+  });
 }
 
 function renderCase(caseId) {
@@ -276,9 +317,8 @@ function renderCase(caseId) {
   document.getElementById("case-right-note").textContent = c.right.note;
   document.getElementById("case-right-diff").innerHTML = renderLines(c.right.lines);
 
-  document.querySelectorAll("[data-case]").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.case === caseId);
-  });
+  selectTab(document.querySelectorAll("[data-case]"), (btn) => btn.dataset.case === caseId);
+  document.getElementById("case-panel").setAttribute("aria-labelledby", `case-tab-${caseId}`);
 }
 
 // ------------------------------------------------------------ Leaderboard
@@ -295,8 +335,6 @@ function renderLeaderboard() {
   const block = leaderboardData[lbState.arm][lbState.endpoint];
   const meta = ENDPOINT_META[lbState.endpoint];
   const rows = block.rows.slice();
-  const minCost = Math.min(...rows.map((r) => r.cost));
-  const maxCost = Math.max(...rows.map((r) => r.cost));
   const oracle = block.oracle;
   const random = block.random;
 
@@ -305,51 +343,56 @@ function renderLeaderboard() {
     return (a[lbState.sortKey] - b[lbState.sortKey]) * dir;
   });
 
-  // Update header label & sort arrows
-  document.getElementById("lb-cost-head").innerHTML =
-    `Selected ${meta.label} <span class="sort-arrow">${lbState.sortKey === "cost" ? (lbState.sortDir === "asc" ? "▲" : "▼") : "↕"}</span>`;
+  // Update header label, sort arrows and aria-sort
+  document.getElementById("lb-cost-label").textContent = `Selected ${meta.label}`;
   document.querySelectorAll("#lb-table th.sortable").forEach((th) => {
-    const k = th.dataset.sort;
-    th.classList.toggle("sorted", k === lbState.sortKey);
-    if (k !== "cost") {
-      const arrow = th.querySelector(".sort-arrow");
-      if (arrow) {
-        arrow.textContent = k === lbState.sortKey ? (lbState.sortDir === "asc" ? "▲" : "▼") : "↕";
-      }
-    }
+    const sorted = th.dataset.sort === lbState.sortKey;
+    th.classList.toggle("sorted", sorted);
+    if (sorted) th.setAttribute("aria-sort", lbState.sortDir === "asc" ? "ascending" : "descending");
+    else th.removeAttribute("aria-sort");
+    const arrow = th.querySelector(".sort-arrow");
+    if (arrow) arrow.textContent = sorted ? (lbState.sortDir === "asc" ? "▲" : "▼") : "↕";
   });
 
   const tbody = document.getElementById("lb-body");
   const isRocq = lbState.arm === "rocq";
-  const span = Math.max(maxCost - oracle, 1e-6);
+
+  // Bar axis: share of the Random -> Oracle gap recovered (0% = Random,
+  // 100% = Oracle). The axis is trimmed to the range present in this view,
+  // rounded outward to 10% steps, so differences between strategies stay
+  // visible; the range is printed in the table footer.
+  const recs = rows.map((r) => r.recovery);
+  const axisLo = Math.min(0, Math.floor(Math.min(...recs) * 10 + 1e-9) / 10);
+  const axisHi = Math.max(0.1, Math.ceil(Math.max(...recs) * 10 - 1e-9) / 10);
+  const axisSpan = axisHi - axisLo;
+  const zeroPct = ((0 - axisLo) / axisSpan) * 100;
+  const signedPct = (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(Math.round(v * 100))}%`;
 
   tbody.innerHTML = rows
     .map((r) => {
-      const isBest = Math.abs(r.cost - minCost) < 1e-6 && r.key !== "random_expected";
       const isRandom = r.key === "random_expected";
-      const famClass = r.family === "Classifier" ? "clf" : r.family === "Regressor" ? "reg" : "";
-      const rowClass = isBest ? `row-best ${isRocq ? "rocq" : ""}` : isRandom ? "row-random" : "";
+      const rowClass = isRandom ? "row-random" : "";
 
-      // Higher bar = closer to oracle (better cost reduction); clamp 8%..100%
-      const quality = Math.max(0.08, Math.min(1, 1 - (r.cost - oracle) / (span * 1.15)));
-      const worseThanRandom = r.cost > random + 1e-4;
+      const worseThanRandom = r.recovery < 0;
       const fillClass = worseThanRandom ? "worse" : isRocq ? "rocq" : "";
+      const barLeft = ((Math.min(r.recovery, 0) - axisLo) / axisSpan) * 100;
+      const barWidth = (Math.abs(r.recovery) / axisSpan) * 100;
 
       const recPct = (r.recovery * 100).toFixed(1) + "%";
       const recClass = r.recovery < -0.0005 ? "val-neg" : r.recovery > 0.0005 ? "val-pos" : "";
-      const bestTag = isBest ? `<span class="best-star ${isRocq ? "rocq" : ""}">Best</span>` : "";
 
       return `
         <tr class="${rowClass}">
-          <td><strong>${escapeHtml(r.method)}</strong>${bestTag}</td>
-          <td><span class="fam-tag ${famClass}">${r.family}</span></td>
+          <td>${escapeHtml(r.method)}</td>
+          <td class="col-family">${r.family}</td>
           <td class="num"><span class="mono-strong">${meta.fmt(r.cost)}</span></td>
-          <td class="bar-cell">
-            <div class="bar-track" title="Closer to 100% = closer to oracle (${meta.fmt(oracle)})">
-              <div class="bar-fill ${fillClass}" style="width:${(quality * 100).toFixed(1)}%"></div>
+          <td class="num ${recClass}">${r.recovery > 0 ? "+" : ""}${recPct}</td>
+          <td class="bar-cell col-bar" aria-hidden="true">
+            <div class="bar-track">
+              <div class="bar-fill ${fillClass}" style="left:${barLeft.toFixed(1)}%;width:${barWidth.toFixed(1)}%"></div>
+              ${axisLo < 0 ? `<span class="bar-zero" style="left:${zeroPct.toFixed(1)}%"></span>` : ""}
             </div>
           </td>
-          <td class="num ${recClass}">${r.recovery > 0 ? "+" : ""}${recPct}</td>
           <td class="num">${r.auc.toFixed(3)}</td>
           <td class="num">${(r.accuracy * 100).toFixed(1)}%</td>
         </tr>`;
@@ -360,11 +403,13 @@ function renderLeaderboard() {
     `<span>References (${lbState.arm === "verus" ? "Verus" : "Rocq"} · ${meta.label}): ` +
     `<span class="mono-strong">Oracle ${meta.fmt(oracle)}</span> · ` +
     `<span class="mono-strong">Random ${meta.fmt(random)}</span></span>` +
+    `<span>Bar axis: ${signedPct(axisLo)} to ${signedPct(axisHi)} of the Random → Oracle gap` +
+    `${axisLo < 0 ? " (tick = Random)" : ""}</span>` +
     `<span>10×5 repeated theorem-task held-out CV · lower selected cost is better</span>`;
 
   const noteBox = document.getElementById("lb-takeaway");
-  noteBox.className = `finding-box ${isRocq ? "terra" : ""}`;
-  noteBox.innerHTML = `<strong class="tag">Takeaway.</strong>${escapeHtml(meta.takeaways[lbState.arm])}`;
+  noteBox.className = "finding-box lb-takeaway";
+  noteBox.innerHTML = `${escapeHtml(meta.takeaways[lbState.arm])}`;
 }
 
 // ------------------------------------------------------------ Init
@@ -379,22 +424,27 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-result-tab]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const target = btn.dataset.resultTab;
-      document.querySelectorAll("[data-result-tab]").forEach((b) =>
-        b.classList.toggle("active", b.dataset.resultTab === target)
-      );
+      selectTab(document.querySelectorAll("[data-result-tab]"), (b) => b.dataset.resultTab === target);
       document.querySelectorAll("[data-result-panel]").forEach((p) =>
         p.classList.toggle("active", p.dataset.resultPanel === target)
       );
     });
   });
 
+  document.querySelectorAll('[role="tablist"]').forEach(enableTabKeys);
+
   // 3. Leaderboard controls
+  const pressSeg = (buttons, isOn) =>
+    buttons.forEach((b) => {
+      const on = isOn(b);
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+
   document.querySelectorAll("[data-lb-arm]").forEach((btn) => {
     btn.addEventListener("click", () => {
       lbState.arm = btn.dataset.lbArm;
-      document.querySelectorAll("[data-lb-arm]").forEach((b) =>
-        b.classList.toggle("active", b.dataset.lbArm === lbState.arm)
-      );
+      pressSeg(document.querySelectorAll("[data-lb-arm]"), (b) => b.dataset.lbArm === lbState.arm);
       renderLeaderboard();
     });
   });
@@ -404,15 +454,13 @@ document.addEventListener("DOMContentLoaded", () => {
       lbState.endpoint = btn.dataset.lbEp;
       lbState.sortKey = "cost";
       lbState.sortDir = "asc";
-      document.querySelectorAll("[data-lb-ep]").forEach((b) =>
-        b.classList.toggle("active", b.dataset.lbEp === lbState.endpoint)
-      );
+      pressSeg(document.querySelectorAll("[data-lb-ep]"), (b) => b.dataset.lbEp === lbState.endpoint);
       renderLeaderboard();
     });
   });
 
   document.querySelectorAll("#lb-table th.sortable").forEach((th) => {
-    th.addEventListener("click", () => {
+    th.querySelector(".th-sort").addEventListener("click", () => {
       const k = th.dataset.sort;
       if (lbState.sortKey === k) {
         lbState.sortDir = lbState.sortDir === "asc" ? "desc" : "asc";
@@ -440,6 +488,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const lbImg = document.getElementById("lightbox-img");
   const lbCap = document.getElementById("lightbox-cap");
 
+  const lbClose = document.getElementById("lightbox-close");
+  let lbOpener = null;
+
   document.querySelectorAll(".fig-stage").forEach((stage) => {
     stage.addEventListener("click", () => {
       const img = stage.querySelector("img");
@@ -447,18 +498,33 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!img) return;
       lbImg.src = img.src;
       lbImg.alt = img.alt;
-      lbCap.textContent = cap ? cap.textContent.trim() : img.alt;
-      lightbox.classList.add("open");
+      lbCap.textContent = cap ? cap.textContent.trim().replace(/\s+/g, " ") : img.alt;
+      lbOpener = stage;
+      lightbox.hidden = false;
+      document.body.classList.add("no-scroll");
+      lbClose.focus();
     });
   });
 
-  const closeLb = () => lightbox.classList.remove("open");
-  document.getElementById("lightbox-close").addEventListener("click", closeLb);
+  const closeLb = () => {
+    if (lightbox.hidden) return;
+    lightbox.hidden = true;
+    document.body.classList.remove("no-scroll");
+    if (lbOpener) lbOpener.focus();
+    lbOpener = null;
+  };
+  lbClose.addEventListener("click", closeLb);
   lightbox.addEventListener("click", (e) => {
     if (e.target === lightbox) closeLb();
   });
   document.addEventListener("keydown", (e) => {
+    if (lightbox.hidden) return;
     if (e.key === "Escape") closeLb();
+    // The close button is the dialog's only control: keep focus on it.
+    if (e.key === "Tab") {
+      e.preventDefault();
+      lbClose.focus();
+    }
   });
 
   // 5. Copy button (BibTeX)
