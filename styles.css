@@ -1483,51 +1483,6 @@ footer {
   }
 }
 
-/* ----------------------------------------------------------- Dark mode
- * Figures are light-background vector exports, so their stage stays white. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f1620;
-    --surface: #141d29;
-    --surface-2: #1c2735;
-    --border: #263445;
-    --border-strong: #3a4b60;
-
-    --ink: #e8eef5;
-    --ink-body: #c9d4e0;
-    --ink-muted: #94a5b8;
-
-    --blue: #7db4e6;
-    --blue-dark: #3a7dba;
-    --blue-solid: #2f6fa8;
-    --blue-wash: #152536;
-    --blue-border: #2c4a68;
-
-    --terra: #e8917a;
-    --terra-solid: #b65238;
-    --terra-wash: #2e1c17;
-    --terra-border: #5c3328;
-
-    --green: #6fc3a1;
-    --green-wash: #14271f;
-    --green-border: #2a5443;
-
-    --diff-add-bg: #12301f;
-    --diff-add-fg: #8fd9ab;
-    --diff-del-bg: #3a1a1a;
-    --diff-del-fg: #f2a19b;
-
-    --topbar-bg: rgba(15, 22, 32, 0.88);
-    --code-bg: #0f1620;
-    --code-ctx: #c2cedb;
-    --code-meta: #8496aa;
-    --event-bg: #121a25;
-    --row-border: #1e2a38;
-    --row-hover: #172230;
-
-  }
-}
-
 /* ----------------------------------------------------------- Print */
 @media print {
   .topbar,
