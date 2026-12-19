@@ -84,7 +84,7 @@
     <rect x="820" y="74" width="16" height="16" fill="#aab4c0"/>
     <rect x="839" y="74" width="16" height="16" fill="#aab4c0"/>
   </g>
-  <text x="1000" y="98" text-anchor="end" font-weight="700" font-size="30" fill="#235a8c">7</text>
+  <text x="972" y="98" text-anchor="end" font-weight="700" font-size="30" fill="#235a8c">7</text>
   <g font-size="13">
     <text x="725" y="116">7 spec lines (4 removed, 3 added)</text>
     <text x="725" y="133">+ 0 proof-body lines (0 PLE)</text>
@@ -119,7 +119,7 @@
     <rect x="839" y="200" width="16" height="16" fill="#475569"/>
     <rect x="858" y="200" width="16" height="16" fill="#475569"/>
   </g>
-  <text x="1000" y="190" text-anchor="end" font-weight="700" font-size="30" fill="#c05237">28</text>
+  <text x="972" y="190" text-anchor="end" font-weight="700" font-size="30" fill="#c05237">28</text>
   <g font-size="13">
     <text x="725" y="240">7 spec lines + 21 proof lines</text>
     <text x="725" y="257">(17 removed, 4 added; 20 PLE)</text>
