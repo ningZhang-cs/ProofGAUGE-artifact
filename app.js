@@ -214,8 +214,8 @@ const ENDPOINT_META = {
     unit: "lines",
     fmt: (v) => v.toFixed(2),
     takeaways: {
-      verus: "Verus (n = 485, 207 tasks): Random forest clf. achieves the lowest PLE cost at 11.46 vs. Random 12.74 (p < 0.001, 41.4% regret recovery), slightly edging Greedy (11.48, p = 0.802) without Greedy's operational penalty.",
-      rocq: "Rocq (n = 678, 234 tasks): Random forest reg. (10.38) and Random forest clf. (10.40, AUC 0.710) both beat Random (11.07, p = 0.007) and significantly outperform Greedy (10.68, paired p = 0.0005), whereas Greedy does not significantly beat Random (p = 0.298)."
+      verus: "In Verus, the random forest classifier has the lowest selected PLE (11.46 vs. Random 12.74), essentially tied with Greedy (11.48, p = 0.802). On agent tokens and repair time, however, Greedy does worse than Random.",
+      rocq: "In Rocq, random forest regression (10.38) and the random forest classifier (10.40) both beat Random (11.07) and Greedy (10.68, paired p = 0.0005). Greedy itself is not significantly better than Random (p = 0.298)."
     }
   },
   agent_tokens: {
@@ -223,8 +223,8 @@ const ENDPOINT_META = {
     unit: "K tokens",
     fmt: (v) => (v / 1000).toFixed(2) + "K",
     takeaways: {
-      verus: "Verus Tokens: Greedy degrades token usage relative to Random (109.98K vs. 106.13K; -18.4% recovery) because sparser proofs can trigger longer SMT search. ExtraTrees clf. achieves the lowest usage at 103.12K (+14.3% recovery).",
-      rocq: "Rocq Tokens: Learned classifiers reduce token usage below both Random (108.31K) and Greedy (107.91K), led by ExtraTrees clf. (107.20K, +6.3% recovery) and Random forest clf. (107.39K, AUC 0.566)."
+      verus: "In Verus, Greedy uses more tokens than Random (109.98K vs. 106.13K), because sparser proofs can trigger longer SMT search. ExtraTrees clf. is lowest at 103.12K.",
+      rocq: "In Rocq, learned classifiers use fewer tokens than both Random (108.31K) and Greedy (107.91K), led by ExtraTrees clf. (107.20K) and Random forest clf. (107.39K)."
     }
   },
   elapsed_seconds: {
@@ -232,8 +232,8 @@ const ENDPOINT_META = {
     unit: "seconds",
     fmt: (v) => v.toFixed(1) + " s",
     takeaways: {
-      verus: "Verus Repair Time: Greedy is again slower than Random (32.0 s vs. 31.6 s; -8.3% recovery). Learned classifiers consistently reduce elapsed repair time, led by HGB clf. (31.0 s, +13.1% recovery).",
-      rocq: "Rocq Repair Time: Elapsed time is noisier across reruns and serves as an auxiliary diagnostic; HGB reg., Ridge reg., and ExtraTrees clf. tie for the lowest mean repair time at 35.7 s vs. Random 35.9 s."
+      verus: "In Verus, Greedy is again slower than Random (32.0 s vs. 31.6 s), while learned classifiers reduce repair time, led by HGB clf. (31.0 s).",
+      rocq: "In Rocq, repair time is noisier across reruns and serves as an auxiliary diagnostic. HGB reg., Ridge reg., and ExtraTrees clf. tie for the lowest mean at 35.7 s, against 35.9 s for Random."
     }
   }
 };

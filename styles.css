@@ -1559,3 +1559,15 @@ footer {
     display: none;
   }
 }
+
+/* Keep strategy names on one line on wide screens */
+@media (min-width: 641px) {
+  #lb-table td:first-child {
+    white-space: nowrap;
+  }
+}
+
+/* The strategy name already says classifier or regressor */
+.col-family {
+  display: none;
+}

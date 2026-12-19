@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=15" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -327,11 +327,11 @@
 
         <div class="fig-card flush">
           <button class="fig-stage" type="button" aria-label="Zoom Figure 4">
-            <img src="assets/figures/fig_repair_agent_sensitivity_web.svg" width="1000" height="266" loading="lazy" decoding="async" alt="Figure 4: Repair-agent sensitivity under Antigravity CLI (Gemini 4 Hydrogen) and Codex CLI (GPT-6.2-Sol)." />
+            <img src="assets/figures/fig_repair_agent_sensitivity_web.svg?v=2" width="1000" height="300" loading="lazy" decoding="async" alt="Figure 4: Bar charts comparing the primary repair agent with two other agents on Verus and Rocq: share of pairs with the same lower-cost side, selector accuracy, and regret recovery." />
             <span class="fig-zoom-hint" aria-hidden="true">Enlarge</span>
           </button>
           <p class="fig-caption">
-            <strong>Figure 4.</strong> Repair-agent sensitivity on 150 pairs per ecosystem: direction agreement with the primary setting, selector accuracy, and regret recovery under two other agents. Dashed ticks mark the primary (GPT-6.1-Terra) levels.
+            <strong>Figure 4.</strong> Repair-agent sensitivity. Rerunning repair with two other agents keeps the lower-cost side in 73&ndash;78% of non-tied pairs (a), while the unchanged selector retains 0.66&ndash;0.75 accuracy (b) and 0.29&ndash;0.50 regret recovery (c).
           </p>
         </div>
       </div>
@@ -384,6 +384,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>
