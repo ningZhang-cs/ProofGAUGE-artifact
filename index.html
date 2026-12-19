@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ProofGAUGE — Verified, but Maintainable? (ICSE 2027)</title>
+  <meta name="description" content="ProofGAUGE: A controlled proof-evolution framework for measuring and predicting proof repair cost in agentic proof engineering across Verus and Rocq. Accepted at ICSE 2027." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+
+  <!-- Sticky Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-sc">ProofGAUGE</span>
+        <span class="brand-pill">ICSE 2027</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#cases">Case Explorer</a>
+        <a href="#overview">Framework</a>
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#results">Results</a>
+        <a href="#cite">Cite</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="venue-badge">
+        <span class="venue-dot" aria-hidden="true"></span>
+        Accepted at ICSE 2027
+      </div>
+      <h1>Verified, but Maintainable?</h1>
+      <p class="hero-subtitle">Measuring Repair Cost in Agentic Proof Engineering</p>
+
+      <p class="authors">
+        Ning Zhang<sup>1</sup><span class="author-sep">&middot;</span>
+        Nongyu Di<sup>1</sup><span class="author-sep">&middot;</span>
+        Zenan Li<sup>2</sup><span class="author-sep">&middot;</span>
+        Yuan Yao<sup>1</sup><span class="author-sep">&middot;</span>
+        Taolue Chen<sup>3</sup><span class="author-sep">&middot;</span>
+        Xiaoxing Ma<sup>1</sup>
+      </p>
+      <div class="affils">
+        <span><sup>1</sup> Nanjing University</span>
+        <span><sup>2</sup> ETH Zurich</span>
+        <span><sup>3</sup> Birkbeck, University of London</span>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="assets/pdfs/ProofGAUGE-paper.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Paper
+        </a>
+        <!-- Add arXiv button here once preprint ID is assigned -->
+        <a class="btn" href="https://github.com/ningZhang-cs/ProofGAUGE-artifact" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          Code
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TL;DR & Abstract -->
+  <section class="band alt" id="abstract">
+    <div class="container">
+      <div class="finding-box">
+        <strong class="tag">TL;DR.</strong>
+        Verifier acceptance only shows that a proof passes <em>today</em>. Two accepted proofs of the exact same theorem can leave starkly different repair burdens when specifications or implementations evolve.
+        <strong>ProofGAUGE</strong> measures future repair cost under controlled evolution and shows that lightweight pre-repair structural signals identify lower-cost proofs on unseen tasks across both Verus and Rocq.
+      </div>
+      <p class="sec-kicker">Abstract</p>
+      <p class="abstract-text">
+        LLM proof agents increasingly produce verifier-accepted proofs, but acceptance is only a snapshot: it shows that the current program, specification, and proof are consistent, not how much repair effort the proof will require as the verified artifact evolves.
+        We introduce <strong>ProofGAUGE</strong>, a controlled proof-evolution framework that measures proof maintainability in agentic proof engineering.
+        For each verification task, ProofGAUGE compares verifier-accepted proof variants under the same evolution event, repairs the resulting artifacts, and validates the repairs with the verifier, recording proof-local edits (PLE) alongside agent token usage and elapsed repair time.
+        Across <strong>Verus</strong> (an SMT-backed verifier for Rust) and <strong>Rocq</strong> (an interactive theorem prover), verifier-accepted proofs of the same obligation vary substantially in repair cost.
+        Under task-held-out evaluation, learned pre-repair proof selectors reliably reduce repair cost in both ecosystems, outperforming lexical-length greedy selection on edit cost in Rocq and reversing greedy's token and runtime penalties in Verus.
+      </p>
+    </div>
+  </section>
+
+  <!-- Interactive Case Explorer -->
+  <section class="band" id="cases">
+    <div class="container">
+      <p class="sec-kicker">Motivation &amp; Interactive Case Explorer</p>
+      <h2 class="sec-title">Why Verifier Acceptance Is Not Enough</h2>
+      <p class="sec-lead">
+        Both proofs pass the verifier before the change and face the exact same evolution event and repair budget, yet their proof structures cause sharply different repair burdens. Inspect the paper's Figure 1 and browse three real paired repairs from our frozen benchmark below.
+      </p>
+
+      <div class="fig-card">
+        <div class="fig-stage" title="Click to zoom">
+          <img src="assets/figures/case.svg?v=4" alt="Figure 1: Running Verus CommitMask::set case comparing Variant A (7 raw lines, 0 PLE) and Variant B (28 raw lines, 20 PLE)." />
+          <span class="fig-zoom-hint">Click to zoom</span>
+        </div>
+        <p class="fig-caption">
+          <strong>Figure 1.</strong> Running Verus case (<code>CommitMask::set</code>). Both proofs receive the same 7-line <code>view()</code> simplification (4 removed, 3 added): Variant A's target proof is not coupled to the old tuple mapping and passes Verus unchanged (7 raw lines; 0 PLE), whereas Variant B's explicit <code>choose</code> witnesses break and require rewriting 21 proof lines (28 raw lines; 20 PLE).
+        </p>
+      </div>
+
+      <div class="tabs-bar" role="tablist" aria-label="Benchmark repair cases">
+        <button class="tab-btn active" type="button" data-case="commit_mask">
+          Verus &middot; CommitMask::set
+          <span class="pill-mini pill-verus">0 vs 20 PLE</span>
+        </button>
+        <button class="tab-btn" type="button" data-case="empty_filter">
+          Verus &middot; empty_filter (both break)
+          <span class="pill-mini pill-verus">3 vs 15 PLE</span>
+        </button>
+        <button class="tab-btn" type="button" data-case="power_div_inv">
+          Rocq &middot; Bertrand::power_div_inv
+          <span class="pill-mini pill-rocq">2 vs 17 PLE</span>
+        </button>
+      </div>
+
+      <div class="case-shell">
+        <div class="case-header">
+          <div class="case-title-group">
+            <h3 id="case-title"></h3>
+            <p class="case-meta" id="case-subtitle"></p>
+          </div>
+          <div class="case-badges">
+            <span class="badge-chip event" id="case-event-badge"></span>
+            <span class="badge-chip win" id="case-win-badge"></span>
+            <span class="badge-chip lose" id="case-lose-badge"></span>
+          </div>
+        </div>
+
+        <div class="case-event-block">
+          <div class="block-label">
+            <span>Shared Evolution Event (applied identically to both variants)</span>
+          </div>
+          <p class="case-meta" id="case-event-desc" style="margin-bottom:10px;"></p>
+          <pre class="code-diff" id="case-event-diff" style="border:1px solid var(--border);border-radius:6px;"></pre>
+        </div>
+
+        <div class="diff-split">
+          <div class="diff-pane">
+            <div class="diff-pane-head cheaper" id="case-left-head">
+              <span class="variant-name">
+                <span class="variant-letter cheaper" id="case-left-letter">A</span>
+                <span id="case-left-heading"></span>
+              </span>
+            </div>
+            <div class="diff-pane-note" id="case-left-note"></div>
+            <pre class="code-diff" id="case-left-diff"></pre>
+          </div>
+
+          <div class="diff-pane">
+            <div class="diff-pane-head costlier" id="case-right-head">
+              <span class="variant-name">
+                <span class="variant-letter costlier" id="case-right-letter">B</span>
+                <span id="case-right-heading"></span>
+              </span>
+            </div>
+            <div class="diff-pane-note" id="case-right-note"></div>
+            <pre class="code-diff" id="case-right-diff"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Framework Overview -->
+  <section class="band alt" id="overview">
+    <div class="container">
+      <p class="sec-kicker">Methodology</p>
+      <h2 class="sec-title">The ProofGAUGE Controlled Evolution Pipeline</h2>
+      <p class="sec-lead">
+        To isolate proof structure from theorem difficulty and event difficulty, ProofGAUGE evaluates distinct verifier-accepted proof variants under identical evolution events, verifiers, prompts, and repair budgets.
+      </p>
+
+      <div class="fig-card">
+        <div class="fig-stage" title="Click to zoom">
+          <img src="assets/figures/fig_method_overview.svg" alt="Figure 2: Three-stage ProofGAUGE pipeline: Prepare a comparison, Measure repair costs, Predict before repair." />
+          <span class="fig-zoom-hint">Click to zoom</span>
+        </div>
+        <p class="fig-caption">
+          <strong>Figure 2.</strong> ProofGAUGE compares two verifier-accepted proofs for the same task under the same evolution event and repair setting. Verifier-passing, audited repairs yield paired cost observations; selection uses only pre-repair features, trained strictly on held-out tasks.
+        </p>
+      </div>
+
+      <div class="card-grid-3">
+        <div class="info-card">
+          <span class="info-card-num">1</span>
+          <h3>Strict Experimental Controls</h3>
+          <p>
+            Every pair consists of two distinct verifier-accepted proofs with zero proof escapes (<code>assume</code>, <code>admit</code>, <code>Axiom</code>). Events are generated blind to the proofs and require a verified reference proof hidden from all repair runs.
+          </p>
+        </div>
+        <div class="info-card">
+          <span class="info-card-num">2</span>
+          <h3>Four Balanced Event Families</h3>
+          <p>
+            Each task is probed symmetrically across <strong>contract evolution</strong>, <strong>execution-behavior evolution</strong>, <strong>boundary-case support</strong>, and <strong>representation refactoring</strong> under a unified 300 s per-attempt budget.
+          </p>
+        </div>
+        <div class="info-card">
+          <span class="info-card-num">3</span>
+          <h3>Auditable Artifact &amp; Operational Costs</h3>
+          <p>
+            Primary cost is <strong>proof-local edits (PLE)</strong>: added plus deleted lines inside the proof scope after merging the public change (0 if surviving unchanged), paired with agent tokens and repair time.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Leaderboard -->
+  <section class="band" id="leaderboard">
+    <div class="container">
+      <p class="sec-kicker">Interactive Benchmark Results (Table II &amp; Table III)</p>
+      <h2 class="sec-title">Pre-Repair Lower-Cost Proof Selection</h2>
+      <p class="sec-lead">
+        Compare length-based Greedy and learned pre-repair selectors across ecosystems and repair-cost endpoints under 10&times;5 repeated theorem-task held-out cross-validation. Click any numeric column header to sort.
+      </p>
+
+      <div class="controls-row">
+        <div class="seg-group" role="group" aria-label="Proof ecosystem">
+          <button class="seg-btn verus active" type="button" data-lb-arm="verus">Verus (n = 485)</button>
+          <button class="seg-btn rocq" type="button" data-lb-arm="rocq">Rocq (n = 678)</button>
+        </div>
+        <div class="seg-group" role="group" aria-label="Repair-cost endpoint">
+          <button class="seg-btn active" type="button" data-lb-ep="proof_local_edits">PLE Cost (lines)</button>
+          <button class="seg-btn" type="button" data-lb-ep="agent_tokens">Agent Tokens</button>
+          <button class="seg-btn" type="button" data-lb-ep="elapsed_seconds">Repair Time (s)</button>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="data-table" id="lb-table">
+            <thead>
+              <tr>
+                <th>Selection Strategy</th>
+                <th>Family</th>
+                <th class="num sortable sorted" data-sort="cost" id="lb-cost-head">Selected PLE Cost <span class="sort-arrow">&#9650;</span></th>
+                <th>vs. Oracle</th>
+                <th class="num sortable" data-sort="recovery">Regret Recovery <span class="sort-arrow">&#8597;</span></th>
+                <th class="num sortable" data-sort="auc">AUC <span class="sort-arrow">&#8597;</span></th>
+                <th class="num sortable" data-sort="accuracy">Pairwise Acc. <span class="sort-arrow">&#8597;</span></th>
+              </tr>
+            </thead>
+            <tbody id="lb-body">
+              <tr><td colspan="7">Loading benchmark data&hellip;</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-foot" id="lb-refs"></div>
+      </div>
+
+      <div class="finding-box" id="lb-takeaway" style="margin-top:16px;margin-bottom:0;"></div>
+    </div>
+  </section>
+
+  <!-- Visual Findings Explorer -->
+  <section class="band alt" id="results">
+    <div class="container">
+      <p class="sec-kicker">Empirical Findings</p>
+      <h2 class="sec-title">Repair-Cost Variance, Diagnostics &amp; Robustness</h2>
+      <p class="sec-lead">
+        Explore the paper's key visual evidence across RQ1, RQ2 feature/event diagnostics, and external robustness checks. Click any figure for full-screen vector zoom.
+      </p>
+
+      <div class="tabs-bar" role="tablist" aria-label="Result categories">
+        <button class="tab-btn active" type="button" data-result-tab="rq1">
+          RQ1 &middot; Repair-Cost Gaps &amp; Stability
+        </button>
+        <button class="tab-btn" type="button" data-result-tab="rq2">
+          RQ2 &middot; Model AUC &amp; Feature Views
+        </button>
+        <button class="tab-btn" type="button" data-result-tab="robustness">
+          Robustness &middot; Self-Estimation, Real Commits &amp; Agents
+        </button>
+      </div>
+
+      <!-- Tab 1: RQ1 -->
+      <div class="tab-panel active" data-result-panel="rq1">
+        <div class="finding-box">
+          <strong class="tag">Answer to RQ1.</strong>
+          Accepted proofs of the same obligation leave large repair-cost gaps across every event family: averaging <strong>9.7 vs. 15.8 PLE lines</strong> in Verus (mean gap 6.2; median log-ratio 0.34) and <strong>8.7 vs. 13.5 PLE lines</strong> in Rocq (mean gap 4.8; median log-ratio 0.29). Across 4 independent reruns, PLE exhibits substantially higher directional stability than time or tokens.
+        </div>
+
+        <div class="fig-card">
+          <div class="fig-stage" title="Click to zoom">
+            <img src="assets/figures/fig_cost_variance.svg" alt="Figure 3: Repair-cost ratio distribution and mean PLE by event family." />
+            <span class="fig-zoom-hint">Click to zoom</span>
+          </div>
+          <p class="fig-caption">
+            <strong>Figure 3.</strong> Repair-cost gaps across all 1,163 primary comparisons. Verus exhibits a heavier relative-ratio tail with representation refactoring yielding the largest mean gap (+10.0 PLE), while Rocq gaps are more uniform across families.
+          </p>
+        </div>
+
+        <div class="fig-grid-2">
+          <div class="fig-card" style="margin-bottom:0;">
+            <div class="fig-stage" title="Click to zoom">
+              <img src="assets/figures/fig_repeated_repair_stability.svg" alt="Figure 5: Repeated-repair directional stability across 4 independent reruns." />
+              <span class="fig-zoom-hint">Click to zoom</span>
+            </div>
+            <p class="fig-caption">
+              <strong>Figure 5.</strong> Repeated-repair stability (32 large-gap pairs/arm &times; 4 reruns). PLE achieves the highest winner agreement against both the original run (0.861 / 0.744) and independent rerun pairs (0.859 / 0.750).
+            </p>
+          </div>
+
+          <div class="fig-card" style="margin-bottom:0;">
+            <div class="fig-stage" title="Click to zoom">
+              <img src="assets/figures/fig_repair_cost_sensitivity.svg" alt="Figure 4: Measure-sensitivity diagnostics under alternative lower-cost labels." />
+              <span class="fig-zoom-hint">Click to zoom</span>
+            </div>
+            <p class="fig-caption">
+              <strong>Figure 4.</strong> Measure-sensitivity diagnostics on clean structural features. Prediction stays strongly above chance under failure-aware (0.68 / 0.71) and Pareto artifact-cost rules (0.67 / 0.70), while adding runtime noise drops AUC to 0.52 / 0.66.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: RQ2 -->
+      <div class="tab-panel" data-result-panel="rq2">
+        <div class="finding-box">
+          <strong class="tag">Answer to RQ2.</strong>
+          Useful pre-repair information is ecosystem- and event-dependent. <strong>Verus</strong> benefits most from combining proof structure, size, event linkage, and event-family interactions (up to 0.466 regret recovery; 0.683 AUC on proof + linkage), whereas <strong>Rocq</strong> emphasizes compact tactic-script size and layout (0.722 AUC, 0.365 recovery).
+        </div>
+
+        <div class="fig-card">
+          <div class="fig-stage" title="Click to zoom">
+            <img src="assets/figures/fig_model_auc_matrix.svg" alt="Figure 6: Task-held-out lower-cost proof selection AUC matrix across models and endpoints." />
+            <span class="fig-zoom-hint">Click to zoom</span>
+          </div>
+          <p class="fig-caption">
+            <strong>Figure 6.</strong> Task-held-out ranking AUC across all 10 strategies and 3 cost endpoints (10&times;5 CV). Random forest classifier leads PLE ranking in both Verus (0.68) and Rocq (0.71).
+          </p>
+        </div>
+
+        <div class="fig-card" style="margin-bottom:0;">
+          <div class="fig-stage" title="Click to zoom">
+            <img src="assets/figures/fig_prediction_diagnostics.svg" alt="Figure 7: Pre-repair feature-view AUC, regret recovery, and event-family AUC." />
+            <span class="fig-zoom-hint">Click to zoom</span>
+          </div>
+          <p class="fig-caption">
+            <strong>Figure 7.</strong> Pre-repair prediction diagnostics under PLE cost: (a&ndash;b) feature-view AUC and regret recovery; (c) event-family AUC showing ecosystem-dependent predictability (contract evolution leads Rocq at 0.767 but is hardest in Verus at 0.579).
+          </p>
+        </div>
+      </div>
+
+      <!-- Tab 3: Robustness -->
+      <div class="tab-panel" data-result-panel="robustness">
+        <div class="finding-box green">
+          <strong class="tag">External Validity &amp; Robustness.</strong>
+          The pre-repair maintainability signal transfers zero-shot to real repository commits (<strong>16/20 strict = 80.0%</strong>; <strong>18/23 failure-aware = 78.3%</strong>), complements one-shot LLM self-estimation (raising accuracy to <strong>0.666</strong> in Verus and <strong>0.699</strong> in Rocq), and persists under both a different vendor/harness (<strong>Antigravity CLI + Gemini 4 Hydrogen</strong>) and a newer model (<strong>Codex CLI + GPT-6.2-Sol</strong>).
+        </div>
+
+        <div class="sub-grid-2">
+          <div class="mini-card">
+            <h4>Table V (Summary) &middot; One-Shot Agent Self-Estimation</h4>
+            <p class="desc">GPT-6.1-Terra (high effort) achieves high precision when it commits, but abstains on 34.8% (Verus) and 58.1% (Rocq) of pairs at ~21&ndash;22 s/pair (6.9 h total). Combining with our millisecond selector lifts accuracy to 0.666 / 0.699.</p>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Method</th>
+                    <th class="num">Cov.</th>
+                    <th class="num">Rec.</th>
+                    <th class="num">Acc (all)</th>
+                    <th class="num">Acc (called)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="row-best">
+                    <td><strong>Verus &middot; Learned selector</strong></td>
+                    <td class="num">1.000</td>
+                    <td class="num">0.414</td>
+                    <td class="num"><strong>0.656</strong></td>
+                    <td class="num">0.656</td>
+                  </tr>
+                  <tr>
+                    <td>Verus &middot; Direct agent</td>
+                    <td class="num">0.652</td>
+                    <td class="num">0.542</td>
+                    <td class="num">0.646</td>
+                    <td class="num">0.725</td>
+                  </tr>
+                  <tr class="row-best rocq">
+                    <td><strong>Rocq &middot; Learned selector</strong></td>
+                    <td class="num">1.000</td>
+                    <td class="num">0.365</td>
+                    <td class="num"><strong>0.658</strong></td>
+                    <td class="num">0.658</td>
+                  </tr>
+                  <tr>
+                    <td>Rocq &middot; Direct agent</td>
+                    <td class="num">0.419</td>
+                    <td class="num">0.386</td>
+                    <td class="num">0.627</td>
+                    <td class="num">0.803</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h4>Table VI &middot; Zero-Shot Real-Commit Transfer</h4>
+            <p class="desc">Deterministic pre-repair blind funnel over Verus and 17 CoqStoq repositories; scored zero-shot with the frozen Table II RF classifier (zero retraining).</p>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Arm (blind funnel)</th>
+                    <th class="num">Strict</th>
+                    <th class="num">Acc / AUC</th>
+                    <th class="num">Rec.</th>
+                    <th class="num">FA (Acc)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Verus (22&rarr;19&rarr;13)</td>
+                    <td class="num">11/13</td>
+                    <td class="num">0.846 / 0.727</td>
+                    <td class="num">0.626</td>
+                    <td class="num">13/15 (0.867)</td>
+                  </tr>
+                  <tr>
+                    <td>Rocq (44&rarr;27&rarr;7)</td>
+                    <td class="num">5/7</td>
+                    <td class="num">0.714 / 1.000</td>
+                    <td class="num">0.860</td>
+                    <td class="num">5/8 (0.625)</td>
+                  </tr>
+                  <tr class="row-best">
+                    <td><strong>Combined</strong></td>
+                    <td class="num"><strong>16/20</strong></td>
+                    <td class="num"><strong>0.800 / &ndash;</strong></td>
+                    <td class="num"><strong>0.671</strong></td>
+                    <td class="num"><strong>18/23 (0.783)</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="fig-card" style="margin-bottom:0;">
+          <div class="fig-stage" title="Click to zoom">
+            <img src="assets/figures/fig_repair_agent_sensitivity.svg" alt="Figure 8: Repair-agent sensitivity under Antigravity CLI (Gemini 4 Hydrogen) and Codex CLI (GPT-6.2-Sol)." />
+            <span class="fig-zoom-hint">Click to zoom</span>
+          </div>
+          <p class="fig-caption">
+            <strong>Figure 8.</strong> Repair-agent sensitivity on 150 pairs/arm. Non-tied PLE direction agrees with the primary GPT-6.1-Terra setting in 73.1&ndash;78.4% of rows across both Antigravity CLI (Gemini 4 Hydrogen) and Codex CLI (GPT-6.2-Sol), while the stored task-held-out selector retains 0.660&ndash;0.747 accuracy and 0.295&ndash;0.496 regret recovery.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BibTeX -->
+  <section class="band" id="cite">
+    <div class="container">
+      <p class="sec-kicker">Citation</p>
+      <h2 class="sec-title">Cite ProofGAUGE</h2>
+      <p class="sec-lead" style="margin-bottom:16px;">
+        If you use ProofGAUGE, our paired benchmark data, or our repair-cost evaluation protocol in your research, please cite:
+      </p>
+      <div class="bibtex-wrap">
+        <div class="bibtex-head">
+          <span>BibTeX</span>
+          <button class="copy-btn-inline" type="button" data-copy-target="bibtex-code">Copy BibTeX</button>
+        </div>
+        <pre class="bibtex-pre" id="bibtex-code">@inproceedings{zhang2027proofgauge,
+  title     = {Verified, but Maintainable? Measuring Repair Cost in Agentic Proof Engineering},
+  author    = {Zhang, Ning and Di, Nongyu and Li, Zenan and Yao, Yuan and Chen, Taolue and Ma, Xiaoxing},
+  booktitle = {Proceedings of the 49th IEEE/ACM International Conference on Software Engineering (ICSE)},
+  year      = {2027}
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <span><strong>ProofGAUGE</strong> &middot; ICSE 2027 &middot; Nanjing University, ETH Zurich &amp; Birkbeck, University of London</span>
+      <span>
+        <a href="assets/pdfs/ProofGAUGE-paper.pdf" target="_blank" rel="noopener">Paper (PDF)</a>
+        &middot;
+        <a href="https://github.com/ningZhang-cs/ProofGAUGE-artifact" target="_blank" rel="noopener">Code (GitHub)</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Zoomed figure view">
+    <div class="lightbox-inner">
+      <div class="lightbox-top">
+        <p class="lightbox-cap" id="lightbox-cap"></p>
+        <button class="lightbox-close" id="lightbox-close" type="button">Close (Esc)</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=4"></script>
+</body>
+</html>

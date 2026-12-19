@@ -1,0 +1,582 @@
+{
+  "verus": {
+    "proof_local_edits": {
+      "oracle": 9.6557,
+      "random": 12.7351,
+      "rows": [
+        {
+          "key": "random_expected",
+          "method": "Random",
+          "family": "Baseline",
+          "cost": 12.7351,
+          "auc": 0.5,
+          "recovery": 0.0,
+          "accuracy": 0.5
+        },
+        {
+          "key": "choose_fewer_proof_tokens",
+          "method": "Greedy (fewer tokens)",
+          "family": "Baseline",
+          "cost": 11.4845,
+          "auc": 0.6818,
+          "recovery": 0.4061,
+          "accuracy": 0.6619
+        },
+        {
+          "key": "prob_logistic_l2",
+          "method": "Logistic regression",
+          "family": "Classifier",
+          "cost": 11.8746,
+          "auc": 0.5597,
+          "recovery": 0.2794,
+          "accuracy": 0.5647
+        },
+        {
+          "key": "prob_random_forest",
+          "method": "Random forest clf.",
+          "family": "Classifier",
+          "cost": 11.4608,
+          "auc": 0.6832,
+          "recovery": 0.4138,
+          "accuracy": 0.6565
+        },
+        {
+          "key": "prob_extra_trees",
+          "method": "ExtraTrees clf.",
+          "family": "Classifier",
+          "cost": 11.5724,
+          "auc": 0.6413,
+          "recovery": 0.3776,
+          "accuracy": 0.6386
+        },
+        {
+          "key": "prob_hist_gradient_boosting",
+          "method": "HGB clf.",
+          "family": "Classifier",
+          "cost": 11.7078,
+          "auc": 0.6343,
+          "recovery": 0.3336,
+          "accuracy": 0.6105
+        },
+        {
+          "key": "reg_ridge",
+          "method": "Ridge regression",
+          "family": "Regressor",
+          "cost": 11.961,
+          "auc": 0.5462,
+          "recovery": 0.2514,
+          "accuracy": 0.5528
+        },
+        {
+          "key": "reg_random_forest",
+          "method": "Random forest reg.",
+          "family": "Regressor",
+          "cost": 11.627,
+          "auc": 0.6609,
+          "recovery": 0.3598,
+          "accuracy": 0.6431
+        },
+        {
+          "key": "reg_extra_trees",
+          "method": "ExtraTrees reg.",
+          "family": "Regressor",
+          "cost": 11.9668,
+          "auc": 0.6155,
+          "recovery": 0.2495,
+          "accuracy": 0.619
+        },
+        {
+          "key": "reg_hist_gradient_boosting",
+          "method": "HGB reg.",
+          "family": "Regressor",
+          "cost": 12.0066,
+          "auc": 0.5903,
+          "recovery": 0.2366,
+          "accuracy": 0.5647
+        }
+      ]
+    },
+    "agent_tokens": {
+      "oracle": 85155.5485,
+      "random": 106125.1784,
+      "rows": [
+        {
+          "key": "random_expected",
+          "method": "Random",
+          "family": "Baseline",
+          "cost": 106125.1784,
+          "auc": 0.5,
+          "recovery": 0.0,
+          "accuracy": 0.5
+        },
+        {
+          "key": "choose_fewer_proof_tokens",
+          "method": "Greedy (fewer tokens)",
+          "family": "Baseline",
+          "cost": 109984.0825,
+          "auc": 0.4837,
+          "recovery": -0.184,
+          "accuracy": 0.4598
+        },
+        {
+          "key": "prob_logistic_l2",
+          "method": "Logistic regression",
+          "family": "Classifier",
+          "cost": 104397.7505,
+          "auc": 0.5146,
+          "recovery": 0.0824,
+          "accuracy": 0.5192
+        },
+        {
+          "key": "prob_random_forest",
+          "method": "Random forest clf.",
+          "family": "Classifier",
+          "cost": 104518.3852,
+          "auc": 0.5052,
+          "recovery": 0.0766,
+          "accuracy": 0.4951
+        },
+        {
+          "key": "prob_extra_trees",
+          "method": "ExtraTrees clf.",
+          "family": "Classifier",
+          "cost": 103116.4831,
+          "auc": 0.5476,
+          "recovery": 0.1435,
+          "accuracy": 0.5282
+        },
+        {
+          "key": "prob_hist_gradient_boosting",
+          "method": "HGB clf.",
+          "family": "Classifier",
+          "cost": 104691.3285,
+          "auc": 0.4922,
+          "recovery": 0.0684,
+          "accuracy": 0.4897
+        },
+        {
+          "key": "reg_ridge",
+          "method": "Ridge regression",
+          "family": "Regressor",
+          "cost": 106506.4014,
+          "auc": 0.5035,
+          "recovery": -0.0182,
+          "accuracy": 0.4969
+        },
+        {
+          "key": "reg_random_forest",
+          "method": "Random forest reg.",
+          "family": "Regressor",
+          "cost": 106762.8087,
+          "auc": 0.5144,
+          "recovery": -0.0304,
+          "accuracy": 0.5085
+        },
+        {
+          "key": "reg_extra_trees",
+          "method": "ExtraTrees reg.",
+          "family": "Regressor",
+          "cost": 105035.2285,
+          "auc": 0.5121,
+          "recovery": 0.052,
+          "accuracy": 0.5124
+        },
+        {
+          "key": "reg_hist_gradient_boosting",
+          "method": "HGB reg.",
+          "family": "Regressor",
+          "cost": 107252.1973,
+          "auc": 0.5141,
+          "recovery": -0.0537,
+          "accuracy": 0.5052
+        }
+      ]
+    },
+    "elapsed_seconds": {
+      "oracle": 27.0551,
+      "random": 31.6092,
+      "rows": [
+        {
+          "key": "random_expected",
+          "method": "Random",
+          "family": "Baseline",
+          "cost": 31.6092,
+          "auc": 0.5,
+          "recovery": 0.0,
+          "accuracy": 0.5
+        },
+        {
+          "key": "choose_fewer_proof_tokens",
+          "method": "Greedy (fewer tokens)",
+          "family": "Baseline",
+          "cost": 31.9888,
+          "auc": 0.4989,
+          "recovery": -0.0834,
+          "accuracy": 0.4887
+        },
+        {
+          "key": "prob_logistic_l2",
+          "method": "Logistic regression",
+          "family": "Classifier",
+          "cost": 31.1474,
+          "auc": 0.5341,
+          "recovery": 0.1014,
+          "accuracy": 0.5285
+        },
+        {
+          "key": "prob_random_forest",
+          "method": "Random forest clf.",
+          "family": "Classifier",
+          "cost": 31.374,
+          "auc": 0.5199,
+          "recovery": 0.0516,
+          "accuracy": 0.4975
+        },
+        {
+          "key": "prob_extra_trees",
+          "method": "ExtraTrees clf.",
+          "family": "Classifier",
+          "cost": 31.2515,
+          "auc": 0.5406,
+          "recovery": 0.0785,
+          "accuracy": 0.5293
+        },
+        {
+          "key": "prob_hist_gradient_boosting",
+          "method": "HGB clf.",
+          "family": "Classifier",
+          "cost": 31.0115,
+          "auc": 0.5304,
+          "recovery": 0.1312,
+          "accuracy": 0.5181
+        },
+        {
+          "key": "reg_ridge",
+          "method": "Ridge regression",
+          "family": "Regressor",
+          "cost": 31.3383,
+          "auc": 0.5156,
+          "recovery": 0.0595,
+          "accuracy": 0.5045
+        },
+        {
+          "key": "reg_random_forest",
+          "method": "Random forest reg.",
+          "family": "Regressor",
+          "cost": 31.3183,
+          "auc": 0.5247,
+          "recovery": 0.0639,
+          "accuracy": 0.5287
+        },
+        {
+          "key": "reg_extra_trees",
+          "method": "ExtraTrees reg.",
+          "family": "Regressor",
+          "cost": 31.5355,
+          "auc": 0.5213,
+          "recovery": 0.0162,
+          "accuracy": 0.5163
+        },
+        {
+          "key": "reg_hist_gradient_boosting",
+          "method": "HGB reg.",
+          "family": "Regressor",
+          "cost": 31.4058,
+          "auc": 0.5433,
+          "recovery": 0.0447,
+          "accuracy": 0.5363
+        }
+      ]
+    }
+  },
+  "rocq": {
+    "proof_local_edits": {
+      "oracle": 8.6873,
+      "random": 11.0745,
+      "rows": [
+        {
+          "key": "random_expected",
+          "method": "Random",
+          "family": "Baseline",
+          "cost": 11.0745,
+          "auc": 0.5,
+          "recovery": 0.0,
+          "accuracy": 0.5
+        },
+        {
+          "key": "choose_fewer_proof_tokens",
+          "method": "Greedy (fewer tokens)",
+          "family": "Baseline",
+          "cost": 10.677,
+          "auc": 0.6043,
+          "recovery": 0.1665,
+          "accuracy": 0.5649
+        },
+        {
+          "key": "prob_logistic_l2",
+          "method": "Logistic regression",
+          "family": "Classifier",
+          "cost": 10.854,
+          "auc": 0.6251,
+          "recovery": 0.0924,
+          "accuracy": 0.5858
+        },
+        {
+          "key": "prob_random_forest",
+          "method": "Random forest clf.",
+          "family": "Classifier",
+          "cost": 10.4029,
+          "auc": 0.7103,
+          "recovery": 0.2813,
+          "accuracy": 0.6476
+        },
+        {
+          "key": "prob_extra_trees",
+          "method": "ExtraTrees clf.",
+          "family": "Classifier",
+          "cost": 10.4755,
+          "auc": 0.6688,
+          "recovery": 0.2509,
+          "accuracy": 0.6192
+        },
+        {
+          "key": "prob_hist_gradient_boosting",
+          "method": "HGB clf.",
+          "family": "Classifier",
+          "cost": 10.4314,
+          "auc": 0.6844,
+          "recovery": 0.2694,
+          "accuracy": 0.6217
+        },
+        {
+          "key": "reg_ridge",
+          "method": "Ridge regression",
+          "family": "Regressor",
+          "cost": 10.8729,
+          "auc": 0.6026,
+          "recovery": 0.0845,
+          "accuracy": 0.5799
+        },
+        {
+          "key": "reg_random_forest",
+          "method": "Random forest reg.",
+          "family": "Regressor",
+          "cost": 10.385,
+          "auc": 0.6873,
+          "recovery": 0.2888,
+          "accuracy": 0.6254
+        },
+        {
+          "key": "reg_extra_trees",
+          "method": "ExtraTrees reg.",
+          "family": "Regressor",
+          "cost": 10.4851,
+          "auc": 0.701,
+          "recovery": 0.2469,
+          "accuracy": 0.6416
+        },
+        {
+          "key": "reg_hist_gradient_boosting",
+          "method": "HGB reg.",
+          "family": "Regressor",
+          "cost": 10.4069,
+          "auc": 0.6432,
+          "recovery": 0.2796,
+          "accuracy": 0.5948
+        }
+      ]
+    },
+    "agent_tokens": {
+      "oracle": 90496.1313,
+      "random": 108309.0044,
+      "rows": [
+        {
+          "key": "random_expected",
+          "method": "Random",
+          "family": "Baseline",
+          "cost": 108309.0044,
+          "auc": 0.5,
+          "recovery": 0.0,
+          "accuracy": 0.5
+        },
+        {
+          "key": "choose_fewer_proof_tokens",
+          "method": "Greedy (fewer tokens)",
+          "family": "Baseline",
+          "cost": 107909.0339,
+          "auc": 0.5194,
+          "recovery": 0.0225,
+          "accuracy": 0.5354
+        },
+        {
+          "key": "prob_logistic_l2",
+          "method": "Logistic regression",
+          "family": "Classifier",
+          "cost": 108395.7687,
+          "auc": 0.5128,
+          "recovery": -0.0049,
+          "accuracy": 0.5177
+        },
+        {
+          "key": "prob_random_forest",
+          "method": "Random forest clf.",
+          "family": "Classifier",
+          "cost": 107385.1962,
+          "auc": 0.566,
+          "recovery": 0.0519,
+          "accuracy": 0.5504
+        },
+        {
+          "key": "prob_extra_trees",
+          "method": "ExtraTrees clf.",
+          "family": "Classifier",
+          "cost": 107195.1388,
+          "auc": 0.5407,
+          "recovery": 0.0625,
+          "accuracy": 0.5386
+        },
+        {
+          "key": "prob_hist_gradient_boosting",
+          "method": "HGB clf.",
+          "family": "Classifier",
+          "cost": 107988.5226,
+          "auc": 0.5437,
+          "recovery": 0.018,
+          "accuracy": 0.5314
+        },
+        {
+          "key": "reg_ridge",
+          "method": "Ridge regression",
+          "family": "Regressor",
+          "cost": 107939.1254,
+          "auc": 0.5026,
+          "recovery": 0.0208,
+          "accuracy": 0.5146
+        },
+        {
+          "key": "reg_random_forest",
+          "method": "Random forest reg.",
+          "family": "Regressor",
+          "cost": 107869.1786,
+          "auc": 0.5447,
+          "recovery": 0.0247,
+          "accuracy": 0.5355
+        },
+        {
+          "key": "reg_extra_trees",
+          "method": "ExtraTrees reg.",
+          "family": "Regressor",
+          "cost": 108112.709,
+          "auc": 0.5486,
+          "recovery": 0.011,
+          "accuracy": 0.5382
+        },
+        {
+          "key": "reg_hist_gradient_boosting",
+          "method": "HGB reg.",
+          "family": "Regressor",
+          "cost": 107602.7108,
+          "auc": 0.5279,
+          "recovery": 0.0397,
+          "accuracy": 0.5323
+        }
+      ]
+    },
+    "elapsed_seconds": {
+      "oracle": 31.3738,
+      "random": 35.8769,
+      "rows": [
+        {
+          "key": "random_expected",
+          "method": "Random",
+          "family": "Baseline",
+          "cost": 35.8769,
+          "auc": 0.5,
+          "recovery": 0.0,
+          "accuracy": 0.5
+        },
+        {
+          "key": "choose_fewer_proof_tokens",
+          "method": "Greedy (fewer tokens)",
+          "family": "Baseline",
+          "cost": 35.7759,
+          "auc": 0.5012,
+          "recovery": 0.0224,
+          "accuracy": 0.5162
+        },
+        {
+          "key": "prob_logistic_l2",
+          "method": "Logistic regression",
+          "family": "Classifier",
+          "cost": 36.0956,
+          "auc": 0.4888,
+          "recovery": -0.0485,
+          "accuracy": 0.4999
+        },
+        {
+          "key": "prob_random_forest",
+          "method": "Random forest clf.",
+          "family": "Classifier",
+          "cost": 35.7699,
+          "auc": 0.5341,
+          "recovery": 0.0238,
+          "accuracy": 0.5302
+        },
+        {
+          "key": "prob_extra_trees",
+          "method": "ExtraTrees clf.",
+          "family": "Classifier",
+          "cost": 35.7183,
+          "auc": 0.5102,
+          "recovery": 0.0352,
+          "accuracy": 0.5108
+        },
+        {
+          "key": "prob_hist_gradient_boosting",
+          "method": "HGB clf.",
+          "family": "Classifier",
+          "cost": 35.9424,
+          "auc": 0.521,
+          "recovery": -0.0145,
+          "accuracy": 0.515
+        },
+        {
+          "key": "reg_ridge",
+          "method": "Ridge regression",
+          "family": "Regressor",
+          "cost": 35.7124,
+          "auc": 0.4942,
+          "recovery": 0.0365,
+          "accuracy": 0.5022
+        },
+        {
+          "key": "reg_random_forest",
+          "method": "Random forest reg.",
+          "family": "Regressor",
+          "cost": 35.7559,
+          "auc": 0.5247,
+          "recovery": 0.0269,
+          "accuracy": 0.5097
+        },
+        {
+          "key": "reg_extra_trees",
+          "method": "ExtraTrees reg.",
+          "family": "Regressor",
+          "cost": 35.7706,
+          "auc": 0.5326,
+          "recovery": 0.0236,
+          "accuracy": 0.5255
+        },
+        {
+          "key": "reg_hist_gradient_boosting",
+          "method": "HGB reg.",
+          "family": "Regressor",
+          "cost": 35.7056,
+          "auc": 0.5054,
+          "recovery": 0.0381,
+          "accuracy": 0.515
+        }
+      ]
+    }
+  }
+}
