@@ -109,7 +109,7 @@
 
       <h2 class="sec-title">Introduction</h2>
       <p class="prose">
-        Verified software carries specifications and machine-checked proofs alongside its implementation. LLM agents are lowering the cost of constructing these proofs, but once a proof enters a repository it has to be repaired whenever the program, the specification, or their dependencies change. A proof that verifies today may still be costly to repair tomorrow.
+        Verified software carries specifications and machine-checked proofs alongside its implementation. LLM agents are lowering the cost of constructing these proofs, but once a proof enters a repository it has to be repaired whenever the program, the specification, or their dependencies change. <strong>A proof that verifies today may still be costly to repair tomorrow.</strong>
       </p>
       <p class="prose">
         Existing evaluations mainly assess whether a proof can be constructed and at what resource cost. They do not establish whether accepted proofs of the same obligation are equally easy to repair after a change. ProofGAUGE answers this with a paired design: it repairs two verifier-accepted proofs of the same task under the same evolution event and repair setting, so that a difference in cost reflects the proofs themselves.
