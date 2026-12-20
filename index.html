@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -125,8 +125,12 @@
     <div class="container">
       <h2 class="sec-title">Example</h2>
       <p class="sec-lead">
-        Here is one pair from the benchmark. The function <code>CommitMask::set</code>, from a memory allocator verified in Verus, operates on a 512-bit bitmap. The evolution event refactors its specification <code>view()</code> from (word, bit) pairs to flat bit indices. Both proofs are accepted by the verifier before the change and face the same event and repair budget. Variant A states the target equality without unpacking the old <code>view()</code> representation, and still verifies without any change. Variant B names (word, bit) witnesses explicitly, and needs 20 proof-local edits (PLE: lines added or deleted inside the proof).
+        Here is one pair from the benchmark. The function <code>CommitMask::set</code>, from a memory allocator verified in Verus, operates on a 512-bit bitmap. The evolution event refactors its specification <code>view()</code> from (word, bit) pairs to flat bit indices. Both proofs are accepted by the verifier before the change and face the same event and repair budget.
       </p>
+      <ul class="variant-list">
+        <li><strong class="var-a">Variant A</strong> states the target equality without unpacking the old <code>view()</code> representation, and still verifies without any change.</li>
+        <li><strong class="var-b">Variant B</strong> names (word, bit) witnesses explicitly, and needs 20 proof-local edits (PLE: lines added or deleted inside the proof).</li>
+      </ul>
 
       <div class="fig-card flush">
         <button class="fig-stage" type="button" aria-label="Zoom Figure 1">
