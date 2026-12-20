@@ -1,0 +1,15 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Zaux__Zgt_mult_reg_absorb_l__event_01",
+  "task_id": "qarith_stern_brocot__theories__Zaux__Zgt_mult_reg_absorb_l",
+  "title": "Expose cancellation as an equivalence",
+  "intent": "Strengthen the positive-factor cancellation contract to cover both directions.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For a positive factor, the scaled strict comparison holds exactly when the original comparison holds.",
+  "changed_symbols": [
+    "projP1",
+    "projP2",
+    "Zgt_mult_reg_absorb_l"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Integer comparison helpers evolve as clients require stronger guarantees, executable checks, boundary cases, or more precise factor types."
+}

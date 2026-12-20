@@ -1,0 +1,14 @@
+{
+  "event_id": "ST__append_L_tentatively_append_wrapping__event_01",
+  "task": "ST__append_L_tentatively_append_wrapping",
+  "task_file": "ST__append_L_tentatively_append_wrapping.rs",
+  "title": "Expose both original free ranges",
+  "intent": "Strengthen the wrapping append contract to guarantee that both destination ranges are free of outstanding writes in the original region and do not overlap.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The two physical destination ranges are disjoint and clean before either write.",
+  "affected_items": [
+    "lemma_tentatively_append_wrapping"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers planning writes need to establish safety before issuing either segment."
+}

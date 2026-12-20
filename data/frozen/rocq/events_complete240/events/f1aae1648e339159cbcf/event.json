@@ -1,0 +1,15 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__stalmarck__stalmarckMonotoneEx__event_03",
+  "task_id": "stalmarck__theories__Algorithm__stalmarck__stalmarckMonotoneEx",
+  "title": "Support an absent prior result",
+  "intent": "Accept an optional previous result, treating its absence as a skipped prior run. Preserve the input state in that case and preserve the old result when present.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Both completed prior runs and the no-result boundary case admit a monotone continuation.",
+  "changed_symbols": [
+    "stalmarckOptionalP",
+    "stalmarckOptionalBound",
+    "stalmarckMonotoneEx"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Incremental clients often track a run before any result has been produced and need a defined continuation for that boundary case."
+}

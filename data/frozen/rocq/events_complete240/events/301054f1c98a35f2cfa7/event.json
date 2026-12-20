@@ -1,0 +1,14 @@
+{
+  "event_id": "fourcolor__theories__hypermap__eqm_sym__event_03",
+  "task_id": "fourcolor__theories__hypermap__eqm_sym",
+  "title": "Compare optional hypermaps",
+  "intent": "Support absent hypermaps: two absent values compare equal, while a present and an absent value do not.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Optional equality is symmetric for present and absent maps.",
+  "changed_symbols": [
+    "eqm_optional",
+    "eqm_sym"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Partial pipelines commonly represent a missing map with an option and need a defined comparison for it."
+}

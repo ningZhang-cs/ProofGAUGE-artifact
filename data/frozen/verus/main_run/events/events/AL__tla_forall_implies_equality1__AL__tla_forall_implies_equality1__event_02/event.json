@@ -1,0 +1,17 @@
+{
+  "event_id": "AL__tla_forall_implies_equality1__event_02",
+  "task": "AL__tla_forall_implies_equality1",
+  "task_file": "AL__tla_forall_implies_equality1.rs",
+  "title": "Support a switchable implication check",
+  "intent": "Add a switch that bypasses implication checks when disabled, and extend the temporal distribution rule to match.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable check returns true when disabled and otherwise evaluates implication; the temporal rule distributes the same guarded check.",
+  "affected_items": [
+    "guarded_implies_value",
+    "guarded_implies",
+    "check_guarded_implies",
+    "tla_forall_implies_equality1"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A runtime feature switch can disable a family of checks while preserving their logical model."
+}

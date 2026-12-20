@@ -1,0 +1,19 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -2228,7 +2228,7 @@
+         requires
+             old(self).wf(),
+             old(self).proc_dom().contains(target_proc_ptr),
+-            va_range.wf(),
++            (va_range.len == 0 && va_range@.len() == 0) || va_range.wf(),
+             old(self).get_container_quota(
+                 old(self).get_proc(target_proc_ptr).owning_container,
+             ).mem_4k >= 4 * va_range.len,
+@@ -2240,6 +2240,7 @@
+                 ).dom().contains(va_range@[i]) == false,
+             va_range.len * 4 < usize::MAX,
+         ensures
++            va_range.len == 0 ==> ret.0 == 0,
+             self.wf(),
+             self.proc_dom() == old(self).proc_dom(),
+             self.thread_dom() == old(self).thread_dom(),

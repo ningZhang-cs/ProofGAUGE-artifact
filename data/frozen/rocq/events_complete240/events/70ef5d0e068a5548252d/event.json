@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__excluded__K4_free_add_edge_sep_size2__event_03",
+  "task_id": "graph_theory__theories__core__excluded__K4_free_add_edge_sep_size2",
+  "title": "Support coincident separator endpoints",
+  "intent": "Handle a request to add an edge whose endpoints coincide, without requiring a two-vertex separator in that case.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A self-edge request preserves K4-freeness; distinct endpoints retain the smallest-separator requirement.",
+  "changed_symbols": [
+    "K4_free_add_edge_sep_size2"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Graph APIs may receive equal endpoints, and their loop-free edge operation leaves the graph unchanged."
+}

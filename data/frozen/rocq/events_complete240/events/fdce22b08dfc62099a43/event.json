@@ -1,0 +1,14 @@
+{
+  "event_id": "reglang__theories__misc__forall_consT__event_04",
+  "task_id": "reglang__theories__misc__forall_consT",
+  "title": "Use explicit occurrence witnesses",
+  "intent": "Replace Boolean membership and its equality-type requirement with an inductive type of occurrence witnesses over sequences of arbitrary types.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The cons decomposition works with occurrence witnesses and no decidable equality constraint.",
+  "changed_symbols": [
+    "occurs",
+    "forall_consT"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A reusable sequence helper needs to track the data and contracts used by its callers as those APIs evolve."
+}

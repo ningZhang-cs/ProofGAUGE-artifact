@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__leading_zeros_monotonic__event_01",
+  "task": "MA__bin_sizes__leading_zeros_monotonic",
+  "task_file": "MA__bin_sizes__leading_zeros_monotonic.rs",
+  "title": "Strict decrease across a halving boundary",
+  "intent": "Require the monotonicity lemma to establish a strict decrease in leading zeros when a positive value is at least twice the comparison value.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For positive w and x <= w / 2, w has strictly fewer leading zeros than x, alongside the existing monotonicity guarantee.",
+  "affected_items": [
+    "leading_zeros_monotonic"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers grouping values by binary magnitude need a strict bound when values cross a factor-of-two boundary."
+}

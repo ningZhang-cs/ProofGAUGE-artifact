@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -550,7 +550,10 @@
+ auto.
+ Qed.
+ 
+-Lemma finite_inj_surj: forall (X:Type) (f:X->X),
+-  FiniteT X -> injective f -> surjective f.
+-Proof.
+-Admitted.
++Require Import Coq.Lists.List Coq.Logic.FinFun.
++
++Lemma finite_inj_surj: forall (X:Type) (f:X->X) (elements:list X),
++  (forall x, List.In x elements) ->
++  (forall x y:X, x = y \/ x <> y) ->
++  injective f -> surjective f.
++Proof. Admitted.

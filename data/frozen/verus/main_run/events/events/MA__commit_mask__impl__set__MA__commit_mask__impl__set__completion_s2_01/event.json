@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__commit_mask__impl__set__completion_s2_01",
+  "task": "MA__commit_mask__impl__set",
+  "task_file": "MA__commit_mask__impl__set.rs",
+  "title": "Report whether a mask union changed any word",
+  "intent": "Have set report whether merging another commit mask changed the receiver, so callers can skip work when the merge is a no-op. Expose the word-level merge guarantee in the specification.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The result is the union of the original masks, every result word is the bitwise OR of the corresponding input words, and set returns true exactly when at least one receiver word changed.",
+  "affected_items": [
+    "CommitMask::set",
+    "CommitMask::word"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Commit-mask consumers commonly need to detect whether a merge adds anything before propagating or persisting an update, and word-level guarantees support clients that reason about mask encoding."
+}

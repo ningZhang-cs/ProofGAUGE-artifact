@@ -1,0 +1,16 @@
+{
+  "event_id": "sudoku__theories__ListOp__list_nat_eq_correct__event_03",
+  "task_id": "sudoku__theories__ListOp__list_nat_eq_correct",
+  "title": "Accept missing rows",
+  "intent": "Extend row comparison to optional inputs, interpreting a missing row as empty.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Missing rows compare equal to empty rows and all present rows compare by contents.",
+  "changed_symbols": [
+    "list_nat_eq_raw",
+    "row_contents",
+    "list_nat_eq",
+    "list_nat_eq_correct"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A data ingestion path may represent an absent row separately from an empty row."
+}

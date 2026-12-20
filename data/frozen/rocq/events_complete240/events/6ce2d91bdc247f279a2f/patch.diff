@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -449,7 +449,9 @@
+ by rewrite iter_next_nth ?nth_index ?index_mem ?mem_rot ?rot_uniq.
+ Qed.
+ 
++Definition prev_until (T : eqType) (s : seq T) (target z : T) : T :=
++  if z == target then z else prev s z.
++
+ Lemma prev_iter (T : eqType) (x y : T) (s : seq T) :
+-  uniq s -> x \in s -> y \in s -> exists n, iter n (prev s) x == y.
+-Proof.
+-Admitted.
++  uniq s -> x \in s -> y \in s -> exists n, iter n (prev_until s y) x == y.
++Proof. Admitted.

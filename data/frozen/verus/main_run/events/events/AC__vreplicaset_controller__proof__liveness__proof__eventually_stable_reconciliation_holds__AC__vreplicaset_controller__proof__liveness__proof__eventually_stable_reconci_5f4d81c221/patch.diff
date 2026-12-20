@@ -1,0 +1,22 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -4113,7 +4113,7 @@
+ 
+ // File: controllers/vreplicaset_controller/trusted/liveness_theorem.rs
+ pub open spec fn vrs_eventually_stable_reconciliation() -> TempPred<ClusterState> {
+-    Cluster::eventually_stable_reconciliation(|vrs| current_state_matches(vrs))
++    tla_forall(|vrs: VReplicaSetView| vrs_eventually_stable_reconciliation_per_cr(vrs))
+ }
+ 
+ pub open spec fn vrs_eventually_stable_reconciliation_per_cr(vrs: VReplicaSetView) -> TempPred<ClusterState> {
+@@ -4125,8 +4125,8 @@
+         matching_pods(vrs, s.resources()).len() == vrs.spec.replicas.unwrap_or(0)
+ }
+ 
+-pub open spec fn matching_pods(vrs: VReplicaSetView, resources: StoredState) -> Set<DynamicObjectView> {
+-    resources.values().filter(|obj: DynamicObjectView| owned_selector_match_is(vrs, obj))
++pub open spec fn matching_pods(vrs: VReplicaSetView, resources: StoredState) -> Set<ObjectRef> {
++    resources.dom().filter(|key: ObjectRef| owned_selector_match_is(vrs, resources[key]))
+ }
+ 
+ pub open spec fn owned_selector_match_is(vrs: VReplicaSetView, obj: DynamicObjectView) -> bool {

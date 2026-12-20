@@ -1,0 +1,24 @@
+--- base_task.v
++++ changed_task.v
+@@ -13,7 +13,19 @@
+     let Hnf := fresh Hn "f" in
+     destruct d as [Hnt | Hnf] end.
+ 
+-Lemma decide_decideP  {P:Prop }`{Decidable P} {R:Type} (a b : R) :
+-  (if (decide P) then  a else b) = (if (decideP P) then  a else b).
++(* Callers without a decision procedure can use an explicit fallback. *)
++Definition decide_optional (P : Prop) (d : option (Decidable P)) : option bool :=
++  match d with
++  | Some inst => Some (@decide P inst)
++  | None => None
++  end.
++
++Lemma decide_decideP {P : Prop} (d : option (Decidable P)) {R : Type}
++    (a b fallback : R) :
++  (match decide_optional P d with
++   | Some true => a | Some false => b | None => fallback end) =
++  (match d with
++   | Some inst => if @decideP P inst then a else b
++   | None => fallback end).
+ Proof.
+ Admitted.

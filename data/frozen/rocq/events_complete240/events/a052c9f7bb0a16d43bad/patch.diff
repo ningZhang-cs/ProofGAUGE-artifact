@@ -1,0 +1,10 @@
+--- base_task.v
++++ changed_task.v
+@@ -165,6 +165,6 @@
+ 
+ Lemma gcd_total_proof:
+  forall x0 y0, (fun e => (VX e)=x0 /\ (VY e)=y0 /\ x0 > 0 /\ y0 > 0)
+-  |= gcd  [= fun e => (Zis_gcd x0 y0 (VX e)) =].
++  |= gcd  [= fun e => (Zis_gcd x0 y0 (VX e) /\ VX e = VY e /\ VX e > 0) =].
+ Proof.
+ Admitted.

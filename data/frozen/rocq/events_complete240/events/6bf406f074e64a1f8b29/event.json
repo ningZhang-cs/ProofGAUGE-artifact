@@ -1,0 +1,13 @@
+{
+  "event_id": "sudoku__theories__OrderedList__test_exact__event_01",
+  "task_id": "sudoku__theories__OrderedList__test_exact",
+  "title": "Expose the full equality contract",
+  "intent": "Strengthen the comparison contract so callers can use equality in either direction.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The comparator returns eq exactly when its inputs are equal.",
+  "changed_symbols": [
+    "test_exact"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A comparator API evolves as clients need stronger guarantees and interoperable handling of values."
+}

@@ -1,0 +1,36 @@
+--- base_task.v
++++ changed_task.v
+@@ -278,11 +278,27 @@
+ Qed.
+ 
+ 
++Inductive sign_class : Type :=
++| SignZero | SignPositive | SignNegative.
++
++Definition sign_class_of_Z (z : Z) : sign_class :=
++  if Z.eq_dec z 0 then SignZero
++  else if Z.eq_dec z 1 then SignPositive else SignNegative.
++
++Definition sign_class_to_Z (s : sign_class) : Z :=
++  match s with
++  | SignZero => 0%Z
++  | SignPositive => 1%Z
++  | SignNegative => (-1)%Z
++  end.
++
++Definition h_sign_class (a b c d : Z) (p : Qpositive)
++  (H : Qhomographic_sg_denom_nonzero c d p) : sign_class :=
++  sign_class_of_Z (h_sign a b c d p H).
++
+ Lemma h_sign_equal :
+  forall (a b c d : Z) (p : Qpositive)
+-   (H_Qhomographic_sg_denom_nonzero1
+-    H_Qhomographic_sg_denom_nonzero2 : Qhomographic_sg_denom_nonzero c d p),
+- h_sign a b c d p H_Qhomographic_sg_denom_nonzero1 =
+- h_sign a b c d p H_Qhomographic_sg_denom_nonzero2.
+-Proof.
+-Admitted.
++   (H1 H2 : Qhomographic_sg_denom_nonzero c d p),
++ h_sign_class a b c d p H1 = h_sign_class a b c d p H2 /\
++ sign_class_to_Z (h_sign_class a b c d p H1) = h_sign a b c d p H1.
++Proof. Admitted.

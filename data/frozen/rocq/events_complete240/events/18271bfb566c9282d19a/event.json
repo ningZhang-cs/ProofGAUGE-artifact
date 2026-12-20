@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__doTriplets__doTripletsMonotoneEx__event_01",
+  "task_id": "stalmarck__theories__Algorithm__doTriplets__doTripletsMonotoneEx",
+  "title": "Preserve both input states in the result",
+  "intent": "Strengthen the monotonicity contract to expose that the larger input is also included in the resulting state.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The resulting state is reachable from the larger input and contains both that input and the original result.",
+  "changed_symbols": [
+    "doTripletsMonotoneEx"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers combining propagation results need both inclusion facts without repeating a reachability argument."
+}

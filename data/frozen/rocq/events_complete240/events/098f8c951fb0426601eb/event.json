@@ -1,0 +1,13 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Zaux__Zmin_cancel_Zlt__event_03",
+  "task_id": "qarith_stern_brocot__theories__Zaux__Zmin_cancel_Zlt",
+  "title": "Include equal operands in cancellation",
+  "intent": "Extend the cancellation rule to non-strict comparisons, including equal operands.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A non-strict comparison of negated integers holds exactly when the original operands are ordered in reverse, including equality.",
+  "changed_symbols": [
+    "Zmin_cancel_Zlt"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Non-strict bounds arise naturally when equal endpoints are permitted."
+}

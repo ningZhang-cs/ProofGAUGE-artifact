@@ -1,0 +1,20 @@
+--- base_task.v
++++ changed_task.v
+@@ -106,10 +106,15 @@
+ 
+ (* The set of small sets                        *)
+ 
+-Definition Big := sup Ens' inj.
++(* Give the empty set a distinguished entry in the enumeration. *)
++Definition Big := sup (option Ens')
++  (fun entry => match entry with
++                | Some E => inj E
++                | None => Vide
++                end).
+ 
+ Theorem Big_is_big : forall E : Ens', IN (inj E) Big.
+-intros E; unfold Big in |- *; simpl in |- *; exists E; auto with zfc.
++intros E; unfold Big; simpl; exists (Some E); apply EQ_refl.
+ Qed.
+ 
+ Theorem IN_Big_small :

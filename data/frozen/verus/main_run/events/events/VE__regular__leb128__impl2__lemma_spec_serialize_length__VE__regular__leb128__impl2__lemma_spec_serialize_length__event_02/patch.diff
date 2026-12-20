@@ -1,0 +1,29 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -80,9 +80,26 @@
+         assert(v >> 7 != 0 ==> v >> 7 < v) by (bit_vector);
+     }
+ 
++    /// Encode values whose canonical LEB128 representation fits in one byte.
++    pub fn encode_one_byte(&self, v: UInt) -> (result: Vec<u8>)
++        requires v < 128,
++        ensures result@ == self.spec_serialize(v), result@.len() == 1,
++    {
++        let mut result = Vec::new();
++        result.push(v as u8);
++        proof {
++            self.lemma_spec_serialize_length(v);
++            assert(v >> 7 == 0) by (bit_vector) requires v < 128;
++            assert((v as u8 & 0x7f) == v as u8) by (bit_vector) requires v < 128;
++        }
++        result
++    }
++
+     proof fn lemma_spec_serialize_length(&self, v: UInt)
+         ensures
+             self.spec_serialize(v).len() <= 10,
++            self.spec_serialize(v).len() >= 1,
++            v < 128 ==> self.spec_serialize(v).len() == 1,
+     {
+     }
+ 

@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -73,8 +73,8 @@
+ Qed.
+ 
+ Theorem polr_test2 x y z t u :
+-  t < 0 -> y = u ->
+-  x + z < y ->
+-  2 * y * t < x * t + t * u + z * t.
++  t <= 0 -> y = u ->
++  x + z <= y ->
++  2 * y * t <= x * t + t * u + z * t.
+ Proof.
+ Admitted.

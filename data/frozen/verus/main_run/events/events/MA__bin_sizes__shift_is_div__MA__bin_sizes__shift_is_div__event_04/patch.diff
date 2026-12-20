@@ -1,0 +1,14 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -10,8 +10,10 @@
+ {
+     if i <= 0 {
+         1
++    } else if i == 1 {
++        2
+     } else {
+-        pow2(i - 1) * 2
++        pow2(i / 2) * pow2(i - i / 2)
+     }
+ }
+ 

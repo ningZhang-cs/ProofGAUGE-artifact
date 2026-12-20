@@ -1,0 +1,10 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -5494,6 +5494,7 @@
+     .and(always(lift_state(Cluster::req_drop_disabled())))
+     .and(always(lift_state(Cluster::pod_monkey_disabled())))
+     .and(always(lift_state(Cluster::the_object_in_schedule_has_spec_and_uid_as(controller_id, vrs))))
++    .and(always(lift_state(vrs_in_schedule_does_not_have_deletion_timestamp(vrs, controller_id))))
+ }
+ 
+ pub open spec fn invariants_since_phase_ii(controller_id: int, vrs: VReplicaSetView) -> TempPred<ClusterState>

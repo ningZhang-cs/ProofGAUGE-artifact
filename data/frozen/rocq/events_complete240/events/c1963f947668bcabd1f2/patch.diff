@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -333,7 +333,9 @@
+ special cases would be where [L2] is context free, the case for
+ arbitrary [L2] is non-constructive. *)
+ 
+-Lemma regular_quotR (char : finType) (L1 L2 : lang char) :
+-  regular L1 -> regular L2 -> regular (quotR L1 L2).
++Lemma regular_quotR (char : finType) (L1 L2 : lang char) (A : dfa char) :
++  dfa_lang A =p L1 ->
++  (forall q : A, decidable (exists2 y, L2 y & dfa_accept q y)) ->
++  regular (quotR L1 L2).
+ Proof.
+ Admitted.

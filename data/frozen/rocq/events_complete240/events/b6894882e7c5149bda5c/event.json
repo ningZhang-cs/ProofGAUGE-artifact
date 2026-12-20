@@ -1,0 +1,13 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qquadratic_sign_properties__inside_square_1_inf__event_01",
+  "task_id": "qarith_stern_brocot__theories__Qquadratic_sign_properties__inside_square_1_inf",
+  "title": "Expose equivalent sign and magnitude conditions",
+  "intent": "Strengthen the classifier contract so callers can recover same-sign and minimum-magnitude guarantees, and establish the converse.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The predicate is equivalent to either strict sign region and implies a positive product and magnitudes of at least three.",
+  "changed_symbols": [
+    "inside_square_1_inf"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Downstream arithmetic arguments need quantitative guarantees rather than repeating sign analysis."
+}

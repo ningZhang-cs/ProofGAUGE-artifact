@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__CountableTypes__Q_countable__event_03",
+  "task_id": "zorns_lemma__CountableTypes__Q_countable",
+  "title": "Count rationals with an infinity marker",
+  "intent": "Extend the counted domain with an explicit infinity marker for clients that need a boundary value.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The option type containing every rational and a separate infinity marker is countable.",
+  "changed_symbols": [
+    "extended_Q",
+    "Q_countable"
+  ],
+  "difficulty": "small",
+  "why_realistic": "An extended number domain commonly carries a sentinel for infinity."
+}

@@ -1,0 +1,15 @@
+{
+  "event_id": "NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around__event_03",
+  "task": "NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around",
+  "task_file": "NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around.rs",
+  "title": "Define behavior for an empty buffer",
+  "intent": "Define the alive value for a zero-sized buffer and extend the wraparound theorem to include that case.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A zero-sized buffer has no alive entries and a zero-length advance preserves the value; positive buffers retain the flip guarantee.",
+  "affected_items": [
+    "log_entry_alive_value",
+    "log_entry_alive_value_wrap_around"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Initialization and teardown can temporarily represent a buffer with zero capacity."
+}

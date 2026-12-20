@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__InverseImage__inverse_image_indexed_union__event_03",
+  "task_id": "zorns_lemma__InverseImage__inverse_image_indexed_union",
+  "title": "Expose the optional default branch",
+  "intent": "Support families indexed by an optional value by exposing the default branch separately.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The preimage of the option-indexed union is the union of the default preimage and the preimages for Some indices, even for an empty index type.",
+  "changed_symbols": [
+    "inverse_image_indexed_union"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Optional indices encode a default case alongside a possibly empty collection of named cases."
+}

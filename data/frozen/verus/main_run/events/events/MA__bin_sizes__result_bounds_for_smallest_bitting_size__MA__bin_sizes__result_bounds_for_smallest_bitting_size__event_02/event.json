@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__result_bounds_for_smallest_bitting_size__event_02",
+  "task": "MA__bin_sizes__result_bounds_for_smallest_bitting_size",
+  "task_file": "MA__bin_sizes__result_bounds_for_smallest_bitting_size.rs",
+  "title": "Add a small-size bin fast path",
+  "intent": "Add an executable fast path for sizes up to 64 bytes on 64-bit targets and expose its agreement with the bin specification in the range lemma.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "On 64-bit targets, the fast path returns the specified smallest bin for every supported size, and the range lemma records the same formula.",
+  "affected_items": [
+    "small_bin_for_size",
+    "result_bounds_for_smallest_bitting_size"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Allocators commonly optimize the small allocation path."
+}

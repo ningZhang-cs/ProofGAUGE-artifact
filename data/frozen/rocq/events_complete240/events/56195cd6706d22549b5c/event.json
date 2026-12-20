@@ -1,0 +1,14 @@
+{
+  "event_id": "reglang__theories__misc__surj_card_bij__event_02",
+  "task_id": "reglang__theories__misc__surj_card_bij",
+  "title": "Prove the twice-applied operation is bijective",
+  "intent": "Expose an operation that applies an endomap twice and establish that it is bijective when the original operation is surjective.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable two-step operation has a two-sided inverse.",
+  "changed_symbols": [
+    "surj_card_bij",
+    "apply_twice"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients may execute a transition in pairs and need the composite operation to be reversible."
+}

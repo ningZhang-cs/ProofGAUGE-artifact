@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -286,7 +286,9 @@
+   by rewrite andbF !(nth_nseq,if_same).
+ Qed.
+ 
++Definition prj0_prefix n len (w : seq (vec n.+1)) : seq (vec n) :=
++  take len (prj0 w).
++
+ Lemma prj_glue bs n (v : seq (vec n)) :
+-  exists k, prj0 (glue bs v) = v ++ nseq k [tuple of nseq n false].
+-Proof.
+-Admitted.
++  prj0_prefix (size v) (glue bs v) = v.
++Proof. Admitted.

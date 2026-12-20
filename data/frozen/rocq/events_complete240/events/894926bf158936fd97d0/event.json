@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__Raux__sqr_Rsqrt__event_01",
+  "task_id": "bertrand__theories__Raux__sqr_Rsqrt",
+  "title": "Expose both floor-root bounds",
+  "intent": "Strengthen the theorem to provide the lower and strict upper bounds of the integer square root.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every natural input is bracketed between the integer root and its successor.",
+  "changed_symbols": [
+    "sqr_Rsqrt"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients that need a rounding guarantee can use both bounds from one contract."
+}

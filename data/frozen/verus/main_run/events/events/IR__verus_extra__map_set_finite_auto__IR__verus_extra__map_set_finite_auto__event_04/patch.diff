@@ -1,0 +1,20 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -12,10 +12,16 @@
+     unimplemented!()
+ }
+ 
++pub open spec fn image_by_membership<A, B>(s: Set<A>, f: spec_fn(A) -> B) -> Set<B> {
++    Set::new(|b: B| exists|a: A| s.contains(a) && f(a) == b)
++}
++
+ pub proof fn map_set_finite_auto<A, B>()
+     ensures
+-        forall|s: Set<A>, f: spec_fn(A) -> B| s.finite() ==> #[trigger] (s.map(f).finite()),
++        forall|s: Set<A>, f: spec_fn(A) -> B| s.finite() ==> #[trigger] (image_by_membership(s, f).finite()),
++        forall|s: Set<A>, f: spec_fn(A) -> B| #[trigger] image_by_membership(s, f) =~= s.map(f),
+ {
++
+ }
+ 
+ } // verus!

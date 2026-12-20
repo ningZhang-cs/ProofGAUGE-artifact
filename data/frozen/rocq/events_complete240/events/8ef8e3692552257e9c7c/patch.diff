@@ -1,0 +1,19 @@
+--- base_task.v
++++ changed_task.v
+@@ -186,11 +186,8 @@
+ rewrite sum_nm_f; simpl in |- *; ring.
+ Qed.
+ 
+-Theorem div_dirac_power_div :
+- forall p q r : nat,
+- 0 < p ->
+- 1 < q ->
+- ~ divides (power q (2 + r)) p ->
+- power_div p q = sum_nm 1 r (fun x => div_dirac p (power q x)).
+-Proof.
+-Admitted.
++Theorem div_dirac_power_div : forall p q r,
++  1 < q ->
++  sum_nm 1 r (fun x => div_dirac p (power q x)) =
++  if Nat.eq_dec p 0 then S r else Nat.min (power_div p q) (S r).
++Proof. Admitted.

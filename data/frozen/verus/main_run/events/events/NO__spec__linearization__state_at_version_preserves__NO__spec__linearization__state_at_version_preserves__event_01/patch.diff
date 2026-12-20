@@ -1,0 +1,21 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -58,15 +58,16 @@
+ proof fn state_at_version_preserves<DT: Dispatch>(
+     a: Seq<DT::WriteOperation>,
+     b: Seq<DT::WriteOperation>,
+-    x: DT::WriteOperation,
++    suffix: Seq<DT::WriteOperation>,
+     i: LogIdx,
+ )
+     requires
+-        b == a.push(x),
++        b == a + suffix,
+         i <= a.len(),
+         i <= b.len(),
+     ensures
+         compute_nrstate_at_version::<DT>(a, i) == compute_nrstate_at_version::<DT>(b, i),
++    decreases i,
+ {
+ }
+ 

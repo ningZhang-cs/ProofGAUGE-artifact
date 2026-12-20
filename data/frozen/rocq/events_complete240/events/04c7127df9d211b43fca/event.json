@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__Ordinals__ord_successor_or_limit__event_02",
+  "task_id": "zorns_lemma__Ordinals__ord_successor_or_limit",
+  "title": "Expose the constructor shape test",
+  "intent": "Add a computable outer-constructor test and specify classification based on its result.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A true result certifies a successor; a false result retains the semantic successor-or-limit classification.",
+  "changed_symbols": [
+    "ord_is_succ",
+    "ord_successor_or_limit"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Consumers can cheaply dispatch on the outer constructor while accounting for equivalent representations."
+}

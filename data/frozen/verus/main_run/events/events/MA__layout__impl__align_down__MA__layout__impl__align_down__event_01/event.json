@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__layout__impl__align_down__event_01",
+  "task": "MA__layout__impl__align_down",
+  "task_file": "MA__layout__impl__align_down.rs",
+  "title": "Expose the discarded offset",
+  "intent": "Guarantee the distance rounded away is the input remainder, and identify exactly when rounding leaves the input unchanged.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The result retains its alignment guarantees, and x - result equals x % y; result equals x exactly when x is divisible by y.",
+  "affected_items": [
+    "align_down"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers often need to reason about padding and detect already-aligned addresses."
+}

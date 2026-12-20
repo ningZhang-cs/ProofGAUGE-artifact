@@ -1,0 +1,16 @@
+{
+  "event_id": "IR__single_delivery_state_v__impl1__insert__event_04",
+  "task": "IR__single_delivery_state_v__impl1__insert",
+  "task_file": "IR__single_delivery_state_v__impl1__insert.rs",
+  "title": "Wrap sequence numbers in delivery records",
+  "intent": "Store sequence numbers in delivery records while retaining the abstract tombstone table.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The table abstraction and insert behavior remain unchanged when the underlying value is a delivery record.",
+  "affected_items": [
+    "DeliveryRecord",
+    "CTombstoneTable::view",
+    "CTombstoneTable::insert"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A delivery record provides a natural place to add metadata to each endpoint later."
+}

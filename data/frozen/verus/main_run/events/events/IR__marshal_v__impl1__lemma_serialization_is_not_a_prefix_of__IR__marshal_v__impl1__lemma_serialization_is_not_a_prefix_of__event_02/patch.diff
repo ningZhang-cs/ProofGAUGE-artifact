@@ -1,0 +1,29 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -50,6 +50,17 @@
+     }
+ }
+ 
++// Reverse the integer order before emitting the fixed-width wire representation.
++pub open spec fn reverse_wire_value(value: usize) -> u64 {
++    (u64::MAX - value as u64) as u64
++}
++
++pub fn reverse_wire_value_exec(value: usize) -> (result: u64)
++    ensures result == reverse_wire_value(value),
++{
++    u64::MAX - value as u64
++}
++
+ impl Marshalable for usize {
+     open spec fn view_equal(&self, other: &Self) -> bool {
+         self@ === other@
+@@ -60,7 +71,7 @@
+     }
+ 
+     open spec fn ghost_serialize(&self) -> Seq<u8> {
+-        (*self as u64).ghost_serialize()
++        reverse_wire_value(*self).ghost_serialize()
+     }
+ 
+     proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {

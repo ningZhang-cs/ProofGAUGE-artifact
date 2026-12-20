@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -177,7 +177,10 @@
+ Qed.
+ 
+ 
++Definition Paire_if_right (include_right : bool) (A B : Ens) : Ens :=
++  if include_right then Paire A B else Sing A.
++
+ Theorem Paire_sound_leftC :
+- forall A A' B : Ens, EQC A A' -> EQC (Paire A B) (Paire A' B).
+-Proof.
+-Admitted.
++ forall (include_right : bool) (A A' B : Ens), EQC A A' ->
++ EQC (Paire_if_right include_right A B) (Paire_if_right include_right A' B).
++Proof. Admitted.

@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__layout__bitand_with_mask_gives_rounding__event_03",
+  "task": "MA__layout__bitand_with_mask_gives_rounding",
+  "task_file": "MA__layout__bitand_with_mask_gives_rounding.rs",
+  "title": "Define the zero-alignment sentinel",
+  "intent": "Allow zero as a sentinel alignment and specify the resulting all-cleared mask; retain the usual rounding guarantee for nonzero alignments.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Zero alignment produces zero after masking; nonzero power-of-two alignments retain the original guarantee.",
+  "affected_items": [
+    "bitand_with_mask_gives_rounding"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A zero sentinel can represent an absent or disabled alignment in layout metadata."
+}

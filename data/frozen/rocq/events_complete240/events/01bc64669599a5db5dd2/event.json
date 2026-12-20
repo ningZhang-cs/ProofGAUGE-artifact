@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__FiniteTypes__True_finite__event_03",
+  "task_id": "zorns_lemma__FiniteTypes__True_finite",
+  "title": "Support a finite type with an added singleton",
+  "intent": "Extend the result to finite sums with True, including the empty input type.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "True is finite, and adding a True branch to any finite type preserves finiteness.",
+  "changed_symbols": [
+    "True_finite"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A finite-type API commonly needs to add a distinguished case, including when the original type is empty."
+}

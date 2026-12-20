@@ -1,0 +1,17 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__proof__eventually_stable_reconciliation_holds__event_04",
+  "task": "AC__vreplicaset_controller__proof__liveness__proof__eventually_stable_reconciliation_holds",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__proof__eventually_stable_reconciliation_holds.rs",
+  "title": "Count matching resources by storage key",
+  "intent": "Represent matching pods by their storage keys instead of object values, and make the aggregate liveness predicate quantify the per-resource predicate directly.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Matching counts refer to distinct resource keys and aggregate liveness is stated directly over the per-resource temporal predicate.",
+  "affected_items": [
+    "matching_pods",
+    "current_state_matches",
+    "vrs_eventually_stable_reconciliation",
+    "eventually_stable_reconciliation_holds"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Controllers identify objects by resource keys; key-based counts remain correct even when object values coincide."
+}

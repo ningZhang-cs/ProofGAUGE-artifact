@@ -1,0 +1,17 @@
+{
+  "event_id": "AL__leads_to_trans__event_02",
+  "task": "AL__leads_to_trans",
+  "task_file": "AL__leads_to_trans.rs",
+  "title": "Compose finite runtime progress budgets",
+  "intent": "Add overflow-aware runtime composition of progress budgets, and guarantee a composed finite deadline for two-stage progress.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable operation returns the summed budget when representable and reports overflow otherwise; two bounded progress stages meet that same summed deadline.",
+  "affected_items": [
+    "compose_budgets",
+    "combined_budget",
+    "bounded_leads_to",
+    "leads_to_trans"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Runtime schedulers need safe deadline arithmetic and a proof that chained operations meet their combined budget."
+}

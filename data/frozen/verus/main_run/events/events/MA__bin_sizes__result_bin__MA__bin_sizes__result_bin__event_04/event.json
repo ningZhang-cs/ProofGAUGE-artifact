@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__result_bin__event_04",
+  "task": "MA__bin_sizes__result_bin",
+  "task_file": "MA__bin_sizes__result_bin.rs",
+  "title": "Check bins in pairs",
+  "intent": "Represent each recursive check_bin step as a pair of consecutive aligned sizes, handling a final singleton explicitly.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The checker still covers every aligned size in the half-open range, and result_bin proves the same per-size guarantee against the paired representation.",
+  "affected_items": [
+    "check_bin",
+    "result_bin"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Processing adjacent bins together is a natural representation for batching range checks and reduces recursive depth."
+}

@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -36,6 +36,8 @@
+         0 <= i <= s.len() as int,
+         0 <= low,
+     ensures
++        s.fold_left(low, |acc: int, x: A| acc + f(x).len()) >= low,
++        s.subrange(0, i).fold_left(low, |acc: int, x: A| acc + f(x).len()) >= low,
+         s.fold_left(low, |acc: int, x: A| acc + f(x).len()) >= 0,
+         s.subrange(0, i).fold_left(low, |acc: int, x: A| acc + f(x).len()) <= s.fold_left(
+             low,

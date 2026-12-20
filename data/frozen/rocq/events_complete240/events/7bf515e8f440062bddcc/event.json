@@ -1,0 +1,14 @@
+{
+  "event_id": "coqeal__refinements__trivial_seq__size_seqE__event_03",
+  "task_id": "coqeal__refinements__trivial_seq__size_seqE",
+  "title": "Support missing sequences",
+  "intent": "Add a size operation for optional sequences that treats a missing sequence as empty.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The optional sequence size equals the length of its contents, defaulting to zero when absent.",
+  "changed_symbols": [
+    "size_seq_option",
+    "size_seqE"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Optional collections commonly arise at API boundaries and need a defined empty case."
+}

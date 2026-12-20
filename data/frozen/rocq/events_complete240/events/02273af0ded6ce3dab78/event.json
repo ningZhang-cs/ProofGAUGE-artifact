@@ -1,0 +1,13 @@
+{
+  "event_id": "sudoku__theories__Div__mod_small__event_02",
+  "task_id": "sudoku__theories__Div__mod_small",
+  "title": "Support a dividend with whole modulus blocks",
+  "intent": "Extend the remainder guarantee to a dividend containing any number of complete modulus blocks.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For n below positive m, the remainder of k * m + n modulo m is n.",
+  "changed_symbols": [
+    "mod_small"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Periodic indexing commonly adds full cycles before extracting an offset."
+}

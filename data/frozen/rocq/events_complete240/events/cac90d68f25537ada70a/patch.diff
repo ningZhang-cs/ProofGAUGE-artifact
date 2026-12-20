@@ -1,0 +1,21 @@
+--- base_task.v
++++ changed_task.v
+@@ -58,10 +58,13 @@
+ apply power_lt_O; auto with arith.
+ Qed.
+ 
+-(**  Upper bound for p^maxExp(binomial 2n n,p) *)
++Definition binomial_prime_power_data (n p : nat) : nat * nat :=
++  let exponent := power_div (binomial (2 * n) n) p in
++  (exponent, power p exponent).
+ 
+ Theorem power_div_binomial1 :
+- forall n p : nat,
+- prime p -> 0 < n -> power p (power_div (binomial (2 * n) n) p) <= 2 * n.
+-Proof.
+-Admitted.
++ forall n p : nat, prime p -> 0 < n ->
++ fst (binomial_prime_power_data n p) = power_div (binomial (2 * n) n) p /\
++ snd (binomial_prime_power_data n p) = power p (fst (binomial_prime_power_data n p)) /\
++ snd (binomial_prime_power_data n p) <= 2 * n.
++Proof. Admitted.

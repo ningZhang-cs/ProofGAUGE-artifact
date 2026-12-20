@@ -1,0 +1,43 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -47,6 +47,18 @@
+ }
+ 
+ // File: src/regular/repetition.rs
++// The executable progress check and the parser specification share one policy.
++pub open spec fn repeat_progress_allowed(consumed: int) -> bool {
++    consumed > 0
++}
++
++pub fn repeat_accepts_progress(consumed: usize) -> (accepted: bool)
++    ensures
++        accepted == repeat_progress_allowed(consumed as int),
++{
++    consumed > 0
++}
++
+ pub struct RepeatN<C>(pub C, pub usize);
+ 
+ impl<C: View> View for RepeatN<C> {
+@@ -68,7 +80,11 @@
+         } else {
+             match self.spec_parse_helper(s, (n - 1) as usize) {
+                 Some((m, vs)) => match self.0.spec_parse(s.skip(m as int)) {
+-                    Some((k, v)) => Some((m + k, vs.push(v))),
++                    Some((k, v)) => if repeat_progress_allowed(k) {
++                        Some((m + k, vs.push(v)))
++                    } else {
++                        None
++                    },
+                     None => None,
+                 },
+                 None => None,
+@@ -113,7 +129,7 @@
+         requires
+             self.requires(),
+         ensures
+-            self.spec_parse_helper(s, n) matches Some((m, _)) ==> 0 <= m <= s.len(),
++            self.spec_parse_helper(s, n) matches Some((m, _)) ==> 0 <= m <= s.len() && (n > 0 ==> m > 0),
+     {
+     }
+ 

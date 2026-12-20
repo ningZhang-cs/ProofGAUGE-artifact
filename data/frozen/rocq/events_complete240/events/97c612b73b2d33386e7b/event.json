@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__ZAux__Zopp_lt__event_01",
+  "task_id": "poltac__ZAux__Zopp_lt",
+  "title": "Expose order reversal in both directions",
+  "intent": "Strengthen the negation order contract to characterize strict ordering in both directions.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For any integers, negated operands are strictly ordered exactly when the original operands have the opposite order.",
+  "changed_symbols": [
+    "Zopp_lt"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients need to reason in both directions when normalizing inequalities."
+}

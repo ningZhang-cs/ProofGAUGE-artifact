@@ -1,0 +1,15 @@
+{
+  "event_id": "NR__spec_t__hlproof__map_end_preserves_inv__event_03",
+  "task": "NR__spec_t__hlproof__map_end_preserves_inv",
+  "task_file": "NR__spec_t__hlproof__map_end_preserves_inv.rs",
+  "title": "Treat empty regions as non-overlapping",
+  "intent": "Give zero-length regions empty interval semantics when testing mapping overlap.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A region with zero size overlaps no region, including another region at the same base.",
+  "affected_items": [
+    "overlap",
+    "map_end_preserves_inv"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Empty ranges can arise at boundaries and should not spuriously conflict with mappings."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__pow2_positive__event_01",
+  "task": "MA__bin_sizes__pow2_positive",
+  "task_file": "MA__bin_sizes__pow2_positive.rs",
+  "title": "Expose the minimum positive-exponent value",
+  "intent": "Strengthen the positivity lemma to state the base-case value and the minimum value for positive exponents.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The lemma proves the power is one for nonpositive exponents and at least two for positive exponents.",
+  "affected_items": [
+    "pow2_positive"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need a useful numeric lower bound in addition to positivity."
+}

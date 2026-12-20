@@ -1,0 +1,17 @@
+{
+  "event_id": "NR__spec_t__mmu__rl2__lemma_writer_read_from_sbuf__completion_s1_02",
+  "task": "NR__spec_t__mmu__rl2__lemma_writer_read_from_sbuf",
+  "task_file": "NR__spec_t__mmu__rl2__lemma_writer_read_from_sbuf.rs",
+  "title": "Apply the architectural read mask",
+  "intent": "Add configurable masking to page-table reads and an executable masking operation, and update the forwarding guarantee to return the masked buffered value.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Reads and the executable masking operation expose only bits enabled by the page-table read mask, including for buffered writes.",
+  "affected_items": [
+    "PTMem",
+    "PTMem::read",
+    "mask_pt_read",
+    "lemma_writer_read_from_sbuf"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An architectural model may expose only implemented bits on page-table reads."
+}

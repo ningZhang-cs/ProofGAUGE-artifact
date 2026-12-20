@@ -1,0 +1,16 @@
+{
+  "event_id": "MA__bin_sizes__idx_out_of_range_has_different_bin_size__event_02",
+  "task": "MA__bin_sizes__idx_out_of_range_has_different_bin_size",
+  "task_file": "MA__bin_sizes__idx_out_of_range_has_different_bin_size.rs",
+  "title": "Use a sentinel for empty requests",
+  "intent": "Route an empty allocation request to bin 0 and expose that decision through the executable empty-request path. Keep positive requests in the existing bins.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable empty-request path returns 0, the size-selection specification agrees, and the out-of-range lemma remains valid for valid bins.",
+  "affected_items": [
+    "empty_request_bin",
+    "smallest_bin_fitting_size",
+    "idx_out_of_range_has_different_bin_size"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Allocators commonly handle zero-byte requests separately to avoid allocating a size-class slot."
+}

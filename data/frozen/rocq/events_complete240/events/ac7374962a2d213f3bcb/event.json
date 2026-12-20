@@ -1,0 +1,13 @@
+{
+  "event_id": "fourcolor__theories__gtree__gtree_sub_empty__event_03",
+  "task_id": "fourcolor__theories__gtree__gtree_sub_empty",
+  "title": "Handle uncontracted empty nodes",
+  "intent": "Extend the empty-count guarantee to include a node whose four children are empty, as well as the canonical empty constructor.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Both canonical empty trees and one-level uncontracted empty nodes have count zero.",
+  "changed_symbols": [
+    "gtree_sub_empty"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Tree construction can temporarily leave empty nodes before contraction."
+}

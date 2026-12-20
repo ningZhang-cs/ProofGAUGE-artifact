@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -13,7 +13,13 @@
+     let Hnf := fresh Hn "f" in
+     destruct d as [Hnt | Hnf] end.
+ 
+-Lemma decide_decideP  {P:Prop }`{Decidable P} {R:Type} (a b : R) :
+-  (if (decide P) then  a else b) = (if (decideP P) then  a else b).
++(* A caller may force the positive path without evaluating the proposition. *)
++Definition decide_with_override (P : Prop) {D : Decidable P} (force : bool) : bool :=
++  if force then true else decide P.
++
++Lemma decide_decideP {P : Prop} {D : Decidable P} {R : Type}
++    (force : bool) (a b : R) :
++  (if decide_with_override P force then a else b) =
++  (if force then a else if decideP P then a else b).
+ Proof.
+ Admitted.

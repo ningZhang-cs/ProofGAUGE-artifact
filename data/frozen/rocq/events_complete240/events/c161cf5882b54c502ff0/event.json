@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__PolAux__Nplus_lt_compat_l__event_03",
+  "task_id": "poltac__PolAux__Nplus_lt_compat_l",
+  "title": "Allow equal endpoints",
+  "intent": "Generalize the translated-order guarantee to include equal endpoints.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "If the original lower endpoint is at most the upper endpoint, the translated endpoints remain ordered, including when they are equal.",
+  "changed_symbols": [
+    "Nplus_lt_compat_l"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Range APIs need to handle empty or singleton intervals whose endpoints coincide."
+}

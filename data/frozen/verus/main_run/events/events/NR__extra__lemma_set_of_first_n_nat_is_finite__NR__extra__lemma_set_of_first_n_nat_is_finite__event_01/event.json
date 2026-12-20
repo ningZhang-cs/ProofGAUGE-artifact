@@ -1,0 +1,14 @@
+{
+  "event_id": "NR__extra__lemma_set_of_first_n_nat_is_finite__event_01",
+  "task": "NR__extra__lemma_set_of_first_n_nat_is_finite",
+  "task_file": "NR__extra__lemma_set_of_first_n_nat_is_finite.rs",
+  "title": "Expose prefix cardinality",
+  "intent": "Strengthen the prefix finiteness lemma so callers can also obtain the exact number of natural numbers below the bound.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For every natural n, the set of naturals below n is finite and has cardinality n.",
+  "affected_items": [
+    "lemma_set_of_first_n_nat_is_finite"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients that allocate or reason about bounded collections need an exact cardinality as well as finiteness."
+}

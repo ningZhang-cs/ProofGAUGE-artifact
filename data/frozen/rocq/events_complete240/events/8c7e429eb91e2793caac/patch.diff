@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -89,8 +89,12 @@
+ 
+ #[export] Hint Resolve realizeTripletCons : stalmarck.
+ 
++(** Normalize a batch by retaining one copy of each triplet. *)
++Definition normalizeTriplets (L : list triplet) : list triplet :=
++  nodup tripletDec L.
++
+ Theorem realizeTripletIncl :
+  forall (f : rNat -> bool) (L1 L2 : list triplet),
+- realizeTriplets f L1 -> incl L2 L1 -> realizeTriplets f L2.
+-Proof.
+-Admitted.
++ realizeTriplets f L1 -> incl L2 L1 ->
++ realizeTriplets f (normalizeTriplets L2).
++Proof. Admitted.

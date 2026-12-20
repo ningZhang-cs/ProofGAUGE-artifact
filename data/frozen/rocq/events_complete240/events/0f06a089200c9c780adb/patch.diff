@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -142,7 +142,9 @@
+   forall (T : finType) (A B : pred T), reflect (forall x : T, x \in A -> x \in B -> False) [disjoint A & B].
+ *)
+ 
+-Lemma head_arc (T: eqType) (s : seq T) (x y : T) (xDy : x != y) : 
+-  uniq s -> x \in s -> y \in s -> x \in arc s x y.
+-Proof.
+-Admitted.
++Definition arc_or_point (T : eqType) (s : seq T) (x y : T) : seq T :=
++  if x == y then [:: x] else arc s x y.
++
++Lemma head_arc (T : eqType) (s : seq T) (x y : T) :
++  uniq s -> x \in s -> y \in s -> x \in arc_or_point s x y.
++Proof. Admitted.

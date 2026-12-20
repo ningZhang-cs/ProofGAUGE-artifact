@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__spec__unbounded_log_refines_simplelog__state_at_version_refines__event_01",
+  "task": "NO__spec__unbounded_log_refines_simplelog__state_at_version_refines",
+  "task_file": "NO__spec__unbounded_log_refines_simplelog__state_at_version_refines.rs",
+  "title": "Guarantee refinement for every earlier version",
+  "intent": "Strengthen the refinement contract to cover every version through the requested version, so callers can reuse one proof for a whole prefix.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every version up to idx has identical simple and unbounded states.",
+  "affected_items": [
+    "state_at_version_refines"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need to inspect several historical versions after establishing a single refinement bound."
+}

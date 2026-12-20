@@ -1,0 +1,17 @@
+{
+  "event_id": "AL__leads_to_framed_by_or__event_04",
+  "task": "AL__leads_to_framed_by_or",
+  "task_file": "AL__leads_to_framed_by_or.rs",
+  "title": "Package a framed source",
+  "intent": "Represent the source and its reusable frame as one value in the public progress rule.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The packaged frame supplies the source and the same alternative for the target.",
+  "affected_items": [
+    "OrFrame",
+    "OrFrame::source_with_frame",
+    "OrFrame::target_with_frame",
+    "leads_to_framed_by_or"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A reusable framed value prevents callers from accidentally pairing a source with the wrong frame."
+}

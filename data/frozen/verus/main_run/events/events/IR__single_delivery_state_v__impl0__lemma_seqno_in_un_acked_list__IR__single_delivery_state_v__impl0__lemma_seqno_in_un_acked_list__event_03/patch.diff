@@ -1,0 +1,16 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -261,9 +261,11 @@
+     pub proof fn lemma_seqno_in_un_acked_list(&self, dst: AbstractEndPoint, k: int)
+         requires
+             self.valid(dst),
+-            0 <= k < self.un_acked@.len(),
++            0 <= k <= self.un_acked@.len(),
+         ensures
+-            self.un_acked@[k].arrow_Message_seqno() == self.num_packets_acked + k + 1,
++            k < self.un_acked@.len() ==> self.un_acked@[k].arrow_Message_seqno() == self.num_packets_acked + k + 1,
++            self.num_packets_acked as int + k <= AbstractParameters::static_params().max_seqno,
++        decreases k,
+     {
+     }
+ }

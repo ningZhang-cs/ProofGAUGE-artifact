@@ -1,0 +1,22 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -45,13 +45,15 @@
+ 		unimplemented!()
+ 	}
+ 
+-proof fn leading_zeros_powers_of_2(i: u64, exp: nat)
++fn leading_zeros_powers_of_2(i: u64, exp: Ghost<nat>) -> (count: u32)
+     requires
+-        i == pow2(exp as int),
+-        exp < 64
++        i == pow2(exp@ as int),
++        exp@ < 64,
+     ensures
+-        u64_leading_zeros(i) == 64 - exp - 1,
++        count as int == u64_leading_zeros(i),
++        count as int == 64 - exp@ - 1,
+ {
++    i.leading_zeros()
+ }
+ 
+ }

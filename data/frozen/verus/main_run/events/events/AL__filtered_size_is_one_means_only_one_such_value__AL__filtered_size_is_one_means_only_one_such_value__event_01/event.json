@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__filtered_size_is_one_means_only_one_such_value__event_01",
+  "task": "AL__filtered_size_is_one_means_only_one_such_value",
+  "task_file": "AL__filtered_size_is_one_means_only_one_such_value.rs",
+  "title": "Bound the multiplicity of every matching value",
+  "intent": "Strengthen the lemma to bound every matching value’s multiplicity by the total filtered size, including when that size exceeds one.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Any matching value occurs no more often than the total number of filtered occurrences; the singleton characterization remains available.",
+  "affected_items": [
+    "filtered_size_is_one_means_only_one_such_value"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients need multiplicity bounds even when selection returns multiple occurrences."
+}

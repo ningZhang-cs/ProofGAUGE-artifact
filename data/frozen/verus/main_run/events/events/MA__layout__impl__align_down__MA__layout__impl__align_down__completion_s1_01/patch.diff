@@ -1,0 +1,12 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -36,7 +36,8 @@
+         let res = x & !mask;
+         res
+     } else {
+-        let res = (x / y) * y;
++        let remainder = x % y;
++        let res = x - remainder;
+         res
+     }
+ }

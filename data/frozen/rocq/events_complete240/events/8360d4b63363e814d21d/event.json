@@ -1,0 +1,14 @@
+{
+  "event_id": "graph_theory__theories__core__arc__next_iter__event_04",
+  "task_id": "graph_theory__theories__core__arc__next_iter",
+  "title": "Expose the rotated-index distance",
+  "intent": "Represent the number of successor steps by the target index in the sequence rotated to the starting vertex.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The computed rotated index directly supplies a correct successor-step count.",
+  "changed_symbols": [
+    "next_distance",
+    "next_iter"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A concrete distance can be reused by executable clients instead of an existential witness."
+}

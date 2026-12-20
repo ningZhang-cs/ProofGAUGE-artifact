@@ -1,0 +1,50 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -68,6 +68,27 @@
+ }
+ 
+ 
++
++pub open spec fn prefix_holds(values: Seq<bool>) -> bool {
++    forall |i: int| 0 <= i < values.len() ==> #[trigger] values[i]
++}
++
++pub fn all_recorded(values: &Vec<bool>) -> (result: bool)
++    ensures result == prefix_holds(values@),
++{
++    let mut i: usize = 0;
++    while i < values.len()
++        invariant
++            i <= values.len(),
++            forall |j: int| 0 <= j < i ==> #[trigger] values@[j],
++        decreases values.len() - i,
++    {
++        if !values[i] { return false; }
++        i = i + 1;
++    }
++    true
++}
++
+ // File: rules.rs
+ 	#[verifier::external_body]
+ proof fn later_unfold<T>(ex: Execution<T>, p: TempPred<T>)
+@@ -132,12 +153,15 @@
+ 	}
+ 
+ 
+-proof fn always_p_or_eventually_q<T>(ex: Execution<T>, next: TempPred<T>, p: TempPred<T>, q: TempPred<T>)
++proof fn always_p_or_eventually_q<T>(ex: Execution<T>, next: TempPred<T>, p: TempPred<T>, q: TempPred<T>, bound: nat)
+     requires
+         always(p.and(next).implies(later(p).or(later(q)))).satisfied_by(ex),
+         always(next).satisfied_by(ex),
+-    ensures always(p.implies(always(p).or(eventually(q)))).satisfied_by(ex),
++    ensures
++        always(p.implies(always(p).or(eventually(q)))).satisfied_by(ex),
++        p.satisfied_by(ex) && (forall |i: nat| i < bound ==> !q.satisfied_by(#[trigger] ex.suffix(i))) ==>
++            prefix_holds(Seq::new(bound, |i: int| p.satisfied_by(ex.suffix(i as nat)))),
+ {
+ }
+ 
+-}
++}
+\ No newline at end of file

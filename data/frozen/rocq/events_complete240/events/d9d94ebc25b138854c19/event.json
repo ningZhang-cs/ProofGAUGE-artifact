@@ -1,0 +1,14 @@
+{
+  "event_id": "buchberger__theories__Bar__monExistsL__event_02",
+  "task_id": "buchberger__theories__Bar__monExistsL",
+  "title": "Insert a segment at a numeric position",
+  "intent": "Introduce an executable insertion operation and preserve existing witnesses through it, including positions beyond the list end.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Insertion at any natural-number position retains every existing witness.",
+  "changed_symbols": [
+    "monExistsL",
+    "insert_at"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A list API may switch from a pre-split prefix to an index-based insertion operation."
+}

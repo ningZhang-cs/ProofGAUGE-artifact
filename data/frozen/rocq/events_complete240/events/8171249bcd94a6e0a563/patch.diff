@@ -1,0 +1,22 @@
+--- base_task.v
++++ changed_task.v
+@@ -1,3 +1,5 @@
++From Coq Require Import List.
++
+ From Coq Require Import Setoid.
+ 
+ (** NOTE: These should fit into a larger picture, e.g. lattices or monoids **)
+@@ -83,9 +85,7 @@
+ 
+ 
+ (** Exists **)
+-Lemma exists_iff : forall T P Q,
+-                     (forall x,
+-                        P x <-> Q x) ->
+-                     ((exists x : T, P x) <-> (exists x : T, Q x)).
+-Proof.
+-Admitted.
++Lemma exists_iff : forall (T : Type) (xs : list T) (p q : T -> bool),
++    (forall x, List.In x xs -> (p x = true <-> q x = true)) ->
++    (List.existsb p xs = true <-> List.existsb q xs = true).
++Proof. Admitted.

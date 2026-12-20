@@ -1,0 +1,8 @@
+name: proofgauge-feature-views
+output_dir: ../runs/proofgauge-feature-views
+stages:
+  - id: build-feature-views
+    ecosystem: analysis
+    command: feature-views
+    options:
+      output_dir: runs/proofgauge-feature-views/default

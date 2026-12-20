@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__wf1__event_03",
+  "task": "AL__wf1",
+  "task_file": "AL__wf1.rs",
+  "title": "Allow progress obligations to stop at the goal",
+  "intent": "Require preservation, forward progress, and enabledness only before q has already been reached.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The rule still proves p leads to q even if progress is disabled or unconstrained in states satisfying both p and q.",
+  "affected_items": [
+    "wf1"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A completed operation need not remain enabled or preserve its pre-completion invariant after its goal is reached."
+}

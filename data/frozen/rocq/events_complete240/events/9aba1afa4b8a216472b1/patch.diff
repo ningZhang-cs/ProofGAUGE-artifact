@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -904,8 +904,10 @@
+ constructor.
+ Qed.
+ 
++Definition image_by_witness {X Y:Type} (S:Ensemble X) (f:X->Y) :
++ Ensemble Y := fun y => exists x, In S x /\ f x = y.
++
+ Lemma injection_preserves_cardinal: forall (X Y:Type)
+-  (f:X->Y) (n:nat) (S:Ensemble X), cardinal _ S n ->
+-  injective f -> cardinal _ (Im S f) n.
+-Proof.
+-Admitted.
++ (f:X->Y) (n:nat) (S:Ensemble X), cardinal _ S n ->
++ injective f -> cardinal _ (image_by_witness S f) n.
++Proof. Admitted.

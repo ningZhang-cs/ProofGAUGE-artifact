@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -334,7 +334,5 @@
+   j m E t1 T ->
+   forall t2,
+   red t1 t2 ->
+-  exists n,
+-  j n E t2 T.
+-Proof.
+-Admitted.
++  exists n, m <= n /\ j n E t2 T.
++Proof. Admitted.

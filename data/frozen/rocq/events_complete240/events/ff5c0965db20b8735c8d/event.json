@@ -1,0 +1,14 @@
+{
+  "event_id": "graph_theory__theories__core__preliminaries__last_mem__event_02",
+  "task_id": "graph_theory__theories__core__preliminaries__last_mem",
+  "title": "Select the last matching element",
+  "intent": "Introduce a last-matching selector that filters the input by a predicate before taking its last element, falling back to the supplied default when there is no match. Maintain the membership guarantee when the default is in the input.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The last matching element, or the supplied fallback, belongs to the original sequence when the fallback does.",
+  "changed_symbols": [
+    "last_matching",
+    "last_mem"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Applications commonly select the final entry satisfying a predicate and need a safe fallback."
+}

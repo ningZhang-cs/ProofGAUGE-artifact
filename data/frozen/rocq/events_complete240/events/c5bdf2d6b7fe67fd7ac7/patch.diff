@@ -1,0 +1,25 @@
+--- base_task.v
++++ changed_task.v
+@@ -126,8 +126,18 @@
+ apply rltDef2; auto with stalmarck.
+ Qed.
+ 
++(** Packed literals store the magnitude and whether to negate it. *)
++Definition packRZ (p : rZ) : rNat * bool :=
++  match p with
++  | rZPlus m => (m, false)
++  | rZMinus m => (m, true)
++  end.
++
++Definition packedRZEval (f : rNat -> bool) (p : rNat * bool) : bool :=
++  if snd p then negb (f (fst p)) else f (fst p).
++
+ Lemma equalBeforerZEval :
+- forall (f g : rNat -> bool) (n : rNat) (p : rZ),
+- rVlt p n -> equalBefore n f g -> rZEval f p = rZEval g p.
+-Proof.
+-Admitted.
++ forall (f g : rNat -> bool) (n : rNat) (p : rNat * bool),
++ rlt (fst p) n -> equalBefore n f g ->
++ packedRZEval f p = packedRZEval g p.
++Proof. Admitted.

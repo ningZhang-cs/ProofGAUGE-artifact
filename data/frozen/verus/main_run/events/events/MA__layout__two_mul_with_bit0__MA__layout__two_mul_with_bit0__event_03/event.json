@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__layout__two_mul_with_bit0__event_03",
+  "task": "MA__layout__two_mul_with_bit0",
+  "task_file": "MA__layout__two_mul_with_bit0.rs",
+  "title": "Support an unavailable divisor",
+  "intent": "Introduce a total quotient that returns zero for a zero divisor, and extend the scaling lemma to cover that case.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The lemma holds for all integer inputs; zero divisors produce the designated zero result.",
+  "affected_items": [
+    "safe_quotient",
+    "two_mul_with_bit0"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A caller may use zero as a sentinel for an unavailable divisor and require a total specification."
+}

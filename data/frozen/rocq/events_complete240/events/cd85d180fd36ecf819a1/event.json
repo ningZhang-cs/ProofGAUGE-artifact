@@ -1,0 +1,14 @@
+{
+  "event_id": "dblib__src__DemoLambda__substitution__event_03",
+  "task_id": "dblib__src__DemoLambda__substitution",
+  "title": "Permit vacuous substitutions",
+  "intent": "Support substitution into a term closed below the substitution index even when the replacement is not typed.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A typed term unaffected by substitution remains typed, alongside the usual typed replacement case.",
+  "changed_symbols": [
+    "substitution",
+    "substitution_typed"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A language or client API can evolve while its metatheory must continue to establish type-safe substitution."
+}

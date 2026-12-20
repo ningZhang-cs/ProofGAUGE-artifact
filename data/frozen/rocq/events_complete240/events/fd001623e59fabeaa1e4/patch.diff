@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -60,10 +60,10 @@
+ 
+ (* INCLUSION *)
+ 
+-Definition INC : Ens -> Ens -> Prop.
+-intros E1 E2.
+-exact (forall E : Ens, IN E E1 -> IN E E2).
+-Defined.
++Definition INC (E1 E2 : Ens) : Prop :=
++  match E1, E2 with
++  | sup A f, sup B g => forall a : A, EXType _ (fun b : B => EQ (f a) (g b))
++  end.
+ 
+ 
+ 

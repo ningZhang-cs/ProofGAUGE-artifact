@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__impl__create__completion_s1_02",
+  "task": "MA__commit_mask__impl__create",
+  "task_file": "MA__commit_mask__impl__create.rs",
+  "title": "Clip ranges at the mask boundary",
+  "intent": "Allow a range starting within or at the end of the mask to extend past the end. Clip the requested count to the remaining capacity, including when count is extremely large.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The result contains exactly the requested indices below COMMIT_MASK_BITS; a range starting at the end is empty and count arithmetic does not overflow.",
+  "affected_items": [
+    "CommitMask::create"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Range requests near a segment boundary commonly need clipping rather than requiring callers to pre-trim their lengths."
+}

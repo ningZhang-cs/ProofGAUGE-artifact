@@ -1,0 +1,14 @@
+{
+  "event_id": "OS__slinkedlist__spec_impl_u__impl2__init__event_01",
+  "task": "OS__slinkedlist__spec_impl_u__impl2__init",
+  "task_file": "OS__slinkedlist__spec_impl_u__impl2__init.rs",
+  "title": "Guarantee cleared free slots",
+  "intent": "Require initialization to clear the value stored in every array slot.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every slot has value None after initialization.",
+  "affected_items": [
+    "init"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers can safely reuse a reset list without retaining stale values."
+}

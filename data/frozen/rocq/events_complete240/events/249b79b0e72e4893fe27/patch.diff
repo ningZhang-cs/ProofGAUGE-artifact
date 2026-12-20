@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -123,9 +123,11 @@
+   exact H0.
+ Qed.
+ 
++Definition witnessed_union {A T:Type} (F:IndexedFamily A T) : Ensemble T :=
++  fun x => exists a:A, In (F a) x.
++
+ Lemma inverse_image_indexed_union :
+   forall {A X Y:Type} (f:X->Y) (F:IndexedFamily A Y),
+-    inverse_image f (IndexedUnion F) =
+-    IndexedUnion (fun a:A => inverse_image f (F a)).
+-Proof.
+-Admitted.
++    inverse_image f (witnessed_union F) =
++    witnessed_union (fun a:A => inverse_image f (F a)).
++Proof. Admitted.

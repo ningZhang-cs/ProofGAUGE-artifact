@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__commutativity_of_seq_map_and_filter__event_03",
+  "task": "AL__commutativity_of_seq_map_and_filter",
+  "task_file": "AL__commutativity_of_seq_map_and_filter.rs",
+  "title": "Support prefix requests beyond the sequence end",
+  "intent": "Apply the commutativity guarantee to a requested prefix, clamping oversized requests to the whole sequence.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The guarantee holds for any natural requested count, including zero and counts beyond the input length, with predicate agreement required only on the selected prefix.",
+  "affected_items": [
+    "bounded_prefix",
+    "commutativity_of_seq_map_and_filter"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Pagination and bounded batch processing commonly accept limits larger than the available input."
+}

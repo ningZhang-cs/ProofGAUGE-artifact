@@ -1,0 +1,14 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__resource_match__lemma_from_after_receive_list_pods_resp_to_receive_create_pod_resp__event_01",
+  "task": "AC__vreplicaset_controller__proof__liveness__resource_match__lemma_from_after_receive_list_pods_resp_to_receive_create_pod_resp",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__resource_match__lemma_from_after_receive_list_pods_resp_to_receive_create_pod_resp.rs",
+  "title": "Preserve desired state in the create response guarantee",
+  "intent": "Strengthen the liveness guarantee to include the desired resource state at the successful create response.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The successful response state has deficit diff + 1 and still satisfies the desired resource state.",
+  "affected_items": [
+    "lemma_from_after_receive_list_pods_resp_to_receive_create_pod_resp"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Controller clients and proofs must track the evolving reconciliation semantics and report useful progress guarantees."
+}

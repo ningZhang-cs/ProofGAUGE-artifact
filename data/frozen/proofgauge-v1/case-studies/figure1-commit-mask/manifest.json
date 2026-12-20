@@ -1,0 +1,26 @@
+{
+  "case_id": "figure1-commit-mask",
+  "purpose": "Paper Figure 1 running example for paired future repair.",
+  "ecosystem": "verus",
+  "task": "MA__commit_mask__impl__set",
+  "pair_id": "pair-cc216b5ab0825b0b",
+  "event_id": "MA__commit_mask__impl__set__event_04",
+  "event_type": "representation-refactoring",
+  "repair_environment": {
+    "agent": "Codex CLI 0.174.0",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "high",
+    "label": "codex-gpt61terra",
+    "oracle_exposed": false
+  },
+  "figure_patch_lines": {
+    "variant_a": 0,
+    "variant_b": 21
+  },
+  "primary_ple_lines": {
+    "variant_a": 0,
+    "variant_b": 20
+  },
+  "provenance_scope": "Direct canonical primary example from data/frozen/verus/main_run under the unified 300s protocol.",
+  "metric_note": "Variant A survives the refactoring unchanged (0 raw / 0 PLE lines); Variant B requires 21 raw changed lines (20 PLE lines, 0 unclassified)."
+}

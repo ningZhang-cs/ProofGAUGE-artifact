@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__host_impl_v__make_empty_event_results__event_01",
+  "task": "IR__host_impl_v__make_empty_event_results",
+  "task_file": "IR__host_impl_v__make_empty_event_results.rs",
+  "title": "Guarantee zero failed sends at initialization",
+  "intent": "Track failed sends in event results and require the initializer to start the counter at zero.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The failed-send counter is zero, all event logs are empty, and no packets were sent.",
+  "affected_items": [
+    "EventResults",
+    "make_empty_event_results"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A host can expose failed-send accounting to distinguish an untouched log from one affected by socket failures."
+}

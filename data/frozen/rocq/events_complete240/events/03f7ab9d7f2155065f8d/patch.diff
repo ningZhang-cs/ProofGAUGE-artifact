@@ -1,0 +1,34 @@
+--- base_task.v
++++ changed_task.v
+@@ -70,12 +70,11 @@
+ 
+ (** f realizes a list of triplets if its evaluates all the triplets to true *)
+ Definition realizeTriplets (f : rNat -> bool) (L : list triplet) : Prop :=
+-  forall t : triplet, In t L -> tEval f t = true.
++  Forall (fun t => tEval f t = true) L.
+ 
+ Theorem realizeTripletNil : forall f : rNat -> bool, realizeTriplets f nil.
+ Proof.
+-intros f; red in |- *.
+-intros t H'; inversion H'.
++intros f; constructor.
+ Qed.
+ #[export] Hint Resolve realizeTripletNil : stalmarck.
+ 
+@@ -83,8 +82,7 @@
+  forall (f : rNat -> bool) (t : triplet) (L : list triplet),
+  tEval f t = true -> realizeTriplets f L -> realizeTriplets f (t :: L).
+ Proof.
+-intros f t L H' H'0; red in |- *; simpl in |- *.
+-intros t0 H'1; elim H'1; intros H'2; auto with stalmarck; rewrite <- H'2; auto with stalmarck.
++intros f t L Ht HL; constructor; assumption.
+ Qed.
+ 
+ #[export] Hint Resolve realizeTripletCons : stalmarck.
+@@ -92,5 +90,4 @@
+ Theorem realizeTripletIncl :
+  forall (f : rNat -> bool) (L1 L2 : list triplet),
+  realizeTriplets f L1 -> incl L2 L1 -> realizeTriplets f L2.
+-Proof.
+-Admitted.
++Proof. Admitted.

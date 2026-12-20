@@ -1,0 +1,15 @@
+{
+  "event_id": "NO__spec__unbounded_log__get_fresh_nat_not_in__event_01",
+  "task": "NO__spec__unbounded_log__get_fresh_nat_not_in",
+  "task_file": "NO__spec__unbounded_log__get_fresh_nat_not_in.rs",
+  "title": "Reserve a separate set of request ids",
+  "intent": "Accept a finite set of reserved ids and exclude it when choosing a fresh id.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The chosen id avoids requests, queued ids, and all reserved ids.",
+  "affected_items": [
+    "get_fresh_nat",
+    "get_fresh_nat_not_in"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A caller may need to reserve ids for work that is not yet queued."
+}

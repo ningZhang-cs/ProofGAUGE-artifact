@@ -1,0 +1,16 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -61,8 +61,11 @@
+         let mut i = 0;
+         while i < 8
+         {
+-            let m = self.mask[i];
+-            self.mask.set(i, m | other.mask[i]);
++            let incoming = other.mask[i];
++            if incoming != 0 {
++                let m = self.mask[i];
++                self.mask.set(i, m | incoming);
++            }
+             i += 1;
+         }
+     }

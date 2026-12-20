@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__wf1__event_02",
+  "task": "AL__wf1",
+  "task_file": "AL__wf1.rs",
+  "title": "Monitor goal observations in finite prefixes",
+  "intent": "Add an executable first-goal monitor for finite observations, and expose the rule’s eventual goal as an explicit state index.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The monitor returns the first true observation or None; the temporal rule guarantees an index containing q when p holds initially.",
+  "affected_items": [
+    "first_goal",
+    "wf1"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A runtime monitor can report progress in a recorded prefix while the temporal rule supplies the corresponding eventual-state guarantee."
+}

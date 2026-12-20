@@ -1,0 +1,20 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -24,7 +24,7 @@
+ pub struct UnsignedLEB128;
+ 
+ /// Result of UnsignedLEB128
+-pub type UInt = u64;
++pub type UInt = u128;
+ 
+ impl View for UnsignedLEB128 {
+     type V = Self;
+@@ -82,7 +82,7 @@
+ 
+     proof fn lemma_spec_serialize_length(&self, v: UInt)
+         ensures
+-            self.spec_serialize(v).len() <= 10,
++            self.spec_serialize(v).len() <= 19,
+     {
+     }
+ 

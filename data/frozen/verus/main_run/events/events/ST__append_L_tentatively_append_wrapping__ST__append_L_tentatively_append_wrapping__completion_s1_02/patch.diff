@@ -1,0 +1,34 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -143,6 +143,21 @@
+     }
+ }
+ 
++// A circular write is represented as one region transformation, rather than
++// as a pair of sequential transformations at the end and start of the area.
++pub open spec fn write_wrapping(view: PersistentMemoryRegionView, addr: int, bytes: Seq<u8>) -> PersistentMemoryRegionView {
++    let first = view.len() as int - addr;
++    PersistentMemoryRegionView { state: Seq::new(view.len(), |i: int| {
++        if addr <= i < view.len() {
++            view.state[i].write(bytes[i - addr])
++        } else if 0 <= i < bytes.len() - first {
++            view.state[i].write(bytes[first + i])
++        } else {
++            view.state[i]
++        }
++    }) }
++}
++
+ #[verifier::external_body]
+ pub proof fn lemma_tentatively_append(
+     pm_region_view: PersistentMemoryRegionView,
+@@ -266,7 +281,8 @@
+                     prev_info.log_length as int,
+                     log_area_offset,
+                 )
+-            &&& info_consistent_with_log_area(pm_region_view3, new_info, new_state)
++            &&& pm_region_view3 == write_wrapping(pm_region_view, write_addr, bytes_to_append)
++            &&& info_consistent_with_log_area(write_wrapping(pm_region_view, write_addr, bytes_to_append), new_info, new_state)
+         }),
+ {
+ }

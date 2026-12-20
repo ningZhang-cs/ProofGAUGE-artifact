@@ -1,0 +1,13 @@
+{
+  "event_id": "dblib__src__DeBruijn__lift_lift_reversed__event_03",
+  "task_id": "dblib__src__DeBruijn__lift_lift_reversed",
+  "title": "Clamp overlapping cutoffs",
+  "intent": "Support requested outer cutoffs that overlap the range inserted by the inner lift by clamping the outer cutoff to the end of that range.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Reversed commutation holds for every requested cutoff, including those below the end of the inserted range.",
+  "changed_symbols": [
+    "lift_lift_reversed"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients accepting arbitrary user-provided cutoffs can normalize overlap at the insertion boundary instead of rejecting the request."
+}

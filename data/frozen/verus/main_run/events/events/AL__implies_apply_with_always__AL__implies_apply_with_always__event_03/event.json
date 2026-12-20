@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__implies_apply_with_always__event_03",
+  "task": "AL__implies_apply_with_always",
+  "task_file": "AL__implies_apply_with_always.rs",
+  "title": "Support finite and empty observation windows",
+  "intent": "Apply persistent implication over a finite half-open observation window, including an empty window.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For every index strictly below end, q holds; end zero is accepted vacuously.",
+  "affected_items": [
+    "always_before",
+    "implies_apply_with_always"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Finite traces and zero-length observation windows occur when a monitor has not yet received events."
+}

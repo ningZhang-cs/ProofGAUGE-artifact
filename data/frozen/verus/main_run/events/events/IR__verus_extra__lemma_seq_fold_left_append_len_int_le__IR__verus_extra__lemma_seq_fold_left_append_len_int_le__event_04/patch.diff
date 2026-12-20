@@ -1,0 +1,28 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -26,20 +26,20 @@
+     unimplemented!()
+ }
+ 
+-pub proof fn lemma_seq_fold_left_append_len_int_le<A, B>(
++pub proof fn lemma_seq_fold_left_append_len_int_le<A>(
+     s: Seq<A>,
+     i: int,
+     low: int,
+-    f: spec_fn(A) -> Seq<B>,
++    f: spec_fn(A) -> nat,
+ )
+     requires
+         0 <= i <= s.len() as int,
+         0 <= low,
+     ensures
+-        s.fold_left(low, |acc: int, x: A| acc + f(x).len()) >= 0,
+-        s.subrange(0, i).fold_left(low, |acc: int, x: A| acc + f(x).len()) <= s.fold_left(
++        s.fold_left(low, |acc: int, x: A| acc + f(x)) >= 0,
++        s.subrange(0, i).fold_left(low, |acc: int, x: A| acc + f(x)) <= s.fold_left(
+             low,
+-            |acc: int, x: A| acc + f(x).len(),
++            |acc: int, x: A| acc + f(x),
+         ),
+ {
+ }

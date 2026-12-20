@@ -1,0 +1,15 @@
+{
+  "event_id": "OS__pagetable__pagetable_spec__impl1__ps_entries_exist_in_mapped_pages_l3__event_03",
+  "task": "OS__pagetable__pagetable_spec__impl1__ps_entries_exist_in_mapped_pages_l3",
+  "task_file": "OS__pagetable__pagetable_spec__impl1__ps_entries_exist_in_mapped_pages_l3.rs",
+  "title": "Exclude absent and non-huge entries from 1 GiB mappings",
+  "intent": "Specify the missing-entry case for each L3 slot and correct index assembly so distinct slots have distinct addresses.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "An absent or non-huge L3 entry has no 1 GiB mapping at its index-derived address.",
+  "affected_items": [
+    "spec_index2va",
+    "ps_entries_exist_in_mapped_pages_l3"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Unmapping and page-size transitions require callers to know when a huge mapping is absent."
+}

@@ -1,0 +1,16 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__proof__eventually_stable_reconciliation_holds__event_02",
+  "task": "AC__vreplicaset_controller__proof__liveness__proof__eventually_stable_reconciliation_holds",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__proof__eventually_stable_reconciliation_holds.rs",
+  "title": "Skip deletion-marked scheduled reconciliations",
+  "intent": "Prevent the controller from starting a scheduled reconciliation for an object already marked for deletion, and expose the transition and fairness guarantee alongside aggregate liveness.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A deletion-marked scheduled object cannot start reconciliation; the liveness theorem also returns the transition and fairness property it uses.",
+  "affected_items": [
+    "run_scheduled_reconcile",
+    "eventually_stable_reconciliation_holds",
+    "next_with_wf"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Controllers avoid launching work for resources that are being deleted, and clients need the updated transition guarantee."
+}

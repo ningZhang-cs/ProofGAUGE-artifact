@@ -1,0 +1,14 @@
+{
+  "event_id": "sudoku__theories__Div__mod_small__event_04",
+  "task_id": "sudoku__theories__Div__mod_small",
+  "title": "Expose a paired division result",
+  "intent": "Package quotient and remainder as one result and state the small-dividend guarantee through that representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The division result pair is (0, n) whenever n is smaller than m.",
+  "changed_symbols": [
+    "div_result",
+    "mod_small"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Returning quotient and remainder together is useful to clients that consume both results."
+}

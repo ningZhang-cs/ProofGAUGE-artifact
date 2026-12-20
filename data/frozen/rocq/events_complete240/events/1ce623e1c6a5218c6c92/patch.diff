@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -36,6 +36,8 @@
+ Theorem mod_lt: forall n m, 0 < m -> mod n m < m.
+ Proof. intros n m H; apply Nat.mod_upper_bound; lia. Qed.
+ 
+-Theorem div_lt: forall a b c, a < b * c -> div a b < c.
+-Proof.
+-Admitted.
++Definition ceil_div (a b : nat) : nat := div (a + b - 1) b.
++
++Theorem div_lt: forall a b c, 0 < b -> a <= b * c ->
++  ceil_div a b < S c.
++Proof. Admitted.

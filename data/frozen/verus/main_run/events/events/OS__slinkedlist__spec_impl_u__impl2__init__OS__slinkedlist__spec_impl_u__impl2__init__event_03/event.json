@@ -1,0 +1,15 @@
+{
+  "event_id": "OS__slinkedlist__spec_impl_u__impl2__init__event_03",
+  "task": "OS__slinkedlist__spec_impl_u__impl2__init",
+  "task_file": "OS__slinkedlist__spec_impl_u__impl2__init.rs",
+  "title": "Support tiny capacities",
+  "intent": "Allow initialization and well-formed lists at capacities zero, one, and two.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Empty and small arrays initialize to valid lists with the appropriate sentinel endpoints.",
+  "affected_items": [
+    "init",
+    "wf"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A static collection should support small compile-time capacities, including an empty pool."
+}

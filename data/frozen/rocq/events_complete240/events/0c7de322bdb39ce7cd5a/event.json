@@ -1,0 +1,14 @@
+{
+  "event_id": "fourcolor__theories__cfreducible__check_reducible_in_range__event_03",
+  "task_id": "fourcolor__theories__cfreducible__check_reducible_in_range",
+  "title": "Support inclusive endpoint ranges",
+  "intent": "Change the range API to include its upper endpoint, so equal endpoints check one configuration.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Checking the expanded slice proves reducibility at every index in the closed interval.",
+  "changed_symbols": [
+    "reducible_in_range",
+    "check_reducible_in_range"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Closed intervals are useful for datasets whose published bounds name the first and last entries."
+}

@@ -1,0 +1,21 @@
+--- base_task.v
++++ changed_task.v
+@@ -711,6 +711,17 @@
+  apply False_ind; apply (Q_to_R_not_eq _ _ Hxy); assumption.
+ Qed.
+   
+-Lemma Z_to_Q_to_R_IZR: forall z, Q_to_R (Z_to_Q z) = IZR z.
++Record signed_counts := {
++  positive_count : nat;
++  negative_count : nat
++}.
++
++Definition counts_to_Q (c : signed_counts) : Q :=
++  Qminus (Z_to_Q (Z.of_nat (positive_count c)))
++         (Z_to_Q (Z.of_nat (negative_count c))).
++
++Lemma Z_to_Q_to_R_IZR: forall c : signed_counts,
++  Q_to_R (counts_to_Q c) =
++  IZR (Z.of_nat (positive_count c) - Z.of_nat (negative_count c)).
+ Proof.
+ Admitted.

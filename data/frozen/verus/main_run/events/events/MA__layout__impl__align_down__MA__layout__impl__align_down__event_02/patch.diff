@@ -1,0 +1,36 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -22,23 +22,19 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub fn align_down(x: usize, y: usize) -> (res: usize)
++pub fn align_down(x: usize, y: usize) -> (out: (usize, usize))
+     requires y != 0,
+     ensures
+-        res == (x as int / y as int) * y,
+-        res <= x < res + y,
+-        res % y == 0,
+-        (res / y * y) == res,
++        out.0 == (x as int / y as int) * y,
++        out.0 <= x < out.0 + y,
++        out.0 % y == 0,
++        (out.0 / y * y) == out.0,
++        out.1 == x % y,
++        out.0 + out.1 == x,
+ {
+-    let mask = y - 1;
+-
+-    if ((y & mask) == 0) { // power of two?
+-        let res = x & !mask;
+-        res
+-    } else {
+-        let res = (x / y) * y;
+-        res
+-    }
++    let offset = x % y;
++    let aligned = x - offset;
++    (aligned, offset)
+ }
+ 
+ }

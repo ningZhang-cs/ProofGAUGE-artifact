@@ -1,0 +1,13 @@
+{
+  "event_id": "dblib__src__DeBruijn__translate_lift__event_03",
+  "task_id": "dblib__src__DeBruijn__translate_lift",
+  "title": "Translate indices below the origin",
+  "intent": "Extend the translation law to arbitrary indices, including indices belonging to binders below the translation origin.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Indices below the origin are unchanged; all other indices follow the original translated lifting law.",
+  "changed_symbols": [
+    "translate_lift"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Indices belonging to enclosing binders occur naturally when translating under a local scope."
+}

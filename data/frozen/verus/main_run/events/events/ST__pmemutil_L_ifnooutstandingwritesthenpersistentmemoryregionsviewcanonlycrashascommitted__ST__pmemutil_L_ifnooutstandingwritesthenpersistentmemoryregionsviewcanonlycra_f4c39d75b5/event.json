@@ -1,0 +1,14 @@
+{
+  "event_id": "ST__pmemutil_L_ifnooutstandingwritesthenpersistentmemoryregionsviewcanonlycrashascommitted__completion_s1_01",
+  "task": "ST__pmemutil_L_ifnooutstandingwritesthenpersistentmemoryregionsviewcanonlycrashascommitted",
+  "task_file": "ST__pmemutil_L_ifnooutstandingwritesthenpersistentmemoryregionsviewcanonlycrashascommitted.rs",
+  "title": "Guarantee the committed crash state is reachable",
+  "intent": "Allow callers to establish that the committed contents are always a possible crash outcome, including when writes are outstanding. Retain the guarantee that this outcome is unique when there are no outstanding writes.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The lemma requires no precondition, guarantees that the regions can crash as their committed state, and guarantees that any crash state equals the committed state when there are no outstanding writes.",
+  "affected_items": [
+    "lemma_if_no_outstanding_writes_then_persistent_memory_regions_view_can_only_crash_as_committed"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients reasoning about recovery need both an actual possible crash outcome and the stronger uniqueness guarantee for fully persisted regions."
+}

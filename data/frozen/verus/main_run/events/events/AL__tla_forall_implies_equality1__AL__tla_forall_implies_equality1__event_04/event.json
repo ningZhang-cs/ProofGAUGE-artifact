@@ -1,0 +1,16 @@
+{
+  "event_id": "AL__tla_forall_implies_equality1__event_04",
+  "task": "AL__tla_forall_implies_equality1",
+  "task_file": "AL__tla_forall_implies_equality1.rs",
+  "title": "Store predicate families in a sequence",
+  "intent": "Change the rule to accept a finite sequence of temporal predicates instead of an arbitrary mapping.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The implication distribution equality holds over the valid indices of the supplied predicate sequence.",
+  "affected_items": [
+    "seq_forall",
+    "seq_exists",
+    "tla_forall_implies_equality1"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A finite sequence is a natural representation for an ordered, dynamically assembled family of checks."
+}

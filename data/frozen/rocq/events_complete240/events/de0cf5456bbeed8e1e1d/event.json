@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__partition__indexed_partition__event_01",
+  "task_id": "graph_theory__theories__core__partition__indexed_partition",
+  "title": "Partition an explicitly supplied domain",
+  "intent": "Accept a domain together with a coverage equality, and prove the indexed blocks partition that domain.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The result partitions the supplied domain and retains index injectivity.",
+  "changed_symbols": [
+    "indexed_partition"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Finite partition clients commonly need this interface when adapting how indexed blocks are supplied or consumed."
+}

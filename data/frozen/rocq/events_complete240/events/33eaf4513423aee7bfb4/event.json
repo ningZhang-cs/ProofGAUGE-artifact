@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__CountableTypes__countable_img__event_02",
+  "task_id": "zorns_lemma__CountableTypes__countable_img",
+  "title": "Count successful partial-map results",
+  "intent": "Support functions that can fail by counting only values returned as Some.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The successful results of a partial function on a countable set form a countable set.",
+  "changed_symbols": [
+    "countable_img",
+    "SuccessfulImage"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A client needs a precise image-countability result matching the evolved API and its edge cases."
+}

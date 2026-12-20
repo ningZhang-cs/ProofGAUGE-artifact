@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -20,6 +20,7 @@
+ 
+ 
+ 
+-Lemma Vee_sound : forall E1 E2 : Ens, EQ E1 E2 -> EQ (Vee E1) (Vee E2).
+-Proof.
+-Admitted.
++Lemma Vee_sound : forall E1 E2 : Ens, EQ E1 E2 ->
++  EQ (Vee E1) (Vee E2) /\
++  (forall X : Ens, IN X (Vee E1) <-> IN X (Vee E2)).
++Proof. Admitted.

@@ -1,0 +1,20 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -75,13 +75,14 @@
+ 		unimplemented!()
+ 	}
+ 
+-    pub fn create_full(&mut self)
+-        ensures self@ == Set::new(|i: int| 0 <= i < COMMIT_MASK_BITS),
++    pub fn create_full(&mut self, word_count: usize)
++        requires word_count <= 8,
++        ensures self@ == Set::new(|i: int| 0 <= i < word_count * 64),
+     {
+         let mut i = 0;
+         while i < 8
+         {
+-            self.mask.set(i, !0usize);
++            self.mask.set(i, if i < word_count { !0usize } else { 0usize });
+             i += 1;
+         }
+     }

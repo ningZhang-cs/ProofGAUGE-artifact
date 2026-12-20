@@ -1,0 +1,10 @@
+--- base_task.v
++++ changed_task.v
+@@ -121,6 +121,6 @@
+ 
+ (* The axioms  *)
+ 
+-Theorem IN_Sing : forall E : Ens, IN E (Sing E).
++Theorem IN_Sing : forall E X : Ens, IN X (Sing E) <-> EQ X E.
+ Proof.
+ Admitted.

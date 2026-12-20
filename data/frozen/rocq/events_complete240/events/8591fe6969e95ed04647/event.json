@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__FiniteTypes__injection_preserves_cardinal__event_02",
+  "task_id": "zorns_lemma__FiniteTypes__injection_preserves_cardinal",
+  "title": "Count an image with a fresh sentinel",
+  "intent": "Extend the image with a fresh None sentinel and wrap mapped values in Some.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The tagged image has one more element than its source.",
+  "changed_symbols": [
+    "image_with_sentinel",
+    "injection_preserves_cardinal"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Sentinels are a common way to add a missing or terminal value to an existing mapping API."
+}

@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -92,7 +92,8 @@
+ Lemma S_nat_1_plus x : S x ≡ 1 + x.
+ Proof. reflexivity. Qed.
+ 
++Definition nat_successor (n : nat) : nat := n + 1.
++
+ Lemma nat_induction (P : nat → Prop) :
+-  P 0 → (∀ n, P n → P (1 + n)) → ∀ n, P n.
+-Proof.
+-Admitted.
++  P 0 → (∀ n, P n → P (nat_successor n)) → ∀ n, P n.
++Proof. Admitted.

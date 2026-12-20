@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -246,6 +246,6 @@
+      of the heights of the original derivations, due to the way the
+      derivations are plugged in at variables. *)
+   k >= m + n ->
++  j (m + n) E (subst t1 x t2) T2 /\
+   j k E (subst t1 x t2) T2.
+-Proof.
+-Admitted.
++Proof. Admitted.

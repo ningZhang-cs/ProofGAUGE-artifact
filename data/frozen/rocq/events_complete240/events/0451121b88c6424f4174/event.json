@@ -1,0 +1,13 @@
+{
+  "event_id": "math_classes__varieties__semirings__decode_morphism_and_ops__event_03",
+  "task_id": "math_classes__varieties__semirings__decode_morphism_and_ops",
+  "title": "Decode the identity map",
+  "intent": "Support decoding the identity on a variety object without requiring a caller-supplied morphism.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The identity function on any variety carrier is a semiring morphism.",
+  "changed_symbols": [
+    "decode_morphism_and_ops"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Identity maps arise as neutral morphisms and should not require manual certificates."
+}

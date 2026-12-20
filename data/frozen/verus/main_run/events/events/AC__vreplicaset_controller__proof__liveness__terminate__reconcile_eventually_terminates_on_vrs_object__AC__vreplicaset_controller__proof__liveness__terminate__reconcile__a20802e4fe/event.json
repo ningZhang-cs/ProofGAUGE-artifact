@@ -1,0 +1,14 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__terminate__reconcile_eventually_terminates_on_vrs_object__event_01",
+  "task": "AC__vreplicaset_controller__proof__liveness__terminate__reconcile_eventually_terminates_on_vrs_object",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__terminate__reconcile_eventually_terminates_on_vrs_object.rs",
+  "title": "Expose safe termination",
+  "intent": "Guarantee that an idle reconcile is reached while request dropping is disabled.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every execution eventually reaches an idle reconcile in a state with request drops disabled.",
+  "affected_items": [
+    "reconcile_eventually_terminates_on_vrs_object"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients can use the termination result directly alongside the fault configuration."
+}

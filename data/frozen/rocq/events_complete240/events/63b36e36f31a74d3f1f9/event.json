@@ -1,0 +1,14 @@
+{
+  "event_id": "dblib__src__DeBruijn__traverse_traverse_var__event_02",
+  "task_id": "dblib__src__DeBruijn__traverse_traverse_var",
+  "title": "Preserve bound indices during renaming",
+  "intent": "Change the renaming pass to leave indices below the current binder depth untouched before applying the substitution.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The fused traversal substitutes each bound index directly and applies the renaming only to free indices.",
+  "changed_symbols": [
+    "free_renaming",
+    "traverse_traverse_var"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Capture-avoiding transformations commonly rename free variables while preserving locally bound indices."
+}

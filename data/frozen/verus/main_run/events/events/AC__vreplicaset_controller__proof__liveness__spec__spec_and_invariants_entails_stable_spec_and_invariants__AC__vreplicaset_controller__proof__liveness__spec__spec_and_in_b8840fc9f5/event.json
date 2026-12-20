@@ -1,0 +1,15 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__spec__spec_and_invariants_entails_stable_spec_and_invariants__completion_s1_01",
+  "task": "AC__vreplicaset_controller__proof__liveness__spec__spec_and_invariants_entails_stable_spec_and_invariants",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__spec__spec_and_invariants_entails_stable_spec_and_invariants.rs",
+  "title": "Fair scheduling across controllers",
+  "intent": "Extend the scheduler model to provide weak fairness for every controller, not just the replica-set controller. Carry the global scheduling guarantee into the stable specification.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The stable execution specification guarantees weak fairness for controller actions at every controller ID.",
+  "affected_items": [
+    "stable_spec",
+    "spec_and_invariants_entails_stable_spec_and_invariants"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A shared cluster scheduler may be upgraded to avoid starvation across all hosted controllers."
+}

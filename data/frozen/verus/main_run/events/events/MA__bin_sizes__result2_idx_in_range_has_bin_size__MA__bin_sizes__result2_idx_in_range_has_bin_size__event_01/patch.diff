@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -146,6 +146,10 @@
+         check2_idx_in_range_has_bin_size(bin_idx_start, bin_idx_end, wsize_start, wsize_end) ==>
+             (forall |bin_idx,wsize| bin_idx_start <= bin_idx < bin_idx_end && wsize_start <= wsize < wsize_end ==>
+                      property_idx_in_range_has_bin_size(bin_idx, wsize)),
++        check2_idx_in_range_has_bin_size(bin_idx_start, bin_idx_end, wsize_start, wsize_end) ==>
++            (forall |bin_idx: int| bin_idx_start <= bin_idx < bin_idx_end ==>
++                check_idx_in_range_has_bin_size(bin_idx, wsize_start, wsize_end)),
++    decreases bin_idx_end - bin_idx_start,
+ {
+ 
+ }

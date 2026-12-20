@@ -1,0 +1,32 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -28,7 +28,29 @@
+ proof fn seq_to_set_rec_contains<A>(seq: Seq<A>)
+     ensures
+         forall|a| #[trigger] seq.contains(a) <==> seq_to_set_rec(seq).contains(a),
++        forall|i: int| 0 <= i < seq.len() ==> #[trigger] seq_to_set_rec(seq).contains(seq[i]),
+ {
+ }
+ 
++// Return the first matching position, or the sequence length when absent.
++fn first_position(values: &Vec<u64>, needle: u64) -> (index: usize)
++    ensures
++        index <= values@.len(),
++        index < values@.len() ==> values@[index as int] == needle,
++        forall|j: int| 0 <= j < index ==> values@[j] != needle,
++        index == values@.len() <==> !seq_to_set_rec(values@).contains(needle),
++{
++    let mut i = 0;
++    while i < values.len() && values[i] != needle
++        invariant
++            i <= values@.len(),
++            forall|j: int| 0 <= j < i ==> values@[j] != needle,
++        decreases values.len() - i,
++    {
++        i += 1;
++    }
++    proof { seq_to_set_rec_contains(values@); }
++    i
++}
++
+ }

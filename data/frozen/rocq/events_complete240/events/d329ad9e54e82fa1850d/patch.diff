@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -180,7 +180,9 @@
+ now destruct H1, (proof_irrelevance _ i i0).
+ Qed.
+ 
++Definition ImageExists {X Y : Type} (f : X -> Y) (S : Ensemble X) : Ensemble Y :=
++  fun y => exists x, In S x /\ y = f x.
++
+ Lemma countable_img {X Y : Type} (f : X -> Y) (S : Ensemble X) :
+-  Countable S -> Countable (Im S f).
+-Proof.
+-Admitted.
++  Countable S -> Countable (ImageExists f S).
++Proof. Admitted.

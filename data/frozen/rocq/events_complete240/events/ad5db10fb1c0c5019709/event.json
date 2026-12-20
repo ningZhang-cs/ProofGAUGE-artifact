@@ -1,0 +1,14 @@
+{
+  "event_id": "math_classes__implementations__peano_naturals__nat_induction__event_04",
+  "task_id": "math_classes__implementations__peano_naturals__nat_induction",
+  "title": "Name the successor representation",
+  "intent": "Expose successor through a named right-addition operation and express the induction step through that operation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The induction principle accepts a step using the exported successor operation, implemented as addition of one on the right.",
+  "changed_symbols": [
+    "nat_successor",
+    "nat_induction"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A named successor operation gives clients a stable interface for an arithmetic representation."
+}

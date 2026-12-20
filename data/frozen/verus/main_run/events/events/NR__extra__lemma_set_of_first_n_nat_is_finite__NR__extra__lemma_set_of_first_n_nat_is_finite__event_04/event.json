@@ -1,0 +1,15 @@
+{
+  "event_id": "NR__extra__lemma_set_of_first_n_nat_is_finite__event_04",
+  "task": "NR__extra__lemma_set_of_first_n_nat_is_finite",
+  "task_file": "NR__extra__lemma_set_of_first_n_nat_is_finite.rs",
+  "title": "Represent finite prefixes as offset windows",
+  "intent": "Replace the hard-coded zero-based set with a named window specification parameterized by a starting offset and length, and establish finiteness for every such window.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For all natural starts and lengths, nat_window denotes the half-open interval from start to start plus length and is finite; a zero start recovers the original prefix.",
+  "affected_items": [
+    "nat_window",
+    "lemma_set_of_first_n_nat_is_finite"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A named range representation lets clients reuse the finite-range result for slices starting at arbitrary offsets."
+}

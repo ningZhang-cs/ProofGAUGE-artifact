@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__verus_extra__lemma_to_set_distributes_over_addition__event_02",
+  "task": "IR__verus_extra__lemma_to_set_distributes_over_addition",
+  "task_file": "IR__verus_extra__lemma_to_set_distributes_over_addition.rs",
+  "title": "Append an element while tracking membership",
+  "intent": "Add an executable append operation with a membership-set postcondition, and extend the concatenation lemma to account for the newly appended element.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Appending a value preserves prior members and adds exactly that value; the lemma describes this after concatenation.",
+  "affected_items": [
+    "append_value",
+    "lemma_to_set_distributes_over_addition"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A mutable buffer needs a verified set summary when new values are appended."
+}

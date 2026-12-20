@@ -1,0 +1,10 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -56,6 +56,7 @@
+         forall|i: int|
+             low <= i < high ==> !#[trigger] log_entry_is_alive( alive_bits, add_buffersize(i, buffer_size), buffer_size),
+     ensures
++        forall|i: int| low <= i < high ==> #[trigger] log_entry_is_alive(alive_bits, i, buffer_size),
+         forall|i: int|
+             low + buffer_size <= i < high + buffer_size ==> !#[trigger] log_entry_is_alive( alive_bits, i, buffer_size),
+ {

@@ -1,0 +1,14 @@
+{
+  "event_id": "ext_lib__theories__Data__Fin__fin_case__event_04",
+  "task_id": "ext_lib__theories__Data__Fin__fin_case",
+  "title": "Expose a typed finite-index case view",
+  "intent": "Replace the propositional disjunction with a typed view that carries the successor predecessor for program clients.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A case view identifies zero or exposes a predecessor together with an equality to the original index.",
+  "changed_symbols": [
+    "fin_case_view",
+    "fin_case"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Dependent programs benefit from a Type-valued view that carries case data for computation."
+}

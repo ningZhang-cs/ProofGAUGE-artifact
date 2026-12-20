@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -61,7 +61,5 @@
+ Qed.
+ 
+ Lemma skipn_app_L : forall T n (a b : list T),
+-  n <= length a ->
+-  skipn n (a ++ b) = (skipn n a) ++ b.
+-Proof.
+-Admitted.
++  skipn n (a ++ b) = skipn n a ++ skipn (n - length a) b.
++Proof. Admitted.

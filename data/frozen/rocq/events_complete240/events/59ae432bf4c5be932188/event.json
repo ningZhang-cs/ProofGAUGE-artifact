@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__zfc__IN_Paire_right__event_03",
+  "task_id": "zfc__zfc__IN_Paire_right",
+  "title": "Allow a missing left component",
+  "intent": "Support constructing a pair-like set when the left component is absent, while retaining the right component.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The right component belongs to the result for both present and absent left inputs.",
+  "changed_symbols": [
+    "Paire_optional",
+    "IN_Paire_right"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Optional inputs arise when incrementally building collections, and the singleton case needs an explicit guarantee."
+}

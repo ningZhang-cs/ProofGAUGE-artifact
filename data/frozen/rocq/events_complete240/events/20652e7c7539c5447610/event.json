@@ -1,0 +1,13 @@
+{
+  "event_id": "math_classes__theory__adjunctions__equal_because_sole__event_03",
+  "task_id": "math_classes__theory__adjunctions__equal_because_sole",
+  "title": "Support predicates with no witness",
+  "intent": "Allow an optional sole witness: None certifies that the predicate is empty, while Some carries the original sole-witness condition.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Pairwise uniqueness holds both for an empty predicate and for a predicate with a sole witness.",
+  "changed_symbols": [
+    "equal_because_sole"
+  ],
+  "difficulty": "small",
+  "why_realistic": "An optional witness naturally represents either an empty predicate or one unique solution."
+}

@@ -1,0 +1,507 @@
+(* Author: Christian Doczkal *)
+(* Distributed under the terms of CeCILL-B. *)
+From mathcomp Require Import all_ssreflect.
+From RegLang Require Import misc languages dfa nfa regexp.
+
+Set Default Proof Using "Type".
+
+Set Implicit Arguments.
+Unset Printing Implicit Defensive.
+Unset Strict Implicit.
+
+(** Preliminaries *)
+
+(* to be used after simplification and rewriting with [tupleE] *)
+Lemma behead_cons (T:Type) n (t : n.-tuple T) a : behead_tuple (cons_tuple a t) = t.
+Proof.
+  rewrite /cons_tuple /behead_tuple /=.
+  case: t => t tP /=. set X := (behead_tupleP _). by rewrite (eq_irrelevance X tP).
+Qed.
+
+(** * Weak Monadic Second-Order Logic *)
+
+(** We employ a minimal syntax for MSO formulas that permits only second-order
+variables. *)
+
+Inductive form :=
+| Incl of  nat & nat
+| Less of  nat & nat
+| FF
+| Imp of form & form
+| Ex of form.
+
+(** All variables are interpreted as finite sets (actually lists) of natural numbers *)
+Definition valuation := nat -> seq nat.
+
+Implicit Types (s t : form) (X Y : nat) (I : valuation) (N : seq nat).
+
+Definition cons N I : valuation := fun k => if k is k'.+1 then I k' else N.
+
+Fixpoint satisfies (I : valuation) (s : form) :=
+  match s with
+  | Incl X Y => {subset I X <= I Y}
+  | Less X Y => forall x y, x \in I X -> y \in I Y -> x < y
+  | FF => False
+  | Imp s t => satisfies I s -> satisfies I t
+  | Ex s => exists N, satisfies (cons N I) s
+  end.
+
+Fixpoint bound (s : form) : nat :=
+  match s with
+  | Incl X Y => maxn X.+1 Y.+1
+  | Less X Y => maxn X.+1 Y.+1
+  | FF => 0
+  | Imp s t => maxn (bound s) (bound t)
+  | Ex s => (bound s).-1
+  end.
+
+Definition agree n I I' := forall X, X < n -> I X =i I' X.
+
+Lemma agree_dc n m I I' : n <= m -> agree m I I' -> agree n I I'.
+Proof. move => A B X ltn_m. apply: B. exact: leq_trans A. Qed.
+
+Lemma coincidence I I' s:
+  agree (bound s) I I' -> satisfies I s <-> satisfies I' s.
+Proof.
+  elim: s I I' => [X Y|X Y||s IHs t IHt|s IHs] /= I I' C.
+  - split.
+    + move => A B. rewrite -!C ?leq_maxl ?leq_maxr //. exact: A.
+    + move => A B. rewrite !C  ?leq_maxl ?leq_maxr //. exact: A.
+  - split => H x y;[rewrite -!C|rewrite !C]; try solve [exact: H|by rewrite ?leq_maxl ?leq_maxr].
+  - tauto.
+  - by rewrite -(IHs I I') ?(IHt I I') //; apply: agree_dc C; rewrite ?leq_maxl ?leq_maxr.
+  - have bound_s N : agree (bound s) (cons N I) (cons N I').
+    { move => X. case: X C => //= Y A B. apply: A. rewrite -ltnS. by case: (bound s) B. }
+    split.
+    + move => [N] sat_s. exists N. rewrite -IHs; [exact: sat_s | exact: bound_s].
+    + move => [N] sat_s. exists N. rewrite IHs; [exact: sat_s | exact: bound_s].
+Qed.
+
+Lemma weak_coincidence I I' s : (forall X, I X =i I' X) -> satisfies I s -> satisfies I' s.
+Proof. move => H. by rewrite (@coincidence I I' s). Qed.
+
+(** ** Language-Theoretic Interpretation *)
+
+Section Language.
+  Variables (char : finType).
+
+  Definition I_of n (v : seq (n.-tuple bool)) : valuation :=
+    fun X => [seq i <- iota 0 (size v) | nth false (nth [tuple of nseq n false] v i) X].
+
+  Definition vec_of (w : word char) : seq (#|char|.-tuple bool) :=
+    map (fun a => [tuple X == enum_rank a | X < #|char|]) w.
+
+  Lemma I_of_vev_max k (a:char) w:
+    k \in I_of (vec_of w) (enum_rank a) -> k < size w.
+  Proof. by rewrite /vec_of /I_of mem_filter mem_iota add0n size_map => /andP[_]. Qed.
+
+  Lemma I_of_vecP k a w: k < size w ->
+    (k \in I_of (vec_of w) (enum_rank a) = (nth a w k == a)).
+  Proof.
+    move => H. rewrite /vec_of /I_of mem_filter mem_iota add0n size_map /=.
+    rewrite (nth_map a) // H andbT.
+    rewrite (nth_map (enum_rank a)) ?size_tuple ?ltn_ord //.
+    by rewrite nth_ord_enum (inj_eq enum_rank_inj) eq_sym.
+  Qed.
+
+  Definition vec_lang n s := fun v : seq (n.-tuple bool) => satisfies (I_of v) s.
+
+  Definition mso_lang s := fun w => vec_lang s (vec_of w).
+
+  Lemma vec_of_hom : homomorphism vec_of.
+  Proof. exact: map_cat. Qed.
+
+  Lemma mso_preim s : mso_lang s =p preimage vec_of (@vec_lang #|char| s).
+  Proof. done. Qed.
+
+End Language.
+
+Notation vec n := (n.-tuple bool : finType).
+
+(** ** Translation from MSO Formulas to NFAs *)
+
+(** propositional connectives *)
+
+Definition nfa_for_bot n := dfa_to_nfa (dfa_void (vec n)).
+
+Definition nfa_for_imp n (A B : nfa (vec n)) :=
+  dfa_to_nfa (dfa_op implb (nfa_to_dfa A) (nfa_to_dfa B)).
+
+(** MSO Primitives *)
+
+Definition nfa_for_incl n X Y :=
+  {| nfa_state := unit;
+     nfa_s := setT;
+     nfa_fin := setT;
+     nfa_trans := fun p (v : vec n) q => nth false v X ==> nth false v Y |}.
+
+Definition enfa_for_ltn n X Y : enfa (vec n) :=
+  {| enfa_s := [set false];
+     enfa_f := setT;
+     enfa_trans := fun (c : option (vec n)) p q =>
+                     match p,c,q with
+                     | false, Some a, false => ~~ nth false a Y
+                     | true, Some a, true => ~~ nth false a X
+                     | false, None, true => true
+                     | _,_,_ => false
+                     end; |}.
+
+Definition nfa_for_ltn n X Y := nfa_of (enfa_for_ltn n X Y).
+
+(** Existential Quantification *)
+
+Definition prj0 n (w : seq (vec n.+1)) : seq (vec n) :=
+  map (fun v : vec (n.+1) => [tuple of behead v]) w.
+Prenex Implicits prj0.
+
+Definition trans_b0 n (A : nfa (vec n.+1)) (p q : A) :=
+  [exists b, nfa_trans p [tuple of b :: nseq n false] q].
+Arguments trans_b0 [n] A p q.
+
+Definition nfa_for_ex n (A : nfa (vec n.+1)) : nfa (vec n) :=
+  {| nfa_s := nfa_s A;
+     nfa_fin := [set p | [exists (q | q \in nfa_fin A), connect (trans_b0 A) p q]];
+     nfa_trans := fun p (v : vec n) q => [exists b, nfa_trans p [tuple of b::v] q] |}.
+
+(** Translation to NFAs *)
+
+Fixpoint nfa_of_form  n s {struct s} : nfa (vec n) :=
+  match s with
+  | Incl X Y => nfa_for_incl n X Y
+  | Less X Y => nfa_for_ltn n X Y
+  | FF => nfa_for_bot n
+  | Imp s t => nfa_for_imp (nfa_of_form n s) (nfa_of_form n t)
+  | Ex s => nfa_for_ex (nfa_of_form n.+1 s)
+  end.
+
+(** ** Correctness of the Translation *)
+
+(** Correctness of Existential Quantification *)
+
+Fixpoint glue (bs : seq bool) n (w : seq (vec n)) :=
+  match bs,w with
+  | b::bs,v::w => [tuple of b :: v] :: glue bs w
+  | b::bs,[::] => [tuple of b :: nseq n false] :: glue bs [::]
+  | nil,w => map (fun v : vec n => [tuple of false :: v]) w
+  end.
+
+Lemma nfa_for_exI n (A : nfa (vec n.+1)) b w :
+  glue b w \in nfa_lang A -> w \in nfa_lang (nfa_for_ex A).
+Proof.
+  rewrite /nfa_lang !inE.
+  case/exists_inP => s s1 s2. apply/exists_inP. exists s => //.
+  elim: b w s {s1} s2 => [w p /=|b bs IH w p].
+  - elim: w p => /= [|v w IHw] p.
+    + rewrite /= inE => H. by apply/exists_inP; exists p.
+    + apply: sub_exists => q /andP [q1 q2]. rewrite IHw // andbT.
+     by apply/existsP;exists false.
+  - case: w => [|v w] /=.
+    + case/exists_inP => q q1 /IH /= q2. rewrite !inE in q2 *.
+      apply: sub_exists q2 => r /andP [r1 r2].
+      rewrite r1 (connect_trans (connect1 _) r2) // /trans_b0. by apply/existsP;exists b.
+    + apply: sub_exists => q /andP [q1 q2]. rewrite IH // andbT. by apply/existsP;exists b.
+Qed.
+
+Lemma nfa_for_exE n (A : nfa (vec n.+1)) w :
+  w \in nfa_lang (nfa_for_ex A) -> exists b : seq bool, glue b w \in nfa_lang A.
+Proof.
+  rewrite /nfa_lang /= !inE => H.
+  suff S (q:A) : @nfa_accept _ (nfa_for_ex A) q w -> exists b, nfa_accept q (glue b w).
+  { case/exists_inP : H => p p1 /S [b b1]. exists b. rewrite inE. by apply/exists_inP; exists p. }
+  elim: w q {H} => [|v vs IH] q /=.
+  - rewrite inE => /exists_inP [f f1 /connectP[p]].
+    elim: p q => [x _ |p ps IHp q /= /andP [pth1 pth2]] /= E; first by exists nil; subst.
+    case: (IHp _ pth2 E) => bs Hbs. case/existsP : pth1 => b pth1. exists (b::bs).
+    by apply/exists_inP; exists p.
+  - case/exists_inP => p /= /existsP [b p1] p2. case: (IH _ p2) => bs Hbs. exists (b::bs).
+    by apply/exists_inP; exists p.
+Qed.
+
+Lemma size_glue b n (v : seq (vec n)) : size (glue b v) = maxn (size b) (size v).
+Proof.
+  elim: b v => [|b bs IH] v /=; first by rewrite max0n size_map.
+  case: v => [|v vs]; by rewrite /= ?maxnSS IH ?maxn0.
+Qed.
+
+Lemma nth_glue0 b n (v : seq (vec n)) k :
+  nth false (nth [tuple of nseq n.+1 false] (glue b v) k) 0 =
+  nth false b k.
+Proof.
+  elim: k v b => [|k IH] [|v vs] [|b bs] //=.
+  case: (ltnP k (size vs)) => A.
+  - by rewrite (nth_map [tuple of nseq n false]) //.
+  - by rewrite [_ _ _ k]nth_default // size_map.
+Qed.
+
+Lemma I_of_glue0 i b n (v : seq (vec n)) :
+  i \in I_of (glue b v) 0 = nth false b i.
+Proof.
+  rewrite mem_filter mem_iota add0n leq0n andTb.
+  rewrite nth_glue0 size_glue leq_max andbC.
+  case: (ltnP i (size b)) => //= A. by rewrite nth_default ?andbF.
+Qed.
+
+Lemma nth_glueS b n (v : seq (vec n)) i k :
+  nth false (nth [tuple of nseq n.+1 false] (glue b v) k) i.+1 =
+  nth false (nth [tuple of nseq n false] v k) i.
+Proof.
+  elim: k v b => [|k IH] [|v vs] [|b bs] //=.
+  - by rewrite IH !nth_nil nth_nseq if_same.
+  - case: (ltnP k (size vs)) => A.
+    + by rewrite (nth_map [tuple of nseq n false]).
+    + by rewrite ![_ _ _ k]nth_default ?size_map.
+Qed.
+
+Lemma I_of_glueS i b n (v : seq (vec n)) k :
+  i \in I_of (glue b v) k.+1 = nth false (nth [tuple of nseq n false] v i) k.
+Proof.
+  rewrite mem_filter mem_iota add0n leq0n andTb.
+  rewrite nth_glueS size_glue leq_max andbC orbC.
+  case: (ltnP i (size v)) => //= A.
+  by rewrite [_ _ v i]nth_default // nth_nseq if_same andbF.
+Qed.
+
+Lemma vec_ex_glue s n (vs : seq (vec n)) :
+  vec_lang (Ex s) vs -> exists bs, vec_lang s (glue bs vs).
+Proof.
+  rewrite /vec_lang /= => [[N sat_s]].
+  exists [seq i \in N | i <- iota 0 (\max_(k <- N) k).+1].
+  apply: weak_coincidence sat_s => X i.
+  case: X => [|X].
+  - rewrite I_of_glue0. case: (boolP (i < (\max_(k <- N) k).+1)) => ltn_max.
+    + by rewrite (nth_map 0) ?size_iota // nth_iota.
+    + rewrite nth_default ?size_map ?size_iota 1?leqNgt //.
+      apply: contraNF ltn_max => H. rewrite ltnS. exact: bigmax_sup_seq H _ _.
+  - rewrite I_of_glueS /= /I_of mem_filter mem_iota /= add0n.
+    case: (ltnP i (size vs)) => H; first by rewrite andbT.
+    rewrite andbF [nth _ _ i]nth_default //.
+    by rewrite nth_nseq if_same.
+Qed.
+
+Lemma vec_lang0 s n (v : seq (vec n)) k :
+  vec_lang s v <-> vec_lang s (v ++ nseq k [tuple of nseq n false]).
+Proof.
+  apply coincidence => X ? i. rewrite !mem_filter !mem_iota /= !add0n size_cat nth_cat.
+  case: (boolP (i < size v)) => Hi; first by rewrite ltn_addr.
+  by rewrite andbF !(nth_nseq,if_same).
+Qed.
+
+Lemma prj_glue bs n (v : seq (vec n)) :
+  exists k, prj0 (glue bs v) = v ++ nseq k [tuple of nseq n false].
+Proof.
+  exists (size bs - size v). elim: bs v => [|b bs IH] v /=.
+  - rewrite /prj0 -map_comp cats0 map_id_in //= => b. by rewrite !tupleE behead_cons.
+  - case: v => [| v vs] /=; by rewrite IH /= ?subn0 ?subss !tupleE behead_cons.
+Qed.
+
+Lemma vec_Ex_prj0 s n (w : word (vec n.+1)) : vec_lang s w -> vec_lang (Ex s) (prj0 w).
+Proof.
+  rewrite /vec_lang => /= A.
+  exists [seq i <- iota 0 (size w) | nth false (nth [tuple of nseq n.+1 false] w i) 0].
+  apply: weak_coincidence A => X i. rewrite mem_filter mem_iota add0n /= /cons.
+  case: X => [|X].
+  + by rewrite mem_filter mem_iota /= add0n.
+  + rewrite mem_filter mem_iota add0n size_map /prj0 andTb -nth_behead.
+    (case: (boolP (i < _)); rewrite ?andbF ?andbT //) => A. congr nth.
+      by erewrite nth_map.
+Qed.
+
+Lemma nfa_for_ex_correct n s (A : nfa (vec n.+1)) v:
+  (forall u, reflect (vec_lang s u) (u \in nfa_lang A)) ->
+  reflect (vec_lang (Ex s) v) (v \in nfa_lang (nfa_for_ex A)).
+Proof.
+  move => IHs. apply: (iffP idP).
+  + case/nfa_for_exE => b. move/IHs. move/vec_Ex_prj0.
+    case: (prj_glue b v) => k ->. by rewrite -vec_lang0.
+  + case/vec_ex_glue => b. move/IHs. exact: nfa_for_exI.
+Qed.
+
+(** Correctness of the NFAs for the primitive operations *)
+
+Lemma nfa_for_incl_correct X Y n (v : seq (vec n)):
+  reflect (vec_lang (Incl X Y) v) (v \in nfa_lang (nfa_for_incl n X Y)).
+Proof.
+  rewrite /nfa_lang inE. apply: (equivP existsP).
+  rewrite (_ : (exists _,_) <-> nfa_accept (tt : nfa_for_incl n X Y) v); last first.
+  - split => [[x]|];[case: x|exists tt]; by rewrite inE.
+  - rewrite (_ : vec_lang _ _ <-> (forall u, u \in v -> nth false u X -> nth false u Y)).
+    + elim: v => //= v vs IH. split.
+      * case/exists_inP => [[/implyP A] /IH B] u /predU1P []; first by move=>?;subst.
+        exact: B.
+      * move => A. apply/exists_inP; exists tt;[apply/implyP|].
+        -- apply: A; exact: mem_head.
+        -- apply/IH => u Hu. apply: A. by rewrite inE Hu orbT.
+    + rewrite /vec_lang /=. split.
+      * move => A u in_v u_X.
+        set i := index u v.
+        move: (A i). rewrite /I_of !mem_filter !mem_iota !add0n /=.
+        rewrite index_mem in_v !andbT. rewrite nth_index //. by apply.
+      * move => A => k. rewrite /I_of !mem_filter !mem_iota !add0n /=.
+        case: (boolP (_ < _)); rewrite ?andbT ?andbF // => B.
+        set u := nth [tuple of nseq n false] v k.
+        apply A. by rewrite mem_nth.
+Qed.
+
+Definition zero_at n X := forall (v : vec n), nth false v X = false.
+
+Lemma nfa_for_ltnP {X Y n} {v : seq (vec n)} :
+  reflect (exists v1 v2, [/\ v = v1 ++ v2, {in v1,zero_at n Y} & {in v2,zero_at n X}])
+          (v \in nfa_lang (nfa_for_ltn n X Y)).
+Proof.
+  move: v => v0. apply: (iffP (nfa_ofP _ _)).
+  - rewrite /enfa_lang => [[[|_]]]; first by rewrite inE.
+    suff S q v:
+      enfa_accept (N := enfa_for_ltn n X Y) q v ->
+      if q
+      then {in v, zero_at n X}
+      else (exists v1 v2, [/\ v = v1 ++ v2, {in v1,zero_at n Y} & {in v2,zero_at n X}]).
+    { by move/S. }
+    elim => // {v0 v} [||].
+    + case => // _. by do 2 exists nil.
+    + move => [|] a [|] //= v.
+      * move => A _ B u. case/predU1P => [->|]; by [rewrite (negbTE A)| apply: B].
+      * move => A _ [v1] [v2] [C D E].
+        exists (a :: v1); exists v2; split => //; first by rewrite C.
+        apply/forall_cons. split => //. by rewrite (negbTE A).
+    + move => [|] [|] // v. by exists nil; exists v.
+  - move => [v1] [v2] [->] A B. exists false; first by rewrite inE.
+    elim: v1 A => /= [_|a v1 IH A].
+    + (apply: EnfaNone; first instantiate (1 := true)) => //.
+      elim: v2 B {v0} => [_|a s IH B].
+      * constructor. by rewrite inE.
+      * (apply: EnfaSome; first instantiate (1 := true)) => //=.
+        -- by rewrite B ?inE ?eqxx.
+        -- apply: IH => u C. apply B. by rewrite inE C orbT.
+    + apply: EnfaSome; first instantiate (1 := false).
+      * by rewrite /= A ?inE ?eqxx.
+      * apply IH => u C. apply A. by rewrite inE C orbT.
+Qed.
+
+Lemma mem_I_of n (v : seq (vec n)) X k :
+  (k \in I_of v X) = (k < size v) && nth false (nth [tuple of nseq n false] v k) X.
+Proof. by rewrite mem_filter mem_iota add0n /= andbC. Qed.
+
+Lemma nfa_for_ltn_correct X Y n (v : seq (vec n)):
+  reflect (vec_lang (Less X Y) v) (v \in nfa_lang (nfa_for_ltn n X Y)).
+Proof.
+  apply: (iffP nfa_for_ltnP).
+  - move => [v1] [v2] [A B C] i j.
+    rewrite /I_of !mem_filter !mem_iota !add0n /= ![_ && (_ < _)]andbC.
+    case: (boolP (_ < _)) => //= D. case: (boolP (_ < _)) => //= E F G.
+    have Hi : i < size v1.
+    { move: F. rewrite A nth_cat. case: (ifP _) => // /negbT H.
+      rewrite C ?mem_nth //. rewrite -leqNgt in H.
+      by rewrite -subSn // leq_subLR -size_cat -A. }
+    have : size v1 <= j.
+    { move: G. rewrite A nth_cat. case: (ltnP j (size v1)) => // H.
+      by rewrite B ? mem_nth. }
+    exact: leq_trans.
+  - rewrite /vec_lang /= => A.
+    case: (boolP (has predT (I_of v X))).
+    + case/hasP => x0 /max_mem k_in_X _.
+      set k := (\max_(i <- I_of v X) i) in k_in_X.
+      have size_k: k < size v by move: k_in_X; rewrite mem_I_of => /andP[].
+      have size_tk: size (take k.+1 v) = k.+1.
+      { rewrite size_take.
+        case: (ltnP k.+1 (size v)) size_k => // H1 H2.
+        apply/eqP. by rewrite eqn_leq H1 H2. }
+      exists (take k.+1 v); exists (drop k.+1 v); split; first by rewrite cat_take_drop.
+      * move => u B. apply/negbTE/negP => D.
+        pose i := index u (take k.+1 v).
+        have E: i <= k by rewrite -ltnS -size_tk index_mem B.
+        move: (A k i). case/(_ _ _)/Wrap => //; last by rewrite leqNgt ltnS E.
+        rewrite mem_I_of (leq_ltn_trans E size_k) /=.
+        rewrite /i index_take // nth_index //. exact: mem_take B.
+      * move => u B. apply/negbTE/negP => D.
+        pose i := k.+1 + index u (drop k.+1 v).
+        have i_in_X : i \in I_of v X.
+        { rewrite mem_I_of.
+          rewrite -[v](cat_take_drop k.+1) size_cat size_tk.
+          rewrite -addnS leq_add2l index_mem B andTb.
+          rewrite nth_cat size_tk leqNgt leq_addr /= /i.
+          by rewrite addnC -addnBA // subnn addn0 nth_index. }
+        have: i <= k by apply: bigmax_sup_seq i_in_X _ _.
+        by rewrite /i addSn -ltn_subRL subnn.
+    + move/hasPn => /= B. exists [::], v; split => // u in_v.
+      apply/negbTE/negP => D.
+      pose i := index u v. move: (B i). case/(_ _)/Wrap => //.
+      by rewrite mem_I_of index_mem in_v nth_index.
+Qed.
+
+Theorem nfa_of_form_correct n (v : seq (n.-tuple bool)) s :
+  reflect (vec_lang s v) (v \in nfa_lang (nfa_of_form n s)).
+Proof.
+  elim: s n v => [X Y|X Y||s IHs t IHt|s IHs] /= n v.
+  - exact: nfa_for_incl_correct.
+  - exact: nfa_for_ltn_correct.
+  - rewrite -dfa_to_nfa_correct in_simpl (negbTE (dfa_void_correct _ _)).
+    by constructor.
+  - rewrite -dfa_to_nfa_correct dfa_op_correct -!nfa_to_dfa_correct.
+    by apply: (iffP implyP) => A /IHs/A/IHt.
+  - exact: nfa_for_ex_correct.
+Qed.
+
+(** Greatest number used in first n variables *)
+Definition lim I n := \max_(X < n) \max_(n <- I X) n.
+
+Definition vec_of_val I n : seq (n.-tuple bool) :=
+  [seq [tuple i \in I X | X < n] | i <- iota 0 (lim I n).+1].
+
+Lemma vec_of_val_agrees : forall I n, agree n I (I_of (vec_of_val I n)).
+Proof.
+  move => I n X lt_n i.
+  rewrite mem_filter mem_iota /= add0n size_map size_iota.
+  case: (boolP (i < _)); rewrite ?(andbT,andbF) => A.
+  + rewrite /vec_of_val.
+    rewrite (nth_map 0) ?size_iota // nth_iota // add0n.
+    by rewrite (nth_map (Ordinal lt_n)) ?size_enum_ord ?nth_enum_ord.
+  + apply: contraNF A => A. rewrite ltnS. rewrite /lim.
+    apply: bigmax_sup => //. instantiate (1 := Ordinal lt_n) => /=.
+    exact: bigmax_sup_seq A _ _ .
+Qed.
+
+Lemma vec_of_valP I s : satisfies I s <-> satisfies (I_of (vec_of_val I (bound s))) s.
+Proof. apply: coincidence. exact: vec_of_val_agrees. Qed.
+
+Corollary satisfies_dec I s : decidable (satisfies I s).
+Proof. apply: dec_iff (vec_of_valP I s).  exact: decP (nfa_of_form_correct _ _). Qed.
+
+Corollary mso_dec s : decidable (exists I, satisfies I s).
+Proof.
+  pose n := bound s.
+  case: (nfa_inhabP (nfa_of_form n s)) => A;[left|right].
+  - case: A => w /(@nfa_of_form_correct n) Hw. by exists (I_of w).
+  - move => [I sat_I_s]. apply A.
+    exists (vec_of_val I n). apply/nfa_of_form_correct.
+    by rewrite /vec_lang -vec_of_valP.
+Qed.
+
+Corollary vec_lang_regular n s : regular (@vec_lang n s).
+Proof.
+  apply/nfa_regular. exists (nfa_of_form n s) => x.
+  apply: rwP. exact: nfa_of_form_correct.
+Qed.
+
+(** ** Regularity of the Language of an MSO formula *)
+
+Corollary mso_regular (char: finType) s : regular (@mso_lang char s).
+Proof.
+  apply: regular_ext (mso_preim s).
+  exact: preim_regular (@vec_of_hom _) (vec_lang_regular _ _).
+Qed.
+
+(** ** Translation from NFAs to WMSO *)
+
+(** In order to translate NFAs to formulas, we define a number of defined
+operations on top of the minimal syntax employed above. In particular, we make
+use of the fact that [satisfies I s] is decidable and, hence, the logic behaves
+classically. *)
+
+Notation "I |= s" := (satisfies I s) (at level 50).
+
+(** Propositional Connectives *)
+
+Lemma satNNPP I s : ~ ~ I |= s -> I |= s.
+Proof.
+  by case: (satisfies_dec I s) => H // Hnn; apply: Hnn.
+Qed.

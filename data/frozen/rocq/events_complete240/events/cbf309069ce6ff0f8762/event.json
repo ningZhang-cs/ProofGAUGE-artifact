@@ -1,0 +1,15 @@
+{
+  "event_id": "zfc__Axioms__IN_Sing_EQ__event_04",
+  "task_id": "zfc__Axioms__IN_Sing_EQ",
+  "title": "Represent singleton with one index",
+  "intent": "Represent Sing directly with its one-element index type and preserve the extensional membership contract.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The directly indexed singleton contains only sets extensionally equal to its element.",
+  "changed_symbols": [
+    "Sing",
+    "IN_Sing",
+    "IN_Sing_EQ"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A dedicated one-element index removes redundant pair branches and is a natural representation change."
+}

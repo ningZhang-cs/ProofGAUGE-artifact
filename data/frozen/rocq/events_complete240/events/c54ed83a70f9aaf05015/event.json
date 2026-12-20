@@ -1,0 +1,14 @@
+{
+  "event_id": "poltac__Nex__pols_test2__event_02",
+  "task_id": "poltac__Nex__pols_test2",
+  "title": "Cap accumulator growth",
+  "intent": "Introduce saturating addition with an explicit upper bound and characterize when it strictly increases the accumulator.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Capped addition strictly increases x exactly when x is below the cap and the increment is positive.",
+  "changed_symbols": [
+    "capped_add",
+    "pols_test2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Bounded counters and resource budgets commonly saturate instead of growing without limit."
+}

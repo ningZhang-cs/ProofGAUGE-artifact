@@ -1,0 +1,15 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__spec__next_with_wf_is_stable__event_03",
+  "task": "AC__vreplicaset_controller__proof__liveness__spec__next_with_wf_is_stable",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__spec__next_with_wf_is_stable.rs",
+  "title": "Allow controllers without an external service",
+  "intent": "Require external-action fairness when the selected controller has an external model; otherwise require that it has no external state throughout the execution. Keep the resulting temporal contract stable.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "When the controller model or its external service is absent, the controller state has no external service throughout the run; all branches remain stable.",
+  "affected_items": [
+    "next_with_wf",
+    "next_with_wf_is_stable"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Controllers can operate without an external integration, and their modeled state should consistently reflect that absence."
+}

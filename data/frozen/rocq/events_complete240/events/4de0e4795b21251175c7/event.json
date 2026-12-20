@@ -1,0 +1,14 @@
+{
+  "event_id": "coqeal__refinements__seqmx_complements__ord_1_0__event_02",
+  "task_id": "coqeal__refinements__seqmx_complements__ord_1_0",
+  "title": "Clamp singleton indices to zero",
+  "intent": "Add a total index normalizer that clamps out-of-range singleton indices to zero, and prove its result is always zero.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable normalizer returns zero for every natural input.",
+  "changed_symbols": [
+    "ord1_index",
+    "ord_1_0"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Unchecked external indices need a total, predictable normalization before indexing a singleton structure."
+}

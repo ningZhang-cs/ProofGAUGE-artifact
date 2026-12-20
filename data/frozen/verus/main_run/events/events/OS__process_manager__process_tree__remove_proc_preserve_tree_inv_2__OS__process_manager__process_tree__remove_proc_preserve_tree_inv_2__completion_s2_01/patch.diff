@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -417,6 +417,8 @@
+             proc_tree_dom.remove(proc_ptr),
+             new_proc_perms,
+         ),
++        new_proc_perms[old_proc_perms[proc_ptr].value().parent.unwrap()].value().children@.len() + 1
++            == old_proc_perms[old_proc_perms[proc_ptr].value().parent.unwrap()].value().children@.len(),
+ {
+ }
+ 

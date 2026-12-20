@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__spec__cyclicbuffer__map_min_value_smallest__event_01",
+  "task": "NO__spec__cyclicbuffer__map_min_value_smallest",
+  "task_file": "NO__spec__cyclicbuffer__map_min_value_smallest.rs",
+  "title": "Return a prefix-local minimum witness",
+  "intent": "Strengthen the minimum lemma to identify an entry in the scanned prefix.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The minimum is attained at a key no greater than idx.",
+  "affected_items": [
+    "map_min_value_smallest"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers need a witness inside the buffer prefix rather than an unrelated map entry."
+}

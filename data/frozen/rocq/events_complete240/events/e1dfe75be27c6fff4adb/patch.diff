@@ -1,0 +1,19 @@
+--- base_task.v
++++ changed_task.v
+@@ -1599,12 +1599,8 @@
+ (* Miscellaneous lemmas, often combinations and/or special cases of the above
+    lemmas. *)
+ 
+-(* Lifts are invariant under translation. *)
+-
++(* Translation preserves and reflects lift equations. *)
+ Lemma translate_lift:
+-  forall w x y z,
+-  lift w x y = z ->
+-  forall k,
+-  lift w (k + x) (k + y) = k + z.
+-Proof.
+-Admitted.
++  forall w x y z k,
++  lift w (k + x) (k + y) = k + z <-> lift w x y = z.
++Proof. Admitted.

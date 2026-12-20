@@ -1,0 +1,16 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__spec__invariant_since_phase_ii_is_stable__event_04",
+  "task": "AC__vreplicaset_controller__proof__liveness__spec__invariant_since_phase_ii_is_stable",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__spec__invariant_since_phase_ii_is_stable.rs",
+  "title": "Represent phase-II checks as one state invariant",
+  "intent": "Combine the three phase-II state predicates before applying the temporal always operator, and update the stability theorem.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The same per-state checks are represented by a named state predicate wrapped in a single always operator.",
+  "affected_items": [
+    "phase_ii_state_invariant",
+    "invariants_since_phase_ii",
+    "invariants_since_phase_ii_is_stable"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A single state predicate can be reused by state-level proofs and keeps the temporal wrapper uniform."
+}

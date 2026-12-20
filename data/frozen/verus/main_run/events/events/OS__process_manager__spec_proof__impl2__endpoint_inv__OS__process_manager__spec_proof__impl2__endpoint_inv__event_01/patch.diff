@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -721,7 +721,9 @@
+                 self.endpoint_dom().contains(e_ptr) && 0 <= i < self.get_endpoint(e_ptr).queue.len()
+                     ==> self.thread_dom().contains(self.get_endpoint(e_ptr).queue@[i])
+                     && self.get_thread(self.get_endpoint(e_ptr).queue@[i]).state
+-                    == ThreadState::BLOCKED,
++                    == ThreadState::BLOCKED
++                    && self.get_thread(self.get_endpoint(e_ptr).queue@[i]).blocking_endpoint_ptr == Some(e_ptr)
++                    && self.get_thread(self.get_endpoint(e_ptr).queue@[i]).endpoint_rev_ptr.is_Some(),
+     {
+     }
+ 

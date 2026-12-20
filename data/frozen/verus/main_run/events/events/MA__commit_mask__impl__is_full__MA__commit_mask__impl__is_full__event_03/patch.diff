@@ -1,0 +1,19 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -84,12 +84,13 @@
+ 		unimplemented!()
+ 	}
+ 
+-    pub fn is_full(&self) -> (b: bool)
+-    ensures b == (self@ == Set::new(|i: int| 0 <= i < COMMIT_MASK_BITS))
++    pub fn is_full(&self, words: usize) -> (b: bool)
++    requires words <= 8
++    ensures b == (forall|j: int| 0 <= j < words * 64 ==> self@.contains(j))
+     {
+ 
+         let mut i = 0;
+-        while i < 8
++        while i < words
+         {
+             if self.mask[i] != (!0usize) {
+                 return false;

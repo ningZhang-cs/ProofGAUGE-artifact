@@ -1,0 +1,14 @@
+{
+  "event_id": "NR__spec_t__mmu__pt_mem__impl0__lemma_write_seq__completion_s1_01",
+  "task": "NR__spec_t__mmu__pt_mem__impl0__lemma_write_seq",
+  "task_file": "NR__spec_t__mmu__pt_mem__impl0__lemma_write_seq.rs",
+  "title": "Preserve values at unwritten addresses",
+  "intent": "Strengthen the write sequence lemma so clients can rely on the contents of existing memory addresses that are not targeted by any write. Retain the existing root pointer and domain guarantees.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "After a write sequence, every address in the original memory domain that does not occur as a write destination retains its original value.",
+  "affected_items": [
+    "PTMem::lemma_write_seq"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients reasoning about page-table updates need a frame guarantee for entries outside the update set, in addition to the existing domain and root guarantees."
+}

@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -428,10 +428,7 @@
+ Qed.
+  
+ Theorem Qpositive_sub_simpl_r :
+- forall w w' w'' : Qpositive,
+- w <> w'' :>Qpositive ->
+- w' <> w'' :>Qpositive ->
+- Qpositive_le w'' w ->
+- Qpositive_le w'' w' -> Qpositive_sub w w'' = Qpositive_sub w' w'' -> w = w'.
+-Proof.
+-Admitted.
++ forall w w' c : Qpositive,
++ w <> c -> w' <> c -> Qpositive_le c w -> Qpositive_le c w' ->
++ (Qpositive_sub w c = Qpositive_sub w' c <-> w = w').
++Proof. Admitted.

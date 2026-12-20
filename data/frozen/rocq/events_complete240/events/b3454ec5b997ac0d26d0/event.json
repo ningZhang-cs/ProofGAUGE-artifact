@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__Ordinals__ord_lt_le__event_04",
+  "task_id": "zorns_lemma__Ordinals__ord_lt_le",
+  "title": "Represent strict comparison through an intermediate bound",
+  "intent": "Refactor strict comparison to retain an explicit intermediate ordinal witnessing its successor bound.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A witnessed strict comparison still implies the corresponding non-strict comparison.",
+  "changed_symbols": [
+    "ord_lt",
+    "ord_lt_le"
+  ],
+  "difficulty": "small",
+  "why_realistic": "An explicit intermediate bound can be carried by comparison-producing code and reused by consumers."
+}

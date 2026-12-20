@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__InverseImage__inverse_image_singleton__event_02",
+  "task_id": "zorns_lemma__InverseImage__inverse_image_singleton",
+  "title": "Support fallback for partial inverse functions",
+  "intent": "Allow the inverse-image operation to use a default source value when the inverse function returns None. Prove the singleton characterization when this totalized function and f are mutual inverses.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The singleton preimage uses the fallback value on None and retains the inverse-image characterization under the stated inverse laws.",
+  "changed_symbols": [
+    "inverse_image_singleton",
+    "inverse_image_with_default"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Partial lookups often need a defined fallback before they can be used in a total Coq function."
+}

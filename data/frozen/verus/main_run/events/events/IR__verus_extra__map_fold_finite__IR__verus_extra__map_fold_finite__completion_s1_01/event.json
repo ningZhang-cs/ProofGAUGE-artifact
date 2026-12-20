@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__verus_extra__map_fold_finite__completion_s1_01",
+  "task": "IR__verus_extra__map_fold_finite",
+  "task_file": "IR__verus_extra__map_fold_finite.rs",
+  "title": "Track processed inputs in the map fold state",
+  "intent": "Refactor the map fold to return its mapped set together with the number of input elements processed. Update the finiteness proof to establish that this count equals the input set size.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For every finite input set, the first component of the fold result is finite and the second component equals the size of the input, including when distinct inputs map to the same output.",
+  "affected_items": [
+    "map_fold",
+    "map_fold_finite"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers may need both the deduplicated mapped values and the number of inputs processed, so the fold state must retain a count independently of output collisions."
+}

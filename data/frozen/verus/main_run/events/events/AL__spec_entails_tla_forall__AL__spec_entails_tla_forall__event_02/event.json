@@ -1,0 +1,17 @@
+{
+  "event_id": "AL__spec_entails_tla_forall__event_02",
+  "task": "AL__spec_entails_tla_forall",
+  "task_file": "AL__spec_entails_tla_forall.rs",
+  "title": "Allow runtime exclusion of the initial index",
+  "intent": "Add a runtime index policy that can skip index zero and apply that policy to universal temporal entailment.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The universal guarantee covers precisely the enabled indices, including zero only when configured.",
+  "affected_items": [
+    "IndexPolicy",
+    "make_index_policy",
+    "indexed_forall",
+    "spec_entails_tla_forall"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A system may configure whether initialization is part of an indexed temporal check."
+}

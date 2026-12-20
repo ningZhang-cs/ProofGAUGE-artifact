@@ -1,0 +1,14 @@
+{
+  "event_id": "poltac__NatAux__mult_lt_compat_rev_l2__event_02",
+  "task_id": "poltac__NatAux__mult_lt_compat_rev_l2",
+  "title": "Compare scaled operands without multiplication",
+  "intent": "Introduce an executable comparison that avoids multiplying the operands, and specify it using the original product ordering. The comparison must return false when the multiplier is zero.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The Boolean comparison returns true exactly when the scaled left operand is strictly smaller.",
+  "changed_symbols": [
+    "scaled_lt",
+    "mult_lt_compat_rev_l2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A Boolean comparison can avoid constructing large products while preserving the numeric specification."
+}

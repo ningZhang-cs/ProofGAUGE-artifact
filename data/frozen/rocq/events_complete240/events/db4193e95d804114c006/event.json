@@ -1,0 +1,14 @@
+{
+  "event_id": "graph_theory__theories__core__excluded__K4_free_add_edge_sep_size2__event_02",
+  "task_id": "graph_theory__theories__core__excluded__K4_free_add_edge_sep_size2",
+  "title": "Optional separator-edge insertion",
+  "intent": "Allow callers to disable separator-edge insertion while preserving the K4-free guarantee.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The enabled mode inserts the edge; the disabled mode leaves the input graph unchanged.",
+  "changed_symbols": [
+    "add_edge_if",
+    "K4_free_add_edge_sep_size2"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A graph transformation pipeline may conditionally enable fill edges while using one preservation theorem."
+}

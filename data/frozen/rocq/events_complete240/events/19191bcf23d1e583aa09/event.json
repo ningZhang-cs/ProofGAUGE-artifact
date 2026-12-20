@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__NatAux__lt_mult_rev_0_r__event_03",
+  "task_id": "poltac__NatAux__lt_mult_rev_0_r",
+  "title": "Handle zero products",
+  "intent": "Extend the theorem to describe zero products as well as extracting the right factor from positive products.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Positive products have a positive right factor, and a product is zero exactly when a factor is zero.",
+  "changed_symbols": [
+    "lt_mult_rev_0_r"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients handling empty or zero-sized inputs need the zero case alongside the positive case."
+}

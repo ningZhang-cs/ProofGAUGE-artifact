@@ -1,0 +1,21 @@
+--- base_task.v
++++ changed_task.v
+@@ -636,13 +636,10 @@
+   - destruct x; [ lia | ]. simpl. eapply IHe. lia.
+ Qed.
+ 
+-(* Every variable that is defined in the environment is less than the
+-   length of the environment. *)
+-
++(* A fallback binding occupies the slot immediately after the environment. *)
+ Lemma defined_implies_below_length:
+-  forall A (e : env A) x k a,
++  forall A (e : env A) x k fallback a,
+   length e <= k ->
+-  lookup x e = Some a ->
+-  x < k.
+-Proof.
+-Admitted.
++  lookup x (e ++ Some fallback :: nil) = Some a ->
++  x <= k.
++Proof. Admitted.

@@ -1,0 +1,14 @@
+{
+  "event_id": "NR__impl_u__l1__impl2__lemma_entries_interp_remove_implies_interp_aux_remove__event_01",
+  "task": "NR__impl_u__l1__impl2__lemma_entries_interp_remove_implies_interp_aux_remove",
+  "task_file": "NR__impl_u__l1__impl2__lemma_entries_interp_remove_implies_interp_aux_remove.rs",
+  "title": "Guarantee the removed address is absent",
+  "intent": "Strengthen the removal lemma to guarantee that the removed address is absent from every affected suffix.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Affected suffixes exclude the removed address, in addition to matching the map removal.",
+  "affected_items": [
+    "Directory::lemma_entries_interp_remove_implies_interp_aux_remove"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients need an explicit absence guarantee when checking that an unmap operation succeeded."
+}

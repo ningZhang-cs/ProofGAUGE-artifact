@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__Check128__prime_between_correct__event_03",
+  "task_id": "bertrand__theories__Check128__prime_between_correct",
+  "title": "Accept explicit interval endpoints",
+  "intent": "Expose an upper endpoint and treat reversed intervals as empty.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The Boolean characterizes primes in the inclusive interval [n, upper], even when upper is below n.",
+  "changed_symbols": [
+    "prime_between",
+    "prime_between_correct"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A search API can evolve as callers need clearer interval semantics and usable guarantees."
+}

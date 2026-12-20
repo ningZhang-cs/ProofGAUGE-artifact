@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__algoTrace__rIwF__event_04",
+  "task_id": "stalmarck__theories__Algorithm__algoTrace__rIwF",
+  "title": "Name the empty-memory representation",
+  "intent": "Introduce a dedicated empty-memory constructor backed by an empty tree and expose its read behavior.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The named constructor is well formed and every lookup yields the empty class.",
+  "changed_symbols": [
+    "emptyMemory",
+    "rIwF"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Memory initialization is an integration boundary between the executable array implementation and its correctness invariants."
+}

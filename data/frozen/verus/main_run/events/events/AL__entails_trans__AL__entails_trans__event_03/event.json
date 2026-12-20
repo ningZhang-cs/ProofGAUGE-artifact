@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__entails_trans__event_03",
+  "task": "AL__entails_trans",
+  "task_file": "AL__entails_trans.rs",
+  "title": "Support empty entailment chains",
+  "intent": "Allow a zero-link chain, whose source and destination are the same predicate, alongside the existing two-link chain.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A two-link chain composes as before, and an empty chain entails its own endpoint without intermediate entailments.",
+  "affected_items": [
+    "entails_trans"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Graph and workflow composition must handle empty paths when the starting state already meets the destination."
+}

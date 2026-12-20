@@ -1,0 +1,17 @@
+{
+  "event_id": "MA__bin_sizes__result_smallest_bin_fitting_size_size_of_bin__event_02",
+  "task": "MA__bin_sizes__result_smallest_bin_fitting_size_size_of_bin",
+  "task_file": "MA__bin_sizes__result_smallest_bin_fitting_size_size_of_bin.rs",
+  "title": "Expose checked-bin membership",
+  "intent": "Add an executable membership test and restrict range checks to valid bin indices.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable test selects exactly the valid bins in the half-open range, and the range lemma guarantees the property for each selected bin.",
+  "affected_items": [
+    "checked_bin",
+    "is_checked_bin",
+    "check_smallest_bin_fitting_size_size_of_bin",
+    "result_smallest_bin_fitting_size_size_of_bin"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers need an executable way to select supported bins before checking a range."
+}

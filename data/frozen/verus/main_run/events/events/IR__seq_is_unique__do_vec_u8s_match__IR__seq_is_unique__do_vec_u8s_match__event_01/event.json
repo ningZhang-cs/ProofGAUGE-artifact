@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__seq_is_unique__do_vec_u8s_match__event_01",
+  "task": "IR__seq_is_unique__do_vec_u8s_match",
+  "task_file": "IR__seq_is_unique__do_vec_u8s_match.rs",
+  "title": "Return the first mismatch position",
+  "intent": "Extend the comparison API to report the first differing position, or the common length when the vectors match. When one vector is a prefix, report the end of the shorter vector.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The result identifies whether the vectors match and the earliest byte or length boundary that makes them differ.",
+  "affected_items": [
+    "do_vec_u8s_match"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers diagnosing mismatched encoded records need a useful location as well as a boolean."
+}

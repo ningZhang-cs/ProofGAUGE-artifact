@@ -1,0 +1,14 @@
+{
+  "event_id": "VE__utils__set_range__completion_s2_01",
+  "task": "VE__utils__set_range",
+  "task_file": "VE__utils__set_range.rs",
+  "title": "Represent remaining range as a shrinking prefix",
+  "intent": "Refactor set_range to fill the input range from right to left, tracking the remaining work as a prefix length. Preserve its existing splice specification and support for empty inputs.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The vector retains its original length and contains the input bytes at the requested offset, with all other bytes unchanged, including when the input is empty.",
+  "affected_items": [
+    "set_range"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A reverse traversal with a remaining-length counter is a common representation when integrating range writes into code that processes suffixes first; the direction of traversal should not change the public result."
+}

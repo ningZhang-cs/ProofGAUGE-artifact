@@ -1,0 +1,17 @@
+{
+  "event_id": "AL__tla_forall_implies_equality2__completion_s1_01",
+  "task": "AL__tla_forall_implies_equality2",
+  "task_file": "AL__tla_forall_implies_equality2.rs",
+  "title": "Represent quantified predicates as domain-aware families",
+  "intent": "Represent indexed temporal predicates with an explicit domain and update universal quantification and its laws to use that representation. Preserve implication distribution for every domain, including an empty one.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Universal quantification considers only indices in the family domain; implication distributes over it even for an empty domain. The existing disjunction lemma requires a nonempty domain.",
+  "affected_items": [
+    "PredFamily",
+    "tla_forall",
+    "tla_forall_or_equality",
+    "tla_forall_implies_equality2"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A temporal logic library may need to package index membership with its predicate family to express quantification over selected processes or resources."
+}

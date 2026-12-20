@@ -1,0 +1,13 @@
+{
+  "event_id": "reglang__theories__wmso__mso_dec__event_03",
+  "task_id": "reglang__theories__wmso__mso_dec",
+  "title": "Decide closed formulas using the empty valuation",
+  "intent": "Provide a decision procedure for formulas with no free variables by evaluating the empty valuation.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "When the formula bound is zero, the decision agrees with satisfiability over all valuations.",
+  "changed_symbols": [
+    "mso_dec"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Closed formulas arise naturally after quantification and need no external valuation."
+}

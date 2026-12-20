@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -353,7 +353,9 @@
+ Qed.
+ 
+ 
++Definition Union_with_source (E : Ens) : Ens := Paire E (Union E).
++
+ Theorem Union_soundC :
+- forall E E' : Ens, EQC E E' -> EQC (Union E) (Union E').
++ forall E E' : Ens, EQC E E' -> EQC (Union_with_source E) (Union_with_source E').
+ Proof.
+ Admitted.

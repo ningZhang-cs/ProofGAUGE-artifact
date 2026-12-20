@@ -1,0 +1,31 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -88,11 +88,27 @@
+ 		unimplemented!()
+ 	}
+ 
++pub open spec fn exclusive_choice(a: bool, b: bool) -> bool {
++    a != b
++}
++
++pub fn evaluate_exclusive_choice(a: bool, b: bool) -> (result: bool)
++    ensures result == exclusive_choice(a, b),
++{
++    a != b
++}
++
++pub open spec fn exclusive<T>(p: TempPred<T>, q: TempPred<T>) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| exclusive_choice(p.satisfied_by(ex), q.satisfied_by(ex)))
++}
++
+ pub proof fn or_leads_to_combine<T>(spec: TempPred<T>, p: TempPred<T>, q: TempPred<T>, r: TempPred<T>)
+     requires
+         spec.entails(p.leads_to(r)),
+         spec.entails(q.leads_to(r)),
+-    ensures spec.entails(p.or(q).leads_to(r)),
++    ensures
++        spec.entails(p.or(q).leads_to(r)),
++        spec.entails(exclusive(p, q).leads_to(r)),
+ {
+ }
+ 

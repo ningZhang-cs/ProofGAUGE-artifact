@@ -1,0 +1,15 @@
+{
+  "event_id": "math_classes__theory__adjunctions__equal_because_sole__event_02",
+  "task_id": "math_classes__theory__adjunctions__equal_because_sole",
+  "title": "Relate executable search results to the sole witness",
+  "intent": "Add a first-match search over a finite list and prove that any result agrees with every satisfying element when the predicate has a sole witness.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A successful first-match search returns an element equivalent to any element satisfying the predicate.",
+  "changed_symbols": [
+    "first_satisfying",
+    "first_satisfying_sound",
+    "equal_because_sole"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A finite search is a common computational interface to a logical uniqueness guarantee."
+}

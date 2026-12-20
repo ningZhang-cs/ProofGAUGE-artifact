@@ -1,0 +1,20 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -4625,8 +4625,15 @@
+ pub open spec fn assumption_and_invariants_of_all_phases(vrs: VReplicaSetView, cluster: Cluster, controller_id: int) -> TempPred<ClusterState> {
+     invariants(vrs, cluster, controller_id)
+     .and(always(lift_state(Cluster::desired_state_is(vrs))))
+-    .and(invariants_since_phase_i(controller_id, vrs))
+-    .and(invariants_since_phase_ii(controller_id, vrs))
++    .and(always(lift_state(|s: ClusterState| {
++        &&& Cluster::crash_disabled(controller_id)(s)
++        &&& Cluster::req_drop_disabled()(s)
++        &&& Cluster::pod_monkey_disabled()(s)
++        &&& Cluster::the_object_in_schedule_has_spec_and_uid_as(controller_id, vrs)(s)
++        &&& Cluster::the_object_in_reconcile_has_spec_and_uid_as(controller_id, vrs)(s)
++        &&& vrs_in_schedule_does_not_have_deletion_timestamp(vrs, controller_id)(s)
++        &&& Cluster::pending_req_in_flight_xor_resp_in_flight_if_has_pending_req_msg(controller_id, vrs.object_ref())(s)
++    })))
+     .and(invariants_since_phase_iii(vrs, cluster, controller_id))
+     .and(invariants_since_phase_iv(vrs, cluster, controller_id))
+     .and(invariants_since_phase_v(vrs, cluster, controller_id))

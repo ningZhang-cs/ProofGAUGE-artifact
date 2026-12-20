@@ -1,0 +1,31 @@
+--- base_task.v
++++ changed_task.v
+@@ -235,17 +235,14 @@
+ Lemma term_substitution:
+   forall n E2 t2 T2,
+   j n E2 t2 T2 ->
+-  forall x T1 E,
+-  E2 = insert x T1 E ->
+-  forall m t1,
+-  (* The derivation that is plugged in is usually canonical, i.e.,
+-     [m] is zero, but we do not require this. *)
+-  j m E t1 T1 ->
+-  forall k,
+-  (* In the worst case, the height of the new derivation is the sum
+-     of the heights of the original derivations, due to the way the
+-     derivations are plugged in at variables. *)
+-  k >= m + n ->
+-  j k E (subst t1 x t2) T2.
+-Proof.
+-Admitted.
++  forall x T1 E m (replacement : option term),
++  (match replacement with
++   | Some t1 => E2 = insert x T1 E /\ j m E t1 T1
++   | None => E2 = E
++   end) ->
++  forall k, k >= m + n ->
++  j k E (match replacement with
++         | Some t1 => subst t1 x t2
++         | None => t2
++         end) T2.
++Proof. Admitted.

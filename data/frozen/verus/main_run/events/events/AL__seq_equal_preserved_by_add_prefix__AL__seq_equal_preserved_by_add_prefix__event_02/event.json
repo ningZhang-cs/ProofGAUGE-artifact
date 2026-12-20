@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__seq_equal_preserved_by_add_prefix__event_02",
+  "task": "AL__seq_equal_preserved_by_add_prefix",
+  "task_file": "AL__seq_equal_preserved_by_add_prefix.rs",
+  "title": "Append a marker to executable prefixes",
+  "intent": "Append a marker to each constructed prefix and update the equality lemma to cover the resulting decorated prefix.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable builder returns the old prefix followed by the marker, and decorated prefixes preserve and reflect payload equality.",
+  "affected_items": [
+    "append_marker",
+    "seq_equal_preserved_by_add_prefix"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A framing marker can distinguish prefix formats in a serialized stream."
+}

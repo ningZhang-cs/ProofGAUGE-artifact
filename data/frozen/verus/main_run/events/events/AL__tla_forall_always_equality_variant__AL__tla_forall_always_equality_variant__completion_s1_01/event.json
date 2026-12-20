@@ -1,0 +1,17 @@
+{
+  "event_id": "AL__tla_forall_always_equality_variant__completion_s1_01",
+  "task": "AL__tla_forall_always_equality_variant",
+  "task_file": "AL__tla_forall_always_equality_variant.rs",
+  "title": "Advance monitoring to the next observation",
+  "intent": "Add a checked runtime step for advancing an observation position, and update the quantified temporal rule for monitors that begin checking at the next observation.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Advancing a representable position returns its successor, while advancing u64::MAX returns None. The temporal equality holds when each predicate is required from the next observation onward.",
+  "affected_items": [
+    "next_position",
+    "advance_position",
+    "always_after",
+    "tla_forall_always_equality_variant"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A monitor often starts enforcing a newly enabled condition after the current transition and must handle exhaustion of its runtime position counter."
+}

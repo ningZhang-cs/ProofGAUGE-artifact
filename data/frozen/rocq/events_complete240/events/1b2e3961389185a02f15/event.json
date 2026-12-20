@@ -1,0 +1,15 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Q_field__add_sub_le1__event_04",
+  "task_id": "qarith_stern_brocot__theories__Q_field__add_sub_le1",
+  "title": "Package the two parts of a bound",
+  "intent": "Represent a split positive budget as a record and state the subtraction bound in terms of that record.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A value whose subtrahend and residual fit the respective budget fields fits their combined capacity.",
+  "changed_symbols": [
+    "Qpositive_budget",
+    "budget_total",
+    "add_sub_le1"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A rational arithmetic API often needs a structured budget that can be extended and passed between clients."
+}

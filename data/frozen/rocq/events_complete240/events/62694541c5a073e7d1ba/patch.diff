@@ -1,0 +1,22 @@
+--- a/base_task.v
++++ b/changed_task.v
+@@ -296,7 +296,15 @@
+ 
+ End ker_col.
+ 
+-Lemma kerE (R : coherentRingType) m n (M : 'M[R]_(m, n)) :
+-   ker M = castmx (congr1 _ (col_0mx _), erefl) (0.-ker M).
+-Proof.
+-Admitted.
++Record kernel_package (R : coherentRingType) (m : nat) := KernelPackage {
++  package_dim : nat;
++  package_generators : 'M[R]_(package_dim,m)
++}.
++
++Definition package_kernel (R : coherentRingType) m n (M : 'M[R]_(m,n)) : kernel_package R m :=
++  @KernelPackage R m (dim_ker M) (ker M).
++
++Lemma kerE (R : coherentRingType) m n k (M : 'M[R]_(m,n)) (X : 'M[R]_(k,m)) :
++  reflect (exists Y : 'M[R]_(k, package_dim (package_kernel M)),
++    X = Y *m package_generators (package_kernel M)) (X *m M == 0).
++Proof. Admitted.

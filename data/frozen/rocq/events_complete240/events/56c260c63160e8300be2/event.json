@@ -1,0 +1,13 @@
+{
+  "event_id": "buchberger__theories__Bar__consGRBar__event_01",
+  "task_id": "buchberger__theories__Bar__consGRBar",
+  "title": "Retain the original bar when extending it",
+  "intent": "Strengthen the extension contract to return evidence for both the original list and the list with a new head.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The result contains bars for both the original and extended lists.",
+  "changed_symbols": [
+    "consGRBar"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A caller may need to keep the original certificate alongside the derived one."
+}

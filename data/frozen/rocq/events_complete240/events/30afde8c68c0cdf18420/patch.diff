@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -27,6 +27,9 @@
+ intuition.
+ Qed.
+ 
+-Theorem Contradict3 : forall a : Prop, a -> ~ ~ a.
++Require Import Coq.Lists.List.
++
++Theorem Contradict3 : forall premises : list Prop,
++  Forall (fun a => a) premises -> Forall (fun a => ~ ~ a) premises.
+ Proof.
+ Admitted.

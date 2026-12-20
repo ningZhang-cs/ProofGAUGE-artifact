@@ -1,0 +1,16 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__spec__invariant_since_phase_ii_is_stable__event_02",
+  "task": "AC__vreplicaset_controller__proof__liveness__spec__invariant_since_phase_ii_is_stable",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__spec__invariant_since_phase_ii_is_stable.rs",
+  "title": "Gate pending-request checks during recovery",
+  "intent": "Disable phase-II pending-message checks while the controller is recovering, and enable them once recovery ends. Prove stability for either policy setting.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable recovery policy returns whether pending requests are checked; the phase-II invariant applies that policy to the pending-message clause.",
+  "affected_items": [
+    "phase_ii_check_pending_requests",
+    "invariants_since_phase_ii",
+    "invariants_since_phase_ii_is_stable"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Pending traffic can be temporarily unavailable during controller recovery, while the remaining safety checks still apply."
+}

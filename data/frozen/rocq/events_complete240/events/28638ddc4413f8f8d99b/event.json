@@ -1,0 +1,14 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qhomographic_sign_properties__sg_neg_1__event_02",
+  "task_id": "qarith_stern_brocot__theories__Qhomographic_sign_properties__sg_neg_1",
+  "title": "Reverse the exported polarity tag",
+  "intent": "Switch the public sign result to the opposite polarity convention, where a negative homographic result is tagged with positive one. Preserve the opposite-sign guarantee for its returned coefficients.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The reversed executable tag 1 identifies outputs whose coefficient sums have opposite strict signs.",
+  "changed_symbols": [
+    "Qhomographic_sign_reversed",
+    "sg_neg_1"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An interface adapter may adopt the opposite polarity convention used by an external consumer."
+}

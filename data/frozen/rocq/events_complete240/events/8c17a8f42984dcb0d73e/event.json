@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__NatAux__mult_ge_compat_rev_l__event_01",
+  "task_id": "poltac__NatAux__mult_ge_compat_rev_l",
+  "title": "Expose the full multiplication order equivalence",
+  "intent": "Strengthen the positive-factor cancellation contract to characterize the ordering in both directions.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For a positive multiplier, the product ordering holds exactly when the original ordering holds.",
+  "changed_symbols": [
+    "mult_ge_compat_rev_l"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need both directions of a mathematical contract when rewriting inequalities."
+}

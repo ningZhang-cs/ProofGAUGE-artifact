@@ -1,0 +1,14 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Q_ordered_field_properties__Qle_Zero_Qminus__event_02",
+  "task_id": "qarith_stern_brocot__theories__Q_ordered_field_properties__Qle_Zero_Qminus",
+  "title": "Compute the nonnegative difference test",
+  "intent": "Expose an executable test for nonnegative differences and connect its Boolean result to rational order.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The test returns true exactly when the first rational is at most the second, including equality.",
+  "changed_symbols": [
+    "Qnonnegativeb",
+    "Qle_Zero_Qminus"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Computational callers need a Boolean sign test linked to the propositional order used in proofs."
+}

@@ -1,0 +1,19 @@
+--- base_task.v
++++ changed_task.v
+@@ -804,8 +804,11 @@
+ (* attention : identical proofs for next 4 lemmata *) 
+ 
+ Lemma Qquadratic_11 :
+- forall (e f g h : Z) (p1 p2 : Qpositive),
+- Qquadratic_denom_nonzero e f g h (Qpos p1) (Qpos p2) ->
+- Qquadratic_sg_denom_nonzero e f g h p1 p2.
+-Proof.
+-Admitted.
++ forall (e f g h : Z) (p1 : Qpositive) (s2 : Q),
++ Qquadratic_denom_nonzero e f g h (Qpos p1) s2 ->
++ match s2 with
++ | Zero => Qhomographic_sg_denom_nonzero f h p1
++ | Qpos p2 => Qquadratic_sg_denom_nonzero e f g h p1 p2
++ | Qneg p2 => Qquadratic_sg_denom_nonzero (-e) f (-g) h p1 p2
++ end.
++Proof. Admitted.

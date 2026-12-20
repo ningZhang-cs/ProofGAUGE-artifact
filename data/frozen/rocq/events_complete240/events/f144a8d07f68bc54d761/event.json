@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__InverseImage__inverse_image_singleton__event_01",
+  "task_id": "zorns_lemma__InverseImage__inverse_image_singleton",
+  "title": "Allow an inverse only on the selected set",
+  "intent": "Weaken the right-inverse requirement to preservation of membership in the selected target set. Keep the left inverse needed to recover arbitrary source sets.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The inverse-image singleton equality holds when f after g preserves membership in T, even if it is not the identity everywhere.",
+  "changed_symbols": [
+    "inverse_image_singleton"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often have a retraction that preserves a particular predicate without a global inverse."
+}

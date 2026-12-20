@@ -1,0 +1,16 @@
+{
+  "event_id": "NR__impl_u__l1__impl2__lemma_interp_aux_between__event_04",
+  "task": "NR__impl_u__l1__impl2__lemma_interp_aux_between",
+  "task_file": "NR__impl_u__l1__impl2__lemma_interp_aux_between.rs",
+  "title": "Represent the interpretation by domain and lookup",
+  "intent": "Express the interpreted suffix as a map built from a separately defined domain and lookup function.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The map retains current-entry priority, with its membership and values determined by the new representation.",
+  "affected_items": [
+    "Directory::interp_aux",
+    "Directory::interp_aux_domain",
+    "Directory::interp_aux_lookup"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Separating domain membership from lookup supports consumers that inspect keys without constructing unions."
+}

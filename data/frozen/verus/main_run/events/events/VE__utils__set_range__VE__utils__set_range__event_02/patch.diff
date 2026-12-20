@@ -1,0 +1,17 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -23,11 +23,11 @@
+         && data@ == seq_splice(old(data)@, i, input@),
+ {
+     // data[i..i + input.len()].copy_from_slice(input);
+-    let mut j = 0;
+-    while j < input.len()
++    let mut j = input.len();
++    while j > 0
+     {
++        j = j - 1;
+         data.set(i + j, *slice_index_get(input, j));
+-        j = j + 1;
+     }
+ }
+ 

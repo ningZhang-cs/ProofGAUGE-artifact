@@ -1,0 +1,27 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -88,13 +88,20 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn or_leads_to_combine<T>(spec: TempPred<T>, p: TempPred<T>, q: TempPred<T>, r: TempPred<T>)
++// A disjunction represented by a finite collection of temporal predicates.
++pub open spec fn any_of<T>(predicates: Seq<TempPred<T>>) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| exists |j: int|
++        0 <= j < predicates.len() && #[trigger] predicates[j].satisfied_by(ex))
++}
++
++pub proof fn or_leads_to_combine<T>(spec: TempPred<T>, predicates: Seq<TempPred<T>>, r: TempPred<T>)
+     requires
+-        spec.entails(p.leads_to(r)),
+-        spec.entails(q.leads_to(r)),
+-    ensures spec.entails(p.or(q).leads_to(r)),
++        forall |j: int| 0 <= j < predicates.len() ==>
++            spec.entails(#[trigger] predicates[j].leads_to(r)),
++    ensures spec.entails(any_of(predicates).leads_to(r)),
+ {
+ }
+ 
+ 
++
+ }

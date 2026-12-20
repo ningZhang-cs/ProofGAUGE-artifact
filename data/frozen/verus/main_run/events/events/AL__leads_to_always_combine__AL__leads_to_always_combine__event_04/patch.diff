@@ -1,0 +1,42 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -23,6 +23,7 @@
+ #[verifier(reject_recursive_types(T))]
+ pub struct TempPred<T> {
+     pub pred: spec_fn(Execution<T>) -> bool,
++    pub complemented: bool,
+ }
+ 
+ impl<T> TempPred<T> {
+@@ -30,11 +31,20 @@
+     pub open spec fn new(pred: spec_fn(Execution<T>) -> bool) -> Self {
+         TempPred {
+             pred: pred,
++            complemented: false,
+         }
+     }
+ 
+     pub open spec fn satisfied_by(self, execution: Execution<T>) -> bool {
+-        (self.pred)(execution)
++        if self.complemented { !(self.pred)(execution) } else { (self.pred)(execution) }
++    }
++
++    pub open spec fn negate(self) -> Self {
++        TempPred { pred: self.pred, complemented: !self.complemented }
++    }
++
++    pub open spec fn or(self, other: Self) -> Self {
++        TempPred::new(|ex: Execution<T>| self.satisfied_by(ex) || other.satisfied_by(ex))
+     }
+ 
+     pub open spec fn and(self, other: Self) -> Self {
+@@ -125,8 +135,8 @@
+     ensures
+         spec.entails(p.leads_to(always(q.and(r)))),
+         spec.entails(p.leads_to(always(q).and(always(r)))),
++        spec.entails(p.leads_to(always(q.negate().or(r.negate()).negate()))),
+ {
+ }
+ 
+-
+ }

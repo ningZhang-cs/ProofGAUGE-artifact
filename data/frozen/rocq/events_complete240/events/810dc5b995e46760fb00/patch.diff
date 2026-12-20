@@ -1,0 +1,24 @@
+--- base_task.v
++++ changed_task.v
+@@ -308,7 +308,17 @@
+  rewrite positive_to_Qpositive_to_positive_i; trivial.
+ Defined.
+ 
+-(** And hence [Q] is denumerable: *)
+-Theorem Q_is_denumerable: is_denumerable Q.
+-Proof.
+-Admitted.
++Definition swap_first_two (n : nat) : nat :=
++  match n with 0 => 1 | 1 => 0 | S (S k) => S (S k) end.
++
++Definition Q_encode_reordered (q : Q) : nat :=
++  swap_first_two (Z_to_nat_i (Q_to_Z_i q)).
++Definition Q_decode_reordered (n : nat) : Q :=
++  Z_to_Q_i (nat_to_Z_i (swap_first_two n)).
++
++Theorem Q_is_denumerable :
++  (forall n, Q_encode_reordered (Q_decode_reordered n) = n) /\
++  (forall q, Q_decode_reordered (Q_encode_reordered q) = q) /\
++  Q_decode_reordered 0 = Z_to_Q_i (nat_to_Z_i 1) /\
++  Q_decode_reordered 1 = Z_to_Q_i (nat_to_Z_i 0).
++Proof. Admitted.

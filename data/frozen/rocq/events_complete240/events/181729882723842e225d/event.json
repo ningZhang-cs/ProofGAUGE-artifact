@@ -1,0 +1,13 @@
+{
+  "event_id": "buchberger__theories__Bar__monExistsL__event_03",
+  "task_id": "buchberger__theories__Bar__monExistsL",
+  "title": "Characterize insertion of witness-free segments",
+  "intent": "Support removing an inserted segment when it contains no element satisfying the predicate, as well as the existing forward direction.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Inserting a predicate-free segment preserves and reflects the existence of a witness, including empty segments.",
+  "changed_symbols": [
+    "monExistsL"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Consumers may need to remove segments known to contain no eligible element, including the empty segment."
+}

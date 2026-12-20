@@ -1,0 +1,21 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -1,4 +1,5 @@
+ use vstd::prelude::*;
++use vstd::set_lib::set_int_range;
+ 
+ use vstd::raw_ptr::*;
+ 
+@@ -72,9 +73,9 @@
+     #[verifier::opaque]
+     pub open spec fn bytes(&self, segment_id: SegmentId) -> Set<int> {
+         Set::<int>::new(|addr: int|
+-            self@.contains(
+-                (addr - segment_start(segment_id)) / COMMIT_SIZE as int
+-            )
++            exists|index: int| self@.contains(index)
++                && segment_start(segment_id) + index * COMMIT_SIZE <= addr
++                && addr < segment_start(segment_id) + (index + 1) * COMMIT_SIZE
+         )
+     }
+ }

@@ -1,0 +1,37 @@
+--- base_task.v
++++ changed_task.v
+@@ -1,19 +1,21 @@
+ Require Import Coq.Classes.DecidableClass.
+ 
+-Definition decideP (P : Prop) {D : Decidable P} : {P} + {~P} :=
+-  match @Decidable_witness P D as X return (X = true -> P) -> (X = false -> ~P) -> {P} + {~P} with
+-  | true => fun pf _ => left (pf eq_refl)
+-  | false => fun _ pf => right (pf eq_refl)
+-  end (@Decidable_sound _ D) (@Decidable_complete_alt _ D).
++(* A named decision representation makes both outcomes explicit to callers. *)
++Inductive Decision (P : Prop) : Type :=
++| Proven : P -> Decision P
++| Refuted : ~ P -> Decision P.
++
++Arguments Proven {P} _.
++Arguments Refuted {P} _.
+ 
+-Ltac cases_ifd Hn :=
+-  match goal with
+-    |- context[if ?d then ?tt else ?ff] =>
+-    let Hnt := fresh Hn "t" in
+-    let Hnf := fresh Hn "f" in
+-    destruct d as [Hnt | Hnf] end.
++Definition decideP (P : Prop) {D : Decidable P} : Decision P :=
++  match @Decidable_witness P D as X return (X = true -> P) -> (X = false -> ~P) -> Decision P with
++  | true => fun pf _ => Proven (pf eq_refl)
++  | false => fun _ pf => Refuted (pf eq_refl)
++  end (@Decidable_sound _ D) (@Decidable_complete_alt _ D).
+ 
+-Lemma decide_decideP  {P:Prop }`{Decidable P} {R:Type} (a b : R) :
+-  (if (decide P) then  a else b) = (if (decideP P) then  a else b).
++Lemma decide_decideP {P : Prop} {D : Decidable P} {R : Type} (a b : R) :
++  (if decide P then a else b) =
++  (match decideP P with Proven _ => a | Refuted _ => b end).
+ Proof.
+ Admitted.

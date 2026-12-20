@@ -1,0 +1,13 @@
+{
+  "event_id": "huffman__theories__UniqueKey__unique_key_map__event_02",
+  "task_id": "huffman__theories__UniqueKey__unique_key_map",
+  "title": "Map only enabled entries",
+  "intent": "Change the mapping operation to omit entries disabled by a boolean predicate before transforming them.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Filtering followed by a key-injective transformation preserves key uniqueness.",
+  "changed_symbols": [
+    "unique_key_map"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Association-list clients may evolve their data conversion and require a corresponding uniqueness guarantee."
+}

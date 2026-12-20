@@ -1,0 +1,16 @@
+{
+  "event_id": "MA__commit_mask__lemma_map_distribute__completion_s1_01",
+  "task": "MA__commit_mask__lemma_map_distribute",
+  "task_file": "MA__commit_mask__lemma_map_distribute.rs",
+  "title": "Exclude blocked bits while merging commit masks",
+  "intent": "Update the commit-mask merge so policy-blocked entries are cleared, and prove that mapping the merged mask agrees with mapping the individually filtered inputs.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable bit operation computes (left OR right) AND NOT blocked, and the image of the corresponding merged set is the union of the images of the two filtered sets.",
+  "affected_items": [
+    "commit_mask_bit_spec",
+    "commit_mask_bit",
+    "lemma_map_distribute"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Commit pipelines commonly need a deny mask to suppress entries even when either input requests them."
+}

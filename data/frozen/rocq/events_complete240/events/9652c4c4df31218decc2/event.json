@@ -1,0 +1,14 @@
+{
+  "event_id": "buchberger__theories__Bar__subRelGRBar__event_04",
+  "task_id": "buchberger__theories__Bar__subRelGRBar",
+  "title": "Represent the source relation by pullback",
+  "intent": "Derive the source relation directly from the target relation and translation map.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A bar for the pulled-back relation transports to a bar for the target relation under a surjective map.",
+  "changed_symbols": [
+    "pullbackRel",
+    "subRelGRBar"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A shared pullback representation avoids carrying a redundant relation and preservation proof through callers."
+}

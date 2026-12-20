@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__Ordinals__ord_successor_or_limit__event_04",
+  "task_id": "zorns_lemma__Ordinals__ord_successor_or_limit",
+  "title": "Represent successors by predecessor witnesses",
+  "intent": "Replace the inductive closure for successor ordinals with an equivalent existential representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Classification continues to hold with successor ordinals represented by a predecessor and an equivalence proof.",
+  "changed_symbols": [
+    "successor_ordinal",
+    "ord_successor_or_limit"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An existential predecessor is a direct representation that simplifies downstream witness extraction."
+}

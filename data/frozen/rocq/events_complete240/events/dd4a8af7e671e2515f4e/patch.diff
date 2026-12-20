@@ -1,0 +1,10 @@
+--- base_task.v
++++ changed_task.v
+@@ -463,6 +463,6 @@
+ 
+ Notation "x '=m' y" := (eqm x y) (at level 70, no associativity).
+ 
+-Lemma eqm_sym G G': G =m G' -> G' =m G.
++Lemma eqm_sym G G' : G =m G' <-> G' =m G.
+ Proof.
+ Admitted.

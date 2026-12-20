@@ -1,0 +1,14 @@
+{
+  "event_id": "graph_theory__theories__core__helly__ltn_subn__event_02",
+  "task_id": "graph_theory__theories__core__helly__ltn_subn",
+  "title": "Consume an additional unit",
+  "intent": "Change consumption to remove one mandatory unit in addition to the requested offset, and update the strict-bound guarantee.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For positive m, consuming o + 1 from any n <= m leaves a result strictly below m.",
+  "changed_symbols": [
+    "consume",
+    "ltn_subn"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A resource counter may reserve one unit per operation in addition to a variable charge."
+}

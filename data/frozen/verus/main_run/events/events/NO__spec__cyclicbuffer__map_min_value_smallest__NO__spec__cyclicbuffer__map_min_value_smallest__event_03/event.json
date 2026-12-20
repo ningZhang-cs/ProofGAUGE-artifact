@@ -1,0 +1,15 @@
+{
+  "event_id": "NO__spec__cyclicbuffer__map_min_value_smallest__event_03",
+  "task": "NO__spec__cyclicbuffer__map_min_value_smallest",
+  "task_file": "NO__spec__cyclicbuffer__map_min_value_smallest.rs",
+  "title": "Support an empty prefix",
+  "intent": "Use a prefix length and return an optional minimum so empty buffers are valid.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "An empty prefix has no minimum; a nonempty prefix has an attained minimum.",
+  "affected_items": [
+    "map_min_value",
+    "map_min_value_smallest"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A newly initialized buffer can contain no entries."
+}

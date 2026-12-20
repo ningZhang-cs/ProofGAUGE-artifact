@@ -1,0 +1,16 @@
+{
+  "event_id": "graph_theory__theories__core__wpgt__isubgraph_Lovasz__event_01",
+  "task_id": "graph_theory__theories__core__wpgt__isubgraph_Lovasz",
+  "title": "Preserve the original vertex in embeddings",
+  "intent": "Strengthen the embedding contract to expose preservation of each replica’s original vertex.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every source replica maps to a replica with the same tag.",
+  "changed_symbols": [
+    "lovasz_widen",
+    "lovasz_widen_inj",
+    "lovasz_widen_embedding",
+    "isubgraph_Lovasz"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Replica expansion APIs need explicit, composable guarantees as clients evolve."
+}

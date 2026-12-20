@@ -1,0 +1,13 @@
+{
+  "event_id": "sudoku__theories__Div__div_mult_comp__event_01",
+  "task_id": "sudoku__theories__Div__div_mult_comp",
+  "title": "Expose the remainder bound",
+  "intent": "Strengthen the division contract to include the remainder bound alongside the quotient shift.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For positive divisors, the shifted quotient increases by the multiplier and the remainder stays below the divisor.",
+  "changed_symbols": [
+    "div_mult_comp"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients that consume quotient and remainder need an explicit range guarantee."
+}

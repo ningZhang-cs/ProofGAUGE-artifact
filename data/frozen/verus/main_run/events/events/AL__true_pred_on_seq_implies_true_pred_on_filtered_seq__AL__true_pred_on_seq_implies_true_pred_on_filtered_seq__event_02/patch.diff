@@ -1,0 +1,25 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -11,9 +11,19 @@
+         forall |i: int| 0 <= i < s.filter(pred).len() ==> s.contains(#[trigger] s.filter(pred)[i]), 
+ { unimplemented!() }
+ 
+-pub proof fn true_pred_on_seq_implies_true_pred_on_filtered_seq<A>(s: Seq<A>, pred: spec_fn(A) -> bool, filter_pred: spec_fn(A) -> bool)
+-    requires forall |e: A| s.contains(e) ==> pred(e),
+-    ensures forall |e: A| s.filter(filter_pred).contains(e) ==> pred(e)
++pub open spec fn retained_under_limit(s: Seq<u64>, limit: u64) -> Seq<u64> {
++    s.filter(|x: u64| x <= limit)
++}
++
++pub fn retain_under_limit(value: u64, limit: u64) -> (keep: bool)
++    ensures keep == (value <= limit)
++{
++    value <= limit
++}
++
++pub proof fn true_pred_on_seq_implies_true_pred_on_filtered_seq(s: Seq<u64>, pred: spec_fn(u64) -> bool, limit: u64)
++    requires forall |e: u64| s.contains(e) ==> pred(e),
++    ensures forall |e: u64| #[trigger] retained_under_limit(s, limit).contains(e) ==> pred(e) && e <= limit
+ {
+ }
+ 

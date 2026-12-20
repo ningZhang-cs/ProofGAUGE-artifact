@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__always_p_or_eventually_q__event_03",
+  "task": "AL__always_p_or_eventually_q",
+  "task_file": "AL__always_p_or_eventually_q.rs",
+  "title": "Start reasoning at an arbitrary trace position",
+  "intent": "Allow the temporal rule to be applied from a selected position without requiring transition assumptions on the preceding prefix.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The rule establishes its temporal guarantee on the selected suffix, including position zero.",
+  "affected_items": [
+    "always_p_or_eventually_q"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers often begin monitoring after initialization or recovery."
+}

@@ -1,0 +1,15 @@
+{
+  "event_id": "fourcolor__theories__ctree__ctree_mem_cons_rot__event_04",
+  "task_id": "fourcolor__theories__ctree__ctree_mem_cons_rot",
+  "title": "Package the rotation branches",
+  "intent": "Represent the three initial branches as a reusable tuple before constructing the tree.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The tuple-backed constructor preserves normalized-tail membership for nonempty traces.",
+  "changed_symbols": [
+    "ctree_rot_branches",
+    "ctree_cons_rot",
+    "ctree_mem_cons_rot"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Grouping related branches lets downstream code inspect or reuse the rotation bundle."
+}

@@ -1,0 +1,20 @@
+--- base_task.v
++++ changed_task.v
+@@ -68,7 +68,7 @@
+ Definition eval_relOP: relOP -> Z -> Z -> bool :=
+  fun op => match op with
+   | EQ => Zeq_bool
+-  | NEQ => Zneq_bool
++  | NEQ => fun x y => negb (Z.eqb x y)
+   | LE => Zle_bool
+  end.
+ 
+@@ -132,6 +132,7 @@
+  try (intros; discriminate); auto.
+ Qed.
+ 
+-Lemma Zneq_bool_true: forall x y, Zneq_bool x y=true -> x<>y.
++Lemma Zneq_bool_true: forall x y,
++  eval_relOP NEQ x y = true <-> x <> y.
+ Proof.
+ Admitted.

@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -15,7 +15,8 @@
+ development. Among other thins, we provide dedicated lemmas for the
+ derived Walkup operations, to simplify their application *)
+ 
+-Lemma genus_walkupN_eq (G : hypermap) (z : G) : 
+-  ~~ cnode z (face z) -> genus (WalkupN z) = genus G.
++Lemma genus_walkupN_eq (G : hypermap) (z : G) :
++  ~~ cnode z (face z) ->
++  genus (WalkupN z) = genus G /\ (planar (WalkupN z) <-> planar G).
+ Proof.
+ Admitted.

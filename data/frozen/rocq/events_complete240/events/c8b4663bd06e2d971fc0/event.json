@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__equalBefore__supportTriplets__event_04",
+  "task_id": "stalmarck__theories__Algorithm__equalBefore__supportTriplets",
+  "title": "Use per-triplet support bounds",
+  "intent": "Replace the single aggregate maximum in the support contract with a membership-indexed family of per-triplet bounds.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Each triplet is preserved using its own maximum, without constructing an aggregate list maximum.",
+  "changed_symbols": [
+    "tripletsSupportAgreement",
+    "supportTriplets"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A local support representation supports incremental constraint processing."
+}

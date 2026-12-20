@@ -1,0 +1,32 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -53,11 +53,28 @@
+ 		unimplemented!()
+ 	}
+ 
++// The runtime monitor reports whether both links of an implication chain hold.
++pub open spec fn chain_holds(p: bool, q: bool, r: bool) -> bool {
++    (p ==> q) && (q ==> r)
++}
++
++pub fn check_chain(p: bool, q: bool, r: bool) -> (ok: bool)
++    ensures ok == chain_holds(p, q, r),
++{
++    if p && !q {
++        false
++    } else {
++        !q || r
++    }
++}
++
+ pub proof fn entails_trans<T>(p: TempPred<T>, q: TempPred<T>, r: TempPred<T>)
+     requires
+         p.entails(q),
+         q.entails(r),
+-    ensures p.entails(r),
++    ensures
++        p.entails(r),
++        forall |ex: Execution<T>| chain_holds(p.satisfied_by(ex), q.satisfied_by(ex), r.satisfied_by(ex)),
+ {
+ }
+ 

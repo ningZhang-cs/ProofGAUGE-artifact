@@ -1,0 +1,13 @@
+{
+  "event_id": "sudoku__theories__UList__ulist_list_prod__event_01",
+  "task_id": "sudoku__theories__UList__ulist_list_prod",
+  "title": "Expose product cardinality",
+  "intent": "Strengthen the product contract to return exact cardinality alongside uniqueness.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For unique inputs the product is unique and its length is the product of input lengths.",
+  "changed_symbols": [
+    "ulist_list_prod"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers often need cardinality bounds together with a uniqueness guarantee."
+}

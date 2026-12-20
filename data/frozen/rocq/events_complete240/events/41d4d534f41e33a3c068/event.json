@@ -1,0 +1,13 @@
+{
+  "event_id": "math_classes__varieties__groups__decode_morphism_and_ops__event_03",
+  "task_id": "math_classes__varieties__groups__decode_morphism_and_ops",
+  "title": "Decode homomorphisms between monoids",
+  "intent": "Allow decoding when source and target are monoids, even if their inverse operations do not satisfy group laws.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Any signature homomorphism between monoid carriers decodes to a monoid morphism without requiring variety membership.",
+  "changed_symbols": [
+    "decode_morphism_and_ops"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "The monoid interface can be useful even for algebras whose inverse operation does not satisfy the group equations."
+}

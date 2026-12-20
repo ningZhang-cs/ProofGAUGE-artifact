@@ -1,0 +1,15 @@
+{
+  "event_id": "NO__spec__utils__seq_to_set_is_finite__event_03",
+  "task": "NO__spec__utils__seq_to_set_is_finite",
+  "task_file": "NO__spec__utils__seq_to_set_is_finite.rs",
+  "title": "Handle out-of-range prefix endpoints",
+  "intent": "Support prefix endpoints outside the sequence by clamping them to the valid range, and prove the resulting prefix set finite.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Negative endpoints select the empty prefix, oversized endpoints select the whole sequence, and every selected prefix has a finite element set.",
+  "affected_items": [
+    "clamped_prefix",
+    "seq_to_set_is_finite"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers processing partial input often receive unchecked endpoints, including negative and oversized values."
+}

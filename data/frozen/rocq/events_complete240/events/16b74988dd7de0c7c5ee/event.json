@@ -1,0 +1,16 @@
+{
+  "event_id": "graph_theory__theories__core__reduction__eqvEcnv__event_04",
+  "task_id": "graph_theory__theories__core__reduction__eqvEcnv",
+  "title": "Represent label orientation explicitly",
+  "intent": "Replace a bare dual comparison at the interface with an explicit forward-or-reversed orientation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Interpreting an orientation constructor produces the same comparison as its corresponding label relation.",
+  "changed_symbols": [
+    "eqvEcnv",
+    "label_orientation",
+    "oriented_equiv",
+    "oriented_label"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A named orientation type makes direction explicit when label representations are refactored."
+}

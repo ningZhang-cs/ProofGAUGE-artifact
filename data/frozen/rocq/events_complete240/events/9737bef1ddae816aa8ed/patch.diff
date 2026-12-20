@@ -1,0 +1,16 @@
+--- a/base_task.v
++++ b/changed_task.v
+@@ -135,9 +135,9 @@
+ Qed.
+  
+ Theorem add_sub_le1 :
+- forall a b c : Qpositive,
+- a <> b ->
+- Qpositive_le b a ->
+- Qpositive_le (Qpositive_sub a b) c -> Qpositive_le a (Qpositive_plus b c).
++ forall a b c d : Qpositive,
++ a <> b -> Qpositive_le b a ->
++ Qpositive_le (Qpositive_sub a b) c -> Qpositive_le b d ->
++ Qpositive_le a (Qpositive_plus d c).
+ Proof.
+ Admitted.

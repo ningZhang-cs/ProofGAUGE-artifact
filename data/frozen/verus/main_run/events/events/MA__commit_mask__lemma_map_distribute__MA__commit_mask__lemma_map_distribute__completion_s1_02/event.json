@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__lemma_map_distribute__completion_s1_02",
+  "task": "MA__commit_mask__lemma_map_distribute",
+  "task_file": "MA__commit_mask__lemma_map_distribute.rs",
+  "title": "Support an absent second batch",
+  "intent": "Allow the second input batch to be absent and treat it as empty when distributing a mapping over the merged batches. Prove that mapping an empty batch remains empty.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The distribution equality holds for both present and absent second batches, including the empty-image case.",
+  "affected_items": [
+    "lemma_map_distribute"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A commit can have no additional batch, and representing absence directly avoids forcing callers to synthesize an empty set."
+}

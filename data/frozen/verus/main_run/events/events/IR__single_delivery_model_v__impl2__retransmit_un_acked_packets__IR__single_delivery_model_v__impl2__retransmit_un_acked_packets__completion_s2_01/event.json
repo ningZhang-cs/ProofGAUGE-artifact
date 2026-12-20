@@ -1,0 +1,16 @@
+{
+  "event_id": "IR__single_delivery_model_v__impl2__retransmit_un_acked_packets__completion_s2_01",
+  "task": "IR__single_delivery_model_v__impl2__retransmit_un_acked_packets",
+  "task_file": "IR__single_delivery_model_v__impl2__retransmit_un_acked_packets.rs",
+  "title": "Index retransmission packets by destination",
+  "intent": "Represent outstanding packets under their send-state destination directly, and expose that every retransmitted packet targets a known destination. Update the retransmission proof to follow the revised representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Per-destination packet sets use the destination map key as the packet destination, and the combined set uses direct destination membership. Retransmission returns valid packets from the requested source whose destinations are present in the send state.",
+  "affected_items": [
+    "SingleDelivery::un_acked_messages_for_dest_up_to",
+    "SingleDelivery::un_acked_messages_for_dests",
+    "CSingleDelivery::retransmit_un_acked_packets"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A destination-indexed packet representation makes routing and send-state lookups agree explicitly, allowing callers to rely on the destination being registered."
+}

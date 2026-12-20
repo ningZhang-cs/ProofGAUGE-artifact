@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -16,7 +16,9 @@
+ 
+ pub proof fn seq_filter_preserves_no_duplicates<A>(s: Seq<A>, pred: spec_fn(A) -> bool)
+     requires s.no_duplicates(),
+-    ensures s.filter(pred).no_duplicates()
++    ensures
++        s.filter(pred).no_duplicates(),
++        (forall |i: int| 0 <= i < s.len() ==> pred(s[i])) ==> s.filter(pred) == s,
+ {
+     reveal(Seq::filter);
+ }

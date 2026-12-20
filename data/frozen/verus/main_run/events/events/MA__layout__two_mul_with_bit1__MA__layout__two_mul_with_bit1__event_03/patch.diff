@@ -1,0 +1,15 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -5,9 +5,10 @@
+ 
+ verus! {
+ 
++spec fn safe_divisor(y: int) -> int { if y == 0 { 1 } else { y } }
++
+ proof fn two_mul_with_bit1(x1: int, y1: int)
+-    requires y1 != 0,
+-    ensures (2 * x1 + 1) / (2 * y1) == x1 / y1
++    ensures (2 * x1 + 1) / (2 * safe_divisor(y1)) == x1 / safe_divisor(y1)
+ {
+ }
+ 

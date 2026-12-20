@@ -1,0 +1,18 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -60,7 +60,14 @@
+     pub fn empty() -> (cm: CommitMask)
+         ensures cm@ == Set::<int>::empty()
+     {
+-        let res = CommitMask { mask: [ 0, 0, 0, 0, 0, 0, 0, 0 ] };
++        let mut res = CommitMask { mask: [ !0usize; 8 ] };
++        let mut i: usize = 0;
++        while i < 8
++            decreases 8 - i,
++        {
++            res.mask[i] = 0;
++            i += 1;
++        }
+         res
+     }
+ }

@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -93,8 +93,8 @@
+    if size_start >= size_end {
+        true
+    } else {
+-          property_bounds_for_smallest_bitting_size(size_start)
+-       && check_bounds_for_smallest_bitting_size(size_start + 1, size_end)
++          check_bounds_for_smallest_bitting_size(size_start, size_end - 1)
++       && property_bounds_for_smallest_bitting_size(size_end - 1)
+    }
+ }
+ 

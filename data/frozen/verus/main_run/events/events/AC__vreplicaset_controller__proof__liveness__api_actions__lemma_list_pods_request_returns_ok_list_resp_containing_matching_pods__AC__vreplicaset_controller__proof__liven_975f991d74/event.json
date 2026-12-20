@@ -1,0 +1,16 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__api_actions__lemma_list_pods_request_returns_ok_list_resp_containing_matching_pods__event_04",
+  "task": "AC__vreplicaset_controller__proof__liveness__api_actions__lemma_list_pods_request_returns_ok_list_resp_containing_matching_pods",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__api_actions__lemma_list_pods_request_returns_ok_list_resp_containing_matching_pods.rs",
+  "title": "Represent matching pods by object reference",
+  "intent": "Represent the matching-pod set using resource keys and compare it with the keys of matching response objects.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The matching set contains object references and agrees with the references of matching listed pods.",
+  "affected_items": [
+    "matching_pods",
+    "resp_msg_is_ok_list_resp_containing_matching_pods",
+    "lemma_list_pods_request_returns_ok_list_resp_containing_matching_pods"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Consumers commonly track Kubernetes resources by stable object reference rather than complete object values."
+}

@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__PowerDiv__power_div_inv__event_01",
+  "task_id": "bertrand__theories__PowerDiv__power_div_inv",
+  "title": "Characterize maximality in both directions",
+  "intent": "Expose maximality as an equivalence so callers can derive the divisibility facts from the computed exponent as well as prove uniqueness.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The exponent equals the computed valuation exactly when its power divides the input and the next power does not.",
+  "changed_symbols": [
+    "power_div_inv"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients commonly need both directions of a specification to use a computed result."
+}

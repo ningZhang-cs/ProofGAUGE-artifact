@@ -1,0 +1,17 @@
+{
+  "event_id": "IR__marshal_ironsht_specific_v__impl2__lemma_serialize_injective__completion_s1_02",
+  "task": "IR__marshal_ironsht_specific_v__impl2__lemma_serialize_injective",
+  "task_file": "IR__marshal_ironsht_specific_v__impl2__lemma_serialize_injective.rs",
+  "title": "Add a wire-format version byte",
+  "intent": "Emit a version byte before the map payload and update injectivity to account for the new encoding.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The versioned wire encoding remains injective for marshalable maps.",
+  "affected_items": [
+    "map_wire_version",
+    "encode_map_payload",
+    "CKeyHashMap::ghost_serialize",
+    "CKeyHashMap::lemma_serialize_injective"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Versioned payloads allow wire formats to evolve."
+}

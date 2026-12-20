@@ -1,0 +1,17 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -78,11 +78,11 @@
+     pub fn create_full(&mut self)
+         ensures self@ == Set::new(|i: int| 0 <= i < COMMIT_MASK_BITS),
+     {
+-        let mut i = 0;
+-        while i < 8
++        let mut i = 8;
++        while i > 0
+         {
++            i -= 1;
+             self.mask.set(i, !0usize);
+-            i += 1;
+         }
+     }
+ }

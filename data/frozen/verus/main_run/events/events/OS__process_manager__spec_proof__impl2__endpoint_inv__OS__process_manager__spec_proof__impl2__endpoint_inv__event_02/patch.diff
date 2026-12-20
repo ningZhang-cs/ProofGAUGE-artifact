@@ -1,0 +1,26 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -722,7 +722,23 @@
+                     ==> self.thread_dom().contains(self.get_endpoint(e_ptr).queue@[i])
+                     && self.get_thread(self.get_endpoint(e_ptr).queue@[i]).state
+                     == ThreadState::BLOCKED,
++            forall|e_ptr: EndpointPtr|
++                #![trigger self.get_endpoint(e_ptr).queue@.len()]
++                self.endpoint_dom().contains(e_ptr) && self.get_endpoint(e_ptr).queue@.len() > 0
++                    ==> self.thread_dom().contains(self.get_endpoint(e_ptr).queue@[0])
++                    && self.get_thread(self.get_endpoint(e_ptr).queue@[0]).state == ThreadState::BLOCKED,
+     {
++    }
++
++    pub fn endpoint_has_waiters(&self, e_ptr: EndpointPtr) -> (has_waiters: bool)
++        requires self.wf(), self.endpoint_dom().contains(e_ptr),
++        ensures
++            has_waiters == (self.get_endpoint(e_ptr).queue@.len() > 0),
++            has_waiters ==> self.thread_dom().contains(self.get_endpoint(e_ptr).queue@[0])
++                && self.get_thread(self.get_endpoint(e_ptr).queue@[0]).state == ThreadState::BLOCKED,
++    {
++        proof { self.endpoint_inv(); }
++        self.get_endpoint(e_ptr).queue.len() > 0
+     }
+ 
+ }

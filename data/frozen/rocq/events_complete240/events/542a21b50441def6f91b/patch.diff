@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -157,7 +157,9 @@
+ apply ord_le_sup.
+ Qed.
+ 
++Definition ord_lt_or_eq (alpha beta:Ordinal) : Prop :=
++  alpha < beta \/ alpha == beta.
++
+ Lemma ord_lt_le: forall alpha beta:Ordinal,
+-  alpha < beta -> alpha <= beta.
+-Proof.
+-Admitted.
++  ord_lt_or_eq alpha beta -> alpha <= beta.
++Proof. Admitted.

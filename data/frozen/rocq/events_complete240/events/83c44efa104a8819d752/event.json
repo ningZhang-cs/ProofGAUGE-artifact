@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__PowerDiv__power_div_inv__event_02",
+  "task_id": "bertrand__theories__PowerDiv__power_div_inv",
+  "title": "Check the proposed exponent at runtime",
+  "intent": "Add a checked lookup that rejects a candidate when its next power still divides the input, and specify successful lookups.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For a valid positive input and base, a successful lookup returns the candidate exactly when the candidate is maximal.",
+  "changed_symbols": [
+    "power_div_checked",
+    "power_div_inv"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A checked API can reject candidates that are demonstrably not maximal before returning a valuation."
+}

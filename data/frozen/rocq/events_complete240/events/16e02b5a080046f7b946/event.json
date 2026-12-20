@@ -1,0 +1,16 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qpositive_plus_mult__Qpositive_mult_assoc__event_04",
+  "task_id": "qarith_stern_brocot__theories__Qpositive_plus_mult__Qpositive_mult_assoc",
+  "title": "Represent products as nonempty factor sequences",
+  "intent": "Store products as nonempty sequences of positive factors so concatenation can defer expensive canonical multiplication. Preserve associativity of the product representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Combining nonempty factor sequences is associative and their factors can be evaluated with the existing positive multiplication.",
+  "changed_symbols": [
+    "Qpositive_factors",
+    "Qpositive_factors_mult",
+    "Qpositive_factors_value",
+    "Qpositive_mult_assoc"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A nonempty factor sequence supports deferred normalization without introducing an invalid empty positive product."
+}

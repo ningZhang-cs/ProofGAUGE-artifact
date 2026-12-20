@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -202,7 +202,10 @@
+ assumption.
+ Qed.
+ 
+-Lemma Finite_ens_type: forall {X:Type} (S:Ensemble X),
+-  Finite _ S -> FiniteT { x:X | In S x }.
+-Proof.
+-Admitted.
++Definition route_value {X Y:Type} (accept:X -> bool) (f:X -> Y) (x:X) : option Y :=
++  if accept x then Some (f x) else None.
++
++Lemma Finite_ens_type: forall {X Y:Type} (S:Ensemble X)
++  (accept:X -> bool) (f:X -> Y),
++  Finite _ S -> FiniteT {y:option Y | In (Im S (route_value accept f)) y}.
++Proof. Admitted.

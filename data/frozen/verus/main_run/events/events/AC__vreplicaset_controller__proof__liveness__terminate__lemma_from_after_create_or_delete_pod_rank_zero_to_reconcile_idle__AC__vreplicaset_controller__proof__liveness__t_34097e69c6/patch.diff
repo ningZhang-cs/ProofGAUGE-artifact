@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -4527,6 +4527,10 @@
+             .leads_to(lift_state(|s: ClusterState| !s.ongoing_reconciles(controller_id).contains_key(vrs.object_ref())))),
+         spec.entails(lift_state(after_delete_pod_rank(controller_id, vrs, 0))
+             .leads_to(lift_state(|s: ClusterState| !s.ongoing_reconciles(controller_id).contains_key(vrs.object_ref())))),
++        spec.entails(lift_state(after_create_pod_rank(controller_id, vrs, 1))
++            .leads_to(lift_state(Cluster::reconcile_idle(controller_id, vrs.object_ref())))),
++        spec.entails(lift_state(after_delete_pod_rank(controller_id, vrs, 1))
++            .leads_to(lift_state(Cluster::reconcile_idle(controller_id, vrs.object_ref())))),
+ {
+ }
+ 

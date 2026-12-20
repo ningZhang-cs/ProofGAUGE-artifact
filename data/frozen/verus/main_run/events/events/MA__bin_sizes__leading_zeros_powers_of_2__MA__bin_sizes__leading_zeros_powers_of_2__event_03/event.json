@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__leading_zeros_powers_of_2__event_03",
+  "task": "MA__bin_sizes__leading_zeros_powers_of_2",
+  "task_file": "MA__bin_sizes__leading_zeros_powers_of_2.rs",
+  "title": "Support the zero sentinel",
+  "intent": "Allow zero as an input using exponent 64 as its sentinel and specify its leading-zero count.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Zero with sentinel 64 has 64 leading zeros; powers of two retain the original result.",
+  "affected_items": [
+    "leading_zeros_powers_of_2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers often reserve a sentinel to represent an empty size or missing power."
+}

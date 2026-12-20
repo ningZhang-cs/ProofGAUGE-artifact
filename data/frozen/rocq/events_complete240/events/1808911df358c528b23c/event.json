@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__helly__ltn_subn__event_03",
+  "task_id": "graph_theory__theories__core__helly__ltn_subn",
+  "title": "Support equality before a positive deduction",
+  "intent": "Allow the input to equal its upper bound when the deduction and bound are positive, including saturating subtraction.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "If n <= m, 0 < o, and 0 < m, then n - o < m.",
+  "changed_symbols": [
+    "ltn_subn"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers often start at full capacity and reduce it by a positive amount, including deductions larger than the current amount."
+}

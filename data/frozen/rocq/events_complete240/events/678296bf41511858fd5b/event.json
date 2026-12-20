@@ -1,0 +1,13 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qquadratic__Qquadratic_11__event_03",
+  "task_id": "qarith_stern_brocot__theories__Qquadratic__Qquadratic_11",
+  "title": "Support a zero second operand",
+  "intent": "Extend the positive-first-operand extraction to handle a zero second operand as well as positive and negative operands.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The extracted condition is homographic at zero and quadratic with the appropriate signs for nonzero inputs. ",
+  "changed_symbols": [
+    "Qquadratic_11"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A caller-facing denominator interface must evolve as rational arithmetic support and coefficient handling change."
+}

@@ -1,0 +1,19 @@
+{
+  "event_id": "OS__process_manager__container_tree__in_child_imply_in_subtree__event_04",
+  "task": "OS__process_manager__container_tree__in_child_imply_in_subtree",
+  "task_file": "OS__process_manager__container_tree__in_child_imply_in_subtree.rs",
+  "title": "Store descendants in a sequence",
+  "intent": "Replace the ghost descendant set with a duplicate-free sequence, preserving descendant membership semantics.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A listed child is present in the duplicate-free descendant sequence.",
+  "affected_items": [
+    "Container::descendant_seq",
+    "container_perms_wf",
+    "container_subtree_set_wf",
+    "container_uppertree_seq_wf",
+    "container_subtree_set_exclusive",
+    "in_child_imply_in_subtree"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An ordered descendant view can support deterministic traversal and serialization while retaining membership checks."
+}

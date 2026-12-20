@@ -1,0 +1,34 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -60,16 +60,31 @@
+     }
+ }
+ 
++/// Clamp a requested version to the latest version available to a reader.
++pub open spec fn clamp_version_spec(requested: nat, available: nat) -> nat {
++    if requested <= available { requested } else { available }
++}
++
++pub fn clamp_version(requested: u64, available: u64) -> (result: u64)
++    ensures result as nat == clamp_version_spec(requested as nat, available as nat),
++{
++    if requested <= available { requested } else { available }
++}
++
+ pub proof fn compute_nrstate_at_version_preserves<DT: Dispatch>(
+     a: Map<LogIdx, LogEntry<DT>>,
+     b: Map<LogIdx, LogEntry<DT>>,
+     version: LogIdx,
++    requested: LogIdx,
+ )
+     requires
+         forall|i| 0 <= i < version ==> a.contains_key(i),
+         forall|i| 0 <= i < version ==> a[i] == b[i],
+     ensures
+         compute_nrstate_at_version(a, version) == compute_nrstate_at_version(b, version),
++        compute_nrstate_at_version(a, clamp_version_spec(requested, version))
++            == compute_nrstate_at_version(b, clamp_version_spec(requested, version)),
++    decreases version,
+ {
+ }
+ }

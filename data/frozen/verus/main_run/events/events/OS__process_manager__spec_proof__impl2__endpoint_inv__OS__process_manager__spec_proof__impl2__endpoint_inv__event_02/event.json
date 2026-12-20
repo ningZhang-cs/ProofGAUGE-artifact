@@ -1,0 +1,15 @@
+{
+  "event_id": "OS__process_manager__spec_proof__impl2__endpoint_inv__event_02",
+  "task": "OS__process_manager__spec_proof__impl2__endpoint_inv",
+  "task_file": "OS__process_manager__spec_proof__impl2__endpoint_inv.rs",
+  "title": "Report whether an endpoint has waiters",
+  "intent": "Add an executable endpoint_has_waiters query and expose the blocked queue head through endpoint_inv.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The query returns whether the endpoint queue is nonempty and a positive result identifies a live blocked head.",
+  "affected_items": [
+    "ProcessManager::endpoint_has_waiters",
+    "ProcessManager::endpoint_inv"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A scheduler or IPC fast path needs a verified way to check for blocked peers."
+}

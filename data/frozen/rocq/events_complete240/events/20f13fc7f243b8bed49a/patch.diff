@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -360,7 +360,10 @@
+ 
+ (** Majoration of the product of primes *)
+ 
++Definition prime_dirac_from (cutoff x : nat) : nat :=
++  if x <? cutoff then 1 else prime_dirac x.
++
+ Theorem prod_prime_lt :
+- forall n : nat, 1 < n -> prod_nm 0 n (fun x => prime_dirac x) < power 4 n.
+-Proof.
+-Admitted.
++ forall cutoff n : nat, 1 < n ->
++  prod_nm 0 n (prime_dirac_from cutoff) < power 4 n.
++Proof. Admitted.

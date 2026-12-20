@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__lemma_map_distribute__event_01",
+  "task": "MA__commit_mask__lemma_map_distribute",
+  "task_file": "MA__commit_mask__lemma_map_distribute.rs",
+  "title": "Distribute images over three-way unions",
+  "intent": "Extend the distribution contract to cover a third input set, so callers can combine three commit groups in one step.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The image of a three-way union equals the union of the three images.",
+  "affected_items": [
+    "lemma_map_distribute"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Commit masks may be accumulated from three independent sources."
+}

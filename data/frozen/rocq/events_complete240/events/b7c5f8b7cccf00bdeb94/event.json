@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__Gcd__gcd_correct__event_03",
+  "task_id": "bertrand__theories__Gcd__gcd_correct",
+  "title": "Represent the undefined zero-zero case explicitly",
+  "intent": "Provide an optional GCD interface that reports the all-zero input separately and returns a certified GCD for all other inputs.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The result is None exactly at (0,0); every Some result satisfies gcd_spec.",
+  "changed_symbols": [
+    "gcd_checked",
+    "gcd_correct"
+  ],
+  "difficulty": "small",
+  "why_realistic": "An API consumer may require a positive GCD and must distinguish the degenerate pair."
+}

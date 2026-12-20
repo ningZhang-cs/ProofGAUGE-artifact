@@ -1,0 +1,19 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -70,13 +70,13 @@
+     pub fn all_set(&self, other: &CommitMask) -> (res: bool)
+         ensures res == other@.subset_of(self@)
+     {
+-        let mut i = 0;
+-        while i < 8
++        let mut i = 8;
++        while i > 0
+         {
++            i = i - 1;
+             if self.mask[i] & other.mask[i] != other.mask[i] {
+                 return false;
+             }
+-            i = i + 1;
+         }
+         return true;
+     }

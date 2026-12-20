@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -27,6 +27,9 @@
+ intuition.
+ Qed.
+ 
+-Theorem Contradict3 : forall a : Prop, a -> ~ ~ a.
++Definition double_negation_check (value : bool) : bool :=
++  negb (negb value).
++
++Theorem Contradict3 : forall value : bool, double_negation_check value = value.
+ Proof.
+ Admitted.

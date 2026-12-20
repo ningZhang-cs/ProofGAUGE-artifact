@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -141,6 +141,8 @@
+ Qed.
+ 
+ Lemma minor_map_comp (G H K : sgraph) (f : G -> option H) (g : H -> option K) :
+-  minor_map f -> minor_map g -> minor_map (obind g \o f).
++  minor_map f -> minor_map g ->
++  minor_map (obind g \o f) /\
++  (forall z : K, exists y : H, exists x : G, f x = Some y /\ g y = Some z).
+ Proof.
+ Admitted.

@@ -1,0 +1,52 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -184,7 +184,7 @@
+ 
+ pub struct WriteRestrictedPersistentMemorySubregion {
+     start_: u64,
+-    len_: Ghost<nat>,
++    end_: Ghost<nat>,
+     constants_: Ghost<PersistentMemoryConstants>,
+     initial_region_view_: Ghost<PersistentMemoryRegionView>,
+     is_writable_absolute_addr_fn_: Ghost<spec_fn(int) -> bool>,
+@@ -199,8 +199,12 @@
+         self.start_ as nat
+     }
+ 
++    pub closed spec fn end(self) -> nat {
++        self.end_@
++    }
++
+     pub closed spec fn len(self) -> nat {
+-        self.len_@
++        (self.end() - self.start()) as nat
+     }
+ 
+     pub closed spec fn initial_region_view(self) -> PersistentMemoryRegionView {
+@@ -234,7 +238,8 @@
+         &&& wrpm.constants() == self.constants()
+         &&& wrpm@.len() == self.initial_region_view().len()
+         &&& self.initial_region_view().len() <= u64::MAX
+-        &&& self.start() + self.len() <= wrpm@.len()
++        &&& self.start() <= self.end()
++        &&& self.end() <= wrpm@.len()
+         &&& self.view(wrpm).len() == self.len()
+         &&& views_differ_only_where_subregion_allows(
+             self.initial_region_view(),
+@@ -290,6 +295,7 @@
+             result.constants() == wrpm.constants(),
+             result.start() == start,
+             result.len() == len,
++            result.end() == start + len,
+             result.initial_region_view() == wrpm@,
+             result.is_writable_absolute_addr_fn() == is_writable_absolute_addr_fn,
+             result.view(wrpm) == result.initial_subregion_view(),
+@@ -301,7 +307,7 @@
+         let ghost self_ghost3: spec_fn(int) -> bool = arbitrary(); // TODO - replace with correct value
+         let result = Self {
+             start_: start,
+-            len_: Ghost(self_ghost0),
++            end_: Ghost(self_ghost0),
+             constants_: Ghost(self_ghost1),
+             initial_region_view_: Ghost(self_ghost2),
+             is_writable_absolute_addr_fn_: Ghost(self_ghost3),

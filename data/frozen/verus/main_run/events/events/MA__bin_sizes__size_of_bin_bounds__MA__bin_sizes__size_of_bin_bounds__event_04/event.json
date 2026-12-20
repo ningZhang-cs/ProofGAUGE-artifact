@@ -1,0 +1,16 @@
+{
+  "event_id": "MA__bin_sizes__size_of_bin_bounds__event_04",
+  "task": "MA__bin_sizes__size_of_bin_bounds",
+  "task_file": "MA__bin_sizes__size_of_bin_bounds.rs",
+  "title": "Represent bin sizes in pointer-sized words",
+  "intent": "Factor the size-class specification into a word count and byte conversion, and expose their relationship in the bounds lemma.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Each valid bin retains its prior byte size and the bounds lemma establishes its exact word-to-byte conversion.",
+  "affected_items": [
+    "bin_size_words",
+    "size_of_bin",
+    "size_of_bin_bounds"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A word-count representation lets allocator calculations share the same size-class model without repeating byte conversion."
+}

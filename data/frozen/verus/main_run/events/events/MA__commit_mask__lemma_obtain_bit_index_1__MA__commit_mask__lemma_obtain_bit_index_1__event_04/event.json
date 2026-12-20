@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__commit_mask__lemma_obtain_bit_index_1__event_04",
+  "task": "MA__commit_mask__lemma_obtain_bit_index_1",
+  "task_file": "MA__commit_mask__lemma_obtain_bit_index_1.rs",
+  "title": "Represent bit membership by shifting",
+  "intent": "Define bit membership using a right shift and low-bit test with an explicit index bound.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The lemma returns an in-range index whose shifted low bit is one.",
+  "affected_items": [
+    "is_bit_set",
+    "lemma_obtain_bit_index_1"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Shift-and-test membership aligns the specification with consumers that inspect bit fields."
+}

@@ -1,0 +1,16 @@
+{
+  "event_id": "AL__or_leads_to_combine__event_03",
+  "task": "AL__or_leads_to_combine",
+  "task_file": "AL__or_leads_to_combine.rs",
+  "title": "Support bounded progress including zero delay",
+  "intent": "Combine two progress guarantees with the same inclusive time bound, including an immediate zero-step outcome. Preserve the unbounded progress conclusion.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Combine two progress guarantees with the same inclusive time bound, including an immediate zero-step outcome. Preserve the unbounded progress conclusion.",
+  "affected_items": [
+    "eventually_within",
+    "leads_to_within",
+    "or_leads_to_combine"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Time-bounded response guarantees must cover immediate responses and provide the original unbounded guarantee."
+}

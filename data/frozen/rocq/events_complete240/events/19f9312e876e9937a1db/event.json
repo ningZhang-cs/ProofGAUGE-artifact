@@ -1,0 +1,13 @@
+{
+  "event_id": "math_classes__varieties__monoids__encode_morphism_only__event_01",
+  "task_id": "math_classes__varieties__monoids__encode_morphism_only",
+  "title": "Expose operation preservation in the morphism contract",
+  "intent": "Expose the unit and multiplication preservation equations alongside the universal-algebra morphism so callers can use them directly.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The result supplies the homomorphism and both specialized preservation equations.",
+  "changed_symbols": [
+    "encode_morphism_only"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Monoid encodings are used at API boundaries, where callers need stable contracts and support for common map constructions."
+}

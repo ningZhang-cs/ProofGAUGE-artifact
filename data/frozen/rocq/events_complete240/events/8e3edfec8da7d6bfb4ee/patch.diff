@@ -1,0 +1,52 @@
+--- base_task.v
++++ changed_task.v
+@@ -17,6 +17,7 @@
+   | TVar: nat -> term
+   | TAbs: term -> term
+   | TApp: term -> term -> term
++  | TLet: term -> term -> term
+   | TTyAbs: term -> term
+   | TTyApp: term -> term.
+ 
+@@ -36,6 +37,8 @@
+       TAbs (traverse_term f (1 + l) t)
+   | TApp t1 t2 =>
+       TApp (traverse_term f l t1) (traverse_term f l t2)
++  | TLet t1 t2 =>
++      TLet (traverse_term f l t1) (traverse_term f (1 + l) t2)
+   | TTyAbs t =>
+       TTyAbs (traverse_term f l t)
+   | TTyApp t =>
+@@ -80,6 +83,13 @@
+       forall t1 t2,
+       red (TApp (TAbs t1) t2)
+           (subst t2 0 t1)
++  | RedLet:
++      forall t1 t2,
++      red (TLet t1 t2) (subst t1 0 t2)
++  | RedContextTLetBound:
++      forall t1 t2 body, red t1 t2 -> red (TLet t1 body) (TLet t2 body)
++  | RedContextTLetBody:
++      forall bound t1 t2, red t1 t2 -> red (TLet bound t1) (TLet bound t2)
+   | RedTyBeta:
+       forall t,
+       red (TTyApp (TTyAbs t)) t
+@@ -178,6 +188,11 @@
+       j E t1 (TyArrow T1 T2) ->
+       j E t2 T1 ->
+       j E (TApp t1 t2) T2
++  | JLet:
++      forall E t1 t2 T1 T2,
++      j E t1 T1 ->
++      j (insert 0 T1 E) t2 T2 ->
++      j E (TLet t1 t2) T2
+   | JTyAbs:
+       forall E t T,
+       j (map (shift 0) E) t T ->
+@@ -201,5 +216,4 @@
+   forall x U E',
+   insert x U E = E' ->
+   j E' (shift x t) T.
+-Proof.
+-Admitted.
++Proof. Admitted.

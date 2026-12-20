@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -136,6 +136,11 @@
+ discriminate H1.
+ Qed.
+ 
+-Lemma P_neq_not_P: forall (P:Prop), P <> ~P.
++Definition selected_prop {X:Type} (P:X -> Prop) (fallback:Prop)
++  (index:option X) : Prop :=
++  match index with Some x => P x | None => fallback end.
++
++Lemma P_neq_not_P: forall (X:Type) (P:X -> Prop) (fallback:Prop)
++  (index:option X), selected_prop P fallback index <> ~ selected_prop P fallback index.
+ Proof.
+ Admitted.

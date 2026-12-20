@@ -1,0 +1,13 @@
+{
+  "event_id": "coqeal__theory__coherent__kerE__event_01",
+  "task_id": "coqeal__theory__coherent__kerE",
+  "title": "Expose the kernel membership contract",
+  "intent": "Replace the representation-specific equality with a decision procedure contract for arbitrary matrices of candidate kernel rows.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Modular-kernel divisibility holds exactly when the candidate annihilates the input matrix.",
+  "changed_symbols": [
+    "kerE"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients need a stable membership contract without depending on the particular chosen generating matrix."
+}

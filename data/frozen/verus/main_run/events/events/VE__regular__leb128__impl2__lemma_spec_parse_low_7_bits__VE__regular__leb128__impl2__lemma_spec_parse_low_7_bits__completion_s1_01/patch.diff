@@ -1,0 +1,10 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -106,6 +106,7 @@
+             self.spec_parse(s) matches Some((_, x)) ==> {
+                 let s0 = s[0];
+                 take_low_7_bits!(x) == take_low_7_bits!(s0)
++                && (is_high_8_bit_set!(s0) ==> x >= 128)
+             },
+     {
+     }

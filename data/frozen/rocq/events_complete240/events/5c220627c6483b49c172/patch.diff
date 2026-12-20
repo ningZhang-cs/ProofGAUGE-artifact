@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -116,11 +116,12 @@
+ (* The singleton set  *)
+ (* Note that we could define it directly using the base type Un *)
+ 
+-Definition Sing (E : Ens) := Paire E E.
++Definition SingWithEmpty (E : Ens) := Paire E Vide.
+ 
+ 
+ (* The axioms  *)
+ 
+-Theorem IN_Sing : forall E : Ens, IN E (Sing E).
++Theorem IN_Sing : forall E X : Ens,
++  IN X (SingWithEmpty E) <-> EQ X E \/ EQ X Vide.
+ Proof.
+ Admitted.

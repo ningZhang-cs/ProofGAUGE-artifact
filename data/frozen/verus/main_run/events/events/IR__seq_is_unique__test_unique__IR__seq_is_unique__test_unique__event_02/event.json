@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__seq_is_unique__test_unique__event_02",
+  "task": "IR__seq_is_unique__test_unique",
+  "task_file": "IR__seq_is_unique__test_unique.rs",
+  "title": "Avoid duplicate comparisons",
+  "intent": "Compare each endpoint only with earlier endpoints, avoiding self-comparisons and repeated pairs.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The checker retains its exact uniqueness result while making at most one comparison per unordered pair.",
+  "affected_items": [
+    "test_unique"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Duplicate pair checks waste work in a quadratic scan."
+}

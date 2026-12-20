@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -120,8 +120,10 @@
+ Qed.
+   (* todo: clean up ring in the same way *)
+ 
++Definition PackedMorphism `{InVariety theory x} `{InVariety theory y} :=
++  { f : ∀ s, x s → y s | HomoMorphism theory x y f }.
++
+ Lemma decode_morphism_and_ops
+-  `{InVariety theory x} `{InVariety theory y} `{!HomoMorphism theory x y f}:
+-    SemiRing_Morphism (f tt).
+-Proof.
+-Admitted.
++  `{InVariety theory x} `{InVariety theory y} (m : @PackedMorphism x _ _ _ y _ _ _):
++    SemiRing_Morphism (proj1_sig m tt).
++Proof. Admitted.

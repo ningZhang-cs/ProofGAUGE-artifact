@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__FiniteTypes__inj_finite__event_03",
+  "task_id": "zorns_lemma__FiniteTypes__inj_finite",
+  "title": "Finite injection on a restricted domain",
+  "intent": "Support injections that are only valid on a selected subset of inputs.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The selected subtype is finite when its image in the finite codomain is decidable.",
+  "changed_symbols": [
+    "inj_finite"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need this domain or interface when reusing finiteness results in larger developments."
+}

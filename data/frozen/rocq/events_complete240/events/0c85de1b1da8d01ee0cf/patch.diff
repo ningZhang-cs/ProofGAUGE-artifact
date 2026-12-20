@@ -1,0 +1,33 @@
+--- base_task.v
++++ changed_task.v
+@@ -83,7 +83,7 @@
+ (** ** Language-Theoretic Interpretation *)
+ 
+ Section Language.
+-  Variables (char : finType).
++  Context (char : finType).
+ 
+   Definition I_of n (v : seq (n.-tuple bool)) : valuation :=
+     fun X => [seq i <- iota 0 (size v) | nth false (nth [tuple of nseq n false] v i) X].
+@@ -466,6 +466,19 @@
+ Corollary satisfies_dec I s : decidable (satisfies I s).
+ Proof. apply: dec_iff (vec_of_valP I s).  exact: decP (nfa_of_form_correct _ _). Qed.
+ 
+-Corollary mso_dec s : decidable (exists I, satisfies I s).
++Lemma mso_satisfiable_dec s : decidable (exists I, satisfies I s).
+ Proof.
+-Admitted.
++  apply: (dec_iff (dfa_inhab (nfa_to_dfa (nfa_of_form (bound s) s)))).
++  split.
++  - move=> [I HI]. exists (vec_of_val I (bound s)).
++    rewrite -nfa_to_dfa_correct. apply/nfa_of_form_correct.
++    exact: (proj1 (vec_of_valP I s) HI).
++  - move=> [v Hv]. exists (I_of v).
++    apply/nfa_of_form_correct. by rewrite nfa_to_dfa_correct.
++Qed.
++
++Definition tracks_valuation n (tracks : n.-tuple (seq nat)) : valuation :=
++  fun X => nth [::] tracks X.
++
++Corollary mso_dec s : decidable (exists tracks : (bound s).-tuple (seq nat), satisfies (tracks_valuation tracks) s).
++Proof. Admitted.

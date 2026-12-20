@@ -1,0 +1,20 @@
+--- base_task.v
++++ changed_task.v
+@@ -92,7 +92,13 @@
+ Lemma S_nat_1_plus x : S x ≡ 1 + x.
+ Proof. reflexivity. Qed.
+ 
+-Lemma nat_induction (P : nat → Prop) :
+-  P 0 → (∀ n, P n → P (1 + n)) → ∀ n, P n.
+-Proof.
+-Admitted.
++Fixpoint nat_advance (steps start : nat) : nat :=
++  match steps with
++  | O => start
++  | S steps' => S (nat_advance steps' start)
++  end.
++
++Lemma nat_induction (P : nat → Prop) (start : nat) :
++  P start → (∀ n, P n → P (1 + n)) →
++  ∀ steps, P (nat_advance steps start).
++Proof. Admitted.

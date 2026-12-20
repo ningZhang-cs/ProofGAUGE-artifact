@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -58,6 +58,7 @@
+   repeat rewrite <- div_mod_correct; auto with arith.
+ Qed.
+ 
+-Theorem mod_small: forall n m, n < m -> mod n m = n.
+-Proof.
+-Admitted.
++Definition div_result (n m : nat) : nat * nat := (div n m, mod n m).
++
++Theorem mod_small: forall n m, n < m -> div_result n m = (0, n).
++Proof. Admitted.

@@ -1,0 +1,10 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -9,6 +9,7 @@
+     ensures
+         0 <= i < s1.len(),
+         s1[i] != s2[i],
++        forall|j: int| 0 <= j < i ==> s1[j] == s2[j],
+ {
+     proof_from_false() // TODO - replace with correct value
+ }

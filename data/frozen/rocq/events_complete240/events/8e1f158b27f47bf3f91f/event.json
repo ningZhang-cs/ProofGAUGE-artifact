@@ -1,0 +1,14 @@
+{
+  "event_id": "reglang__theories__wmso__prj_glue__event_02",
+  "task_id": "reglang__theories__wmso__prj_glue",
+  "title": "Trim projected words to the input length",
+  "intent": "Provide a projection operation that discards the synthetic tail introduced by glue.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The length-bounded projection of a glued word recovers the original word.",
+  "changed_symbols": [
+    "prj0_prefix",
+    "prj_glue"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Projection clients need a reliable interface when translating quantified formulas and handling padded words."
+}

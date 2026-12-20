@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__Check128__prime_between_correct__event_04",
+  "task_id": "bertrand__theories__Check128__prime_between_correct",
+  "title": "Return the prime witness",
+  "intent": "Replace the Boolean result with an optional prime witness.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Some p carries an in-range prime; None certifies that the closed interval contains no prime.",
+  "changed_symbols": [
+    "prime_between",
+    "prime_between_correct"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A search API can evolve as callers need clearer interval semantics and usable guarantees."
+}

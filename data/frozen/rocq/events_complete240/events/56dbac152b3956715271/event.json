@@ -1,0 +1,14 @@
+{
+  "event_id": "dblib__src__DemoImplicitSystemF__type_preservation__event_04",
+  "task_id": "dblib__src__DemoImplicitSystemF__type_preservation",
+  "title": "Hide typing derivation heights",
+  "intent": "Expose an unindexed typing predicate and state preservation through that public interface.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A reduction preserves has_type without clients managing derivation indices.",
+  "changed_symbols": [
+    "has_type",
+    "type_preservation"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An API can hide bookkeeping indices that are irrelevant to clients."
+}

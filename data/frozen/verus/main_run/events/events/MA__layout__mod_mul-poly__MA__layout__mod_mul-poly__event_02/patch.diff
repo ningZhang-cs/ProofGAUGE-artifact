@@ -1,0 +1,20 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -5,10 +5,13 @@
+ 
+ verus! {
+ 
+-pub proof fn mod_mul(a: int, b: int, c: int)
+-    requires b % c == 0, c != 0
+-    ensures (a * b) % c == 0,
++pub fn mod_mul(a: u32, b: u32, c: u32) -> (product: u64)
++    requires c > 0, b % c == 0
++    ensures product as int == (a as int) * (b as int),
++            (product as int) % (c as int) == 0,
+ {
+-}
++    let product = (a as u64) * (b as u64);
+ 
++    product
++}
+ }

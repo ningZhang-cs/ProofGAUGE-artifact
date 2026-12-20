@@ -1,0 +1,13 @@
+{
+  "event_id": "fourcolor__theories__kempetree__ctree_max_size_proper__event_01",
+  "task_id": "fourcolor__theories__kempetree__ctree_max_size_proper",
+  "title": "Expose the empty-tree characterization",
+  "intent": "Strengthen the size bound contract so clients can also detect exactly when a proper tree has size zero.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every proper tree is bounded by its height capacity, and its size is zero exactly when it is empty.",
+  "changed_symbols": [
+    "ctree_max_size_proper"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Tree-processing clients benefit from a stable, explicit contract for this form of size query."
+}

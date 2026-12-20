@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -53,7 +53,7 @@
+         forall |elt| #[trigger] prev_vals.contains(elt) ==> exists |j| 0 <= j < k && m[j] == elt,
+     ensures 
+         m.dom().contains(dup2),
+-        exists |dup1| #![auto] dup1 != dup2 && m.dom().contains(dup1) && 0 <= dup1 < len && m[dup1] == m[dup2],
++        exists |dup1: nat| #![auto] dup1 < dup2 && m.dom().contains(dup1) && 0 <= dup1 < len && m[dup1] == m[dup2],
+ {
+     proof_from_false() // TODO: replace with appropriate return value
+ }

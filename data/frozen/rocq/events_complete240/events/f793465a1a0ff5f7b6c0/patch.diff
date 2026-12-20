@@ -1,0 +1,20 @@
+--- base_task.v
++++ changed_task.v
+@@ -126,8 +126,13 @@
+ apply rltDef2; auto with stalmarck.
+ Qed.
+ 
++(** Evaluate a literal using a fallback value beyond the prefix. *)
++Definition boundedRZEval (n : rNat) (fallback : bool)
++  (f : rNat -> bool) (p : rZ) : bool :=
++  rZEval (extendFun n f fallback) p.
++
+ Lemma equalBeforerZEval :
+- forall (f g : rNat -> bool) (n : rNat) (p : rZ),
+- rVlt p n -> equalBefore n f g -> rZEval f p = rZEval g p.
+-Proof.
+-Admitted.
++ forall (f g : rNat -> bool) (n : rNat) (fallback : bool) (p : rZ),
++ equalBefore n f g ->
++ boundedRZEval n fallback f p = boundedRZEval n fallback g p.
++Proof. Admitted.

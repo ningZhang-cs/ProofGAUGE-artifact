@@ -1,0 +1,20 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -719,12 +719,13 @@
+             src.abstractable(),
+             outbound_packet_seq_is_valid(old(packets)@),
+             outbound_packet_seq_has_correct_srcs(old(packets)@, src@),
+-            self.send_state@.contains_key(dst@),
+             Self::packets_are_valid_messages(old(packets)@),
+         ensures
+-            packets@.map_values(|p: CPacket| p@).to_set() == old(packets)@.map_values(
+-                |p: CPacket| p@,
+-            ).to_set() + self@.un_acked_messages_for_dest(src@, dst@),
++            self.send_state@.contains_key(dst@) ==>
++                packets@.map_values(|p: CPacket| p@).to_set() == old(packets)@.map_values(
++                    |p: CPacket| p@,
++                ).to_set() + self@.un_acked_messages_for_dest(src@, dst@),
++            !self.send_state@.contains_key(dst@) ==> packets@ == old(packets)@,
+             outbound_packet_seq_is_valid(packets@),
+             outbound_packet_seq_has_correct_srcs(packets@, src@),
+             Self::packets_are_valid_messages(packets@),

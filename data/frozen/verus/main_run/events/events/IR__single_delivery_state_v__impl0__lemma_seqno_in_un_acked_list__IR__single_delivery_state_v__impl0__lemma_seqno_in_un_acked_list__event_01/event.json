@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__single_delivery_state_v__impl0__lemma_seqno_in_un_acked_list__event_01",
+  "task": "IR__single_delivery_state_v__impl0__lemma_seqno_in_un_acked_list",
+  "task_file": "IR__single_delivery_state_v__impl0__lemma_seqno_in_un_acked_list.rs",
+  "title": "Expose queue entry guarantees",
+  "intent": "Strengthen the sequence-number lemma so callers can also rely on the entry being a message for the requested destination and newer than the acknowledged prefix.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every valid indexed entry has its expected sequence number, is a message for dst, and is newer than the acknowledged prefix.",
+  "affected_items": [
+    "CAckState::lemma_seqno_in_un_acked_list"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers of the queue need destination and ordering facts without repeating invariant unpacking."
+}

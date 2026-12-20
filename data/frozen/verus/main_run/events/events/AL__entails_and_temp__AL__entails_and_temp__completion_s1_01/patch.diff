@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -60,7 +60,7 @@
+ pub proof fn entails_and_temp<T>(spec: TempPred<T>, p: TempPred<T>, q: TempPred<T>)
+     requires
+         spec.entails(p),
+-        spec.entails(q),
++        spec.and(p).entails(q),
+     ensures spec.entails(p.and(q)),
+ {
+ }

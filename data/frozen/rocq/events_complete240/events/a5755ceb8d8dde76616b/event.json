@@ -1,0 +1,14 @@
+{
+  "event_id": "graph_theory__theories__core__minor__minor_map_comp__event_04",
+  "task_id": "graph_theory__theories__core__minor__minor_map_comp",
+  "title": "Bundle composable minor maps",
+  "intent": "Represent the two partial maps and their validity proofs as a reusable chain record.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Every chain of two minor maps has a valid composite.",
+  "changed_symbols": [
+    "minor_map_comp",
+    "minor_map_chain"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Bundling data and invariants makes chains easier to pass through graph-minor algorithms."
+}

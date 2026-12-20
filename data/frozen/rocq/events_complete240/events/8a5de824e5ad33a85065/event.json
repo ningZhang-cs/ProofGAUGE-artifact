@@ -1,0 +1,15 @@
+{
+  "event_id": "bertrand__theories__Gcd__gcd_correct__event_04",
+  "task_id": "bertrand__theories__Gcd__gcd_correct",
+  "title": "Bundle the GCD result with its specification",
+  "intent": "Expose the GCD computation as a certified dependent pair, with the numeric gcd retained as its projection.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The certified result carries its gcd_spec proof and the projected value satisfies the same relation.",
+  "changed_symbols": [
+    "gcd_certified",
+    "gcd",
+    "gcd_correct"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A certified result avoids separating an algorithm output from evidence needed by downstream clients."
+}

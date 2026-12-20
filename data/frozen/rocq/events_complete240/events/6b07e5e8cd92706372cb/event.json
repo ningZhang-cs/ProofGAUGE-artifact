@@ -1,0 +1,13 @@
+{
+  "event_id": "buchberger__theories__ListProps__rev_in__event_02",
+  "task_id": "buchberger__theories__ListProps__rev_in",
+  "title": "Account for the reverse accumulator",
+  "intent": "Switch the operation to tail-recursive rev_append and specify membership in its accumulator as well as its input.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "An element occurs in rev_append l acc exactly when it occurs in l or acc.",
+  "changed_symbols": [
+    "rev_in"
+  ],
+  "difficulty": "small",
+  "why_realistic": "An accumulator-based implementation avoids repeated list append while retaining its seeded contents."
+}

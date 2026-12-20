@@ -1,0 +1,10 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -2282,6 +2282,7 @@
+                     va_range@[j as int],
+                 ),
+             ret.1@.len() == va_range.len,
++            ret.1@.no_duplicates(),
+             forall|j: usize|
+                 #![auto]
+                 0 <= j < va_range.len ==> self.get_address_space(

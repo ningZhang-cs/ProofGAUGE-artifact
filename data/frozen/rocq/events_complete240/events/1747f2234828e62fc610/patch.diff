@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -37,6 +37,11 @@
+   f (g x) = h x.
+ Proof. now apply (to_ring_unique_alt (f ∘ g) h). Qed.
+ 
+-Lemma to_ring_self `{Integers Z} (f : Z → Z) `{!SemiRing_Morphism f} x : f x = x.
+-Proof.
+-Admitted.
++Record integer_endomorphism `{Integers Z} := {
++  endomorphism_map : Z → Z;
++  endomorphism_morphism : SemiRing_Morphism endomorphism_map
++}.
++
++Lemma to_ring_self `{Integers Z} (f : integer_endomorphism) x :
++  endomorphism_map f x = x.
++Proof. Admitted.

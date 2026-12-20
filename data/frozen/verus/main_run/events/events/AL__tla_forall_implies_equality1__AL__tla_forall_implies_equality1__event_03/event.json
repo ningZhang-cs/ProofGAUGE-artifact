@@ -1,0 +1,16 @@
+{
+  "event_id": "AL__tla_forall_implies_equality1__event_03",
+  "task": "AL__tla_forall_implies_equality1",
+  "task_file": "AL__tla_forall_implies_equality1.rs",
+  "title": "Support empty bounded index ranges",
+  "intent": "Restrict the temporal rule to natural-number indices below a bound, including a zero bound.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The universal implication over the half-open range equals implication from an existential over that range even when the range is empty.",
+  "affected_items": [
+    "tla_forall_below",
+    "tla_exists_below",
+    "tla_forall_implies_equality1"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Bounded collections and empty batches are common in temporal models."
+}

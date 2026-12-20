@@ -1,0 +1,15 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -41,8 +41,11 @@
+         TempPred::new(|ex: Execution<T>| self.satisfied_by(ex) ==> other.satisfied_by(ex))
+     }
+ 
++    #[verifier::opaque]
+     pub open spec fn leads_to(self, other: Self) -> Self {
+-        always(self.implies(eventually(other)))
++        TempPred::new(|ex: Execution<T>| forall |i: nat|
++            self.satisfied_by(ex.suffix(i)) ==>
++                exists |j: nat| j >= i && #[trigger] other.satisfied_by(ex.suffix(j)))
+     }
+ 
+ }

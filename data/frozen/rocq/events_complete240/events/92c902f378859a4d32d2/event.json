@@ -1,0 +1,14 @@
+{
+  "event_id": "buchberger__theories__Bar__monGRBarAux__event_03",
+  "task_id": "buchberger__theories__Bar__monGRBarAux",
+  "title": "Clamp insertion positions past the end",
+  "intent": "Support insertion at any natural-number offset, appending when the offset exceeds the list length.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Insertion preserves the bar property for every offset, including the empty list and out-of-range offsets.",
+  "changed_symbols": [
+    "insertAt",
+    "monGRBarAux"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Position-based APIs commonly clamp offsets so callers can append without a separate length check."
+}

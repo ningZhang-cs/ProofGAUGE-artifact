@@ -1,0 +1,22 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -4481,7 +4481,6 @@
+     spec: TempPred<ClusterState>, vrs: VReplicaSetView, cluster: Cluster, controller_id: int, n: nat
+ )
+     requires
+-        n > 0,
+         spec.entails(always(lift_action(cluster.next()))),
+         cluster.type_is_installed_in_cluster::<VReplicaSetView>(),
+         cluster.controller_models.contains_pair(controller_id, vrs_controller_model()),
+@@ -4511,7 +4510,10 @@
+             )))),
+     ensures
+         spec.entails(lift_state(after_create_pod_rank(controller_id, vrs, n))
+-            .leads_to(lift_state(after_create_pod_rank(controller_id, vrs, (n - 1) as nat)))),
++            .leads_to(lift_state(if n == 0 {
++                |s: ClusterState| at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::Done)(s)
++                    || at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::Error)(s)
++            } else { after_create_pod_rank(controller_id, vrs, (n - 1) as nat) }))),
+ {
+ }
+ }

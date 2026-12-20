@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__result_bounds_for_smallest_bitting_size__event_03",
+  "task": "MA__bin_sizes__result_bounds_for_smallest_bitting_size",
+  "task_file": "MA__bin_sizes__result_bounds_for_smallest_bitting_size.rs",
+  "title": "Include the last size in range checks",
+  "intent": "Make the range checker and its guarantee include the end size, including singleton ranges.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A successful check covers every size from start through end inclusive.",
+  "affected_items": [
+    "check_bounds_for_smallest_bitting_size",
+    "result_bounds_for_smallest_bitting_size"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Inclusive endpoints let callers check a single size and avoid constructing an exclusive upper bound."
+}

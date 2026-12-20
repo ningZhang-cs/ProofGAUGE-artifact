@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -323,7 +323,10 @@
+ Qed.
+ 
+ 
+-Lemma K4_of_vseparators (G : sgraph) : 
+-  3 < #|G| -> (forall S : {set G}, vseparator S -> 2 < #|S|) -> minor G K4.
++Definition has_small_vseparator (G : sgraph) : bool :=
++  [exists S : {set G}, vseparatorb S && (#|S| <= 2)].
++
++Lemma K4_of_vseparators (G : sgraph) :
++  3 < #|G| -> ~~ has_small_vseparator G -> minor G K4.
+ Proof.
+ Admitted.

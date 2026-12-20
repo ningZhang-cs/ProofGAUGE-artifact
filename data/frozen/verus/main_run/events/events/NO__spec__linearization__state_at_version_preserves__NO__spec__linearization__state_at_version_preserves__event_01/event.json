@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__spec__linearization__state_at_version_preserves__event_01",
+  "task": "NO__spec__linearization__state_at_version_preserves",
+  "task_file": "NO__spec__linearization__state_at_version_preserves.rs",
+  "title": "Preserve state across batch extension",
+  "intent": "Generalize the preservation guarantee to any appended suffix, so a batch of entries can be added without changing earlier versions.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every version within the original log has the same state after appending any suffix.",
+  "affected_items": [
+    "state_at_version_preserves"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Log replication commonly appends several entries at once."
+}

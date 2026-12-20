@@ -1,0 +1,15 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -100,9 +100,10 @@
+ 
+ proof fn result_bounds_for_smallest_bitting_size(size_start:int, size_end:int)
+     ensures
+-        check_bounds_for_smallest_bitting_size(size_start, size_end) ==>
+-            (forall |size| size_start <= size < size_end ==>
++        check_bounds_for_smallest_bitting_size(size_start, size_end) <==>
++            (forall |size: int| size_start <= size < size_end ==>
+                  property_bounds_for_smallest_bitting_size(size)),
++    decreases size_end - size_start,
+ {
+ }
+ 

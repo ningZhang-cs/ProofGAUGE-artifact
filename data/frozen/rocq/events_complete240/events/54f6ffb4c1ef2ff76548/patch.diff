@@ -1,0 +1,41 @@
+--- base_task.v
++++ changed_task.v
+@@ -7,6 +7,7 @@
+ (* The syntax of untyped lambda-terms. *)
+ 
+ Inductive term :=
++  | TUnit: term
+   | TVar: nat -> term
+   | TAbs: term -> term
+   | TApp: term -> term -> term.
+@@ -22,6 +23,7 @@
+ 
+ Fixpoint traverse_term (f : nat -> nat -> term) l t :=
+   match t with
++  | TUnit => TUnit
+   | TVar x =>
+       f l x
+   | TAbs t =>
+@@ -207,12 +209,15 @@
+ (* These types do not contain any variables. They have no binding structure. *)
+ 
+ Inductive ty :=
++  | TyUnit: ty
+   | TyIota: ty
+   | TyArrow: ty -> ty -> ty.
+ 
+ (* The typing judgement of the simply-typed lambda-calculus. *)
+ 
+ Inductive j : env ty -> term -> ty -> Prop :=
++  | JUnit:
++      forall E, j E TUnit TyUnit
+   | JVar:
+       forall E x T,
+       lookup x E = Some T ->
+@@ -254,5 +259,4 @@
+   forall t1,
+   j E t1 T1 ->
+   j E (subst t1 x t2) T2.
+-Proof.
+-Admitted.
++Proof. Admitted.

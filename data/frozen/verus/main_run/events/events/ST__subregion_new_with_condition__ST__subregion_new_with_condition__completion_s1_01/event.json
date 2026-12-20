@@ -1,0 +1,16 @@
+{
+  "event_id": "ST__subregion_new_with_condition__completion_s1_01",
+  "task": "ST__subregion_new_with_condition",
+  "task_file": "ST__subregion_new_with_condition.rs",
+  "title": "Retain the subregion crash-safety condition",
+  "intent": "Expose the crash-safety condition supplied to the subregion constructor as part of the returned subregion’s specification. Guarantee that it is exactly the condition provided by the caller.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The returned subregion exposes a ghost condition accessor equal to the constructor’s condition argument, alongside its existing invariant and metadata guarantees.",
+  "affected_items": [
+    "WriteRestrictedPersistentMemorySubregion",
+    "WriteRestrictedPersistentMemorySubregion::condition",
+    "WriteRestrictedPersistentMemorySubregion::new_with_condition"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients composing verified operations may need to recover the original crash-safety predicate from a subregion without maintaining a separate ghost association."
+}

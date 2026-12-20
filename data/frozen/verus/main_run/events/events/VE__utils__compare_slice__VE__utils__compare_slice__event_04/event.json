@@ -1,0 +1,14 @@
+{
+  "event_id": "VE__utils__compare_slice__event_04",
+  "task": "VE__utils__compare_slice",
+  "task_file": "VE__utils__compare_slice.rs",
+  "title": "Return the first mismatch",
+  "intent": "Replace the boolean result with an optional first mismatch position so callers can report where comparison failed.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Return None for equal slices; otherwise return the first differing byte index or the shorter length when one is a prefix.",
+  "affected_items": [
+    "compare_slice"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Diagnostics and parsers need the location of the first difference, including a missing trailing byte."
+}

@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -119,6 +119,11 @@
+   exists (option_map f) (option_map f^-1); abstract (case => //= x; by rewrite ?bijK ?bijK'). 
+ Defined.
+ 
+-Lemma option_sum_unit {A}: bij (option A) (A+unit).
+-Proof.
+-Admitted.
++Inductive optional_view (A : Type) : Type :=
++| Missing : optional_view A
++| Present : A -> optional_view A.
++Arguments Missing {A}.
++Arguments Present {A} _.
++
++Lemma option_sum_unit {A} : bij (option A) (optional_view A).
++Proof. Admitted.

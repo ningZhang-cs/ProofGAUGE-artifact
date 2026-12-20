@@ -1,0 +1,14 @@
+{
+  "event_id": "NR__spec_t__mmu__rl2__lemma_writes_tso_empty_implies_sbuf_empty__event_01",
+  "task": "NR__spec_t__mmu__rl2__lemma_writes_tso_empty_implies_sbuf_empty",
+  "task_file": "NR__spec_t__mmu__rl2__lemma_writes_tso_empty_implies_sbuf_empty.rs",
+  "title": "Guarantee the writer buffer is drained",
+  "intent": "Strengthen the drain lemma to guarantee that the writer buffer is empty even when the queried valid core is a different core.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Both the queried valid core and the writer have empty store buffers when TSO writes are empty.",
+  "affected_items": [
+    "lemma_writes_tso_empty_implies_sbuf_empty"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A caller synchronizing the writer needs its buffer status without separately establishing writer validity."
+}

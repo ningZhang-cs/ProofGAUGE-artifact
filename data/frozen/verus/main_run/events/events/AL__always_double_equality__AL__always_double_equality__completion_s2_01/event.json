@@ -1,0 +1,20 @@
+{
+  "event_id": "AL__always_double_equality__completion_s2_01",
+  "task": "AL__always_double_equality",
+  "task_file": "AL__always_double_equality.rs",
+  "title": "Check strictly future states in finite traces",
+  "intent": "Add an executable monitor for whether all future states of a finite boolean trace are true, excluding its current state. Update the temporal always operator and its double-application law to match the monitor’s strict-future interpretation.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The monitor ignores index zero, checks every later trace element, and treats positions beyond the trace as true. Applying always twice is equivalent to evaluating always after one step.",
+  "affected_items": [
+    "always",
+    "always_double_equality",
+    "future_all",
+    "trace_execution",
+    "current_is_true",
+    "after_one",
+    "next_index"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A finite-trace runtime monitor often needs to check future events without treating the event currently being processed as a future event; the temporal laws must reflect the same indexing."
+}

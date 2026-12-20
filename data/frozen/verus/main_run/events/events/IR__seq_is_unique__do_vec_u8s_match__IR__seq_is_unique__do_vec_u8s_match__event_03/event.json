@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__seq_is_unique__do_vec_u8s_match__event_03",
+  "task": "IR__seq_is_unique__do_vec_u8s_match",
+  "task_file": "IR__seq_is_unique__do_vec_u8s_match.rs",
+  "title": "Compare suffixes at and beyond the end",
+  "intent": "Allow callers to compare suffixes starting at a supplied offset; offsets beyond either vector are clamped to its end.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Suffixes compare correctly even for an empty vector, an offset at the end, or an offset past the end.",
+  "affected_items": [
+    "suffix_start",
+    "do_vec_u8s_match"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A parser may request the unconsumed data at a cursor that has reached or passed the available input."
+}

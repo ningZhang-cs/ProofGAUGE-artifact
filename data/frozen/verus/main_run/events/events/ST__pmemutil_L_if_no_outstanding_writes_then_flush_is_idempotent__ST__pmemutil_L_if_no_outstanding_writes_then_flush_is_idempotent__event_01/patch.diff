@@ -1,0 +1,15 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -84,10 +84,9 @@
+ pub proof fn lemma_if_no_outstanding_writes_then_flush_is_idempotent(
+     regions_view: PersistentMemoryRegionsView,
+ )
+-    requires
+-        regions_view.no_outstanding_writes(),
+     ensures
+-        regions_view.flush() == regions_view,
++        regions_view.flush().no_outstanding_writes(),
++        regions_view.no_outstanding_writes() ==> regions_view.flush() == regions_view,
+ {
+ }
+ 

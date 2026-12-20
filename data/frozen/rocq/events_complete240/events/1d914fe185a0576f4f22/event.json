@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__arc__prev_iter__event_01",
+  "task_id": "graph_theory__theories__core__arc__prev_iter",
+  "title": "Bound the backward traversal witness",
+  "intent": "Require a witness strictly below the sequence length, so callers can use it as an in-range traversal index.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For a unique sequence containing both endpoints, backward traversal reaches the destination in fewer than size s steps.",
+  "changed_symbols": [
+    "prev_iter"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients need an in-range index for bounded graph walks."
+}

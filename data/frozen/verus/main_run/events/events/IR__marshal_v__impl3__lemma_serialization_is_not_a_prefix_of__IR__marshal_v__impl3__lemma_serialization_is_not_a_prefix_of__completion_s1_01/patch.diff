@@ -1,0 +1,38 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -90,6 +90,17 @@
+     }
+ }
+ 
++// Option values now carry a two-byte header: a format marker followed by a tag.
++pub fn option_header(is_some: bool) -> (header: Vec<u8>)
++    ensures
++        header@ == if is_some { seq![0u8, 1u8] } else { seq![0u8, 0u8] },
++{
++    let mut header = Vec::new();
++    header.push(0);
++    header.push(if is_some { 1 } else { 0 });
++    header
++}
++
+ impl<T: Marshalable> Marshalable for Option<T> {
+     open spec fn view_equal(&self, other: &Self) -> bool {
+         match (self, other) {
+@@ -102,14 +113,14 @@
+     open spec fn is_marshalable(&self) -> bool {
+         match self {
+             None => true,
+-            Some(x) => x.is_marshalable() && 1 + x.ghost_serialize().len() <= usize::MAX,
++            Some(x) => x.is_marshalable() && 2 + x.ghost_serialize().len() <= usize::MAX,
+         }
+     }
+ 
+     open spec fn ghost_serialize(&self) -> Seq<u8> {
+         match self {
+-            None => seq![0],
+-            Some(x) => seq![1] + x.ghost_serialize(),
++            None => seq![0u8, 0u8],
++            Some(x) => seq![0u8, 1u8] + x.ghost_serialize(),
+         }
+     }
+ 

@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__sTactic__Contradict3__event_02",
+  "task_id": "bertrand__theories__sTactic__Contradict3",
+  "title": "Compute double negation for Boolean checks",
+  "intent": "Add an executable Boolean double-negation check and specify that it preserves the input.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The check returns the original Boolean for both possible inputs.",
+  "changed_symbols": [
+    "double_negation_check",
+    "Contradict3"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A Boolean check can run in executable code and needs a theorem connecting its result to its input."
+}

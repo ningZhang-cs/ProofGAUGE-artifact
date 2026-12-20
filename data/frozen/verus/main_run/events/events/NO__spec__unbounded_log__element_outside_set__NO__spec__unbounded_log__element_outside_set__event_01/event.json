@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__spec__unbounded_log__element_outside_set__event_01",
+  "task": "NO__spec__unbounded_log__element_outside_set",
+  "task_file": "NO__spec__unbounded_log__element_outside_set.rs",
+  "title": "Return a value above the entire set",
+  "intent": "Strengthen the fresh-value guarantee so callers can use the result as a monotonically increasing identifier.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The result is outside the finite set and greater than every member.",
+  "affected_items": [
+    "element_outside_set"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients that allocate increasing identifiers need a stronger guarantee than non-membership."
+}

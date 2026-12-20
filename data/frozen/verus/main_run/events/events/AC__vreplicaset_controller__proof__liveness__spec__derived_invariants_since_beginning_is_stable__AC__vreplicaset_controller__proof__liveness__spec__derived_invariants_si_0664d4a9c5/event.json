@@ -1,0 +1,15 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__spec__derived_invariants_since_beginning_is_stable__event_01",
+  "task": "AC__vreplicaset_controller__proof__liveness__spec__derived_invariants_since_beginning_is_stable",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__spec__derived_invariants_since_beginning_is_stable.rs",
+  "title": "Require reliable request delivery",
+  "intent": "Extend the since-beginning invariants to require request dropping to remain disabled. Maintain the stability theorem for the stronger contract.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every state in a satisfying execution has request dropping disabled, and the invariant remains stable.",
+  "affected_items": [
+    "derived_invariants_since_beginning",
+    "derived_invariants_since_beginning_is_stable"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Controller liveness arguments must track changes to reconciliation and cluster safety assumptions."
+}

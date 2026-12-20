@@ -1,0 +1,29 @@
+--- a/base_task.v
++++ b/changed_task.v
+@@ -1,7 +1,7 @@
+ (* This code is copyrighted by its authors; it is distributed under  *)
+ (* the terms of the LGPL license (see LICENSE and description files) *)
+ 
+-From Coq Require Import List.
++From Coq Require Import List Bool.
+ 
+ Set Default Proof Using "Type".
+ 
+@@ -52,8 +52,13 @@
+ 
+ #[export] Hint Resolve monGoodR1 : core.
+ 
++Fixpoint goodb {A : Type} (r : A -> A -> bool) (xs : list A) : bool :=
++  match xs with
++  | nil => false
++  | a :: tail => existsb (fun x => r x a) tail || goodb r tail
++  end.
++
+ Lemma monGoodR :
+- forall (A : Type) (R : Rel A) (xs bs cs : list A),
+-  GoodR A R (xs ++ bs) -> GoodR A R (xs ++ cs ++ bs).
+-Proof.
+-Admitted.
++ forall (A : Type) (r : A -> A -> bool) (xs bs cs : list A),
++ goodb r (xs ++ bs) = true -> goodb r (xs ++ cs ++ bs) = true.
++Proof. Admitted.

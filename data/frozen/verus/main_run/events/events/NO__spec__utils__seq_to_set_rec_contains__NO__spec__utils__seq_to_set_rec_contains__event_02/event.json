@@ -1,0 +1,15 @@
+{
+  "event_id": "NO__spec__utils__seq_to_set_rec_contains__event_02",
+  "task": "NO__spec__utils__seq_to_set_rec_contains",
+  "task_file": "NO__spec__utils__seq_to_set_rec_contains.rs",
+  "title": "Find the first matching element",
+  "intent": "Add a first-position search whose result is related to the recursively converted set, and expose that every indexed element belongs to the set.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The search returns the first matching index or the sequence length when absent; absence agrees with the converted set.",
+  "affected_items": [
+    "first_position",
+    "seq_to_set_rec_contains"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers often need the first index in addition to a set-membership answer."
+}

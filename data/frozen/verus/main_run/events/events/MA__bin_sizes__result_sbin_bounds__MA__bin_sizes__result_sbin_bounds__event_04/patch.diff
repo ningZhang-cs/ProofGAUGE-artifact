@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -38,8 +38,8 @@
+    if size_start >= size_end {
+        true
+    } else {
+-          property_sbin_bounds(size_start)
+-       && check_sbin_bounds(size_start + 1, size_end)
++          property_sbin_bounds(size_end - 1)
++       && check_sbin_bounds(size_start, size_end - 1)
+    }
+ }
+ 

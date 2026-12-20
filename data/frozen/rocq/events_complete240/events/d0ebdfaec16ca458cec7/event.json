@@ -1,0 +1,15 @@
+{
+  "event_id": "fourcolor__theories__gtree__gtree_sub_empty__event_04",
+  "task_id": "fourcolor__theories__gtree__gtree_sub_empty",
+  "title": "Return counts with an emptiness flag",
+  "intent": "Package a tree match count together with a cached zero-count flag so downstream consumers can inspect either without recomputing it.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The returned record stores the exact count and whether that count is zero; the empty tree returns zero and true.",
+  "changed_symbols": [
+    "gtree_sub_result",
+    "gtree_sub",
+    "gtree_sub_empty"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A cached zero flag is useful when downstream code frequently tests whether any match exists."
+}

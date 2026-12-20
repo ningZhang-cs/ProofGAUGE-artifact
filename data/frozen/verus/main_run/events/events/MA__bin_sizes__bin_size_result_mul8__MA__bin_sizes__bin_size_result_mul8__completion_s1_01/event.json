@@ -1,0 +1,16 @@
+{
+  "event_id": "MA__bin_sizes__bin_size_result_mul8__completion_s1_01",
+  "task": "MA__bin_sizes__bin_size_result_mul8",
+  "task_file": "MA__bin_sizes__bin_size_result_mul8.rs",
+  "title": "Represent checked bin ranges as word indices",
+  "intent": "Refactor the bin checking interval and its result lemma to use eight-byte word indices instead of byte offsets. Preserve the byte-based guarantee for aligned sizes in bin_size_result_mul8.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A checked half-open word interval establishes the bin property for each corresponding byte size, and every aligned size up to 131072 retains the original bin-size bounds.",
+  "affected_items": [
+    "check_bin",
+    "result_bin",
+    "bin_size_result_mul8"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "The allocator computes bin sizes in words, so word-indexed intervals remove repeated byte alignment bookkeeping and make the range representation match the allocator units."
+}

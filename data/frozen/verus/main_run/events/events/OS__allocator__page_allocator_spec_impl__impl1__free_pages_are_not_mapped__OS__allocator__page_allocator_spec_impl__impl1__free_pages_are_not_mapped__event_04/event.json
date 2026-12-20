@@ -1,0 +1,15 @@
+{
+  "event_id": "OS__allocator__page_allocator_spec_impl__impl1__free_pages_are_not_mapped__event_04",
+  "task": "OS__allocator__page_allocator_spec_impl__impl1__free_pages_are_not_mapped",
+  "task_file": "OS__allocator__page_allocator_spec_impl__impl1__free_pages_are_not_mapped.rs",
+  "title": "Derive free-page view from page states",
+  "intent": "Represent the public 4 KiB free-page set using valid addresses and the canonical page-array state instead of the free-list sequence. Update the disjointness proof for the new view.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The public free-page view consists of valid addresses whose page state is Free4k, and all such pages are unmapped.",
+  "affected_items": [
+    "free_pages_4k",
+    "free_pages_are_not_mapped"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A state-derived view lets clients query allocator state without exposing linked-list representation."
+}

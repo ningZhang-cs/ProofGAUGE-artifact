@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__preliminaries__last_mem__event_01",
+  "task_id": "graph_theory__theories__core__preliminaries__last_mem",
+  "title": "Use a nonempty-sequence contract",
+  "intent": "Allow any default value when the input sequence is nonempty. Update last_mem to establish membership without requiring the default to occur in the sequence.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For every nonempty sequence, its last element belongs to that sequence.",
+  "changed_symbols": [
+    "last_mem"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers often know a sequence is nonempty but cannot guarantee that an arbitrary default occurs in it."
+}

@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -119,6 +119,11 @@
+   exists (option_map f) (option_map f^-1); abstract (case => //= x; by rewrite ?bijK ?bijK'). 
+ Defined.
+ 
+-Lemma option_sum_unit {A}: bij (option A) (A+unit).
+-Proof.
+-Admitted.
++Definition option_to_unit_sum {A} (x : option A) : unit + A :=
++  match x with None => inl tt | Some a => inr a end.
++Definition unit_sum_to_option {A} (x : unit + A) : option A :=
++  match x with inl _ => None | inr a => Some a end.
++
++Lemma option_sum_unit {A} :
++  { f : bij (option A) (unit + A) | forall x, f x = option_to_unit_sum x }.
++Proof. Admitted.

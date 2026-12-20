@@ -1,0 +1,14 @@
+{
+  "event_id": "buchberger__theories__Bar__monExistsL__event_04",
+  "task_id": "buchberger__theories__Bar__monExistsL",
+  "title": "Expose witnesses as dependent pairs",
+  "intent": "Represent list witnesses by an element paired with membership and predicate evidence, and preserve them across insertion.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A dependent-pair witness for the original list yields one for the list with the inserted segment.",
+  "changed_symbols": [
+    "monExistsL",
+    "MemberWitness"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A dependent pair exposes the selected element directly to clients that need to compute with the witness."
+}

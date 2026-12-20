@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__verus_extra__lemma_seq_fold_left_append_len_int__completion_s1_01",
+  "task": "IR__verus_extra__lemma_seq_fold_left_append_len_int",
+  "task_file": "IR__verus_extra__lemma_seq_fold_left_append_len_int.rs",
+  "title": "Guarantee that folding appends preserves prefix length",
+  "intent": "Strengthen the fold-length lemma so callers can rely on the resulting sequence being at least as long as the starting prefix. Preserve the existing equality with the integer length fold.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For every input sequence, prefix, and mapping, the folded sequence length equals the integer fold of appended lengths and is at least the original prefix length.",
+  "affected_items": [
+    "lemma_seq_fold_left_append_len_int"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers that reserve space or reason about prefix indices need an explicit lower bound on the resulting sequence length."
+}

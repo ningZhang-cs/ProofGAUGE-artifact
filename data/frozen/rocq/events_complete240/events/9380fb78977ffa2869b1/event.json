@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Plump__IN_Ord_Ord__event_01",
+  "task_id": "zfc__Plump__IN_Ord_Ord",
+  "title": "Expose hereditary ordinalhood",
+  "intent": "Strengthen the member theorem to also establish ordinalhood for members one level deeper.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every member of an ordinal and each of its members are ordinals.",
+  "changed_symbols": [
+    "IN_Ord_Ord"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients traversing nested ordinal members often need both hereditary facts together."
+}

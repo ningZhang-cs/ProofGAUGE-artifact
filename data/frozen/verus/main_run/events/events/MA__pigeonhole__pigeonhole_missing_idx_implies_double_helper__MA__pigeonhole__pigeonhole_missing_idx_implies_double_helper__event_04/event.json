@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__pigeonhole__pigeonhole_missing_idx_implies_double_helper__event_04",
+  "task": "MA__pigeonhole__pigeonhole_missing_idx_implies_double_helper",
+  "task_file": "MA__pigeonhole__pigeonhole_missing_idx_implies_double_helper.rs",
+  "title": "Store prior values in a distinct sequence",
+  "intent": "Represent previously observed values as a duplicate-free sequence, preserving their order for callers.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A duplicate is found from the sequence of distinct previously observed values.",
+  "affected_items": [
+    "pigeonhole_missing_idx_implies_double_helper"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A sequence preserves insertion order for callers that need to revisit earlier values."
+}

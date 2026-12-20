@@ -1,0 +1,14 @@
+{
+  "event_id": "sudoku__theories__Div__div_is_0__event_02",
+  "task_id": "sudoku__theories__Div__div_is_0",
+  "title": "Count complete boundaries below an exclusive endpoint",
+  "intent": "Add an executable quotient for counting positive multiples strictly below an exclusive endpoint, and establish its zero case.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The count is zero whenever the endpoint is at most the divisor, including a zero divisor.",
+  "changed_symbols": [
+    "count_boundaries_below",
+    "div_is_0"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Zero-based ranges and exclusive endpoints are common in indexing and partitioning code."
+}

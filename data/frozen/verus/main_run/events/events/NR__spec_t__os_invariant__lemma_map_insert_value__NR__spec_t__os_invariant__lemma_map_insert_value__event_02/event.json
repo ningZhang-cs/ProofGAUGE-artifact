@@ -1,0 +1,16 @@
+{
+  "event_id": "NR__spec_t__os_invariant__lemma_map_insert_value__event_02",
+  "task": "NR__spec_t__os_invariant__lemma_map_insert_value",
+  "task_file": "NR__spec_t__os_invariant__lemma_map_insert_value.rs",
+  "title": "Normalize zero before insertion",
+  "intent": "Update the insertion path to normalize zero to one, and prove that the normalized value is present and nonzero.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable normalizer maps zero to one and leaves positive values unchanged; inserting its modeled result makes that nonzero result a map value.",
+  "affected_items": [
+    "normalize_insert_value",
+    "normalized_insert_value",
+    "lemma_map_insert_value"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A system may reserve zero as a sentinel and normalize incoming values before storing them."
+}

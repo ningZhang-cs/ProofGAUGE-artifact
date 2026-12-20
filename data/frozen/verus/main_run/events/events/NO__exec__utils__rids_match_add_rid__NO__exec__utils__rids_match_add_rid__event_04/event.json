@@ -1,0 +1,15 @@
+{
+  "event_id": "NO__exec__utils__rids_match_add_rid__event_04",
+  "task": "NO__exec__utils__rids_match_add_rid",
+  "task_file": "NO__exec__utils__rids_match_add_rid.rs",
+  "title": "Match request windows from the front",
+  "intent": "Represent matching by consuming the first observation and ID recursively instead of the last.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The matcher preserves the same ordered filtering meaning and append preservation is proved against the forward representation.",
+  "affected_items": [
+    "rids_match",
+    "rids_match_add_rid"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Forward traversal aligns the specification with consumers that process requests in arrival order."
+}

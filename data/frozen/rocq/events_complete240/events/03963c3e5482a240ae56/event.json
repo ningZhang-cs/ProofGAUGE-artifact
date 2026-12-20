@@ -1,0 +1,13 @@
+{
+  "event_id": "buchberger__theories__Dickson__zRV_WR__event_03",
+  "task_id": "buchberger__theories__Dickson__zRV_WR",
+  "title": "Support zero and one variable",
+  "intent": "Extend the well-relation base-case API to cover monomials with at most one variable.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Divisibility is well-related for dimension zero and dimension one.",
+  "changed_symbols": [
+    "zRV_WR"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "The first nontrivial dimension is a natural boundary for clients building monomials incrementally."
+}

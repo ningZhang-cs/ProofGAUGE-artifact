@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__spec__unbounded_log__element_outside_set__event_02",
+  "task": "NO__spec__unbounded_log__element_outside_set",
+  "task_file": "NO__spec__unbounded_log__element_outside_set.rs",
+  "title": "Allocate a fresh executable identifier with a reserved gap",
+  "intent": "Expose an executable bounded identifier allocator that skips one value after the supplied upper bound. Callers supply a verified bound for the finite set.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For a bound with two free u64 values above it, the function returns bound + 2, which is outside the set.",
+  "affected_items": [
+    "element_outside_set"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A runtime allocator may reserve the immediate successor for a sentinel or another allocation."
+}

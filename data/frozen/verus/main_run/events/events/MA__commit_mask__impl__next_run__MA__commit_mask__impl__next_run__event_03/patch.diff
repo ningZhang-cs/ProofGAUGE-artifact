@@ -1,0 +1,14 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -65,9 +65,10 @@
+ 	}
+ 
+     pub fn next_run(&self, idx: usize) -> (res: (usize, usize))
+-        requires 0 <= idx < COMMIT_MASK_BITS,
++        requires idx <= COMMIT_MASK_BITS,
+         ensures ({ let (next_idx, count) = res;
+             next_idx + count <= COMMIT_MASK_BITS
++            && (idx == COMMIT_MASK_BITS ==> next_idx == COMMIT_MASK_BITS && count == 0)
+             && (forall |t| next_idx <= t < next_idx + count ==> self@.contains(t))
+         }),
+         // This should be true, but isn't strictly needed to prove safety:

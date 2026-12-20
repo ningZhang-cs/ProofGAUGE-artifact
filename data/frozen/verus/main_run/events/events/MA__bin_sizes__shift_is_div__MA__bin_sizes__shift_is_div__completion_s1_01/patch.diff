@@ -1,0 +1,15 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -17,7 +17,11 @@
+ 
+ proof fn shift_is_div(x:u64, shift:u64)
+     requires 0 <= shift < 64,
+-    ensures x >> shift == x as nat / pow2(shift as int),
++    ensures
++        x >> shift == x as nat / pow2(shift as int),
++        x as nat % pow2(shift as int) < pow2(shift as int),
++        x as nat == (x >> shift) as nat * pow2(shift as int)
++            + x as nat % pow2(shift as int),
+ {
+ }
+ 

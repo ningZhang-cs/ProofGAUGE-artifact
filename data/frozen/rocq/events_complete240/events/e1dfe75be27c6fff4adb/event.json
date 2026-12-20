@@ -1,0 +1,13 @@
+{
+  "event_id": "dblib__src__DeBruijn__translate_lift__event_01",
+  "task_id": "dblib__src__DeBruijn__translate_lift",
+  "title": "Make translation an equivalence",
+  "intent": "Strengthen translation to characterize the original lift equation in both directions.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A translated lift equation holds exactly when the unshifted equation holds.",
+  "changed_symbols": [
+    "translate_lift"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need to recover a local equality from an equation under a binder."
+}

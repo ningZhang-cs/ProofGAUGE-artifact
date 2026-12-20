@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -186,7 +186,9 @@
+ 	}
+ 
+ pub proof fn is_block_ptr_mult4(ptr: *mut u8, block_id: BlockId)
+-    requires is_block_ptr(ptr, block_id),
++    // A segment-end sentinel need not describe a block or have a valid slice index.
++    requires is_block_ptr(ptr, block_id)
++        || ptr as int == segment_start(block_id.page_id.segment_id) + SEGMENT_SIZE as int,
+     ensures ptr as int % 4 == 0,
+ {
+ }

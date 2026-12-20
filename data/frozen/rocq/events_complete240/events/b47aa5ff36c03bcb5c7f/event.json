@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__Gcd__gcd_inv_Or_aux__event_04",
+  "task_id": "bertrand__theories__Gcd__gcd_inv_Or_aux",
+  "title": "Unify zero-input trace constructors",
+  "intent": "Replace the two zero-input constructors with one constructor that records which input is zero and returns their sum.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The unified base representation supports both zero cases and preserves the zero-right inversion theorem.",
+  "changed_symbols": [
+    "gcd_spec",
+    "gcd_inv_Or_aux"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients and implementations of gcd traces need stable, explicit behavior as the interface and execution rules evolve."
+}

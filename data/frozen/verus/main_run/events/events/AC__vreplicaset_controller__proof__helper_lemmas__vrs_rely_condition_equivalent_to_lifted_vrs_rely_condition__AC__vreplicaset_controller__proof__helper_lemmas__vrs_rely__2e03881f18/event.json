@@ -1,0 +1,17 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__helper_lemmas__vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition__event_02",
+  "task": "AC__vreplicaset_controller__proof__helper_lemmas__vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition",
+  "task_file": "AC__vreplicaset_controller__proof__helper_lemmas__vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition.rs",
+  "title": "Make self-inclusion a controller policy",
+  "intent": "Add an executable policy that can include the current controller in rely checks and update the temporal equivalence for either policy setting.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The selected registered controllers include the current controller exactly when self-inclusion is enabled.",
+  "affected_items": [
+    "vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition",
+    "controller_rely_policy",
+    "relies_on_controller",
+    "lifted_vrs_rely_condition"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Controller deployments may choose to validate their own requests as well as those of peers."
+}

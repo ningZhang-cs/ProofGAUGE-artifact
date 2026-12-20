@@ -1,0 +1,16 @@
+{
+  "event_id": "AL__always_implies_to_leads_to__event_02",
+  "task": "AL__always_implies_to_leads_to",
+  "task_file": "AL__always_implies_to_leads_to.rs",
+  "title": "Monitor a one-step response",
+  "intent": "Add a runtime monitor that accepts a response in the current or next sample, and prove that every admissible execution passes it.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The monitor accepts unless p holds while q is absent both now and at the next sample; every sample covered by the rule passes this check.",
+  "affected_items": [
+    "monitor_sample",
+    "response_sample",
+    "always_implies_to_leads_to"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A runtime monitor can tolerate a one-sample response window while a stronger temporal invariant guarantees that the check passes."
+}

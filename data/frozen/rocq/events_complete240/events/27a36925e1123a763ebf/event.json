@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__Ordinals__ord_lt_le__event_01",
+  "task_id": "zorns_lemma__Ordinals__ord_lt_le",
+  "title": "Expose strict-order preservation under upper bounds",
+  "intent": "Strengthen the strict-to-nonstrict order contract to also preserve strictness when the upper bound increases.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A strict comparison implies a non-strict comparison and remains strict below every greater upper bound.",
+  "changed_symbols": [
+    "ord_lt_le"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients of an order API often need strict comparisons to compose with non-strict bounds."
+}

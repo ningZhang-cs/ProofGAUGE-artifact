@@ -1,0 +1,37 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -155,13 +155,28 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn wf1<T>(spec: TempPred<T>, next: ActionPred<T>, forward: ActionPred<T>, p: StatePred<T>, q: StatePred<T>)
++// Transition relations are passed together so that a system's ordinary and
++// progress steps cannot be accidentally separated at call sites.
++#[verifier(reject_recursive_types(T))]
++pub struct TransitionRules<T> {
++    pub next: ActionPred<T>,
++    pub forward: ActionPred<T>,
++}
++
++impl<T> TransitionRules<T> {
++    pub open spec fn well_formed(self) -> bool {
++        forall |s, t: T| #[trigger] (self.forward)(s, t) ==> (self.next)(s, t)
++    }
++}
++
++pub proof fn wf1<T>(spec: TempPred<T>, rules: TransitionRules<T>, p: StatePred<T>, q: StatePred<T>)
+     requires
+-        forall |s, s_prime: T| p(s) && #[trigger] next(s, s_prime) ==> p(s_prime) || q(s_prime),
+-        forall |s, s_prime: T| p(s) && #[trigger] next(s, s_prime) && forward(s, s_prime) ==> q(s_prime),
+-        forall |s: T| #[trigger] p(s) ==> enabled(forward)(s),
+-        spec.entails(always(lift_action(next))),
+-        spec.entails(weak_fairness(forward)),
++        rules.well_formed(),
++        forall |s, s_prime: T| p(s) && #[trigger] (rules.next)(s, s_prime) ==> p(s_prime) || q(s_prime),
++        forall |s, s_prime: T| p(s) && #[trigger] (rules.forward)(s, s_prime) ==> q(s_prime),
++        forall |s: T| #[trigger] p(s) ==> enabled(rules.forward)(s),
++        spec.entails(always(lift_action(rules.next))),
++        spec.entails(weak_fairness(rules.forward)),
+     ensures spec.entails(lift_state(p).leads_to(lift_state(q))),
+ {
+ }

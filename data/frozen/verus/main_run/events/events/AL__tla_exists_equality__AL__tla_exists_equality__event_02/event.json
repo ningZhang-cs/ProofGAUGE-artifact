@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__tla_exists_equality__event_02",
+  "task": "AL__tla_exists_equality",
+  "task_file": "AL__tla_exists_equality.rs",
+  "title": "Find the first satisfying finite-state witness",
+  "intent": "Add an executable first-match search and expose witness introduction for its temporal-existential contract.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The search returns the earliest true index, or None if there is no witness, and its result agrees with the temporal existential.",
+  "affected_items": [
+    "first_true",
+    "tla_exists_equality"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Finite traces commonly need an executable witness search that agrees with a temporal specification."
+}

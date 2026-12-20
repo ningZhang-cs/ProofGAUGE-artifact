@@ -1,0 +1,45 @@
+(* This program is free software; you can redistribute it and/or      *)
+(* modify it under the terms of the GNU Lesser General Public License *)
+(* as published by the Free Software Foundation; either version 2.1   *)
+(* of the License, or (at your option) any later version.             *)
+(*                                                                    *)
+(* This program is distributed in the hope that it will be useful,    *)
+(* but WITHOUT ANY WARRANTY; without even the implied warranty of     *)
+(* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the      *)
+(* GNU General Public License for more details.                       *)
+(*                                                                    *)
+(* You should have received a copy of the GNU Lesser General Public   *)
+(* License along with this program; if not, write to the Free         *)
+(* Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA *)
+(* 02110-1301 USA                                                     *)
+
+
+(* Contribution to the Coq Library   V6.3 (July 1999)                    *)
+Require Export Plump.
+
+
+
+
+Fixpoint Vee_closed (E : Ens) : Ens :=
+  match E with
+  | sup A f => Power (Union (sup A (fun a => Vee_closed (f a))))
+  end.
+
+Lemma Vee_sound : forall E1 E2 : Ens, EQ E1 E2 ->
+  EQ (Vee_closed E1) (Vee_closed E2).
+Proof.
+  induction E1 as [A f IH].
+  intros [B g] H.
+  simpl in H.
+  change (EQ (Power (Union (sup A (fun a => Vee_closed (f a)))))
+             (Power (Union (sup B (fun b => Vee_closed (g b)))))).
+  apply Power_sound.
+  apply Union_sound.
+  simpl.
+  destruct H as [H1 H2].
+  split.
+  - intro a. destruct (H1 a) as [b Hab].
+    exists b. apply IH. exact Hab.
+  - intro b. destruct (H2 b) as [a Hab].
+    exists a. apply IH. exact Hab.
+Qed.

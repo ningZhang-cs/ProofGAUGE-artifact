@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -83,9 +83,8 @@
+ 
+ 
+ (** Exists **)
+-Lemma exists_iff : forall T P Q,
+-                     (forall x,
+-                        P x <-> Q x) ->
+-                     ((exists x : T, P x) <-> (exists x : T, Q x)).
+-Proof.
+-Admitted.
++Lemma exists_iff : forall (T : Type) (eligible P Q : T -> Prop),
++    (forall x, eligible x -> (P x <-> Q x)) ->
++    ((exists x, eligible x /\ P x) <->
++     (exists x, eligible x /\ Q x)).
++Proof. Admitted.

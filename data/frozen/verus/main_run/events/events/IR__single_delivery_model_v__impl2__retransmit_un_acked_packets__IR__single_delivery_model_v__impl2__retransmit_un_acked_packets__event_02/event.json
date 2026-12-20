@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__single_delivery_model_v__impl2__retransmit_un_acked_packets__event_02",
+  "task": "IR__single_delivery_model_v__impl2__retransmit_un_acked_packets",
+  "task_file": "IR__single_delivery_model_v__impl2__retransmit_un_acked_packets.rs",
+  "title": "Append retransmissions to an existing batch",
+  "intent": "Let callers append retransmissions to a prepared outbound batch.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The batch retains its existing packets and gains all outstanding messages.",
+  "affected_items": [
+    "CSingleDelivery::retransmit_un_acked_packets"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Network stacks commonly assemble multiple sources of outbound traffic into one batch."
+}

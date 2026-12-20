@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__restrictState__restrictStateInZeroL__event_02",
+  "task_id": "stalmarck__theories__Algorithm__restrictState__restrictStateInZeroL",
+  "title": "Keep zero identity in restricted states",
+  "intent": "Include an explicit identity equation for the distinguished zero variable in the restriction output. Update the membership contract for this output.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The identity entry is present and every stored endpoint belongs to a requested list containing zero.",
+  "changed_symbols": [
+    "restrictStateWithZeroIdentity",
+    "restrictStateInZeroL"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A downstream consumer can rely on an explicit neutral equation for zero."
+}

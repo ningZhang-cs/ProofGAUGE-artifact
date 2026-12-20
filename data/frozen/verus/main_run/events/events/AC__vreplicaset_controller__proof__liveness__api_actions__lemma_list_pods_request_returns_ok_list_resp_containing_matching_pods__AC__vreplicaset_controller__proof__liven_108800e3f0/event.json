@@ -1,0 +1,14 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__api_actions__lemma_list_pods_request_returns_ok_list_resp_containing_matching_pods__completion_s1_01",
+  "task": "AC__vreplicaset_controller__proof__liveness__api_actions__lemma_list_pods_request_returns_ok_list_resp_containing_matching_pods",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__api_actions__lemma_list_pods_request_returns_ok_list_resp_containing_matching_pods.rs",
+  "title": "Characterize empty pod list responses",
+  "intent": "Allow callers to distinguish an empty namespace from a list containing only pods that do not match the replica set. Strengthen the list-response lemma to characterize when the API returns no pods.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The returned list is empty exactly when the post-step store contains no pod in the replica set namespace, including pods owned by other controllers or without matching labels.",
+  "affected_items": [
+    "lemma_list_pods_request_returns_ok_list_resp_containing_matching_pods"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Controllers need to handle empty namespaces explicitly and must not confuse an empty API list with a nonempty list containing no owned matches."
+}

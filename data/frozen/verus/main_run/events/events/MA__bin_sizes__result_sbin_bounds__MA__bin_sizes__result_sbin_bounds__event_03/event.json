@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__result_sbin_bounds__event_03",
+  "task": "MA__bin_sizes__result_sbin_bounds",
+  "task_file": "MA__bin_sizes__result_sbin_bounds.rs",
+  "title": "Support inclusive upper bounds",
+  "intent": "Change the range certificate and its result theorem to include the upper endpoint, including singleton ranges.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A certified nonempty closed interval establishes the property for both endpoints and all values between them; inverted intervals remain empty.",
+  "affected_items": [
+    "check_sbin_bounds",
+    "result_sbin_bounds"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers naturally supply inclusive maximum sizes and need singleton intervals to be checked."
+}

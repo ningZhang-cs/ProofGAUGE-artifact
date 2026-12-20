@@ -1,0 +1,22 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -79,8 +79,8 @@
+                     Some(
+                         (n, v2),
+                     ) =>
+-                    // Check for overflow and canonicity (v2 should not be 0)
+-                    if n < usize::MAX && 0 < v2 <= n_bit_max_unsigned!(8 * uint_size!() - 7) {
++                    // Accept redundant zero-extended encodings while checking overflow.
++                    if n < usize::MAX && v2 <= n_bit_max_unsigned!(8 * uint_size!() - 7) {
+                         Some((n + 1, v2 << 7 | v as Self::Type))
+                     } else {
+                         None
+@@ -107,7 +107,7 @@
+                 is_high_8_bit_set!(s0)
+             }),
+         ensures
+-            self.spec_parse(s) matches Some((_, x)) ==> x > 1,
++            self.spec_parse(s) matches Some((_, x)) ==> x >= (s[0] & 0x7f) as u64,
+     {
+     }
+ 

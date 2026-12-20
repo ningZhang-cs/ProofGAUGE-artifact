@@ -1,0 +1,13 @@
+{
+  "event_id": "qarith_stern_brocot__theories__R_addenda__Rplus_Rdiv__event_01",
+  "task_id": "qarith_stern_brocot__theories__R_addenda__Rplus_Rdiv",
+  "title": "Return denominator validity with the sum",
+  "intent": "Extend the fraction-addition contract to also establish that the resulting denominator is nonzero.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For nonzero input denominators, the combined denominator is nonzero and the usual sum identity holds.",
+  "changed_symbols": [
+    "Rplus_Rdiv"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers often need evidence that a constructed fraction remains valid for subsequent operations."
+}

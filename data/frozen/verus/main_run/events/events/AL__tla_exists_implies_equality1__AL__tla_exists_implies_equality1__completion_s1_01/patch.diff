@@ -1,0 +1,16 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -80,8 +80,11 @@
+ 		unimplemented!()
+ 	}
+ 
+-proof fn tla_exists_implies_equality1<T, A>(p: TempPred<T>, a_to_q: spec_fn(A) -> TempPred<T>)
+-    ensures tla_exists(|a: A| p.implies(a_to_q(a))) == p.implies(tla_exists(a_to_q)),
++proof fn tla_exists_implies_equality1<T, A>(p: TempPred<T>, a_to_q: spec_fn(A) -> TempPred<T>, r: TempPred<T>)
++    requires forall |a: A| #[trigger] a_to_q(a).entails(r),
++    ensures
++        tla_exists(|a: A| p.implies(a_to_q(a))) == p.implies(tla_exists(a_to_q)),
++        tla_exists(a_to_q).entails(r),
+ {
+ }
+ 

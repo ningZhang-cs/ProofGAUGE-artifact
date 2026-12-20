@@ -1,0 +1,10 @@
+--- base_task.v
++++ changed_task.v
+@@ -132,6 +132,6 @@
+  try (intros; discriminate); auto.
+ Qed.
+ 
+-Lemma Zneq_bool_true: forall x y, Zneq_bool x y=true -> x<>y.
++Lemma Zneq_bool_true: forall x y, Zneq_bool x y=true <-> x<>y.
+ Proof.
+ Admitted.

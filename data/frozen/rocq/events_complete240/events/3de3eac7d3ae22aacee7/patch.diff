@@ -1,0 +1,22 @@
+--- base_task.v
++++ changed_task.v
+@@ -1599,12 +1599,12 @@
+ (* Miscellaneous lemmas, often combinations and/or special cases of the above
+    lemmas. *)
+ 
+-(* Lifts are invariant under translation. *)
++(* A renaming pass can disable lifting without changing its callers. *)
++Definition lift_if_enabled (enabled : bool) (w x y : nat) : nat :=
++  if enabled then lift w x y else y.
+ 
+ Lemma translate_lift:
+-  forall w x y z,
+-  lift w x y = z ->
+-  forall k,
+-  lift w (k + x) (k + y) = k + z.
+-Proof.
+-Admitted.
++  forall enabled w x y k,
++  lift_if_enabled enabled w (k + x) (k + y) =
++  k + lift_if_enabled enabled w x y.
++Proof. Admitted.

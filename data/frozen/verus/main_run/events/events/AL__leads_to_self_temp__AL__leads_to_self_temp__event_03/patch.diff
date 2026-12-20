@@ -1,0 +1,26 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -56,6 +56,10 @@
+     TempPred::new(|ex: Execution<T>| exists |i: nat| #[trigger] temp_pred.satisfied_by(ex.suffix(i)))
+ }
+ 
++pub open spec fn eventually_within<T>(temp_pred: TempPred<T>, limit: nat) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| exists |i: nat| i <= limit && #[trigger] temp_pred.satisfied_by(ex.suffix(i)))
++}
++
+ pub open spec fn valid<T>(temp_pred: TempPred<T>) -> bool {
+     forall |ex: Execution<T>| temp_pred.satisfied_by(ex)
+ }
+@@ -78,8 +82,10 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn leads_to_self_temp<T>(p: TempPred<T>)
+-    ensures valid(p.leads_to(p)),
++pub proof fn leads_to_self_temp<T>(p: TempPred<T>, limit: nat)
++    ensures
++        valid(p.leads_to(p)),
++        valid(always(p.implies(eventually_within(p, limit)))),
+ {
+ }
+ 

@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -939,6 +939,8 @@
+ Qed.
+ 
+ 
+-Lemma Zmin_cancel_Zlt : forall x y : Z, (- x < - y)%Z -> (y < x)%Z.
+-Proof.
+-Admitted.
++Definition Z_order_gap (x y : Z) : Z := (x - y)%Z.
++
++Lemma Zmin_cancel_Zlt : forall x y : Z,
++ (0 < Z_order_gap x y)%Z <-> (y < x)%Z.
++Proof. Admitted.

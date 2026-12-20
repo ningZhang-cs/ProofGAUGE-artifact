@@ -1,0 +1,36 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -13,21 +13,21 @@
+ 
+ 
+ pub struct CommitMask {
+-    mask: [usize; 8],     // size = COMMIT_MASK_FIELD_COUNT
++    mask: [usize; 9],     // ninth word stores the final 13 supported positions
+ }
+ 
+ impl CommitMask{
+ 
+     pub closed spec fn view(&self) -> Set<int> {
+         Set::new(|t: (int, usize)|
+-                 0 <= t.0 < 8 && t.1 < 64
++                 0 <= t.0 < 9 && t.1 < 64 && (t.0 < 8 || t.1 < 13)
+                  && is_bit_set(self.mask[t.0], t.1)
+         ).map(|t: (int, usize)| t.0 * 64 + t.1)
+     }
+ 
+     proof fn lemma_view(&self)
+         ensures
+-        // forall|i: int| self@.contains(i) ==> i < 512,
++        forall|i: int| self@.contains(i) ==> 0 <= i < 525,
+         // TODO: this isn't currently used but probably will need it (-> check later)
+         (forall|i: int| self@.contains(i) ==> {
+             let a = i / usize::BITS as int;
+@@ -35,7 +35,7 @@
+             &&& a * 64 + b == i
+             &&& is_bit_set(self.mask[a], b)
+         }),
+-        forall|a: int, b: usize| 0 <= a < 8 && b < 64 && is_bit_set(self.mask[a], b)
++        forall|a: int, b: usize| 0 <= a < 9 && b < 64 && (a < 8 || b < 13) && is_bit_set(self.mask[a], b)
+             ==> #[trigger] self@.contains(a * 64 + b),
+     {
+     }

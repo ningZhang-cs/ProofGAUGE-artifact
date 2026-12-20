@@ -1,0 +1,33 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -140,6 +140,10 @@
+ 
+ pub closed spec fn block_start(block_id: BlockId) -> int {
+     block_start_at(block_id.page_id, block_id.block_size as int, block_id.idx as int)
++}
++
++pub open spec fn word_bytes(words: nat) -> nat {
++    words * size_of::<Node>()
+ }
+ 
+ pub open spec fn is_block_ptr(ptr: *mut u8, block_id: BlockId) -> bool {
+@@ -173,8 +177,8 @@
+     &&& 0 <= block_id.page_id.segment_id.id
+ 
+     // The block size must be a multiple of the word size
+-    &&& block_id.block_size >= size_of::<Node>()
+-    &&& block_id.block_size % size_of::<Node>() as nat == 0
++    &&& exists |words: nat| words > 0
++        && block_id.block_size == #[trigger] word_bytes(words)
+ }
+ 
+ 	#[verifier::external_body]
+@@ -188,6 +192,8 @@
+ pub proof fn is_block_ptr_mult4(ptr: *mut u8, block_id: BlockId)
+     requires is_block_ptr(ptr, block_id),
+     ensures ptr as int % 4 == 0,
++        exists |words: nat| words > 0
++            && block_id.block_size == #[trigger] word_bytes(words),
+ {
+ }
+ 

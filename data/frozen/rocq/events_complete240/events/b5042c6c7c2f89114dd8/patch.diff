@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -16,8 +16,11 @@
+ 
+ #[export] Hint Resolve FoundE SearchE : core.
+ 
++Definition selectedPrefix {A : Type} (keep : A -> bool)
++    (xs bs : list A) : list A :=
++  filter keep xs ++ bs.
++
+ Lemma monExistsL1 :
+- forall (A : Type) (P : Pred A) (xs bs : list A),
+- ExistsL A P bs -> ExistsL A P (xs ++ bs).
+-Proof.
+-Admitted.
++ forall (A : Type) (P : Pred A) (keep : A -> bool) (xs bs : list A),
++ ExistsL A P bs -> ExistsL A P (selectedPrefix keep xs bs).
++Proof. Admitted.

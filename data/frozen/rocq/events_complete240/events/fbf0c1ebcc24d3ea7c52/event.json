@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__Product__prod_nm_le__event_04",
+  "task_id": "bertrand__theories__Product__prod_nm_le",
+  "title": "Represent products with lists",
+  "intent": "Expose interval products as a fold over the mapped sequence of indices and re-establish monotonicity.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The list-based product of ordered factors is ordered over the same inclusive interval.",
+  "changed_symbols": [
+    "prod_nm_list",
+    "prod_nm_le"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients need this product interface to match evolving interval and factor-processing requirements."
+}

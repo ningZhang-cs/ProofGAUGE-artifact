@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__doTriplet__doTripletMonotoneEx__event_02",
+  "task_id": "stalmarck__theories__Algorithm__doTriplet__doTripletMonotoneEx",
+  "title": "Record a supplied fact after propagation",
+  "intent": "Add a propagation operation that records a caller-supplied equation after the original step, and maintain monotonicity for that operation.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Every new transition records the supplied equation and remains monotone as the input state grows.",
+  "changed_symbols": [
+    "doTripletWithFactP",
+    "doTripletMonotoneEx"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A propagation pipeline may attach an external fact to every produced state."
+}

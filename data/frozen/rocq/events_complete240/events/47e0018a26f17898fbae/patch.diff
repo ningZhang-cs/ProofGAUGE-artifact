@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -78,7 +78,9 @@
+ 
+ 
+ 
++Definition WrappedCouple (left right : Ens) : Ens :=
++  Sing (Couple left right).
++
+ Theorem Couple_inj_right :
+- forall A A' B B' : Ens, EQ (Couple A A') (Couple B B') -> EQ A' B'.
+-Proof.
+-Admitted.
++ forall A A' B B' : Ens, EQ (WrappedCouple A A') (WrappedCouple B B') -> EQ A' B'.
++Proof. Admitted.

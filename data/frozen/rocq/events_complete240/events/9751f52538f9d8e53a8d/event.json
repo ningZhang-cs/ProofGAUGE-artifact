@@ -1,0 +1,15 @@
+{
+  "event_id": "bertrand__theories__PowerDiv__power_div_inv__event_04",
+  "task_id": "bertrand__theories__PowerDiv__power_div_inv",
+  "title": "Return a valuation record with its next power",
+  "intent": "Introduce a result record carrying both the maximal exponent and the next power, then characterize this structured result.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A maximal candidate determines the entire valuation record, including its cached next power.",
+  "changed_symbols": [
+    "power_div_result",
+    "power_div_view",
+    "power_div_inv"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often cache derived information alongside a computed exponent to avoid recomputing it."
+}

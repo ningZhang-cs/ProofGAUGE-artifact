@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__lemma_div_by_multiple__event_01",
+  "task": "MA__bin_sizes__lemma_div_by_multiple",
+  "task_file": "MA__bin_sizes__lemma_div_by_multiple.rs",
+  "title": "Specify the quotient for an offset within a bin",
+  "intent": "Extend the lemma to cover a nonnegative offset smaller than the bin width, and guarantee both the quotient and remainder.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For any valid offset r, dividing b*d+r by d yields b with remainder r.",
+  "affected_items": [
+    "lemma_div_by_multiple"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Bin-size arithmetic commonly needs to recover both the bin index and the position within that bin."
+}

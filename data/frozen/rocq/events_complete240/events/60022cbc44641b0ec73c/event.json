@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__restrictState__restrictStateInZeroL__event_03",
+  "task_id": "stalmarck__theories__Algorithm__restrictState__restrictStateInZeroL",
+  "title": "Allow zero-free lists for consistent states",
+  "intent": "Support restriction lists that omit zero when the source state is consistent.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Both endpoints of every stored equation occur in the list without requiring zero.",
+  "changed_symbols": [
+    "restrictStateInZeroL"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers often restrict consistent states to variables that exclude the distinguished constant."
+}

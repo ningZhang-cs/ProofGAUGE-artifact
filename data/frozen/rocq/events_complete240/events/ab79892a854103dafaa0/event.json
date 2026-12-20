@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__reduction__eqvEcnv__event_01",
+  "task_id": "graph_theory__theories__core__reduction__eqvEcnv",
+  "title": "Expose both directions of the converse contract",
+  "intent": "Strengthen the dual-equivalence contract so clients can use the converse characterization from either endpoint.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Dual equivalence holds exactly when both converse comparisons hold.",
+  "changed_symbols": [
+    "eqvEcnv"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A symmetric contract gives callers both orientations without repeating converse reasoning."
+}

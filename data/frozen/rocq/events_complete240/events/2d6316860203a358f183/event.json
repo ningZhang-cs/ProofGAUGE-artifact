@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__FiniteTypes__finite_inj_surj__event_04",
+  "task_id": "zorns_lemma__FiniteTypes__finite_inj_surj",
+  "title": "Use an explicit finite enumeration",
+  "intent": "Accept a covering list and decidable equality as the finite-domain representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "An injective endomorphism over a list-enumerated type is surjective.",
+  "changed_symbols": [
+    "finite_inj_surj"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Finite-domain APIs commonly evolve to support richer guarantees and domain representations used by callers."
+}

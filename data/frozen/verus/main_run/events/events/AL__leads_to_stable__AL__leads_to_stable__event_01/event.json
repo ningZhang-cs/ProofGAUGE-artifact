@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__leads_to_stable__event_01",
+  "task": "AL__leads_to_stable",
+  "task_file": "AL__leads_to_stable.rs",
+  "title": "Strengthen the stable-state guarantee",
+  "intent": "Guarantee that the reached stable suffix satisfies both q and the next-step condition at every position.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every p occurrence eventually reaches a suffix on which both q and next always hold.",
+  "affected_items": [
+    "leads_to_stable"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers need the persistent invariant together with the transition condition for subsequent reasoning."
+}

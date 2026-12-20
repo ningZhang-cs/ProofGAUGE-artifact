@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__result_bin__event_02",
+  "task": "MA__bin_sizes__result_bin",
+  "task_file": "MA__bin_sizes__result_bin.rs",
+  "title": "Return the number of checked sizes",
+  "intent": "Expose result_bin as an executable operation that counts aligned sizes in a nonnegative half-open range while retaining the range-property guarantee.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For an aligned u64 start no greater than the end, result_bin returns the number of multiples of eight in the range, and a successful check still implies the property for each.",
+  "affected_items": [
+    "result_bin",
+    "prove_bin_range"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A caller preparing a batch of bin checks may need an executable count for allocation or progress reporting."
+}

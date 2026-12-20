@@ -1,0 +1,16 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -333,9 +333,11 @@
+     requires
+         state.wf(c),
+         #[trigger] state.inv_sbuf_facts(c),
+-        0 <= i < state.writer_sbuf().len(),
++        0 <= i < state.writer_sbuf().len() || (i == 0 && state.writer_sbuf().len() == 0),
+     ensures
+-        state.writer_mem().read(state.writer_sbuf()[i].0) == (#[trigger] state.writer_sbuf()[i]).1
++        i < state.writer_sbuf().len() ==> state.writer_mem().read(state.writer_sbuf()[i].0) == (#[trigger] state.writer_sbuf()[i]).1,
++        i == state.writer_sbuf().len() && i == 0 ==>
++            forall|addr: usize| #[trigger] state.writer_mem().read(addr) == state.pt_mem.read(addr),
+ {
+ }
+ 

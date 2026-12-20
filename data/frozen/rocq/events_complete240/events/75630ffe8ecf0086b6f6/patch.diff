@@ -1,0 +1,22 @@
+--- base_task.v
++++ changed_task.v
+@@ -97,6 +97,16 @@
+  auto with real.
+ Qed.
+ 
+-Theorem INR_power : forall n m : nat, INR (power n m) = (INR n ^ m)%R.
+-Proof.
+-Admitted.
++Definition zero_preserving_power (n m : nat) : nat :=
++  match n, m with
++  | O, O => O
++  | _, _ => power n m
++  end.
++
++Theorem INR_power : forall n m : nat,
++  INR (zero_preserving_power n m) =
++  match n, m with
++  | O, O => 0%R
++  | _, _ => (INR n ^ m)%R
++  end.
++Proof. Admitted.

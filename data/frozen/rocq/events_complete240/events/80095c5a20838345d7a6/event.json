@@ -1,0 +1,13 @@
+{
+  "event_id": "buchberger__theories__Dickson__zRV_WR__event_01",
+  "task_id": "buchberger__theories__Dickson__zRV_WR",
+  "title": "Expose the two-element divisibility witness",
+  "intent": "Strengthen the zero-variable well-relation contract with a direct divisibility witness for any two monomials.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The relation is well-related and every pair of zero-variable monomials divides in the stated order.",
+  "changed_symbols": [
+    "zRV_WR"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers often need an explicit local witness in addition to a global well-relation guarantee."
+}

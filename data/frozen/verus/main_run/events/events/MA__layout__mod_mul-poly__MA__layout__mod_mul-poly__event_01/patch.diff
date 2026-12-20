@@ -1,0 +1,12 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -8,7 +8,8 @@
+ pub proof fn mod_mul(a: int, b: int, c: int)
+     requires b % c == 0, c != 0
+     ensures (a * b) % c == 0,
++            (a * b) / c == a * (b / c),
+ {
+-}
+ 
+ }
++}

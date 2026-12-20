@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -7,8 +7,8 @@
+ Require Export EnsemblesImplicit EnsemblesTactics.
+ 
+ Lemma Intersection_Full_set
+-  {X : Type}
+-  {U : Ensemble X} :
+-  Intersection Full_set U = U.
++  {X : Type} {U : Ensemble X} :
++  Intersection Full_set U = U /\
++  Intersection Empty_set U = Empty_set.
+ Proof.
+ Admitted.

@@ -1,0 +1,12 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -42,7 +42,8 @@
+     }
+ 
+     pub open spec fn leads_to(self, other: Self) -> Self {
+-        always(self.implies(eventually(other)))
++        TempPred::new(|ex: Execution<T>| forall |i: nat| self.satisfied_by(ex.suffix(i)) ==>
++            exists |j: nat| #[trigger] other.satisfied_by(ex.suffix(i + j)))
+     }
+ 
+     pub open spec fn entails(self, other: Self) -> bool {

@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Axioms__IN_Sing__event_04",
+  "task_id": "zfc__Axioms__IN_Sing",
+  "title": "Represent singletons with one index",
+  "intent": "Implement singleton sets directly with the existing one-element index type, preserving their membership guarantee.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The directly represented singleton still contains its element.",
+  "changed_symbols": [
+    "Sing",
+    "IN_Sing"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A direct one-index representation avoids encoding a singleton as a pair with duplicate entries."
+}

@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -166,7 +166,9 @@
+         segment_start(page_id.segment_id) + SEGMENT_SIZE < usize::MAX,
+     ensures
+         p == block_start_at(page_id, block_size as int, idx as int),
+-        p == page_start + idx as int * block_size as int
++        p == page_start + idx as int * block_size as int,
++        p <= segment_start(page_id.segment_id) + SEGMENT_SIZE,
++        idx > 0 && block_size > 0 ==> p > page_start
+ {
+     let p = page_start + block_size * idx;
+     return p;

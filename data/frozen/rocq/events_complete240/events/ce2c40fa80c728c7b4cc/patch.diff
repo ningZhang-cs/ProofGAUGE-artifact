@@ -1,0 +1,21 @@
+--- base_task.v
++++ changed_task.v
+@@ -12,6 +12,7 @@
+ From QArithSternBrocot Require Import R_addenda.
+ From Coq Require Import Raxioms.
+ From Coq Require Import RIneq.
++From Coq Require Import Rbasic_fun.
+ 
+ (** We define the injection from Q into R *)
+ 
+@@ -711,6 +712,9 @@
+  apply False_ind; apply (Q_to_R_not_eq _ _ Hxy); assumption.
+ Qed.
+   
+-Lemma Z_to_Q_to_R_IZR: forall z, Q_to_R (Z_to_Q z) = IZR z.
++Definition Z_to_Q_magnitude (z : Z) : Q := Z_to_Q (Z.abs z).
++
++Lemma Z_to_Q_to_R_IZR: forall z : Z,
++  Q_to_R (Z_to_Q_magnitude z) = Rabs (IZR z).
+ Proof.
+ Admitted.

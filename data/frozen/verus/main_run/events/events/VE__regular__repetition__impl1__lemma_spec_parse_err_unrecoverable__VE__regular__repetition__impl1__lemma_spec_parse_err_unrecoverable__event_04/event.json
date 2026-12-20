@@ -1,0 +1,16 @@
+{
+  "event_id": "VE__regular__repetition__impl1__lemma_spec_parse_err_unrecoverable__event_04",
+  "task": "VE__regular__repetition__impl1__lemma_spec_parse_err_unrecoverable",
+  "task_file": "VE__regular__repetition__impl1__lemma_spec_parse_err_unrecoverable.rs",
+  "title": "Represent internal parse failures as results",
+  "intent": "Use a Result for the recursive helper while keeping the public parser interface compatible.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The helper returns Err(()) on failure and the public specification translates it to None; failure remains unrecoverable.",
+  "affected_items": [
+    "spec_parse_helper",
+    "spec_parse",
+    "lemma_spec_parse_err_unrecoverable"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An explicit error channel prepares the internal parser for richer failure information while retaining the existing public interface."
+}

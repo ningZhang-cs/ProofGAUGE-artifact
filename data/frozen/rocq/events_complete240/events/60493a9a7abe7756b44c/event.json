@@ -1,0 +1,15 @@
+{
+  "event_id": "poltac__NAux__Nle_le_rev__event_03",
+  "task_id": "poltac__NAux__Nle_le_rev",
+  "title": "Support an absent upper bound",
+  "intent": "Allow an optional upper bound, interpreting an absent bound as unbounded, and preserve that meaning across conversion.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Both bounded and unbounded checks agree after converting their values to natural numbers.",
+  "changed_symbols": [
+    "N_within",
+    "nat_within",
+    "Nle_le_rev"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Configuration limits are often optional, with absence meaning no limit."
+}

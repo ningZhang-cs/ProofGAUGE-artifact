@@ -1,0 +1,46 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -240,32 +240,22 @@
+                 prev_info.head_log_area_offset as int,
+                 log_area_len as int,
+             );
+-            let pm_region_view2 = pm_region_view.write(write_addr, bytes_to_append_part1);
+-            let pm_region_view3 = pm_region_view2.write(0int, bytes_to_append_part2);
+-            &&& pm_region_view.no_outstanding_writes_in_range(
+-                write_addr,
+-                write_addr + bytes_to_append_part1.len(),
+-            )
++            // Issue the prefix-at-zero write first so it can be persisted early.
++            let pm_region_view2 = pm_region_view.write(0int, bytes_to_append_part2);
++            let pm_region_view3 = pm_region_view2.write(write_addr, bytes_to_append_part1);
++            &&& pm_region_view.no_outstanding_writes_in_range(0int, bytes_to_append_part2.len() as int)
+             &&& forall|log_area_offset: int|
+-                write_addr <= log_area_offset < write_addr + bytes_to_append_part1.len()
++                0 <= log_area_offset < bytes_to_append_part2.len()
+                     ==> log_area_offset_unreachable_during_recovery(
+-                    prev_info.head_log_area_offset as int,
+-                    prev_info.log_area_len as int,
+-                    prev_info.log_length as int,
+-                    log_area_offset,
+-                )
++                        prev_info.head_log_area_offset as int, prev_info.log_area_len as int,
++                        prev_info.log_length as int, log_area_offset)
+             &&& pm_region_view2.no_outstanding_writes_in_range(
+-                0int,
+-                bytes_to_append_part2.len() as int,
+-            )
++                write_addr, write_addr + bytes_to_append_part1.len())
+             &&& forall|log_area_offset: int|
+-                0 <= log_area_offset < bytes_to_append_part2.len()
++                write_addr <= log_area_offset < write_addr + bytes_to_append_part1.len()
+                     ==> log_area_offset_unreachable_during_recovery(
+-                    prev_info.head_log_area_offset as int,
+-                    prev_info.log_area_len as int,
+-                    prev_info.log_length as int,
+-                    log_area_offset,
+-                )
++                        prev_info.head_log_area_offset as int, prev_info.log_area_len as int,
++                        prev_info.log_length as int, log_area_offset)
+             &&& info_consistent_with_log_area(pm_region_view3, new_info, new_state)
+         }),
+ {

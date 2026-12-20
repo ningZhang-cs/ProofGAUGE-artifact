@@ -1,0 +1,13 @@
+{
+  "event_id": "fourcolor__theories__ctree__ctree_mem_cons_rot__event_01",
+  "task_id": "fourcolor__theories__ctree__ctree_mem_cons_rot",
+  "title": "Require an explicit leading color",
+  "intent": "Restrict the initial-constructor lookup contract to traces with a leading color.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For every leading color and tail, membership equals membership of the normalized tail.",
+  "changed_symbols": [
+    "ctree_mem_cons_rot"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers need a sound precondition for a constructor that always adds a tree level."
+}

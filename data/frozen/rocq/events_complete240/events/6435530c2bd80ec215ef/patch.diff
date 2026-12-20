@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -117,7 +117,6 @@
+ (** It is monotone *)
+ Theorem stalmarckMonotoneEx :
+  forall (S1 S2 S3 : State) (L : list triplet),
+- stalmarckP S1 L S3 ->
+- inclState S1 S2 -> exists S4 : State, stalmarckP S2 L S4 /\ inclState S3 S4.
+-Proof.
+-Admitted.
++ stalmarckP S1 L S3 -> inclState S1 S2 ->
++ exists S4 : State, stalmarckP S2 L S4 /\ inclState S3 S4 /\ inclState S2 S4.
++Proof. Admitted.

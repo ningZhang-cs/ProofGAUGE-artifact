@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Hierarchy__Power_sound_inj__event_02",
+  "task_id": "zfc__Hierarchy__Power_sound_inj",
+  "title": "Add a direct full-set powerset branch",
+  "intent": "Add a direct full-set branch to the executable small powerset while retaining its extensional powerset contract.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The new None index denotes the whole input set, and the resulting powerset remains extensionally equal to the large powerset.",
+  "changed_symbols": [
+    "Power'",
+    "Power_sound_inj"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A direct whole-set case gives clients a convenient distinguished powerset index."
+}

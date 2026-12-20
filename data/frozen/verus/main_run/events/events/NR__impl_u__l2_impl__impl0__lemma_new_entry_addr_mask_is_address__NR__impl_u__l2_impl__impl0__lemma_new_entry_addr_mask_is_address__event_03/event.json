@@ -1,0 +1,14 @@
+{
+  "event_id": "NR__impl_u__l2_impl__impl0__lemma_new_entry_addr_mask_is_address__event_03",
+  "task": "NR__impl_u__l2_impl__impl0__lemma_new_entry_addr_mask_is_address",
+  "task_file": "NR__impl_u__l2_impl__impl0__lemma_new_entry_addr_mask_is_address.rs",
+  "title": "Accept addresses with non-address bits",
+  "intent": "Normalize the supplied value to the physical address field before constructing the entry, and check page alignment on the normalized value.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Inputs with low offset or high non-address bits are accepted when their normalized page address is aligned; the entry contains the normalized address.",
+  "affected_items": [
+    "PDE::lemma_new_entry_addr_mask_is_address"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers may receive raw address values containing offsets or high metadata bits."
+}

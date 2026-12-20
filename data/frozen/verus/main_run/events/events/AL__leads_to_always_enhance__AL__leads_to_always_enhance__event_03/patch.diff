@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -113,7 +113,7 @@
+ 
+ pub proof fn leads_to_always_enhance<T>(spec: TempPred<T>, inv: TempPred<T>, p: TempPred<T>, q1: TempPred<T>, q2: TempPred<T>)
+     requires
+-        spec.entails(always(inv)),
++        spec.entails(eventually(always(inv))),
+         spec.entails(p.leads_to(always(q1))),
+         q1.and(inv).entails(q2),
+     ensures spec.entails(p.leads_to(always(q2))),

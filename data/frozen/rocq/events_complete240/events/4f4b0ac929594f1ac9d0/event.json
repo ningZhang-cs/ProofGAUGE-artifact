@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Constructive__Paire_sound_leftC__event_04",
+  "task_id": "zfc__Constructive__Paire_sound_leftC",
+  "title": "Sum-indexed pair representation",
+  "intent": "Represent pair positions with a sum of unit types and prove congruence and compatibility with existing pairs.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The sum-indexed pair respects left-member equality and represents the same set as the Boolean-indexed pair.",
+  "changed_symbols": [
+    "Paire_sum",
+    "Paire_sound_leftC"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Explicit left and right constructors support refactoring while preserving interoperability."
+}

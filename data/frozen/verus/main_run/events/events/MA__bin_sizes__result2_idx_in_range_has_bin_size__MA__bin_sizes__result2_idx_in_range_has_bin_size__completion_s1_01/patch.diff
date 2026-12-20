@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -136,8 +136,8 @@
+     if bin_idx_start >= bin_idx_end {
+         true
+     } else {
+-        check_idx_in_range_has_bin_size(bin_idx_start, wsize_start, wsize_end)
+-        && check2_idx_in_range_has_bin_size(bin_idx_start + 1, bin_idx_end, wsize_start, wsize_end)
++        check_idx_in_range_has_bin_size(bin_idx_end - 1, wsize_start, wsize_end)
++        && check2_idx_in_range_has_bin_size(bin_idx_start, bin_idx_end - 1, wsize_start, wsize_end)
+     }
+ }
+ 

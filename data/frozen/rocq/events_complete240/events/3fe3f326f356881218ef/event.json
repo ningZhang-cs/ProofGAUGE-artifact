@@ -1,0 +1,13 @@
+{
+  "event_id": "math_classes__theory__strong_setoids__projected_strong_setoid__event_02",
+  "task_id": "math_classes__theory__strong_setoids__projected_strong_setoid",
+  "title": "Project through two observations",
+  "intent": "Track two observations: values are apart if either observation is apart, and equal if both agree.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The combined observation induces a strong setoid on the source.",
+  "changed_symbols": [
+    "projected_strong_setoid"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Systems combining two observations need inequality to detect differences in either component."
+}

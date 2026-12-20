@@ -1,0 +1,22 @@
+--- base_task.v
++++ changed_task.v
+@@ -65,9 +65,17 @@
+ rewrite (Nat.mul_comm (S q')); exact Hle.
+ Qed.
+  
++Require Import Lia.
++
++Definition fraction_factor := (positive * positive)%type.
++Definition fraction_value (f : fraction_factor) : Qpositive :=
++  let (n, d) := f in
++  Qpositive_c (Pos.to_nat n) (Pos.to_nat d) (Pos.to_nat n + Pos.to_nat d).
++
+ Theorem Qpositive_le_mult :
+- forall w w' w'' : Qpositive,
++ forall w w' : Qpositive, forall factor : fraction_factor,
+  Qpositive_le w w' ->
+- Qpositive_le (Qpositive_mult w w'') (Qpositive_mult w' w'').
++ Qpositive_le (Qpositive_mult w (fraction_value factor))
++              (Qpositive_mult w' (fraction_value factor)).
+ Proof.
+ Admitted.

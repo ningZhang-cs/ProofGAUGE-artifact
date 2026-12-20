@@ -1,0 +1,13 @@
+{
+  "event_id": "buchberger__theories__Bar__subRelGRBar__event_01",
+  "task_id": "buchberger__theories__Bar__subRelGRBar",
+  "title": "Transport into an extended target context",
+  "intent": "Allow callers to supply an arbitrary target-side prefix when transporting a bar.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every target list formed by prepending a prefix to the mapped source list is barred.",
+  "changed_symbols": [
+    "subRelGRBar"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients may already have observations in the target context when a source bar is transported."
+}

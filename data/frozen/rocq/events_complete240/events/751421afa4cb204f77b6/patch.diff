@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -88,6 +88,8 @@
+ 
+ 
+ Theorem Power_sound_inj :
+- forall E : Ens', EQ (inj (Power' E)) (Power (inj E)).
++ forall E : Ens',
++   EQ (inj (Power' E)) (Power (inj E)) /\
++   (forall X : Ens, IN X (inj (Power' E)) <-> INC X (inj E)).
+ Proof.
+ Admitted.

@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__impl__is_full__event_03",
+  "task": "MA__commit_mask__impl__is_full",
+  "task_file": "MA__commit_mask__impl__is_full.rs",
+  "title": "Support empty and partial prefixes",
+  "intent": "Allow callers to check a prefix of zero through eight complete mask words, including the empty prefix.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The result is true exactly when all bits in the requested prefix are set; zero words is full.",
+  "affected_items": [
+    "CommitMask::is_full"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A partially populated segment can require fullness checks over its active prefix."
+}

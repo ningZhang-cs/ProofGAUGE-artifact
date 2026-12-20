@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__finmap_plus__fsetDEl__event_02",
+  "task_id": "graph_theory__theories__core__finmap_plus__fsetDEl",
+  "title": "Exclude a reserved element",
+  "intent": "Change the selected set to exclude a reserved element as well as B, and expose that exclusion to callers.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Every selected element belongs to A and differs from the reserved element.",
+  "changed_symbols": [
+    "fsetDEl"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A reserved value may need to be removed from candidates in addition to an existing exclusion set."
+}

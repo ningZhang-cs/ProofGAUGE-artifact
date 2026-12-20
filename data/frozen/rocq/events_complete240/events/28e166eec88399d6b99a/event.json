@@ -1,0 +1,14 @@
+{
+  "event_id": "huffman__theories__AuxLib__fold_left_permutation__event_04",
+  "task_id": "huffman__theories__AuxLib__fold_left_permutation",
+  "title": "Store fold input in reverse order",
+  "intent": "Represent the pending input as a reversed list and interpret it in logical order.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Folding the logical sequence represented by either of two permuted reversed lists gives the same result.",
+  "changed_symbols": [
+    "fold_left_permutation",
+    "fold_left_rev_buffer"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Reversed buffers allow efficient cons-based construction while retaining logical processing order."
+}

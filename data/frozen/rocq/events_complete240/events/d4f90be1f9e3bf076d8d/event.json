@@ -1,0 +1,13 @@
+{
+  "event_id": "coqeal__theory__coherent__kerE__event_03",
+  "task_id": "coqeal__theory__coherent__kerE",
+  "title": "Support zero relations of any row count",
+  "intent": "Extend the zero-relation kernel contract from a zero-row matrix to zero matrices with any number of rows.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Adding any number of zero relations leaves exactly the ordinary annihilator as the modular kernel.",
+  "changed_symbols": [
+    "kerE"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers can retain allocated rows for empty relations instead of requiring a special zero-row representation."
+}

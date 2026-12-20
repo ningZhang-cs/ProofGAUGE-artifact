@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -259,6 +259,7 @@
+   injection H1 as H1; f_equal; auto.
+ Qed.
+ 
+-Lemma Q_countable: CountableT Q.
+-Proof.
+-Admitted.
++Definition extended_Q := option Q.
++
++Lemma Q_countable : CountableT extended_Q.
++Proof. Admitted.

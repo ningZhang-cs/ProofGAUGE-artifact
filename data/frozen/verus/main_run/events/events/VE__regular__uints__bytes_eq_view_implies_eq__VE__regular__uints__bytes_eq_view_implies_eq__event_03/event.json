@@ -1,0 +1,14 @@
+{
+  "event_id": "VE__regular__uints__bytes_eq_view_implies_eq__event_03",
+  "task": "VE__regular__uints__bytes_eq_view_implies_eq",
+  "task_file": "VE__regular__uints__bytes_eq_view_implies_eq.rs",
+  "title": "Compare arrays of different lengths",
+  "intent": "Extend the view equality lemma to compare arrays with independently chosen lengths, including empty arrays, and connect matching views back to equal same-sized arrays.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Views match exactly when lengths and corresponding bytes match; a matching intermediate view preserves equality of same-sized arrays.",
+  "affected_items": [
+    "bytes_eq_view_implies_eq"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Protocol fields may have different fixed capacities, and empty fields are valid."
+}

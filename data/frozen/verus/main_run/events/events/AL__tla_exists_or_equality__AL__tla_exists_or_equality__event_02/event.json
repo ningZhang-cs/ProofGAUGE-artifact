@@ -1,0 +1,16 @@
+{
+  "event_id": "AL__tla_exists_or_equality__event_02",
+  "task": "AL__tla_exists_or_equality",
+  "task_file": "AL__tla_exists_or_equality.rs",
+  "title": "Make fallback disjunction configurable",
+  "intent": "Allow the runtime fallback policy to be switched off, and adapt the temporal distribution rule to that policy.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The fallback contributes only when enabled, both at runtime and in the temporal law.",
+  "affected_items": [
+    "eval_or_if",
+    "TempPred::or_if",
+    "tla_exists_or_equality"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A feature flag commonly controls whether a fallback signal participates in a decision."
+}

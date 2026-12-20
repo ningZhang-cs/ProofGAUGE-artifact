@@ -1,0 +1,16 @@
+{
+  "event_id": "VE__regular__repetition__impl1__lemma_spec_parse_err_unrecoverable__event_03",
+  "task": "VE__regular__repetition__impl1__lemma_spec_parse_err_unrecoverable",
+  "task_file": "VE__regular__repetition__impl1__lemma_spec_parse_err_unrecoverable.rs",
+  "title": "Support mathematical repetition counts",
+  "intent": "Extend the specification and failure theorem to natural-number counts beyond machine-sized limits.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Failure propagation holds for all natural-number counts, including counts larger than usize::MAX.",
+  "affected_items": [
+    "spec_parse_helper",
+    "lemma_spec_parse_err_unrecoverable",
+    "spec_parse"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Specification clients can reason about unbounded counts before establishing executable machine-size bounds."
+}

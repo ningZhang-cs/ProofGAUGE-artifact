@@ -1,0 +1,21 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -4517,6 +4517,9 @@
+                     |s: VReplicaSetReconcileState| s.reconcile_step.is_AfterDeletePod()
+                 )
+             )))),
++        // Initialization is covered by the controller's independent progress argument.
++        spec.entails(lift_state(at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::Init))
++            .leads_to(lift_state(Cluster::reconcile_idle(controller_id, vrs.object_ref())))),
+         // The next state will lead to reconcile_idle
+         spec.entails(lift_state(at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::Done))
+             .leads_to(lift_state(|s: ClusterState| !s.ongoing_reconciles(controller_id).contains_key(vrs.object_ref())))),
+@@ -4527,6 +4530,8 @@
+             .leads_to(lift_state(|s: ClusterState| !s.ongoing_reconciles(controller_id).contains_key(vrs.object_ref())))),
+         spec.entails(lift_state(after_delete_pod_rank(controller_id, vrs, 0))
+             .leads_to(lift_state(|s: ClusterState| !s.ongoing_reconciles(controller_id).contains_key(vrs.object_ref())))),
++        spec.entails(lift_state(|s: ClusterState| after_create_pod_rank(controller_id, vrs, 0)(s) || after_delete_pod_rank(controller_id, vrs, 0)(s) || at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::Init)(s))
++            .leads_to(lift_state(Cluster::reconcile_idle(controller_id, vrs.object_ref())))),
+ {
+ }
+ 

@@ -1,0 +1,15 @@
+{
+  "event_id": "buchberger__theories__Dickson__dicksonL__event_03",
+  "task_id": "buchberger__theories__Dickson__dicksonL",
+  "title": "Support an absent monomial",
+  "intent": "Extend the domain with an absent monomial, interpreted as the zero-exponent monomial.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Dickson’s property holds for optional monomials, including None and mixed pairs.",
+  "changed_symbols": [
+    "dicksonL",
+    "optional_value",
+    "optional_div"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Optional values occur when a monomial has not been supplied, and require an explicit normalization policy."
+}

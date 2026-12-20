@@ -1,0 +1,16 @@
+{
+  "event_id": "poltac__NatAux__mult_ge_compat_rev_l__event_04",
+  "task_id": "poltac__NatAux__mult_ge_compat_rev_l",
+  "title": "Package positive multipliers as a record",
+  "intent": "Represent a positive scaling factor together with its positivity evidence and update cancellation to consume that representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Cancellation works for every packaged positive factor without a separate positivity argument.",
+  "changed_symbols": [
+    "positive_factor",
+    "factor_value",
+    "factor_positive",
+    "mult_ge_compat_rev_l"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Bundling an invariant with a value is a common way to prevent invalid scaling factors from reaching downstream code."
+}

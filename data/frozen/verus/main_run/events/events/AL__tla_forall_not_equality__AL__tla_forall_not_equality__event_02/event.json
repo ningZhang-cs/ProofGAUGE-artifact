@@ -1,0 +1,16 @@
+{
+  "event_id": "AL__tla_forall_not_equality__event_02",
+  "task": "AL__tla_forall_not_equality",
+  "task_file": "AL__tla_forall_not_equality.rs",
+  "title": "Detect a false observation at runtime",
+  "intent": "Add a finite Boolean observation monitor that returns whether a false observation occurs and connect its result to the temporal quantifier law.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The monitor returns true exactly when some observation is false, including empty input, and its result matches the temporal quantifier law.",
+  "affected_items": [
+    "contains_false",
+    "false_observation",
+    "tla_forall_not_equality"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Finite monitoring provides an executable check aligned with the temporal specification."
+}

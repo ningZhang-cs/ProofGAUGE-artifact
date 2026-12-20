@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__Ordinals__ord_le_lt_trans__event_02",
+  "task_id": "zorns_lemma__Ordinals__ord_le_lt_trans",
+  "title": "Advance both ends of a strict bound",
+  "intent": "Introduce an executable operation that advances an ordinal by a natural-number count and preserve the mixed transitivity guarantee after advancing both ends.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For any count, advancing alpha and gamma equally preserves alpha < gamma whenever alpha <= beta < gamma.",
+  "changed_symbols": [
+    "ord_advance",
+    "ord_le_lt_trans"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Ordinal clients often manipulate finite successor offsets, and need their ordering facts to follow the computed transformation."
+}

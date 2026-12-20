@@ -1,0 +1,17 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -16,11 +16,11 @@
+ }
+ 
+ proof fn element_outside_set(s: Set<nat>) -> (r: nat)
+-    requires
+-        s.finite(),
++    requires s.finite(),
+     ensures
+         !s.contains(r),
++        forall|x: nat| #[trigger] s.contains(x) ==> x < r,
+ {
+-    arbitrary() //TODO - replace with correct return value and proof
++    arbitrary()
+ }
+ }

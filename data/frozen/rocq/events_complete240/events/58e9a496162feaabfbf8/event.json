@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__restrictState__InState__event_03",
+  "task_id": "stalmarck__theories__Algorithm__restrictState__InState",
+  "title": "Account for reflexive equalities",
+  "intent": "Extend the theorem to cover equal endpoints, which may be absent from the tracked domain.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A derived equality in a consistent covered state is either reflexive or both endpoint identifiers occur in the domain.",
+  "changed_symbols": [
+    "InState"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Reflexive equalities hold even for variables absent from the state, so callers need an explicit boundary case."
+}

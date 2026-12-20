@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__delegation_map_v__impl3__keys_in_index_range_agree__event_04",
+  "task": "IR__delegation_map_v__impl3__keys_in_index_range_agree",
+  "task_file": "IR__delegation_map_v__impl3__keys_in_index_range_agree.rs",
+  "title": "Represent map alignment by key witnesses",
+  "intent": "Express map-to-vector alignment per map key with a witness index, instead of requiring the mapping at every index. Preserve range agreement behavior.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Each map key has a matching key/value position, and distinct keys ensure each indexed map value matches its vector value.",
+  "affected_items": [
+    "StrictlyOrderedMap::keys_in_index_range_agree",
+    "StrictlyOrderedMap::map_valid"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Key-oriented map invariants fit operations that reason about domain membership and key lookup."
+}

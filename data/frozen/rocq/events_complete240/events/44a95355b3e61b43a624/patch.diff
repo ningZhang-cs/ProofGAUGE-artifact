@@ -1,0 +1,10 @@
+--- base_task.v
++++ changed_task.v
+@@ -22,6 +22,6 @@
+ 
+ #[export] Set Asymmetric Patterns.
+ 
+-Theorem Contradict1 : forall a b : Prop, b -> (a -> ~ b) -> ~ a.
++Theorem Contradict1 : forall a b : Prop, b -> (a -> ~ b) -> ~ a /\ b.
+ Proof.
+ Admitted.

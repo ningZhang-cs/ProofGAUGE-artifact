@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Hierarchy__Power_sound_inj__event_04",
+  "task_id": "zfc__Hierarchy__Power_sound_inj",
+  "title": "Use standard subset witnesses",
+  "intent": "Represent members of each small subset with Coq’s standard sigma type instead of the local dependent-pair type.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The powerset construction uses standard subset witnesses and its embedding remains extensionally equal to the large powerset.",
+  "changed_symbols": [
+    "Power'",
+    "Power_sound_inj"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Standard subset witnesses interoperate with the rest of Coq libraries and reduce reliance on a bespoke representation."
+}

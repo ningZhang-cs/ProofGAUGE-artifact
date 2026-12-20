@@ -1,0 +1,12 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -146,7 +146,8 @@
+     }
+ 
+     pub closed spec fn free_pages_4k(&self) -> Set<PagePtr> {
+-        self.free_pages_4k@.to_set()
++        Set::new(|p: PagePtr| page_ptr_valid(p)
++            && self.page_array@[page_ptr2page_index(p) as int].state == PageState::Free4k)
+     }
+ 
+     pub closed spec fn mapped_pages_4k(&self) -> Set<PagePtr> {

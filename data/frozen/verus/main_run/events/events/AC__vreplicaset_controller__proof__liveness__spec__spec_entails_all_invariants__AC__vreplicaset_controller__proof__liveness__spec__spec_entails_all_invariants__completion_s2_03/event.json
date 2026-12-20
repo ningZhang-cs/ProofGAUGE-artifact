@@ -1,0 +1,16 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__spec__spec_entails_all_invariants__completion_s2_03",
+  "task": "AC__vreplicaset_controller__proof__liveness__spec__spec_entails_all_invariants",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__spec__spec_entails_all_invariants.rs",
+  "title": "Index pending-request uniqueness by object reference",
+  "intent": "Represent pending-request uniqueness directly over object references instead of quantifying over VReplicaSet values. Prove it for all runtime keys.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The invariant is expressed for every ObjectRef and is available without constructing a VReplicaSet; keys outside the former image are covered too.",
+  "affected_items": [
+    "derived_invariants_since_beginning",
+    "spec_entails_all_invariants",
+    "pending_req_of_key_is_unique_with_unique_id"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Runtime reconciliation uses object references as map keys, so key-indexed invariants are easier to reuse and cover the whole map domain."
+}

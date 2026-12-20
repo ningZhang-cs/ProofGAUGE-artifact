@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__Raux__INR_power__event_03",
+  "task_id": "bertrand__theories__Raux__INR_power",
+  "title": "Define zero to the zero power as zero",
+  "intent": "Support a zero-preserving power operation that returns zero for the zero-base, zero-exponent boundary case. Update the real conversion contract to reflect that convention.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The conversion returns real zero for 0 raised to 0 and agrees with ordinary real powers for all other natural inputs.",
+  "changed_symbols": [
+    "zero_preserving_power",
+    "INR_power"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A zero-preserving numerical interface may require zero output for a zero input even at the exponent boundary."
+}

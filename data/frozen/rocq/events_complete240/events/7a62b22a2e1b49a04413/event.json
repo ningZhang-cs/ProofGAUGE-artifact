@@ -1,0 +1,14 @@
+{
+  "event_id": "poltac__NatAux__mult_ge_compat_rev_l__event_02",
+  "task_id": "poltac__NatAux__mult_ge_compat_rev_l",
+  "title": "Clamp the multiplier to a positive value",
+  "intent": "Update scaling to clamp the requested multiplier to at least one, and provide cancellation for the resulting executable operation.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Comparing values scaled by the clamped multiplier reflects their original ordering, including when the requested multiplier is zero.",
+  "changed_symbols": [
+    "clamped_scale",
+    "mult_ge_compat_rev_l"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Scaling code can normalize user-supplied configuration before applying it, requiring proofs to follow the new computation."
+}

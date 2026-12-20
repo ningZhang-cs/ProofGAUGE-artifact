@@ -1,0 +1,12 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -3748,6 +3748,9 @@
+     ensures
+         resp_msg == handle_list_request_msg(msg, s.api_server).1,
+         resp_msg_is_ok_list_resp_containing_matching_pods(s_prime, vrs, resp_msg),
++        resp_msg.content.get_list_response().res.unwrap().len() == 0 <==>
++            (forall |obj: DynamicObjectView| #[trigger] s_prime.resources().values().contains(obj)
++                ==> obj.kind != PodView::kind() || obj.metadata.namespace != vrs.metadata.namespace),
+ {
+     let r = arbitrary(); // TODO -- repalce with the right return value and finish the proof
+     r

@@ -1,0 +1,17 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -4414,7 +4414,13 @@
+ // File: controllers/vreplicaset_controller/proof/liveness/spec.rs
+ pub open spec fn stable_spec(cluster: Cluster, controller_id: int) -> TempPred<ClusterState> {
+     next_with_wf(cluster, controller_id)
+-    .and(always(lifted_vrs_rely_condition(cluster, controller_id)))
++    .and(tla_forall(|other_id: int| {
++        if cluster.controller_models.remove(controller_id).contains_key(other_id) {
++            always(lift_state(vrs_rely(other_id)))
++        } else {
++            true_pred()
++        }
++    }))
+ }
+ 
+ pub open spec fn next_with_wf(cluster: Cluster, controller_id: int) -> TempPred<ClusterState> {

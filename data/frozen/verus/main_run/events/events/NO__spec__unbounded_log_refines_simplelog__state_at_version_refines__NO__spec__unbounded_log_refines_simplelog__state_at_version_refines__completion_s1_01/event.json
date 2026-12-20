@@ -1,0 +1,17 @@
+{
+  "event_id": "NO__spec__unbounded_log_refines_simplelog__state_at_version_refines__completion_s1_01",
+  "task": "NO__spec__unbounded_log_refines_simplelog__state_at_version_refines",
+  "task_file": "NO__spec__unbounded_log_refines_simplelog__state_at_version_refines.rs",
+  "title": "Support checkpoint entries in replicated logs",
+  "intent": "Reserve node ID 0 for checkpoint entries that advance the log version without applying a write. Update the simple-log interpretation and refinement proof to account for checkpoints.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "At every version, both log models agree: a checkpoint leaves the previous state unchanged, while an entry with a nonzero node ID dispatches its write operation.",
+  "affected_items": [
+    "simple_log::compute_nrstate_at_version",
+    "unbounded_log::compute_nrstate_at_version",
+    "interp_log",
+    "state_at_version_refines"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Replicated logs commonly include metadata or checkpoint records that occupy positions but must not mutate application state."
+}

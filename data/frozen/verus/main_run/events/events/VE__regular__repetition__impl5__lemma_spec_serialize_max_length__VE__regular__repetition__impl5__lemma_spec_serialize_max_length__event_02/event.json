@@ -1,0 +1,16 @@
+{
+  "event_id": "VE__regular__repetition__impl5__lemma_spec_serialize_max_length__event_02",
+  "task": "VE__regular__repetition__impl5__lemma_spec_serialize_max_length",
+  "task_file": "VE__regular__repetition__impl5__lemma_spec_serialize_max_length.rs",
+  "title": "Account for a per-item frame byte",
+  "intent": "Add a zero frame byte before each serialized item and a checked executable frame size calculation. Update the maximum-length guarantee for framed items.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Each item contributes a frame byte and payload, and each framed item fits in usize.",
+  "affected_items": [
+    "RepeatN::spec_serialize",
+    "RepeatN::framed_len",
+    "RepeatN::lemma_spec_serialize_max_length"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Wire formats often reserve a tag byte per item and must account for overflow."
+}

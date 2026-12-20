@@ -1,0 +1,14 @@
+{
+  "event_id": "dblib__src__DemoValueTerm__lift_MyVAbs__event_02",
+  "task_id": "dblib__src__DemoValueTerm__lift_MyVAbs",
+  "title": "Skip zero-width body lifting",
+  "intent": "Add an executable body-lifting operation that avoids traversing an abstraction body when the lift width is zero.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Lifting an abstraction agrees with the optimized body operation for every width, including zero.",
+  "changed_symbols": [
+    "lift_abs_body",
+    "lift_MyVAbs"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Zero-width shifts arise frequently, and avoiding a needless traversal improves executable transformations."
+}

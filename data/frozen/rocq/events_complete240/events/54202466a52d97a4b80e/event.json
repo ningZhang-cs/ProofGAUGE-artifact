@@ -1,0 +1,14 @@
+{
+  "event_id": "coqeal__refinements__seqmx_complements__ord_1_0__event_04",
+  "task_id": "coqeal__refinements__seqmx_complements__ord_1_0",
+  "title": "Track bounds in ordinal refinements",
+  "intent": "Make the ordinal refinement relation carry an explicit bound on its natural representation and update the singleton guarantee.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Every singleton ordinal is related to zero by the bounded refinement relation.",
+  "changed_symbols": [
+    "Rord",
+    "ord_1_0"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Carrying the bound in the refinement relation lets downstream clients use a well-formed concrete index directly."
+}

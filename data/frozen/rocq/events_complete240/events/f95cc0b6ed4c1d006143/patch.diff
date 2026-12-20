@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -711,6 +711,11 @@
+  apply False_ind; apply (Q_to_R_not_eq _ _ Hxy); assumption.
+ Qed.
+   
+-Lemma Z_to_Q_to_R_IZR: forall z, Q_to_R (Z_to_Q z) = IZR z.
++Definition optional_Z_to_Q (z : option Z) : Q :=
++  match z with Some n => Z_to_Q n | None => Zero end.
++
++Lemma Z_to_Q_to_R_IZR: forall z : option Z,
++  Q_to_R (optional_Z_to_Q z) =
++  match z with Some n => IZR n | None => 0%R end.
+ Proof.
+ Admitted.

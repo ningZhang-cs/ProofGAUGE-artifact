@@ -1,0 +1,14 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qpositive_plus_mult__Qpositive_mult_assoc__event_03",
+  "task_id": "qarith_stern_brocot__theories__Qpositive_plus_mult__Qpositive_mult_assoc",
+  "title": "Support zero in positive rational products",
+  "intent": "Extend the product interface to nonnegative rationals using None for zero, and prove associativity including zero operands.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Zero annihilates multiplication, and multiplication remains associative for every optional positive rational.",
+  "changed_symbols": [
+    "Qnonnegative_mult",
+    "Qpositive_mult_assoc"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Using an optional positive value is a small compatible extension when a caller must represent zero."
+}

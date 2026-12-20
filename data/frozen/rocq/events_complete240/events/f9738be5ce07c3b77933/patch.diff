@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -136,6 +136,10 @@
+ discriminate H1.
+ Qed.
+ 
+-Lemma P_neq_not_P: forall (P:Prop), P <> ~P.
++Definition conditional_negation (enabled:bool) (P:Prop) : Prop :=
++  if enabled then ~ P else P.
++
++Lemma P_neq_not_P: forall (P:Prop),
++  conditional_negation false P = P /\ P <> conditional_negation true P.
+ Proof.
+ Admitted.

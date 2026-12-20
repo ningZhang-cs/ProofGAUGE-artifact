@@ -1,0 +1,14 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__spec__spec_entails_all_invariants__event_01",
+  "task": "AC__vreplicaset_controller__proof__liveness__spec__spec_entails_all_invariants",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__spec__spec_entails_all_invariants.rs",
+  "title": "Guarantee completed reconciles have no pending request for every replica set",
+  "intent": "Extend the invariant theorem to guarantee that every replica set at the completed reconcile state has no pending request.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The theorem entails the universal completed-state no-pending-request invariant, as well as its existing guarantees.",
+  "affected_items": [
+    "spec_entails_all_invariants"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Consumers need a cluster-wide terminal-state guarantee when reasoning about multiple replica sets."
+}

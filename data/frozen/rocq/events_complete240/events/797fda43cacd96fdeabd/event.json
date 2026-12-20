@@ -1,0 +1,14 @@
+{
+  "event_id": "math_classes__implementations__peano_naturals__nat_induction__event_02",
+  "task_id": "math_classes__implementations__peano_naturals__nat_induction",
+  "title": "Induct over an advancing counter",
+  "intent": "Add an executable counter advance operation and adapt induction to prove invariants after any number of advances from a starting value.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "An invariant true at the start and preserved by each successor holds after any number of counter advances.",
+  "changed_symbols": [
+    "nat_advance",
+    "nat_induction"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Counter-based programs need invariants for a configurable initial state and a finite number of updates."
+}

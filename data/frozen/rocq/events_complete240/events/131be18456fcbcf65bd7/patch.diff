@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -50,10 +50,14 @@
+   clear; intros; tauto.
+ Qed.
+ 
++Record guarded_rule (P Q : Prop) : Prop := {
++  apply_guarded_rule : P -> Q
++}.
++
+ Lemma impl_iff
+ : forall P Q R S : Prop,
+     (P <-> R) ->
+     (P -> (Q <-> S)) ->
+-    ((P -> Q) <-> (R -> S)).
++    (guarded_rule P Q <-> guarded_rule R S).
+ Proof.
+ Admitted.

@@ -1,0 +1,14 @@
+{
+  "event_id": "ST__subregion_new_with_condition__event_02",
+  "task": "ST__subregion_new_with_condition",
+  "task_file": "ST__subregion_new_with_condition.rs",
+  "title": "Construct from a base and offset",
+  "intent": "Accept a base address and an executable offset, and construct the subregion at their checked sum.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The returned start is base plus offset, with overflow ruled out by the precondition.",
+  "affected_items": [
+    "WriteRestrictedPersistentMemorySubregion::new_with_condition"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers often locate a subregion relative to a known base address."
+}

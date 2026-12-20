@@ -1,0 +1,42 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -11,22 +11,24 @@
+ 
+ // File: defs.rs
+ pub struct Execution<T> {
+-    pub nat_to_state: spec_fn(nat) -> T,
++    pub initial: T,
++    pub future: spec_fn(nat) -> T,
+ }
+ 
+ impl<T> Execution<T> {
+ 
+     pub open spec fn head(self) -> T {
+-        (self.nat_to_state)(0)
++        self.initial
+     }
+ 
+     pub open spec fn head_next(self) -> T {
+-        (self.nat_to_state)(1)
++        (self.future)(0)
+     }
+ 
+     pub open spec fn suffix(self, pos: nat) -> Self {
+         Execution {
+-            nat_to_state: |i: nat| (self.nat_to_state)(i + pos),
++            initial: if pos == 0 { self.initial } else { (self.future)((pos - 1) as nat) },
++            future: |i: nat| (self.future)(i + pos),
+         }
+     }
+ 
+@@ -115,7 +117,9 @@
+         forall |s, s_prime: T| inv(s) && #[trigger] next(s, s_prime) ==> inv(s_prime),
+         spec.entails(lift_state(init)),
+         spec.entails(always(lift_action(next))),
+-    ensures spec.entails(always(lift_state(inv))),
++    ensures
++        spec.entails(always(lift_state(inv))),
++        spec.entails(always(lift_action(|s: T, s_prime: T| inv(s) && inv(s_prime)))),
+ {
+ }
+ 

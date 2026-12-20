@@ -1,0 +1,44 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -86,21 +86,32 @@
+     smallest_bin_fitting_size(size_of_bin(bin_idx) as int) == bin_idx
+ }
+ 
+-spec fn check_smallest_bin_fitting_size_size_of_bin(bin_idx_start:int, bin_idx_end:int) -> bool
+-    decreases bin_idx_end - bin_idx_start,
++// Recursively check an ordered half-open interval.
++spec fn check_ordered_bins(start: int, end: int) -> bool
++    decreases end - start,
+ {
+-   if bin_idx_start >= bin_idx_end {
+-       true
+-   } else {
+-          property_smallest_bin_fitting_size_size_of_bin(bin_idx_start)
+-       && check_smallest_bin_fitting_size_size_of_bin(bin_idx_start + 1, bin_idx_end)
+-   }
++    if start >= end {
++        true
++    } else {
++        property_smallest_bin_fitting_size_size_of_bin(start)
++        && check_ordered_bins(start + 1, end)
++    }
++}
++
++// Endpoints may be supplied in either order.
++spec fn check_smallest_bin_fitting_size_size_of_bin(bin_idx_start:int, bin_idx_end:int) -> bool {
++    if bin_idx_start <= bin_idx_end {
++        check_ordered_bins(bin_idx_start, bin_idx_end)
++    } else {
++        check_ordered_bins(bin_idx_end, bin_idx_start)
++    }
+ }
+ 
+ proof fn result_smallest_bin_fitting_size_size_of_bin(bin_idx_start:int, bin_idx_end:int)
+     ensures
+         check_smallest_bin_fitting_size_size_of_bin(bin_idx_start, bin_idx_end) ==>
+-            (forall |bin_idx| bin_idx_start <= bin_idx < bin_idx_end ==>
++            (forall |bin_idx: int|
++                (bin_idx_start <= bin_idx < bin_idx_end || bin_idx_end <= bin_idx < bin_idx_start) ==>
+                  property_smallest_bin_fitting_size_size_of_bin(bin_idx)),
+ {
+ 

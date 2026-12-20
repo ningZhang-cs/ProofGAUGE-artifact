@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__size_of_bin_mult_word_size__completion_s1_01",
+  "task": "MA__bin_sizes__size_of_bin_mult_word_size",
+  "task_file": "MA__bin_sizes__size_of_bin_mult_word_size.rs",
+  "title": "Guarantee a nonzero minimum bucket size",
+  "intent": "Strengthen the bin-size lemma so callers can rely on every valid bin holding at least one machine word. Preserve its existing alignment guarantee.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For every valid bin index, the specified bin size is at least eight bytes; the existing divisibility guarantee continues to hold for all indices.",
+  "affected_items": [
+    "size_of_bin_mult_word_size"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Allocation clients need a positive minimum size for capacity and layout reasoning."
+}

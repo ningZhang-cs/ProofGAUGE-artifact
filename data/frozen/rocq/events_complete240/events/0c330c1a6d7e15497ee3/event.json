@@ -1,0 +1,14 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qpositive_plus_mult__Qpositive_mult_assoc__event_02",
+  "task_id": "qarith_stern_brocot__theories__Qpositive_plus_mult__Qpositive_mult_assoc",
+  "title": "Shortcut multiplication by one",
+  "intent": "Introduce a multiplication entry point that returns the other operand directly when either operand is One; preserve associativity of the optimized operation.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The shortcut multiplication is associative and agrees with canonical multiplication.",
+  "changed_symbols": [
+    "Qpositive_mult_fast",
+    "Qpositive_mult_assoc"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Unit shortcuts avoid interpretation and reconstruction for a common input while preserving the existing arithmetic result."
+}

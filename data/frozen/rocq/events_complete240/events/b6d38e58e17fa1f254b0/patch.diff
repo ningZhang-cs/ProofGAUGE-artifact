@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -255,8 +255,11 @@
+ 
+ #[export] Hint Resolve interMemInR : stalmarck.
+ 
++(** The same intersection, stored in reverse enumeration order. *)
++Definition interStateReversed (S1 S2 : State) : State :=
++  rev (interState S1 S2).
++
+ Theorem interMemEqStateRz :
+  forall (S1 S2 : State) (a b : rZ),
+- eqStateRz S1 a b -> eqStateRz S2 a b -> eqStateRz (interState S1 S2) a b.
+-Proof.
+-Admitted.
++ eqStateRz S1 a b -> eqStateRz S2 a b -> eqStateRz (interStateReversed S1 S2) a b.
++Proof. Admitted.

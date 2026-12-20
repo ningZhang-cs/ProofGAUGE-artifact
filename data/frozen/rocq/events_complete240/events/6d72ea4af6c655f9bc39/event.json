@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Ordinal_theory__ex_rk__event_03",
+  "task_id": "zfc__Ordinal_theory__ex_rk",
+  "title": "Include the empty set at the witness stage",
+  "intent": "Ensure the selected hierarchy stage contains the empty set as well as the requested input, including when the input has no members.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Every returned ordinal stage contains both the input and Vide.",
+  "changed_symbols": [
+    "ex_rk"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Uniform empty-set availability avoids special cases for consumers of hierarchy stages."
+}

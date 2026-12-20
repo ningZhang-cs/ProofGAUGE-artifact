@@ -1,0 +1,23 @@
+--- base_task.v
++++ changed_task.v
+@@ -60,8 +60,15 @@
+   eapply IHn. lia.
+ Qed.
+ 
+-Lemma skipn_app_L : forall T n (a b : list T),
+-  n <= length a ->
+-  skipn n (a ++ b) = (skipn n a) ++ b.
+-Proof.
+-Admitted.
++Record segmented_buffer (T : Type) := {
++  buffer_left : list T;
++  buffer_right : list T
++}.
++
++Definition flatten_buffer {T} (buf : segmented_buffer T) : list T :=
++  buffer_left T buf ++ buffer_right T buf.
++
++Lemma skipn_app_L : forall T n (buf : segmented_buffer T),
++  n <= length (buffer_left T buf) ->
++  skipn n (flatten_buffer buf) = skipn n (buffer_left T buf) ++ buffer_right T buf.
++Proof. Admitted.

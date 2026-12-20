@@ -1,0 +1,14 @@
+{
+  "event_id": "VE__utils__compare_slice__event_01",
+  "task": "VE__utils__compare_slice",
+  "task_file": "VE__utils__compare_slice.rs",
+  "title": "Compare requested prefixes",
+  "intent": "Allow callers to compare only the first n bytes of each slice, without requiring their remaining suffixes to match.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The result is true exactly when the two n-byte prefixes match; n may be zero.",
+  "affected_items": [
+    "compare_slice"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers often compare fixed-width headers while ignoring payloads."
+}

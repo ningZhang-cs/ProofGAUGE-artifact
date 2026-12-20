@@ -1,0 +1,15 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__terminate__reconcile_eventually_terminates_on_vrs_object__event_03",
+  "task": "AC__vreplicaset_controller__proof__liveness__terminate__reconcile_eventually_terminates_on_vrs_object",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__terminate__reconcile_eventually_terminates_on_vrs_object.rs",
+  "title": "Reject missing namespace before listing pods",
+  "intent": "Handle an object without a namespace explicitly at initialization.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A missing namespace transitions to Error without issuing a list request, and termination still holds.",
+  "affected_items": [
+    "reconcile_core",
+    "reconcile_eventually_terminates_on_vrs_object"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Malformed or partially populated objects can reach controller models and should not generate requests with an undefined namespace."
+}

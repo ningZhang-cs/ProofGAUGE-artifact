@@ -1,0 +1,14 @@
+{
+  "event_id": "coqeal__refinements__param__nat_Rxx__event_02",
+  "task_id": "coqeal__refinements__param__nat_Rxx",
+  "title": "Add saturating subtraction",
+  "intent": "Introduce an executable subtraction routine that clamps underflow to zero, and establish that it agrees with natural subtraction.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The result of saturating subtraction is related to the standard natural subtraction result.",
+  "changed_symbols": [
+    "nat_saturating_sub",
+    "nat_Rxx"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A total subtraction routine is useful when input amounts can exceed the available quantity."
+}

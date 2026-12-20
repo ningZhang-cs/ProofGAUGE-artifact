@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -139,7 +139,7 @@
+     requires
+         spec.entails(always(q.and(next).implies(later(q)))),
+         spec.entails(always(next)),
+-        spec.entails(p.leads_to(q)),
++        spec.entails(p.leads_to(q)) || spec.entails(always(q)),
+     ensures spec.entails(p.leads_to(always(q))),
+ {
+ }

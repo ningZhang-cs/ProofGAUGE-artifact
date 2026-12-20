@@ -1,0 +1,14 @@
+{
+  "event_id": "NR__spec_t__hlproof__map_end_preserves_inv__completion_s1_01",
+  "task": "NR__spec_t__hlproof__map_end_preserves_inv",
+  "task_file": "NR__spec_t__hlproof__map_end_preserves_inv.rs",
+  "title": "Guarantee completed requests leave the in-flight set",
+  "intent": "Strengthen the MapEnd preservation theorem to guarantee that the completing thread is idle and its completed mapping request is no longer in flight.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "After MapEnd, the invariant holds, the completing thread is idle, and its previous mapping request is absent from the in-flight set.",
+  "affected_items": [
+    "map_end_preserves_inv"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers need a completion guarantee before reclaiming resources associated with an in-flight request."
+}

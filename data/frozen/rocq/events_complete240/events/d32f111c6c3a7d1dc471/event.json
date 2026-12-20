@@ -1,0 +1,14 @@
+{
+  "event_id": "hoare_tut__exgcd__Zneq_bool_true__event_04",
+  "task_id": "hoare_tut__exgcd__Zneq_bool_true",
+  "title": "Implement inequality through Boolean equality",
+  "intent": "Represent the NEQ operator as the negation of integer Boolean equality and state its correctness at the expression-language interface.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The refactored NEQ operator returns true exactly for distinct integers.",
+  "changed_symbols": [
+    "Example.eval_relOP",
+    "Zneq_bool_true"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Using the standard equality test and Boolean negation reduces reliance on a legacy inequality primitive."
+}

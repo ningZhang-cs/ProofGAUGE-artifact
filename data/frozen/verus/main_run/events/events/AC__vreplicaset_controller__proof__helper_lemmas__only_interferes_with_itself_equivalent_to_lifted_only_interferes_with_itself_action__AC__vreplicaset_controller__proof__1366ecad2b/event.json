@@ -1,0 +1,14 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__helper_lemmas__only_interferes_with_itself_equivalent_to_lifted_only_interferes_with_itself_action__event_01",
+  "task": "AC__vreplicaset_controller__proof__helper_lemmas__only_interferes_with_itself_equivalent_to_lifted_only_interferes_with_itself_action",
+  "task_file": "AC__vreplicaset_controller__proof__helper_lemmas__only_interferes_with_itself_equivalent_to_lifted_only_interferes_with_itself_action.rs",
+  "title": "Expose initial interference safety",
+  "intent": "Strengthen the equivalence lemma to also provide the initial-state safety fact to callers.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Whenever the temporal state invariant follows from the spec, initial interference safety follows as well.",
+  "affected_items": [
+    "only_interferes_with_itself_equivalent_to_lifted_only_interferes_with_itself_action"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers often need an initial-state fact without unfolding temporal operators."
+}

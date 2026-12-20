@@ -1,0 +1,17 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -24,7 +24,13 @@
+                 &&& m.count(v) == 1
+                 &&& forall |u: V| #[trigger] m.contains(u) && f(u) ==> u == v
+             }
+-        }
++        },
++        (m.filter(f).len() <= 1) == (
++            forall |v| #[trigger] m.contains(v) && f(v) ==> {
++                &&& m.count(v) == 1
++                &&& forall |u: V| #[trigger] m.contains(u) && f(u) ==> u == v
++            }
++        )
+ {
+ }
+ 

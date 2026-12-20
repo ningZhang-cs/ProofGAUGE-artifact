@@ -1,0 +1,16 @@
+{
+  "event_id": "math_classes__misc__JMrelation__transitive__event_02",
+  "task_id": "math_classes__misc__JMrelation__transitive",
+  "title": "Require mutual edges",
+  "intent": "Change the relation to represent pairs related in both directions and maintain composition.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A composed edge carries both forward and reverse relation proofs.",
+  "changed_symbols": [
+    "R",
+    "reflexive",
+    "symmetric",
+    "transitive"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Mutual reachability is useful when a directed relation is used to model equivalence-like connections."
+}

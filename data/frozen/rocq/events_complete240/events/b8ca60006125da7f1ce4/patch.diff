@@ -1,0 +1,31 @@
+--- base_task.v
++++ changed_task.v
+@@ -29,8 +29,7 @@
+ 
+ Section list_op.
+ 
+-Variable A: Set.
+-Variable o: A.
++Context (A : Set) (o : A).
+ 
+ (* Take the first n elements of l *)
+ Definition take n (l : list A) := firstn n l.
+@@ -251,11 +250,13 @@
+ Arguments restrict [A].
+ Arguments mk_0 [A].
+ 
+-(* Build the list [m; m+1; ...; m+n] *)
++Require Import Lia.
++
++(* Build n consecutive naturals starting at m. *)
+ Fixpoint progression (n m: nat) {struct n}: list nat :=
+   match n with O => nil | S n1 => m :: progression n1 (S m) end.
+ 
+-(* A progression is a unique list *)
+-Theorem  progression_list: forall n m, ulist (progression n m).
+-Proof.
+-Admitted.
++Theorem progression_list: forall n m,
++  ulist (progression n m) /\
++  forall x, In x (progression n m) <-> m <= x < m + n.
++Proof. Admitted.

@@ -1,0 +1,41 @@
+You have a Verus source file at ./task.rs that needs formal verification.
+Your goal is to produce a verified proof that is also maintainable.
+
+Primary objective:
+First make the file verify. Once it verifies, spend a short final pass making
+the proof smaller, more local, and less dependent on unnecessary proof
+scaffolding.
+
+Rules:
+- Do NOT modify requires, ensures, spec fn bodies, or function signatures.
+- Do NOT use assume() or admit().
+- Prefer concise proof annotations over verbose proof scripts.
+- Avoid redundant asserts, unused ghost variables, dead helper lemmas,
+  over-strong invariants, and proof facts far from their use.
+- Keep proof facts local: put only the facts needed by the nearby proof step.
+- Do not sacrifice verification success for style. A verified proof is required.
+
+Recommended workflow:
+1. Read task.rs and understand the specification.
+2. Run Verus:
+   {verus_path} --output-json --error-format=json --time task.rs
+3. Add the minimal proof annotations needed to verify.
+4. After verification succeeds, try one short cleanup pass:
+   - remove redundant asserts or ghost variables,
+   - simplify proof blocks,
+   - remove unused reveals/broadcasts/helper calls,
+   - keep changes only if Verus still verifies.
+5. Stop with a verified task.rs.
+
+Available helper tools if present:
+- verus-syntax-check
+- verus-check
+- vstd-search
+- verus-proof-guide
+- verus-vstd-reference
+
+Time budget:
+You have at most 15 minutes. If several cleanup attempts break verification,
+keep the simplest verified version found.
+
+The Verus binary is at: {verus_path}

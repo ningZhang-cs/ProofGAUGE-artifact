@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -11,6 +11,6 @@
+ Proof. destruct 1. apply relate. symmetry. assumption. Qed.
+ 
+ Lemma transitive A B C (Ra: relation A) (Rb: relation B) (Rc: relation C) (a:A) (b:B) (c:C) `{!Transitive Ra}:
+-  R Ra a _ Rb b → R Rb b _ Rc c → R Ra a _ Rc c.
+-Proof.
+-Admitted.
++  R Ra a _ Rb b → R Rb b _ Rc c →
++  R Ra a _ Rc c ∧ ∃ x:A, Ra a x ∧ R Ra x _ Rc c.
++Proof. Admitted.

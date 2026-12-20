@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -70,7 +70,9 @@
+ End AllB.
+ 
+ Lemma Forall_map@{uT uU}
+-: forall (T : Type@{uT}) (U : Type@{uU}) (f : T -> U) P ls,
+-    Forall P (List.map f ls) <-> Forall (fun x => P (f x)) ls.
++: forall (T : Type@{uT}) (U : Type@{uU}) (f : T -> U)
++         (P : T -> Prop) (Q : U -> Prop),
++    (forall x, P x -> Q (f x)) <->
++    (forall ls, Forall P ls -> Forall Q (List.map f ls)).
+ Proof.
+ Admitted.

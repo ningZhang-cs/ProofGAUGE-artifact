@@ -1,0 +1,13 @@
+{
+  "event_id": "math_classes__implementations__peano_naturals__nat_induction__event_03",
+  "task_id": "math_classes__implementations__peano_naturals__nat_induction",
+  "title": "Support two-step induction",
+  "intent": "Extend induction to cover recurrences that advance by two, with separate base cases for zero and one.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A predicate holding at zero and one and preserved by a two-successor step holds for every natural number.",
+  "changed_symbols": [
+    "nat_induction"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Parity-sensitive algorithms and recurrences naturally require two initial cases."
+}

@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -379,6 +379,6 @@
+ 
+ End s.
+ 
+-Lemma eqvEcnv (X : pttdom) (x y : X) : x ≡' y <-> x ≡ y°.
+-Proof.
+-Admitted.
++Lemma eqvEcnv (X : pttdom) (x y : X) :
++  x ≡' y <-> (x ≡ y° /\ y ≡ x°).
++Proof. Admitted.

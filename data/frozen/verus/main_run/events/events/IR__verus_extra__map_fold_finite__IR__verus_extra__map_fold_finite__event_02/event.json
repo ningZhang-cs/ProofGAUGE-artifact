@@ -1,0 +1,16 @@
+{
+  "event_id": "IR__verus_extra__map_fold_finite__event_02",
+  "task": "IR__verus_extra__map_fold_finite",
+  "task_file": "IR__verus_extra__map_fold_finite.rs",
+  "title": "Return a verified incremented value",
+  "intent": "Add an executable checked-domain increment operation and relate its result to the mapped image of its singleton input.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable operation returns x + 1 for x below u64::MAX, and that result belongs to the singleton mapped image.",
+  "affected_items": [
+    "main",
+    "increment_from_singleton",
+    "map_fold_finite"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A caller needs to compute an incremented value and connect it to the existing mathematical model."
+}

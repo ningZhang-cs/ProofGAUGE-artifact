@@ -1,0 +1,20 @@
+--- base_task.v
++++ changed_task.v
+@@ -106,10 +106,15 @@
+ 
+ (* The set of small sets                        *)
+ 
+-Definition Big := sup Ens' inj.
++(* Enumerate both small sets and their large powersets as members. *)
++Definition Big := sup (Ens' + Ens')
++  (fun tag => match tag with
++              | inl E => inj E
++              | inr E => Power (inj E)
++              end).
+ 
+ Theorem Big_is_big : forall E : Ens', IN (inj E) Big.
+-intros E; unfold Big in |- *; simpl in |- *; exists E; auto with zfc.
++intros E; unfold Big; simpl; exists (inl E); apply EQ_refl.
+ Qed.
+ 
+ Theorem IN_Big_small :

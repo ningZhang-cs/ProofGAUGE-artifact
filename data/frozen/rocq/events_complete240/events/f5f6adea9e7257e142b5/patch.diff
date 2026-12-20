@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -805,7 +805,6 @@
+ 
+ Lemma Qquadratic_11 :
+  forall (e f g h : Z) (p1 p2 : Qpositive),
+- Qquadratic_denom_nonzero e f g h (Qpos p1) (Qpos p2) ->
++ Qquadratic_denom_nonzero e f g h (Qpos p1) (Qpos p2) <->
+  Qquadratic_sg_denom_nonzero e f g h p1 p2.
+-Proof.
+-Admitted.
++Proof. Admitted.

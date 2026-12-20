@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -95,7 +95,8 @@
+ Lemma subRelGRBar :
+  forall (A B : Type) (R : Rel A) (S : Rel B) (f : A -> B),
+  (forall a b : A, R a b -> S (f a) (f b)) ->
+- (forall b : B, {a : A | b = f a}) ->
++ ((forall b : B, {a : A | b = f a}) +
++  (forall x y : B, S x y))%type ->
+  forall l : list A, GRBar A R l -> GRBar B S (map f l).
+ Proof.
+ Admitted.

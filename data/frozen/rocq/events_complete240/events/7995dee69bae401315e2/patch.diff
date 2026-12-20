@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -129,6 +129,10 @@
+ apply IN_sound_right with T; auto with zfc.
+ Qed.
+ 
+-Lemma mon_Vee : forall E1 E2 : Ens, INC E1 E2 -> INC (Vee E1) (Vee E2).
+-Proof.
+-Admitted.
++Definition Vee_bound (E : option Ens) : Ens :=
++  match E with Some X => X | None => Vide end.
++
++Lemma mon_Vee : forall E1 E2 : option Ens,
++  INC (Vee_bound E1) (Vee_bound E2) ->
++  INC (Vee (Vee_bound E1)) (Vee (Vee_bound E2)).
++Proof. Admitted.

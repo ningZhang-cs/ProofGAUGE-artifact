@@ -1,0 +1,16 @@
+{
+  "event_id": "math_classes__misc__JMrelation__transitive__event_03",
+  "task_id": "math_classes__misc__JMrelation__transitive",
+  "title": "Support identity edges",
+  "intent": "Add identity edges even when the underlying relation has no reflexivity instance.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Identity composes on either side, and ordinary edges compose using transitivity.",
+  "changed_symbols": [
+    "R",
+    "reflexive",
+    "symmetric",
+    "transitive"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Reflexive closure allows empty paths without requiring every base relation to be reflexive."
+}

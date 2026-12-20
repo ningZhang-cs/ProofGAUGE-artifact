@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__single_delivery_state_v__impl0__lemma_seqno_in_un_acked_list__event_02",
+  "task": "IR__single_delivery_state_v__impl0__lemma_seqno_in_un_acked_list",
+  "task_file": "IR__single_delivery_state_v__impl0__lemma_seqno_in_un_acked_list.rs",
+  "title": "Look up queued sequence numbers",
+  "intent": "Add a queue-position lookup that returns the message sequence number or None when the index is out of range. Strengthen the queue lemma with the protocol sequence limit used by callers.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The lookup returns the sequence number implied by the acknowledged prefix for in-range positions and None otherwise.",
+  "affected_items": [
+    "CAckState::queued_seqno",
+    "CAckState::lemma_seqno_in_un_acked_list"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Queue inspection lets a sender select an outstanding packet by position and handle missing entries."
+}

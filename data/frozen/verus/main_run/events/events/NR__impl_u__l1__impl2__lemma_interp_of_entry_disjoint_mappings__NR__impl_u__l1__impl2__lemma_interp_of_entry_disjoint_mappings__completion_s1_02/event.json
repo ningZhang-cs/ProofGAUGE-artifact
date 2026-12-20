@@ -1,0 +1,16 @@
+{
+  "event_id": "NR__impl_u__l1__impl2__lemma_interp_of_entry_disjoint_mappings__completion_s1_02",
+  "task": "NR__impl_u__l1__impl2__lemma_interp_of_entry_disjoint_mappings",
+  "task_file": "NR__impl_u__l1__impl2__lemma_interp_of_entry_disjoint_mappings.rs",
+  "title": "Represent mapped virtual byte footprints",
+  "intent": "Represent page mappings with an explicit domain and value function, and expose the covered virtual byte footprint for disjointness checks.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Entry footprints describe all virtual bytes covered by their mappings and cannot overlap across ordered entries.",
+  "affected_items": [
+    "NodeEntry::interp",
+    "Directory::entry_footprint",
+    "Directory::lemma_interp_of_entry_disjoint_mappings"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A domain-based mapping representation and byte footprints let page-table clients reason about complete mapped ranges."
+}

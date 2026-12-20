@@ -1,0 +1,47 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -21,7 +21,7 @@
+     if bools_end == bools_start {
+         rids_end == rids_start
+     } else {
+-        if bools[bools_end - 1].is_Some() {
++        if (bools[bools_end - 1].is_Some() && bools[bools_end - 1].get_Some_0() != 0) {
+             &&& rids_end > rids_start
+             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()
+             &&& rids_match(
+@@ -38,6 +38,17 @@
+     }
+ }
+ 
++// Advance once only for an active (nonzero) request ID.
++pub fn advance_rid_cursor(id: Option<u64>, cursor: usize) -> (next: usize)
++    requires cursor < usize::MAX,
++    ensures next == if id.is_some() && id.unwrap() != 0 { cursor as int + 1 } else { cursor as int },
++{
++    match id {
++        Some(value) if value != 0 => cursor + 1,
++        _ => cursor,
++    }
++}
++
+ pub proof fn rids_match_pop(
+     bools: Seq<Option<ReqId>>,
+     rids: Seq<ReqId>,
+@@ -55,7 +66,7 @@
+             rids_match(bools, rids, bools_start, bools_end, rids_start, rids_end)
+         },
+         bools_end > bools_start ==> {
+-            &&& bools[bools_start as int].is_Some() ==> {
++            &&& (bools[bools_start as int].is_Some() && bools[bools_start as int].get_Some_0() != 0) ==> {
+                 &&& rids_start < rids_end
+                 &&& rids[rids_start as int] == bools[bools_start as int].get_Some_0()
+                 &&& rids_match(
+@@ -67,7 +78,7 @@
+                     rids_end,
+                 )
+             }
+-            &&& bools[bools_start as int].is_None() ==> {
++            &&& (bools[bools_start as int].is_None() || bools[bools_start as int].get_Some_0() == 0) ==> {
+                 &&& rids_match(
+                     bools,
+                     rids,

@@ -1,0 +1,27 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -534,18 +534,17 @@
+ derive_marshalable_for_struct! { pub struct CKeyKV { pub k : CKey, pub v : Vec::< u8
+     >, } }
+ 
+-pub fn make_empty_event_results() -> (res: Ghost<EventResults>)
++pub fn make_empty_event_results(initial_recv: Ghost<Option<NetEvent>>) -> (res: Ghost<EventResults>)
++    requires
++        initial_recv@ is Some ==> (initial_recv@.arrow_Some_0() is Receive || initial_recv@.arrow_Some_0() is TimeoutReceive),
+     ensures
+-        res@.recvs == Seq::<NetEvent>::empty(),
++        res@.recvs == match initial_recv@ { None => Seq::<NetEvent>::empty(), Some(e) => seq![e] },
+         res@.clocks == Seq::<NetEvent>::empty(),
+         res@.sends == Seq::<NetEvent>::empty(),
+-        res@.ios == Seq::<NetEvent>::empty(),
+-        extract_packets_from_abstract_ios(abstractify_raw_log_to_ios(res@.ios)) == Set::<
+-            Packet,
+-        >::empty(),
++        res@.ios == res@.recvs,
++        extract_packets_from_abstract_ios(abstractify_raw_log_to_ios(res@.ios)) == Set::<Packet>::empty(),
+ {
+     let ghost ret_ghost0: EventResults = arbitrary(); // TODO - replace with correct value
+     Ghost(ret_ghost0)
+ }
+-
+ } // verus!

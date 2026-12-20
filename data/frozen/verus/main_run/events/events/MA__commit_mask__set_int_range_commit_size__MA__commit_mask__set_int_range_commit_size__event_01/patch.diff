@@ -1,0 +1,21 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -1,4 +1,5 @@
+ use vstd::prelude::*;
++use vstd::set_lib::set_int_range;
+ 
+ use vstd::raw_ptr::*;
+ 
+@@ -79,9 +80,9 @@
+     }
+ }
+ 
+-pub proof fn set_int_range_commit_size(sid: SegmentId, mask: CommitMask)
+-    requires mask@.contains(0)
+-    ensures set_int_range(segment_start(sid), segment_start(sid) + COMMIT_SIZE) <= mask.bytes(sid)
++pub proof fn set_int_range_commit_size(sid: SegmentId, mask: CommitMask, index: int)
++    requires mask@.contains(index)
++    ensures set_int_range(segment_start(sid) + index * COMMIT_SIZE, segment_start(sid) + (index + 1) * COMMIT_SIZE) <= mask.bytes(sid)
+ {
+ }
+ 

@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__verus_extra__lemma_seq_fold_left_append_len_int__event_03",
+  "task": "IR__verus_extra__lemma_seq_fold_left_append_len_int",
+  "task_file": "IR__verus_extra__lemma_seq_fold_left_append_len_int.rs",
+  "title": "Support signed length offsets",
+  "intent": "Allow the length calculation to carry an arbitrary signed offset, including negative starting values.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The final expanded length plus any integer offset equals the fold initialized with that offset.",
+  "affected_items": [
+    "lemma_seq_fold_left_append_len_int"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Length adjustments can be negative when accounting for previously reserved space or removed headers."
+}

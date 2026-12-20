@@ -1,0 +1,25 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -25,9 +25,21 @@
+         ).map(|t: (int, usize)| t.0 * 64 + t.1)
+     }
+ 
++    pub fn contains(&self, index: usize) -> (present: bool)
++        ensures present == self@.contains(index as int),
++    {
++        if index >= 512 {
++            false
++        } else {
++            let word = index / 64;
++            let bit = index % 64;
++            (self.mask[word] & (1usize << bit)) == (1usize << bit)
++        }
++    }
++
+     proof fn lemma_view(&self)
+         ensures
+-        // forall|i: int| self@.contains(i) ==> i < 512,
++        forall|i: int| self@.contains(i) ==> 0 <= i < 512,
+         // TODO: this isn't currently used but probably will need it (-> check later)
+         (forall|i: int| self@.contains(i) ==> {
+             let a = i / usize::BITS as int;

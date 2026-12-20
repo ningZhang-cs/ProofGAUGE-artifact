@@ -1,0 +1,14 @@
+{
+  "event_id": "math_classes__implementations__fast_rationals__bigQ_div_bigQq__event_04",
+  "task_id": "math_classes__implementations__fast_rationals__bigQ_div_bigQq",
+  "title": "Normalize the fraction constructor",
+  "intent": "Use BigQ’s normalized fraction constructor while preserving the quotient’s value.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The normalized fraction remains equal to the division of the embedded numerator by the embedded denominator.",
+  "changed_symbols": [
+    "BigQ.norm",
+    "bigQ_div_bigQq"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Normalizing fraction construction controls representation growth while preserving value."
+}

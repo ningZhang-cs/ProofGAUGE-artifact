@@ -1,0 +1,16 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__spec__assumption_and_invariants_of_all_phases_is_stable__event_02",
+  "task": "AC__vreplicaset_controller__proof__liveness__spec__assumption_and_invariants_of_all_phases_is_stable",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__spec__assumption_and_invariants_of_all_phases_is_stable.rs",
+  "title": "Protect controller requests from simulated drops",
+  "intent": "Prevent the request-drop transition from dropping controller requests and track monotonic disabling of request drops in the all-phase contract.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Controller-originated requests cannot be selected for simulated dropping, and the aggregate records that disabling drops persists.",
+  "affected_items": [
+    "Cluster::drop_req",
+    "assumption_and_invariants_of_all_phases",
+    "assumption_and_invariants_of_all_phases_is_stable"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A fault injector should avoid disrupting controller-originated API requests and expose its shutdown policy."
+}

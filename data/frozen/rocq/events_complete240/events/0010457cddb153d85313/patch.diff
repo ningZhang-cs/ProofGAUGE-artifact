@@ -1,0 +1,27 @@
+--- base_task.v
++++ changed_task.v
+@@ -269,13 +269,15 @@
+   eassumption + now destruct H1.
+ Qed.
+ 
++Definition inverse_image_with_default {X Y : Type}
++  (g : Y -> option X) (default : X) (S : Ensemble X) : Ensemble Y :=
++  inverse_image (fun y => match g y with Some x => x | None => default end) S.
++
+ Lemma inverse_image_singleton
+-  {X Y : Type}
+-  (f : X -> Y)
+-  (g : Y -> X)
+-  (T : Ensemble Y) :
+-  (forall x, g (f x) = x) ->
+-  (forall y, f (g y) = y) ->
+-  inverse_image (inverse_image g) (Singleton T) = Singleton (inverse_image f T).
+-Proof.
+-Admitted.
++  {X Y : Type} (f : X -> Y) (g : Y -> option X)
++  (default : X) (T : Ensemble Y) :
++  (forall x, (match g (f x) with Some z => z | None => default end) = x) ->
++  (forall y, f (match g y with Some z => z | None => default end) = y) ->
++  inverse_image (inverse_image_with_default g default) (Singleton T) =
++  Singleton (inverse_image f T).
++Proof. Admitted.

@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__spec__unbounded_log__LogRangeMatchesQueue_update_change__event_01",
+  "task": "NO__spec__unbounded_log__LogRangeMatchesQueue_update_change",
+  "task_file": "NO__spec__unbounded_log__LogRangeMatchesQueue_update_change.rs",
+  "title": "Preserve matching when only placed indices agree",
+  "intent": "Allow update records to change their operation while retaining the same placed log index.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The matching property transfers whenever relevant placed indices are preserved.",
+  "affected_items": [
+    "LogRangeMatchesQueue_update_change"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Updates may acquire revised payloads while their log positions remain stable."
+}

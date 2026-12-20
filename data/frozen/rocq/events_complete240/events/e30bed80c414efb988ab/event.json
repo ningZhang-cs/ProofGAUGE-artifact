@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__doTriplets__doTripletsMonotoneEx__event_02",
+  "task_id": "stalmarck__theories__Algorithm__doTriplets__doTripletsMonotoneEx",
+  "title": "Propagate from a seeded state",
+  "intent": "Initialize propagation by unioning a fixed seed state into each input before executing triplets. Maintain monotonicity for the seeded execution.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A larger input can simulate a seeded execution and reach a state containing its result.",
+  "changed_symbols": [
+    "doTripletsMonotoneEx",
+    "doTripletsSeeded"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A persistent set of known equations can be loaded before each propagation run."
+}

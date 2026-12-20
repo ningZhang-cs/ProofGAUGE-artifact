@@ -1,0 +1,25 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -91,8 +91,20 @@
+ 		unimplemented!()
+ 	}
+ 
+-proof fn tla_forall_implies_equality1<T, A>(a_to_p: spec_fn(A) -> TempPred<T>, q: TempPred<T>)
+-    ensures tla_forall(|a: A| a_to_p(a).implies(q)) == tla_exists(a_to_p).implies(q),
++pub open spec fn seq_forall<T>(ps: Seq<TempPred<T>>) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| forall |i: int| 0 <= i < ps.len() ==> #[trigger] ps[i].satisfied_by(ex))
++}
++
++pub open spec fn seq_exists<T>(ps: Seq<TempPred<T>>) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| exists |i: int| 0 <= i < ps.len() && #[trigger] ps[i].satisfied_by(ex))
++}
++
++pub open spec fn seq_implies<T>(ps: Seq<TempPred<T>>, q: TempPred<T>) -> Seq<TempPred<T>> {
++    Seq::new(ps.len(), |i: int| ps[i].implies(q))
++}
++
++proof fn tla_forall_implies_equality1<T>(ps: Seq<TempPred<T>>, q: TempPred<T>)
++    ensures seq_forall(seq_implies(ps, q)) == seq_exists(ps).implies(q),
+ {
+ }
+ 

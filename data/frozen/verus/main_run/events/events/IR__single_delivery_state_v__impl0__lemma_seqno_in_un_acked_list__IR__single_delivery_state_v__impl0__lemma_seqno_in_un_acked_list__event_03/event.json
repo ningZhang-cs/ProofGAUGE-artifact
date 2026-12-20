@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__single_delivery_state_v__impl0__lemma_seqno_in_un_acked_list__event_03",
+  "task": "IR__single_delivery_state_v__impl0__lemma_seqno_in_un_acked_list",
+  "task_file": "IR__single_delivery_state_v__impl0__lemma_seqno_in_un_acked_list.rs",
+  "title": "Accept the position after the queue",
+  "intent": "Allow the lemma to be applied at the end of the queue, including on an empty queue, and expose the bounded acknowledged-plus-position count.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For any position through the end, the count is within the protocol limit; existing entries retain their sequence-number guarantee.",
+  "affected_items": [
+    "CAckState::lemma_seqno_in_un_acked_list"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Queue cursors naturally include the end position, especially when the queue is empty."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Q_to_R__Z_to_Q_to_R_IZR__event_03",
+  "task_id": "qarith_stern_brocot__theories__Q_to_R__Z_to_Q_to_R_IZR",
+  "title": "Handle missing integer input",
+  "intent": "Extend the conversion interface to accept an optional integer, defaulting a missing input to zero.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Present inputs embed as their integer value and absent inputs embed as real zero.",
+  "changed_symbols": [
+    "optional_Z_to_Q",
+    "Z_to_Q_to_R_IZR"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Parsing or configuration APIs commonly represent absent numeric inputs with an option and a default."
+}

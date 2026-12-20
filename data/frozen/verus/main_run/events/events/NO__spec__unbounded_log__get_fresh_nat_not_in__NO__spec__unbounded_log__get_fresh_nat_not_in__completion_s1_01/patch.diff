@@ -1,0 +1,20 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -109,7 +109,8 @@
+     recommends
+         reqs.finite() && combiner.dom().finite(),
+ {
+-    choose|n| !reqs.contains(n) && combiner_request_id_fresh(combiner, n)
++    let reserved = reqs + combiner_request_ids(combiner);
++    choose|n: nat| !reserved.contains(n)
+ }
+ 
+ 	#[verifier::external_body]
+@@ -127,6 +128,7 @@
+         reqs.finite(),
+         combiner.dom().finite(),
+     ensures
++        !(reqs + combiner_request_ids(combiner)).contains(get_fresh_nat(reqs, combiner)),
+         !reqs.contains(get_fresh_nat(reqs, combiner)),
+         combiner_request_id_fresh(combiner, get_fresh_nat(reqs, combiner)),
+ {

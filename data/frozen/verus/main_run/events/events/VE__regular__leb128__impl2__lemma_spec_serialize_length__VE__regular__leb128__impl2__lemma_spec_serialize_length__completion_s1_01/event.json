@@ -1,0 +1,16 @@
+{
+  "event_id": "VE__regular__leb128__impl2__lemma_spec_serialize_length__completion_s1_01",
+  "task": "VE__regular__leb128__impl2__lemma_spec_serialize_length",
+  "task_file": "VE__regular__leb128__impl2__lemma_spec_serialize_length.rs",
+  "title": "Bound LEB128 serialization by a byte budget",
+  "intent": "Refactor the serialization helper to carry an explicit remaining-byte budget, initialized to ten for u64 values. Repair the length proof for the budgeted representation while preserving canonical unsigned LEB128 output.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Serialization emits the usual unsigned LEB128 bytes for every u64, and the result has at most ten bytes; the helper emits at most its remaining budget.",
+  "affected_items": [
+    "UnsignedLEB128::spec_serialize",
+    "UnsignedLEB128::spec_serialize_helper",
+    "UnsignedLEB128::lemma_spec_serialize_length"
+  ],
+  "difficulty": "small",
+  "why_realistic": "An explicit byte budget makes the specification align with fixed-size output buffers and makes the maximum encoded size explicit in the helper representation."
+}

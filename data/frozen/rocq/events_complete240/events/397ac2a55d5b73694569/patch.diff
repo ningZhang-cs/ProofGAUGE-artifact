@@ -1,0 +1,38 @@
+--- base_task.v
++++ changed_task.v
+@@ -86,11 +86,12 @@
+ 
+ #[export] Hint Resolve Base Ind : core.
+ 
+-Definition GRBar (A : Type) (R : Rel A) := Bar A (GoodR A R).
++Inductive GRBar (A : Type) (R : Rel A) (l : list A) : Type :=
++  | GRBar_intro : Bar A (GoodR A R) l -> GRBar A R l.
+ 
+ Definition WR (A : Type) (R : Rel A) := GRBar A R nil.
+ 
+-#[export] Hint Unfold GRBar WR : core.
++#[export] Hint Unfold WR : core.
+ 
+ Lemma subRelGRBar :
+  forall (A B : Type) (R : Rel A) (S : Rel B) (f : A -> B),
+@@ -98,15 +99,11 @@
+  (forall b : B, {a : A | b = f a}) ->
+  forall l : list A, GRBar A R l -> GRBar B S (map f l).
+ Proof.
+-intros A B R S f H' H'0 l H'1; elim H'1; simpl in |- *; auto.
+-intros l0 H'2.
+-red in |- *; apply Base; auto.
+-unfold GRBar in |- *.
+-apply subRelGoodR with (R := R); auto.
+-intros l0 H'2 H'3; red in |- *; apply Ind; auto.
+-intros a; case (H'0 a); auto.
+-intros x H'4; rewrite H'4; auto.
+-unfold GRBar in H'3; apply H'3; auto.
++intros A B R S f Hrel Hsur l [Hbar].
++induction Hbar as [l Hgood | l Hnext IH]; simpl.
++- constructor. apply Base. eapply subRelGoodR; eauto.
++- constructor. apply Ind. intro b. destruct (Hsur b) as [a ->].
++  destruct (IH a) as [Hbar]. exact Hbar.
+ Qed.
+ 
+ Lemma consGRBar :

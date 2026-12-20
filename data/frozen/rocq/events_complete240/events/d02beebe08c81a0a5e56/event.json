@@ -1,0 +1,14 @@
+{
+  "event_id": "math_classes__varieties__semirings__decode_morphism_and_ops__event_04",
+  "task_id": "math_classes__varieties__semirings__decode_morphism_and_ops",
+  "title": "Package algebra morphisms",
+  "intent": "Accept a dependent package containing a map and its algebra homomorphism certificate.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Decoding the map projected from a certified package yields a semiring morphism.",
+  "changed_symbols": [
+    "decode_morphism_and_ops",
+    "PackedMorphism"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A certified dependent package keeps a morphism and its preservation evidence together."
+}

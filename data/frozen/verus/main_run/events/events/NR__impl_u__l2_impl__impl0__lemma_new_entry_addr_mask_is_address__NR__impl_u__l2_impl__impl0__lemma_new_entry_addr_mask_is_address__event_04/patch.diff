@@ -1,0 +1,17 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -120,11 +120,11 @@
+ pub open spec fn addr_is_zero_padded(layer: nat, addr: usize, is_page: bool) -> bool {
+     is_page ==> {
+         if layer == 1 {
+-            addr & MASK_L1_PG_ADDR == addr
++            addr & (MASK_ADDR ^ MASK_L1_PG_ADDR) == 0
+         } else if layer == 2 {
+-            addr & MASK_L2_PG_ADDR == addr
++            addr & (MASK_ADDR ^ MASK_L2_PG_ADDR) == 0
+         } else if layer == 3 {
+-            addr & MASK_L3_PG_ADDR == addr
++            addr & (MASK_ADDR ^ MASK_L3_PG_ADDR) == 0
+         } else {
+             arbitrary()
+         }

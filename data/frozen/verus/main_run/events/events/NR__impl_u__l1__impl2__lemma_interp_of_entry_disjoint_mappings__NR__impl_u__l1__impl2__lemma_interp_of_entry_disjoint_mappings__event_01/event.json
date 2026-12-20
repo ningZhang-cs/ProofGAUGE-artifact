@@ -1,0 +1,14 @@
+{
+  "event_id": "NR__impl_u__l1__impl2__lemma_interp_of_entry_disjoint_mappings__event_01",
+  "task": "NR__impl_u__l1__impl2__lemma_interp_of_entry_disjoint_mappings",
+  "task_file": "NR__impl_u__l1__impl2__lemma_interp_of_entry_disjoint_mappings.rs",
+  "title": "Expose full mapping extent separation",
+  "intent": "Require mappings in earlier entries to end before every mapping in a later entry.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Require mappings in earlier entries to end before every mapping in a later entry.",
+  "affected_items": [
+    "Directory::lemma_interp_of_entry_disjoint_mappings"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers need to reason about whole mapped frames when checking overlap."
+}

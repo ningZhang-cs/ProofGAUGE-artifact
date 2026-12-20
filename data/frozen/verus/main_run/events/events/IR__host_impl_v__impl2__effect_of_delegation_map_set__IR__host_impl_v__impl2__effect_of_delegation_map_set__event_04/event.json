@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__host_impl_v__impl2__effect_of_delegation_map_set__event_04",
+  "task": "IR__host_impl_v__impl2__effect_of_delegation_map_set",
+  "task_file": "IR__host_impl_v__impl2__effect_of_delegation_map_set.rs",
+  "title": "Express map updates pointwise",
+  "intent": "Represent delegation updates directly as a pointwise map over the union of the old domain and the range.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The update retains old entries outside the range and assigns the destination inside it, with the same complete-map set effect.",
+  "affected_items": [
+    "AbstractDelegationMap::update",
+    "effect_of_delegation_map_set"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A pointwise update makes the domain and ownership rules explicit for downstream specifications."
+}

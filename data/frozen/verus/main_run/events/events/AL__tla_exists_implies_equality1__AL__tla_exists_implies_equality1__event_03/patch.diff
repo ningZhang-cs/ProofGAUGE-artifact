@@ -1,0 +1,20 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -80,8 +80,15 @@
+ 		unimplemented!()
+ 	}
+ 
+-proof fn tla_exists_implies_equality1<T, A>(p: TempPred<T>, a_to_q: spec_fn(A) -> TempPred<T>)
+-    ensures tla_exists(|a: A| p.implies(a_to_q(a))) == p.implies(tla_exists(a_to_q)),
++pub open spec fn tla_exists_in<T, A>(domain: Set<A>, f: spec_fn(A) -> TempPred<T>) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| exists |a: A| domain.contains(a) && #[trigger] f(a).satisfied_by(ex))
++}
++
++proof fn tla_exists_implies_equality1<T, A>(p: TempPred<T>, a_to_q: spec_fn(A) -> TempPred<T>, domain: Set<A>)
++    ensures
++        tla_exists_in(domain, |a: A| p.implies(a_to_q(a))) ==
++            TempPred::new(|ex: Execution<T>| (exists |a: A| domain.contains(a)) &&
++                (p.satisfied_by(ex) ==> tla_exists_in(domain, a_to_q).satisfied_by(ex))),
+ {
+ }
+ 

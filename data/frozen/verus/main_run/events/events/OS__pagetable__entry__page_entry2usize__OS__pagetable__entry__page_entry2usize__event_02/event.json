@@ -1,0 +1,15 @@
+{
+  "event_id": "OS__pagetable__entry__page_entry2usize__event_02",
+  "task": "OS__pagetable__entry__page_entry2usize",
+  "task_file": "OS__pagetable__entry__page_entry2usize.rs",
+  "title": "Initialize accessed for present entries",
+  "intent": "Mark newly encoded present entries as accessed, while leaving the accessed bit clear for non-present entries.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The accessed bit equals the present permission and the existing fields round-trip.",
+  "affected_items": [
+    "page_entry2usize",
+    "usize2accessed"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An operating system may deliberately pre-mark mappings as accessed to control page-aging behavior."
+}

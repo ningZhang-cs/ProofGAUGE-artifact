@@ -1,0 +1,14 @@
+{
+  "event_id": "dblib__src__DemoValueTerm__lift_MyVAbs__event_03",
+  "task_id": "dblib__src__DemoValueTerm__lift_MyVAbs",
+  "title": "Lift optional abstraction bodies",
+  "intent": "Support clients that may have no abstraction body by lifting an optional body without inventing a placeholder term.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "An absent body remains absent, while a present body is lifted under its binder.",
+  "changed_symbols": [
+    "lift_optional_abs",
+    "lift_MyVAbs"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Optional syntax arises in partial construction and editor-facing representations."
+}

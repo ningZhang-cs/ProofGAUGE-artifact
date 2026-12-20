@@ -1,0 +1,45 @@
+--- base_task.v
++++ changed_task.v
+@@ -33,12 +33,8 @@
+   (x y : A * B) := R (fst x) (fst y) /\ S (snd x) (snd y).
+ 
+ Section Dickson.
+-Variable A B : Type.
+-Variable lt : Rel A.
+-Variable R : Rel B.
+-Variable wfgt : well_founded lt.
+-Variable declt : DecRel A lt.
+-Variable wR : WR B R.
++Context (A B : Type) (lt : Rel A) (R : Rel B).
++Context (wfgt : well_founded lt) (declt : DecRel A lt) (wR : WR B R).
+ 
+ Definition leq (a b : A) := ~ lt b a.
+ 
+@@ -197,6 +193,25 @@
+ auto.
+ Qed.
+ 
+-Lemma dicksonL : forall n : nat, WR (mon n) (mdiv n).
++Lemma dickson_core : forall n : nat, WR (mon n) (mdiv n).
+ Proof.
+-Admitted.
++induction n as [|n IH].
++- exact zRV_WR.
++- change (GRBar (mon (S n)) (mdiv (S n)) (map (monLift n) nil)).
++  eapply subRelGRBar with (R := ProdRel nat (mon n) (leq nat lt) (mdiv n)).
++  + intros [a m] [b k] [Hab Hmk]. simpl in *. apply mdiv_cons; auto using leq2le.
++  + intro b. exists (pmon1 (S n) b, pmon2 (S n) b). simpl. symmetry. apply proj_ok.
++  + apply keylem_cor; auto using lt_wf, dec_lt.
++Qed.
++
++Definition leading_zero (n : nat) (m : mon n) : bool :=
++  match n as k return mon k -> bool with
++  | 0 => fun _ => true
++  | S k => fun v => Nat.eqb (pmon1 (S k) v) 0
++  end m.
++
++Definition wildcard_div (n : nat) (x y : mon n) : Prop :=
++  mdiv n x y \/ leading_zero n x = true.
++
++Lemma dicksonL : forall n : nat, WR (mon n) (wildcard_div n).
++Proof. Admitted.

@@ -1,0 +1,23 @@
+--- base_task.v
++++ changed_task.v
+@@ -636,13 +636,13 @@
+   - destruct x; [ lia | ]. simpl. eapply IHe. lia.
+ Qed.
+ 
+-(* Every variable that is defined in the environment is less than the
+-   length of the environment. *)
++(* A client can expose only the first [visible] slots of an environment. *)
++Definition lookup_prefix A visible x (e : env A) : option A :=
++  if lt_dec x visible then lookup x e else None.
+ 
+ Lemma defined_implies_below_length:
+-  forall A (e : env A) x k a,
++  forall A (e : env A) visible x k a,
+   length e <= k ->
+-  lookup x e = Some a ->
+-  x < k.
+-Proof.
+-Admitted.
++  lookup_prefix visible x e = Some a ->
++  x < visible /\ x < k.
++Proof. Admitted.

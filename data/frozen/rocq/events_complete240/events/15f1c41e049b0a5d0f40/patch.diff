@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -170,8 +170,9 @@
+ Qed.
+ 
+ Lemma IN_Vee_Succ :
+- forall E X : Ens,
+- Ord E ->
+- forall Y : Ens, Ord Y -> INC Y E -> INC X (Vee Y) -> IN X (Vee (Succ E)).
++ forall E X : Ens, Ord E ->
++ INC X (Vee E) \/
++ (exists Y : Ens, Ord Y /\ INC Y E /\ INC X (Vee Y)) ->
++ IN X (Vee (Succ E)).
+ Proof.
+ Admitted.

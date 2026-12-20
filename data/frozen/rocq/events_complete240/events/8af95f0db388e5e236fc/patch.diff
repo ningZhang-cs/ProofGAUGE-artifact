@@ -1,0 +1,19 @@
+--- base_task.v
++++ changed_task.v
+@@ -1,4 +1,5 @@
+ Require Import ZArith.
++Require Import Lia.
+ Require Import PolTac.
+ 
+ Open Scope Z_scope.
+@@ -20,7 +21,6 @@
+ Qed.
+ 
+ Theorem pols_test3 x y :
+-  0 < y * y ->
+-  (x + y) * (x - y) < x * x.
+-Proof.
+-Admitted.
++  (x + y) * (x - y) <= x * x /\
++  ((x + y) * (x - y) < x * x <-> y <> 0).
++Proof. Admitted.

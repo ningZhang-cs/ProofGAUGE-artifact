@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__always_implies_to_leads_to__event_04",
+  "task": "AL__always_implies_to_leads_to",
+  "task_file": "AL__always_implies_to_leads_to.rs",
+  "title": "Flatten leads-to witnesses",
+  "intent": "Represent leads-to directly using absolute suffix positions and offsets.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "At each position where p holds there is a nonnegative offset at which q holds.",
+  "affected_items": [
+    "TempPred::leads_to",
+    "always_implies_to_leads_to"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Flattened temporal witnesses are convenient for consumers that reason directly about positions."
+}

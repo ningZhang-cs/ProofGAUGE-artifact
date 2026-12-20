@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -658,10 +658,10 @@
+ 
+ Hint Resolve defined_implies_below_length : lift_idx_hints.
+ 
+-(* The empty environment has zero length. *)
++(* An empty environment may reserve slots without defining any binding. *)
++Definition padded_empty A (n : nat) : env A := repeat None n.
+ 
+ Lemma length_empty:
+-  forall A k,
+-  length (@empty A) <= k.
+-Proof.
+-Admitted.
++  forall A n k,
++  length (@padded_empty A n) <= k <-> n <= k.
++Proof. Admitted.

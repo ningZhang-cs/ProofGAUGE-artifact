@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__result_sbin_bounds__event_02",
+  "task": "MA__bin_sizes__result_sbin_bounds",
+  "task_file": "MA__bin_sizes__result_sbin_bounds.rs",
+  "title": "Add an executable range query",
+  "intent": "Expose an executable membership query that also guarantees the bin property when the queried range is certified.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The returned boolean reports half-open membership, and a true result in a certified range implies the bin property.",
+  "affected_items": [
+    "result_sbin_bounds",
+    "check_sbin_bounds"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A runtime lookup needs a membership result tied to the existing range certificate."
+}

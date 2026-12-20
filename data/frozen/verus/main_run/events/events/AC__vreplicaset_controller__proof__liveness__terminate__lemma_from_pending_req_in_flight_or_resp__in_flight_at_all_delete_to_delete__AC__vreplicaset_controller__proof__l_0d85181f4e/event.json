@@ -1,0 +1,17 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_pending_req_in_flight_or_resp__in_flight_at_all_delete_to_delete__completion_s1_04",
+  "task": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_pending_req_in_flight_or_resp__in_flight_at_all_delete_to_delete",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_pending_req_in_flight_or_resp__in_flight_at_all_delete_to_delete.rs",
+  "title": "Name delete progress in reconcile state",
+  "intent": "Represent delete progress with a named record that carries the remaining count and initial batch size; preserve the count-specific guarantee.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The invariant specializes to every delete state whose progress record has the requested remaining count.",
+  "affected_items": [
+    "VReplicaSetRecStepView",
+    "lemma_from_pending_req_in_flight_or_resp_in_flight_at_all_delete_to_delete_n",
+    "delete_phase_all",
+    "delete_phase_selected"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Named progress fields allow the controller model to retain batch context as it evolves."
+}

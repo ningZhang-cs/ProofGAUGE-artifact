@@ -1,0 +1,10 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -23,7 +23,6 @@
+     requires
+         a & b != b,
+         hi <= 64,
+-        a >> hi == 0,
+         b >> hi == 0,
+     ensures
+         i < hi,

@@ -1,0 +1,22 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -36,14 +36,15 @@
+     unimplemented!()
+ }
+ 
+-pub fn test_unique(endpoints: &Vec<EndPoint>) -> (unique: bool)
++pub fn test_unique(endpoints: &Vec<EndPoint>, count: usize) -> (unique: bool)
++    requires count <= endpoints.len(),
+     ensures
+-        unique == seq_is_unique(abstractify_end_points(*endpoints)),
++        unique == seq_is_unique(abstractify_end_points(*endpoints).subrange(0, count as int)),
+ {
+     let mut i: usize = 0;
+-    while i < endpoints.len() {
++    while i < count {
+         let mut j: usize = 0;
+-        while j < endpoints.len() {
++        while j < count {
+             if i != j && do_end_points_match(&endpoints[i], &endpoints[j]) {
+                 return false;
+             }

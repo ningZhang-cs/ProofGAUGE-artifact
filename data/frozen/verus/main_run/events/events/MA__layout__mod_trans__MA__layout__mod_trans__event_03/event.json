@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__layout__mod_trans__event_03",
+  "task": "MA__layout__mod_trans",
+  "task_file": "MA__layout__mod_trans.rs",
+  "title": "Support a zero intermediate alignment",
+  "intent": "Allow a zero intermediate divisor when the dividend is also zero, preserving the nonzero final divisor requirement.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The theorem establishes final divisibility for the original cases and for a zero dividend with a zero intermediate value.",
+  "affected_items": [
+    "mod_trans"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Zero-sized or empty alignments can be represented by a zero intermediate value without special-casing callers."
+}

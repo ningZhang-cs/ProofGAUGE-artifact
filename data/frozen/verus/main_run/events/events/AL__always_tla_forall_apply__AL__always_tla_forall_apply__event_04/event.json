@@ -1,0 +1,16 @@
+{
+  "event_id": "AL__always_tla_forall_apply__event_04",
+  "task": "AL__always_tla_forall_apply",
+  "task_file": "AL__always_tla_forall_apply.rs",
+  "title": "Represent quantified predicates as a scoped family",
+  "intent": "Package temporal predicates with their membership domain, and require the selected member to belong to that domain.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The temporal guarantee applies to every member of the family domain, and the application rule proves it for an in-domain selection.",
+  "affected_items": [
+    "PredFamily",
+    "tla_forall",
+    "always_tla_forall_apply"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Applications often group predicates with an explicit set of active members and must exclude inactive or invalid keys."
+}

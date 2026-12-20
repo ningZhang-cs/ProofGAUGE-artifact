@@ -1,0 +1,10 @@
+--- base_task.v
++++ changed_task.v
+@@ -39,6 +39,6 @@
+ Theorem div_lt: forall a b c, a < b * c -> div a b < c.
+ Proof. intros a b c H; apply Nat.div_lt_upper_bound; lia. Qed.
+ 
+-Theorem div_is_0: forall n m, n < m -> div n m = 0.
++Theorem div_is_0: forall n m, m = 0 \/ n < m -> div n m = 0.
+ Proof.
+ Admitted.

@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -219,10 +219,9 @@
+   apply/cpP => p. by case: (H p) => z' Hz /set1P <-.
+ Qed.
+ 
+-(** TOTHINK: Make this the definition of the link relation? Is the
+-link relation realiy needed in the first place ? *)
+ Lemma link_rel_sep2 (G : sgraph) (x y : G) :
+-  connected [set: G] -> ~~ x -- y -> link_rel x y -> 
+-  x != y /\ forall S, separates x y S -> 2 <= #|S|.
++  connected [set: G] -> link_rel x y ->
++  x != y /\ forall s : seq G,
++    separates x y [set z | z \in s] -> 2 <= #|[set z | z \in s]|.
+ Proof.
+ Admitted.

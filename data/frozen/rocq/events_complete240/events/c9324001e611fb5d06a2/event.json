@@ -1,0 +1,13 @@
+{
+  "event_id": "sudoku__theories__UList__ulist_list_prod__event_02",
+  "task_id": "sudoku__theories__UList__ulist_list_prod",
+  "title": "Support filtered Cartesian products",
+  "intent": "Allow callers to retain only pairs accepted by a Boolean predicate while preserving uniqueness.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Filtering the Cartesian product of unique inputs produces a unique list.",
+  "changed_symbols": [
+    "ulist_list_prod"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Applications commonly restrict candidate pairs with a validity predicate."
+}

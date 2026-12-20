@@ -1,0 +1,23 @@
+--- base_task.v
++++ changed_task.v
+@@ -1127,8 +1127,16 @@
+   eauto with f_equal lia.
+ Qed.
+ 
++(* Missing batch entries do not introduce slots in the environment. *)
++Fixpoint concat_present (A : Type) (e : env A) (batch : list (option A)) : env A :=
++  match batch with
++  | nil => e
++  | None :: rest => concat_present e rest
++  | Some a :: rest => concat_present (insert 0 a e) rest
++  end.
++
+ Lemma concat_app:
+-  forall (A : Type) e1 (e2 e3 : list A),
+-    concat e1 (e2 ++ e3) = concat (concat e1 e2) e3.
+-Proof.
+-Admitted.
++  forall (A : Type) (e1 : env A) (e2 e3 : list (option A)),
++    concat_present e1 (e2 ++ e3) =
++    concat_present (concat_present e1 e2) e3.
++Proof. Admitted.

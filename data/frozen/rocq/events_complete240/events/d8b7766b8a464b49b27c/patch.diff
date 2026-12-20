@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -99,6 +99,13 @@
+ intros a1; elim (e1 a1); intros a2 H2; exists a2; auto.
+ Qed.
+ 
+-Theorem EQ_INC : forall E E' : Ens, EQ E E' -> INC E E'.
++Definition Insert (x s : Ens) : Ens :=
++  match s with
++  | sup A f => sup (unit + A) (fun i =>
++      match i with inl _ => x | inr a => f a end)
++  end.
++
++Theorem EQ_INC : forall x E E' : Ens,
++  EQ E E' -> INC (Insert x E) (Insert x E').
+ Proof.
+ Admitted.

@@ -1,0 +1,10 @@
+--- base_task.v
++++ changed_task.v
+@@ -201,6 +201,6 @@
+ 
+ 
+ Lemma ex_rk :
+- forall E : Ens, depprod1 _ (fun L : Ens => Ord L /\ IN E (Vee L)).
++ forall E : Ens, { L : Ens & Ord L /\ IN E (Vee L) }.
+ Proof.
+ Admitted.

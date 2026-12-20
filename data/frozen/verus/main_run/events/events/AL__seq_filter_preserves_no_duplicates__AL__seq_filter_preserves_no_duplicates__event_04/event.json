@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__seq_filter_preserves_no_duplicates__event_04",
+  "task": "AL__seq_filter_preserves_no_duplicates",
+  "task_file": "AL__seq_filter_preserves_no_duplicates.rs",
+  "title": "Package selected uniqueness as a result property",
+  "intent": "Represent the filter guarantee using a reusable selected-unique specification that also records that every result element passes the predicate.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The filtered result satisfies the named selected-unique property, including uniqueness and predicate membership.",
+  "affected_items": [
+    "selected_unique",
+    "seq_filter_preserves_no_duplicates"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A named result property lets multiple APIs share a single definition of valid filtered output."
+}

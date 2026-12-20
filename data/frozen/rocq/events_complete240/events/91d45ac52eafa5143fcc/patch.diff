@@ -1,0 +1,25 @@
+--- base_task.v
++++ changed_task.v
+@@ -280,11 +280,15 @@
+ rewrite <- H0; auto with datatypes stalmarck.
+ Qed.
+ 
++(** Start above the variables of both the expression and the accumulator. *)
++Definition makeTripletsFrom (l : list triplet) (e : rExpr) : tripletResult :=
++  makeTripletsFun l (rnext (rmax (maxVar e) (maxVarTriplets l))) e.
++
+ Theorem equalBeforeMakeTriplets :
+- forall (f g : rNat -> bool) (e : rExpr) (l : list triplet) 
+-   (n : rNat) (s : rZ),
+- equalBefore (rnext (maxVar e)) f g ->
+- realizeTriplets f l ->
+- realizeTriplets g l -> makeTriplets e = tRC l s n -> rZEval f s = rZEval g s.
+-Proof.
+-Admitted.
++ forall (f g : rNat -> bool) (e : rExpr) (initial result : list triplet)
++   (next : rNat) (s : rZ),
++ equalBefore (rnext (rmax (maxVar e) (maxVarTriplets initial))) f g ->
++ realizeTriplets f result -> realizeTriplets g result ->
++ makeTripletsFrom initial e = tRC result s next ->
++ rZEval f s = rZEval g s.
++Proof. Admitted.

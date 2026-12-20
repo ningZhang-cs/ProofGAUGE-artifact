@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -45,6 +45,8 @@
+ pub proof fn seq_to_set_is_finite<A>(seq: Seq<A>)
+     ensures
+         seq_to_set(seq).finite(),
++        seq_to_set(seq).len() <= seq.len(),
++    decreases seq.len(),
+ {
+ }
+ 

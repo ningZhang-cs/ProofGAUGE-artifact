@@ -1,0 +1,13 @@
+{
+  "event_id": "ext_lib__theories__Data__ListFirstnSkipn__skipn_app_L__event_01",
+  "task_id": "ext_lib__theories__Data__ListFirstnSkipn__skipn_app_L",
+  "title": "Generalize dropping across concatenation",
+  "intent": "Remove the left-list length precondition and account for any remaining drop count in the right list.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For every drop count, dropping from a concatenation equals the remaining left suffix followed by the appropriately shortened right suffix.",
+  "changed_symbols": [
+    "skipn_app_L"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers can use one concatenation law without proving a bound first."
+}

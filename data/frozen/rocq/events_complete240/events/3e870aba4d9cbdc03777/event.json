@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__stalmarck__stalmarckMonotoneEx__event_04",
+  "task_id": "stalmarck__theories__Algorithm__stalmarck__stalmarckMonotoneEx",
+  "title": "Package monotone results in a named certificate",
+  "intent": "Replace the anonymous existential-and-conjunction result with a named certificate carrying the output state and its guarantees.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The certificate can be constructed for every monotone simulation and exposes the same reachability and inclusion facts.",
+  "changed_symbols": [
+    "monotoneCertificate",
+    "stalmarckMonotoneEx"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A named certificate gives clients a stable representation for the output and its proof obligations."
+}

@@ -1,0 +1,31 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -301,10 +301,14 @@
+         0 <= i && i + 1 < v.len() && j == i + 1 ==> #[trigger] ckeykvlt(v@[i], v@[j])
+ }
+ 
+-pub struct EventResults {
++pub struct ClassifiedEvents {
+     pub recvs: Seq<NetEvent>,
+     pub clocks: Seq<NetEvent>,
+     pub sends: Seq<NetEvent>,
++}
++
++pub struct EventResults {
++    pub events: ClassifiedEvents,
+     #[doc = " What we were trying to make happen:"]
+     #[doc =
+     " ios may claim an event that doesn't appear in event_seq() if, say, the netc socket broke on"]
+@@ -536,9 +540,9 @@
+ 
+ pub fn make_empty_event_results() -> (res: Ghost<EventResults>)
+     ensures
+-        res@.recvs == Seq::<NetEvent>::empty(),
+-        res@.clocks == Seq::<NetEvent>::empty(),
+-        res@.sends == Seq::<NetEvent>::empty(),
++        res@.events.recvs == Seq::<NetEvent>::empty(),
++        res@.events.clocks == Seq::<NetEvent>::empty(),
++        res@.events.sends == Seq::<NetEvent>::empty(),
+         res@.ios == Seq::<NetEvent>::empty(),
+         extract_packets_from_abstract_ios(abstractify_raw_log_to_ios(res@.ios)) == Set::<
+             Packet,

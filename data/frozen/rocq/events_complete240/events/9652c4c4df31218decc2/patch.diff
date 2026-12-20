@@ -1,0 +1,19 @@
+--- base_task.v
++++ changed_task.v
+@@ -92,10 +92,13 @@
+ 
+ #[export] Hint Unfold GRBar WR : core.
+ 
++Definition pullbackRel (A B : Type) (S : Rel B) (f : A -> B) : Rel A :=
++  fun x y => S (f x) (f y).
++
+ Lemma subRelGRBar :
+- forall (A B : Type) (R : Rel A) (S : Rel B) (f : A -> B),
+- (forall a b : A, R a b -> S (f a) (f b)) ->
++ forall (A B : Type) (S : Rel B) (f : A -> B),
+  (forall b : B, {a : A | b = f a}) ->
+- forall l : list A, GRBar A R l -> GRBar B S (map f l).
++ forall l : list A, GRBar A (pullbackRel A B S f) l ->
++ GRBar B S (map f l).
+ Proof.
+ Admitted.

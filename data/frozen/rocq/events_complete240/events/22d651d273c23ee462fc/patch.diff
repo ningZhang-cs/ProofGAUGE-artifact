@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -198,6 +198,5 @@
+ Qed.
+ 
+ Theorem divides_pdiv :
+- forall p q : nat, 0 < q -> divides q p -> snd (pdiv p q) = 0.
+-Proof.
+-Admitted.
++ forall p q : nat, divides q p -> snd (pdiv p q) = 0.
++Proof. Admitted.

@@ -1,0 +1,26 @@
+--- base_task.v
++++ changed_task.v
+@@ -72,9 +72,19 @@
+ auto with real.
+ Qed.
+ 
+-Theorem polr_test2 x y z t u :
+-  t < 0 -> y = u ->
+-  x + z < y ->
+-  2 * y * t < x * t + t * u + z * t.
++Record scaling_inputs := {
++  input_x : R;
++  input_y : R;
++  input_z : R;
++  input_scale : R;
++  input_u : R
++}.
++
++Theorem polr_test2 (p : scaling_inputs) :
++  input_scale p < 0 -> input_y p = input_u p ->
++  input_x p + input_z p < input_y p ->
++  2 * input_y p * input_scale p <
++    input_x p * input_scale p + input_scale p * input_u p +
++    input_z p * input_scale p.
+ Proof.
+ Admitted.

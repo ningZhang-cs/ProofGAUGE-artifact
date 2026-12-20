@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Constructive__Union_soundC__event_03",
+  "task_id": "zfc__Constructive__Union_soundC",
+  "title": "Support union monotonicity for included families",
+  "intent": "Generalize union soundness to families related by inclusion, so clients need not supply equality of the whole families.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "If every member of one family belongs to another, every member of its union belongs to the other union.",
+  "changed_symbols": [
+    "Union_soundC"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Monotonicity supports incremental families without requiring a reverse inclusion witness."
+}

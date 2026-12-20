@@ -1,0 +1,40 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -2426,7 +2426,8 @@
+                 } else {
+                     let pods = pods_or_none.unwrap();
+                     let filtered_pods = filter_pods(pods, v_replica_set);
+-                    let replicas = v_replica_set.spec.replicas.unwrap_or(0);
++                    let requested = v_replica_set.spec.replicas.unwrap_or(0);
++                    let replicas = if requested < 0 { 0 } else { requested };
+                     if replicas < 0 {
+                         (error_state(state), None)
+                     } else {
+@@ -2628,8 +2629,7 @@
+ 
+     #[verifier(inline)]
+     pub open spec fn _state_validation(self) -> bool {
+-        // replicas is non-negative
+-        &&& self.spec.replicas is Some ==> self.spec.replicas->0 >= 0
++        // Negative replica requests are treated as zero by the controller.
+         // selector exists, and its match_labels is not empty
+         // TODO: revise it after supporting selector.match_expressions
+         &&& self.spec.selector.match_labels is Some
+@@ -5194,7 +5194,7 @@
+ pub open spec fn num_diff_pods_is(vrs: VReplicaSetView, diff: int) -> StatePred<ClusterState> {
+     |s: ClusterState| {
+         let pods = matching_pods(vrs, s.resources());
+-        &&& pods.len() - vrs.spec.replicas.unwrap_or(0) == diff
++        &&& pods.len() - (if vrs.spec.replicas.unwrap_or(0) < 0 { 0 } else { vrs.spec.replicas.unwrap_or(0) }) == diff
+     }
+ }
+ 
+@@ -5202,7 +5202,7 @@
+ // File: controllers/vreplicaset_controller/trusted/liveness_theorem.rs
+ pub open spec fn current_state_matches(vrs: VReplicaSetView) -> StatePred<ClusterState> {
+     |s: ClusterState|
+-        matching_pods(vrs, s.resources()).len() == vrs.spec.replicas.unwrap_or(0)
++        matching_pods(vrs, s.resources()).len() == (if vrs.spec.replicas.unwrap_or(0) < 0 { 0 } else { vrs.spec.replicas.unwrap_or(0) })
+ }
+ 
+ pub open spec fn matching_pods(vrs: VReplicaSetView, resources: StoredState) -> Set<DynamicObjectView> {

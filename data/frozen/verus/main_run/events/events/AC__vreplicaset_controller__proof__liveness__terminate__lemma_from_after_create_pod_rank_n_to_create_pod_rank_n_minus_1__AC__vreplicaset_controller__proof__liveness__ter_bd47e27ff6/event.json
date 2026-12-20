@@ -1,0 +1,15 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_after_create_pod_rank_n_to_create_pod_rank_n_minus_1__event_04",
+  "task": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_after_create_pod_rank_n_to_create_pod_rank_n_minus_1",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_after_create_pod_rank_n_to_create_pod_rank_n_minus_1.rs",
+  "title": "Count the in-flight request in create rank",
+  "intent": "Represent the create rank as the number of outstanding creates including the in-flight request.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Rank n maps to AfterCreatePod(n−1), and ranks above one decrease by one.",
+  "affected_items": [
+    "after_create_pod_rank",
+    "lemma_from_after_create_pod_rank_n_to_create_pod_rank_n_minus_1"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A one-based outstanding-work count matches the controller’s pending request and simplifies external progress reporting."
+}

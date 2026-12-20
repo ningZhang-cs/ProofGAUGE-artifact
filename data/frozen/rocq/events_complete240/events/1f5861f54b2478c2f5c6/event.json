@@ -1,0 +1,14 @@
+{
+  "event_id": "ext_lib__theories__Core__Decision__decide_decideP__event_03",
+  "task_id": "ext_lib__theories__Core__Decision__decide_decideP",
+  "title": "Handle an unavailable decision procedure",
+  "intent": "Allow a missing decision instance and specify an explicit fallback, while preserving the existing branch correspondence when an instance is present.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Missing instances select the fallback; available instances agree with decideP.",
+  "changed_symbols": [
+    "decide_optional",
+    "decide_decideP"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Optional decision procedures arise when a runtime-selected configuration may lack an implementation."
+}

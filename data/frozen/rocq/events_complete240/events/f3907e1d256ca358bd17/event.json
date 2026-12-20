@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__Divides__divides_plus2__event_02",
+  "task_id": "bertrand__theories__Divides__divides_plus2",
+  "title": "Divisibility of saturating subtraction",
+  "intent": "Support the natural-number subtraction used by callers, including subtraction that saturates at zero.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Subtracting a divisible natural from another divisible natural yields a divisible natural, even when the subtrahend is larger.",
+  "changed_symbols": [
+    "remaining_after",
+    "divides_plus2"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Accounting code uses natural subtraction, whose result is zero when spending exceeds the total."
+}

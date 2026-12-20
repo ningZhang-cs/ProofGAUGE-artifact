@@ -1,0 +1,70 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -104,6 +104,30 @@
+     })
+ }
+ 
++/// Append two remote node IDs, preserving the projection of the abstract log.
++pub fn append_remote_node_batch<DT: Dispatch>(
++    node_log: &mut Vec<u64>, first: u64, second: u64, local: u64,
++    Ghost(log): Ghost<Map<nat, LogEntry<DT>>>,
++    Ghost(entry1): Ghost<LogEntry<DT>>, Ghost(entry2): Ghost<LogEntry<DT>>,
++)
++    requires
++        first != local, second != local,
++        entry1.node_id == first as nat, entry2.node_id == second as nat,
++        forall|i: int| 0 <= i < old(node_log)@.len() ==>
++            log.contains_key(i as nat) && log[i as nat].node_id == old(node_log)@[i] as nat,
++    ensures
++        node_log@ == old(node_log)@.push(first).push(second),
++        log.insert(old(node_log)@.len(), entry1)
++           .insert(old(node_log)@.len() + 1, entry2)[old(node_log)@.len()].node_id
++               == node_log@[old(node_log)@.len() as int] as nat,
++        log.insert(old(node_log)@.len(), entry1)
++           .insert(old(node_log)@.len() + 1, entry2)[old(node_log)@.len() + 1].node_id
++               == node_log@[(old(node_log)@.len() + 1) as int] as nat,
++{
++    node_log.push(first);
++    node_log.push(second);
++}
++
+ proof fn LogRangeMatchesQueue_append_other_augment<DT: Dispatch>(
+     queue: Seq<nat>,
+     log: Map<nat, LogEntry<DT>>,
+@@ -116,15 +140,17 @@
+     new_updates: Map<ReqId, UpdateState<DT>>,
+     new_rid: ReqId,
+     log_entry: LogEntry<DT>,
++    second_entry: LogEntry<DT>,
+ )
+     requires
+         0 <= queueIndex <= queue.len(),
+         logIndexLower <= logIndexUpper,
+         log_entry.node_id != node_id,
++        second_entry.node_id != node_id,
+         new_updates.contains_key(new_rid),
+         new_updates.index(new_rid) === (UpdateState::Placed {
+-            op: log_entry.op,
+-            idx: logIndexUpper,
++            op: second_entry.op,
++            idx: logIndexUpper + 1,
+         }),
+         !queue.contains(new_rid),
+         forall|rid| #[trigger]
+@@ -139,14 +165,14 @@
+             node_id,
+             updates,
+         ),
+-        new_log === log.insert(logIndexUpper, log_entry),
++        new_log === log.insert(logIndexUpper, log_entry).insert(logIndexUpper + 1, second_entry),
+     ensures
+         LogRangeMatchesQueue(
+             queue,
+             new_log,
+             queueIndex,
+             logIndexLower,
+-            logIndexUpper + 1,
++            logIndexUpper + 2,
+             node_id,
+             new_updates,
+         ),

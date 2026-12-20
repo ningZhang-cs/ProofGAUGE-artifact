@@ -1,0 +1,14 @@
+{
+  "event_id": "dblib__src__Environments__concat_app__event_04",
+  "task_id": "dblib__src__Environments__concat_app",
+  "title": "Use a reversed-list concatenation representation",
+  "intent": "Provide an equivalent concatenation implementation using list reversal and append, and migrate the append law to this representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The new implementation agrees with the existing concat operation and processes appended binding lists in sequence.",
+  "changed_symbols": [
+    "concat_reversed",
+    "concat_app"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A direct list-based implementation can reduce repeated environment extension and needs a compatibility theorem."
+}

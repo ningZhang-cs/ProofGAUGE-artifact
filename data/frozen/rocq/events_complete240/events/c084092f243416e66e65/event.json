@@ -1,0 +1,15 @@
+{
+  "event_id": "graph_theory__theories__core__arc__head_arc__event_04",
+  "task_id": "graph_theory__theories__core__arc__head_arc",
+  "title": "Store the rotated cycle and cutoff together",
+  "intent": "Represent the arc by a pair of the rotated cycle and endpoint cutoff before materializing it.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Materializing the cached arc representation preserves membership of its starting vertex.",
+  "changed_symbols": [
+    "arc_span",
+    "span_arc",
+    "head_arc"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Caching a rotated sequence and its cutoff lets traversal code share intermediate calculations."
+}

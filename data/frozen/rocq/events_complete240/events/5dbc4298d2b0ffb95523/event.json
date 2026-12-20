@@ -1,0 +1,13 @@
+{
+  "event_id": "reglang__theories__misc__card_set__event_03",
+  "task_id": "reglang__theories__misc__card_set",
+  "title": "Count nonempty subsets even for an empty type",
+  "intent": "Provide a count of nonempty subsets that also covers the empty carrier without requiring an inhabitant.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The number of nonempty subsets is 2 raised to the carrier cardinality, minus one, including when the carrier is empty.",
+  "changed_symbols": [
+    "card_set"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Counting nonempty choices should remain valid for empty input types."
+}

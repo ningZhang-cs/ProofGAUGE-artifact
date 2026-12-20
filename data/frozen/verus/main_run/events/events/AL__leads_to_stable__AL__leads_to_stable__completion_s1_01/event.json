@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__leads_to_stable__completion_s1_01",
+  "task": "AL__leads_to_stable",
+  "task_file": "AL__leads_to_stable.rs",
+  "title": "Index leads-to witnesses in the original execution",
+  "intent": "Represent leads-to directly with start and end positions in the same execution so temporal specifications can share absolute indices. Update the stability theorem proof to use the new representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For every position where p holds, q holds at some position at or after it; if q is preserved by next, q eventually holds at every subsequent position.",
+  "affected_items": [
+    "TempPred::leads_to",
+    "leads_to_stable"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Temporal reasoning clients often use absolute execution positions to compare witnesses from several properties without repeatedly translating between nested suffix offsets."
+}

@@ -1,0 +1,58 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -48,8 +48,45 @@
+ }
+ 
+ 
++// The temporal operator starts with the next state.
++pub open spec fn next_index(i: nat) -> nat {
++    i + 1
++}
++
+ pub open spec fn always<T>(temp_pred: TempPred<T>) -> TempPred<T> {
+-    TempPred::new(|ex: Execution<T>| forall |i: nat| #[trigger] temp_pred.satisfied_by(ex.suffix(i)))
++    TempPred::new(|ex: Execution<T>| forall |i: nat| #[trigger] temp_pred.satisfied_by(ex.suffix(next_index(i))))
++}
++
++
++// A finite trace is extended with true after its end.
++pub open spec fn trace_execution(trace: Seq<bool>) -> Execution<bool> {
++    Execution { nat_to_state: |i: nat| if i < trace.len() { trace[i as int] } else { true } }
++}
++
++pub open spec fn current_is_true() -> TempPred<bool> {
++    TempPred::new(|ex: Execution<bool>| (ex.nat_to_state)(0))
++}
++
++pub fn future_all(trace: &Vec<bool>) -> (result: bool)
++    ensures result == always(current_is_true()).satisfied_by(trace_execution(trace@)),
++{
++    let mut i: usize = if trace.len() == 0 { 0 } else { 1 };
++    let mut result = true;
++    while i < trace.len()
++        invariant
++            i <= trace.len(),
++            trace.len() > 0 ==> i >= 1,
++            result == (forall |j: int| 1 <= j < i ==> #[trigger] trace@[j]),
++        decreases trace.len() - i,
++    {
++        result = result && trace[i];
++        i = i + 1;
++    }
++    result
++}
++
++pub open spec fn after_one<T>(temp_pred: TempPred<T>) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| temp_pred.satisfied_by(ex.suffix(1)))
+ }
+ 
+ pub open spec fn valid<T>(temp_pred: TempPred<T>) -> bool {
+@@ -77,7 +114,7 @@
+ 	}
+ 
+ proof fn always_double_equality<T>(p: TempPred<T>)
+-    ensures always(always(p)) == always(p),
++    ensures always(always(p)) == after_one(always(p)),
+ {
+ }
+ 

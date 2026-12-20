@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__CountableTypes__Q_countable__event_02",
+  "task_id": "zorns_lemma__CountableTypes__Q_countable",
+  "title": "Count a denominator-shifted rational encoding",
+  "intent": "Introduce an executable rational shift that adds the denominator to the numerator, and establish that the shifted values remain uniquely identifiable and countable.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The shift is injective on rational representations, and Q is countable.",
+  "changed_symbols": [
+    "Q_shift",
+    "Q_countable"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Arithmetic pipelines often add a fixed unit to rational values and need a uniqueness guarantee for the concrete transformation."
+}

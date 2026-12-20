@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -154,6 +154,8 @@
+ intros L; elim L; simpl in |- *; auto with stalmarck.
+ Qed.
+ 
+-Theorem inTripletsFalse : forall L : list triplet, inTriplets rZFalse L.
++(** Any literal sharing the distinguished false variable is present. *)
++Theorem inTripletsFalse : forall (L : list triplet) (v : rZ),
++  eqRz v rZFalse -> inTriplets v L.
+ Proof.
+ Admitted.

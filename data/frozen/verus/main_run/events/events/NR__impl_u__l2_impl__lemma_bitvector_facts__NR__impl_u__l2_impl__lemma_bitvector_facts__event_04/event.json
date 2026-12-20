@@ -1,0 +1,15 @@
+{
+  "event_id": "NR__impl_u__l2_impl__lemma_bitvector_facts__event_04",
+  "task": "NR__impl_u__l2_impl__lemma_bitvector_facts",
+  "task_file": "NR__impl_u__l2_impl__lemma_bitvector_facts.rs",
+  "title": "Represent clearing as separate flag masks",
+  "intent": "Represent dirty/access clearing as two sequential flag-mask operations and update the existing facts to use that representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The sequential representation matches the combined mask and preserves the established clearing properties.",
+  "affected_items": [
+    "clear_dirty_access",
+    "lemma_bitvector_facts"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Separate flag operations allow the flags to be maintained independently while keeping the combined-mask contract available."
+}

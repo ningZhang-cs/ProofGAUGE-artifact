@@ -1,0 +1,19 @@
+--- base_task.v
++++ changed_task.v
+@@ -149,7 +149,7 @@
+   (fix jj (d : nat) : mon d :=
+      match d as n return (mon n) with
+      | O => n_0
+-     | S n => c_n n 0 (jj n)
++     | S n => c_n n 1 (jj n)
+      end).
+ 
+ Theorem jjProp1 : forall (d : nat) (m : mon d), d = 0 -> m = jj d.
+@@ -164,6 +164,6 @@
+ simpl in |- *; auto.
+ Qed.
+ 
+-Theorem monO_n0 : forall m : mon 0, m = n_0.
++Theorem monO_n0 : forall m : mon 1, m = jj 1 <-> pmon1 1 m = 1.
+ Proof.
+ Admitted.

@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__InverseImage__inverse_image_surjective_singleton__event_03",
+  "task_id": "zorns_lemma__InverseImage__inverse_image_surjective_singleton",
+  "title": "Handle functions that are not surjective",
+  "intent": "Generalize the result to arbitrary functions by restricting the reconstructed set to the image of the function.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For any function, a set with inverse image T agrees with the image of T on the range of the function.",
+  "changed_symbols": [
+    "inverse_image_surjective_singleton"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients need the inverse-image API to express this behavior directly as the surrounding set-theoretic development evolves."
+}

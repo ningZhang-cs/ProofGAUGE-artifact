@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__host_impl_v__impl2__deliver_packet_seq__event_01",
+  "task": "IR__host_impl_v__impl2__deliver_packet_seq",
+  "task_file": "IR__host_impl_v__impl2__deliver_packet_seq.rs",
+  "title": "Normalize outputs after send failure",
+  "intent": "Return empty event and IO records when delivery fails so callers can inspect the result consistently.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Failed delivery returns empty ghost event and IO sequences.",
+  "affected_items": [
+    "HostState::deliver_packet_seq"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers need predictable result records even when a send fails."
+}

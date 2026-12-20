@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__verus_extra__lemma_seq_fold_left_append_len_int__event_02",
+  "task": "IR__verus_extra__lemma_seq_fold_left_append_len_int",
+  "task_file": "IR__verus_extra__lemma_seq_fold_left_append_len_int.rs",
+  "title": "Terminate every encoded chunk",
+  "intent": "Change chunk encoding to append a delimiter byte after each chunk, and update the fold length lemma for the new encoding.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable chunk decorator appends the marker, and the fold accounts for one marker per input element.",
+  "affected_items": [
+    "decorate_chunk",
+    "lemma_seq_fold_left_append_len_int"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Delimited records are common in streaming and serialization formats."
+}

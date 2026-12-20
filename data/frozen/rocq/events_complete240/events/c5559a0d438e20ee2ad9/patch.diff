@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -52,8 +52,10 @@
+ 
+ Lemma impl_iff
+ : forall P Q R S : Prop,
+-    (P <-> R) ->
+-    (P -> (Q <-> S)) ->
++    (R -> P) ->
++    (P -> Q -> S) ->
++    (P -> R) ->
++    (R -> S -> Q) ->
+     ((P -> Q) <-> (R -> S)).
+ Proof.
+ Admitted.

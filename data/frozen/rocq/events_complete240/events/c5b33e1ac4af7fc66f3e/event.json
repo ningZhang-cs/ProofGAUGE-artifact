@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__Raux__sqr_Rsqrt__event_02",
+  "task_id": "bertrand__theories__Raux__sqr_Rsqrt",
+  "title": "Add a ceiling integer square root",
+  "intent": "Introduce a ceiling square-root operation and specify its rounding behavior relative to the real square root.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The ceiling root is at least the real square root and less than one greater.",
+  "changed_symbols": [
+    "sqr_Rsqrt",
+    "ceil_sqr"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Applications rounding resource sizes upward need an executable ceiling operation."
+}

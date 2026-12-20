@@ -1,0 +1,42 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -35,6 +35,19 @@
+     pub disable_execute: bool,
+ }
+ 
++impl Flags {
++    // The executable permission check and the interpretation use the same policy.
++    pub open spec fn allows_execute_spec(self) -> bool {
++        !self.disable_execute
++    }
++
++    pub fn allows_execute(&self) -> (allowed: bool)
++        ensures allowed == self.allows_execute_spec(),
++    {
++        !self.disable_execute
++    }
++}
++
+ pub struct PTE {
+     pub frame: MemRegion,
+     /// The `flags` field on a `PTE` denotes the combined flags of the entire
+@@ -289,11 +302,18 @@
+         }
+     }
+ 
++    // Execution view: omit pages whose combined translation flags disable execution.
++    // Directories are still traversed so executable descendants remain visible.
+     pub open spec fn interp_aux(self, i: nat) -> Map<nat, PTE>
+         decreases self, self.entries.len() - i, 2nat
+     {
+         if i < self.entries.len() {
+-            self.interp_aux(i + 1).union_prefer_right(self.interp_of_entry(i))
++            if self.entries[i as int] is Page
++                && !self.entries[i as int]->Page_0.flags.allows_execute_spec() {
++                self.interp_aux(i + 1)
++            } else {
++                self.interp_aux(i + 1).union_prefer_right(self.interp_of_entry(i))
++            }
+         } else { // i < self.entries.len()
+             map![]
+         }

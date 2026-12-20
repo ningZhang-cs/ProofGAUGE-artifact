@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__equalBefore__supportTriplets__event_03",
+  "task_id": "stalmarck__theories__Algorithm__equalBefore__supportTriplets",
+  "title": "Avoid a bound for an empty workload",
+  "intent": "Make the support precondition vacuous for an empty triplet list, while retaining the existing bound for nonempty lists.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Empty workloads transfer without requiring agreement at zero; nonempty workloads retain the existing support bound.",
+  "changed_symbols": [
+    "tripletsSupportAgreement",
+    "supportTriplets"
+  ],
+  "difficulty": "small",
+  "why_realistic": "An empty constraint set should not impose agreement on an unrelated variable."
+}

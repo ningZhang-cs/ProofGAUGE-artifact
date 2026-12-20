@@ -1,0 +1,17 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__proof_lemma_true_leads_to_always_current_state_matches__completion_s1_02",
+  "task": "AC__vreplicaset_controller__proof__liveness__proof_lemma_true_leads_to_always_current_state_matches",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__proof_lemma_true_leads_to_always_current_state_matches.rs",
+  "title": "Track actual and desired pod counts separately",
+  "intent": "Replace the signed pod-count difference in the convergence interface with a pair of actual and desired counts, and adapt the liveness proof to the new representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The count-indexed convergence lemma accepts separate actual and desired counts, and the top-level convergence result holds for every such pair.",
+  "affected_items": [
+    "num_diff_pods_is",
+    "pod_counts_are",
+    "lemma_from_diff_and_init_to_current_state_matches",
+    "lemma_true_leads_to_always_current_state_matches"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Monitoring and controller diagnostics typically report actual and desired replicas separately; retaining both values makes the convergence interface usable by those clients."
+}

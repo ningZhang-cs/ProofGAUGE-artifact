@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__result_idx_out_of_range_has_different_bin_size__event_03",
+  "task": "MA__bin_sizes__result_idx_out_of_range_has_different_bin_size",
+  "task_file": "MA__bin_sizes__result_idx_out_of_range_has_different_bin_size.rs",
+  "title": "Include the final size in checks",
+  "intent": "Change size interval checks to include the final size so callers can directly supply their maximum supported size.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Both endpoints are checked when the interval is nonempty, including a singleton interval.",
+  "affected_items": [
+    "check_idx_out_of_range_has_different_bin_size",
+    "result_idx_out_of_range_has_different_bin_size"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers commonly hold an inclusive maximum and otherwise must adjust it before checking."
+}

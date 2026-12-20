@@ -1,0 +1,21 @@
+--- base_task.v
++++ changed_task.v
+@@ -19,7 +19,7 @@
+                                          Laurent.Thery@inria.fr (2002)
+   *********************************************************************)
+ 
+-From Coq Require Import Arith.
++From Coq Require Import Arith Lia.
+ From Bertrand Require Export Prime Misc.
+ 
+ (** Check if there is a prime between n and n+m *)
+@@ -35,7 +35,8 @@
+ Theorem prime_between_correct :
+  forall n m : nat,
+  if prime_between n m
+- then exists p : nat, prime p /\ n <= p /\ p <= n + m
++ then exists p : nat, prime p /\ n <= p /\ p <= n + m /\
++       (forall q, n <= q -> q < p -> ~ prime q)
+  else forall p : nat, n <= p -> p <= n + m -> ~ prime p.
+ Proof.
+ Admitted.

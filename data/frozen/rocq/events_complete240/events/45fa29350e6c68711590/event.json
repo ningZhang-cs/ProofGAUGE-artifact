@@ -1,0 +1,14 @@
+{
+  "event_id": "buchberger__theories__ListProps__map_app__event_03",
+  "task_id": "buchberger__theories__ListProps__map_app",
+  "title": "Treat absent batches as empty",
+  "intent": "Allow either input batch to be absent and treat an absent batch as an empty list.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Mapping the concatenation of two optional batches agrees with concatenating their separately mapped contents, including when either is absent.",
+  "changed_symbols": [
+    "batch_contents",
+    "map_app"
+  ],
+  "difficulty": "small",
+  "why_realistic": "An optional batch naturally represents an absent source, which should behave like an empty batch."
+}

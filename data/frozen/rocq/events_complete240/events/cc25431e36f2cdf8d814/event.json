@@ -1,0 +1,16 @@
+{
+  "event_id": "zorns_lemma__Ordinals__ord_le_trans__event_04",
+  "task_id": "zorns_lemma__Ordinals__ord_le_trans",
+  "title": "Wrap supremum branch indices",
+  "intent": "Represent the selected supremum branch with a dedicated witness record and adapt ordinal transitivity.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Ordinal transitivity remains valid when supremum comparisons carry wrapped branch indices.",
+  "changed_symbols": [
+    "sup_branch",
+    "ord_le",
+    "ord_le_S_sup_converse",
+    "ord_le_trans"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A dedicated branch witness gives the comparison API a clear representation that can evolve independently of raw indices."
+}

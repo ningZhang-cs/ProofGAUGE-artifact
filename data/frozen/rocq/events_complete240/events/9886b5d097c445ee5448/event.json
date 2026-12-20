@@ -1,0 +1,13 @@
+{
+  "event_id": "sudoku__theories__UList__ulist_list_prod__event_03",
+  "task_id": "sudoku__theories__UList__ulist_list_prod",
+  "title": "Accept empty products with duplicate inputs",
+  "intent": "Permit duplicate entries on one side when the other side is empty.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The product is unique when either input is empty or both inputs are unique.",
+  "changed_symbols": [
+    "ulist_list_prod"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Empty inputs arise naturally and make uniqueness of the opposite input unnecessary."
+}

@@ -1,0 +1,13 @@
+{
+  "event_id": "reglang__theories__misc__sub_forall__event_03",
+  "task_id": "reglang__theories__misc__sub_forall",
+  "title": "Support checks over arbitrary finite sequences",
+  "intent": "Extend the transfer lemma to explicit sequences, including empty sequences and sequences from types without a finite enumeration.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "If p holds throughout a sequence and implies q on its members, q holds throughout the sequence.",
+  "changed_symbols": [
+    "sub_forall"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers often have a dynamically assembled list rather than an enumeration of an entire finite type."
+}

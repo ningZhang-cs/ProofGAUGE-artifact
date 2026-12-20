@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Plump__IN_Ord_Ord__event_02",
+  "task_id": "zfc__Plump__IN_Ord_Ord",
+  "title": "Accept members of ordinal successors",
+  "intent": "Extend the membership theorem to the class successor of an ordinal, including the ordinal itself.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Every member of Class_succ E is an ordinal whenever E is an ordinal.",
+  "changed_symbols": [
+    "IN_Ord_Ord"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Successor construction adds the original ordinal to its members, so callers need the theorem to cover the resulting collection."
+}

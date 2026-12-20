@@ -1,0 +1,198 @@
+{
+  "version": "1.0",
+  "source": "docs/rust-verus-data-structure-refinement-table.md",
+  "validation_status": "VERIFIED_SOURCE",
+  "paths": {
+    "seq_to_set": {
+      "source_ghost": "Seq<T>",
+      "target_ghost": "Set<T>",
+      "target_types": ["HashSet<T>", "BTreeSet<T>"],
+      "semantic_shifts": ["ordering_lost", "multiplicity_lost"],
+      "side_conditions": [
+        "obeys_key_model::<Key>() && builds_valid_hashers::<S>() (for HashSet)",
+        "obeys_cmp_spec::<Key>() (for BTreeSet mutating ops)",
+        "key_obeys_cmp_spec::<Key>() (for BTreeSet observing ops)"
+      ],
+      "operations": [
+        {
+          "source": "Vec::<T>::new()",
+          "target": "HashSet::<T>::new() / BTreeSet::<T>::new()",
+          "spec_rewrite": "Seq::<T>::empty() -> Set::<T>::empty()",
+          "notes": "Direct mapping"
+        },
+        {
+          "source": "vec.push(x)",
+          "target": "set.insert(x)",
+          "spec_rewrite": "old@.push(x) -> old@.insert(x)",
+          "notes": "Return type changes from () to bool"
+        },
+        {
+          "source": "spec vec@.contains(x)",
+          "target": "set.contains(&x) or spec set@.contains(x)",
+          "spec_rewrite": "Seq::contains -> Set::contains",
+          "notes": "Same name, different semantics (no index)"
+        },
+        {
+          "source": "vec.len()",
+          "target": "set.len()",
+          "spec_rewrite": "Seq::len -> Set::len",
+          "notes": "Sound ONLY if vec@.no_duplicates()"
+        },
+        {
+          "source": "vec.remove(i) -> T",
+          "target": "set.remove(&x) -> bool",
+          "spec_rewrite": "Index-based -> value-based removal",
+          "notes": "Return type changes; semantic mismatch"
+        },
+        {
+          "source": "vec.clear()",
+          "target": "set.clear()",
+          "spec_rewrite": "Seq::<T>::empty() -> Set::<T>::empty()",
+          "notes": "Unconditional for both Hash and BTree"
+        }
+      ],
+      "proof_holes": [
+        {
+          "trigger": "seq.len() in ensures/invariants",
+          "fix_strategy": "Replace with set.len(); prove no_duplicates() if length equality needed"
+        },
+        {
+          "trigger": "seq indexing s[i] or subrange",
+          "fix_strategy": "Remove — sets have no index semantics. Use contains() instead"
+        },
+        {
+          "trigger": "Loop invariant over prefix (forall j < i ...)",
+          "fix_strategy": "Convert to set-accumulation invariant (processed elements form subset)"
+        },
+        {
+          "trigger": "Order-dependent assertions",
+          "fix_strategy": "Abandon order or switch to BTreeSet (iterator gives increasing_seq)"
+        },
+        {
+          "trigger": "Duplicate counting / permutation proofs",
+          "fix_strategy": "Cannot preserve — multiplicity lost in Set abstraction"
+        }
+      ],
+      "disallowed": [
+        "Cannot auto-rewrite seq@[i] — no index semantics on Set",
+        "Cannot auto-rewrite seq@.subrange(lo, hi) — no subsequence on Set",
+        "Cannot preserve seq@.last() / drop_first() / drop_last() — no ordering",
+        "Cannot auto-rewrite duplicate counting — multiplicity lost",
+        "Cannot auto-rewrite seq@.update(i, v) — no positional update on Set"
+      ],
+      "rewrite_rules": [
+        {"pattern": "Vec::<T>::new()", "replacement": "HashSet::<T>::new()", "condition": "target is HashSet"},
+        {"pattern": "Vec::<T>::new()", "replacement": "BTreeSet::<T>::new()", "condition": "target is BTreeSet"},
+        {"pattern": "v.push(x)", "replacement": "v.insert(x)", "condition": null},
+        {"pattern": "v@.contains(x)", "replacement": "v@.contains(x)", "condition": "ghost type auto-changes from Seq to Set via View"},
+        {"pattern": "v@.to_set().contains(x)", "replacement": "v@.contains(x)", "condition": "simplify after View change"},
+        {"pattern": "Seq::<T>::empty()", "replacement": "Set::<T>::empty()", "condition": "in ensures/requires clauses"}
+      ]
+    },
+    "seq_to_map": {
+      "source_ghost": "Seq<(K, V)>",
+      "target_ghost": "Map<K, V>",
+      "target_types": ["HashMap<K,V>", "BTreeMap<K,V>"],
+      "semantic_shifts": ["ordering_lost", "positional_semantics_lost", "overwrite_semantics"],
+      "side_conditions": [
+        "obeys_key_model::<Key>() && builds_valid_hashers::<S>() (for HashMap)",
+        "obeys_cmp_spec::<Key>() (for BTreeMap mutating ops)"
+      ],
+      "operations": [
+        {
+          "source": "Vec::<(K,V)>::new()",
+          "target": "HashMap::<K,V>::new() / BTreeMap::<K,V>::new()",
+          "spec_rewrite": "Seq::empty() -> Map::empty()",
+          "notes": "Direct mapping"
+        },
+        {
+          "source": "vec.push((k, v))",
+          "target": "map.insert(k, v)",
+          "spec_rewrite": "seq.push((k,v)) -> map.insert(k,v)",
+          "notes": "Return type gains Option<Value>"
+        },
+        {
+          "source": "membership vec@.contains((k,v))",
+          "target": "map.contains_key(&k) / map.get(&k)",
+          "spec_rewrite": "exists|i| s[i] == (k,v) -> m.contains_key(k) && m[k] == v",
+          "notes": "Decomposes pair membership into key + value"
+        },
+        {
+          "source": "vec.len()",
+          "target": "map.len()",
+          "spec_rewrite": "seq.len() -> map.len()",
+          "notes": "Sound ONLY with unique-key source invariant"
+        }
+      ],
+      "proof_holes": [
+        {
+          "trigger": "Index-based invariants (forall i < n, s[i].0 == ...)",
+          "fix_strategy": "Convert to key-domain invariants (forall k in m.dom() ...)"
+        },
+        {
+          "trigger": "Duplicate key sequences",
+          "fix_strategy": "UNSOUND — HashMap keeps only latest binding. Require unique-key proof"
+        },
+        {
+          "trigger": "Insertion order assumptions",
+          "fix_strategy": "Cannot preserve — Maps have no insertion order in logical view"
+        }
+      ],
+      "disallowed": [
+        "Cannot auto-rewrite seq@[i] — no index semantics on Map",
+        "Cannot preserve insertion order — Maps are unordered",
+        "Cannot auto-rewrite without unique-key proof — overwrite semantics"
+      ],
+      "rewrite_rules": [
+        {"pattern": "Vec::<(K,V)>::new()", "replacement": "HashMap::<K,V>::new()", "condition": "target is HashMap"},
+        {"pattern": "v.push((k, v))", "replacement": "m.insert(k, v)", "condition": null},
+        {"pattern": "exists|i| s[i].0 == k", "replacement": "m@.contains_key(k)", "condition": "in spec context"}
+      ]
+    },
+    "seq_to_seq": {
+      "source_ghost": "Seq<T>",
+      "target_ghost": "Seq<T>",
+      "target_types": ["VecDeque<T>"],
+      "semantic_shifts": [],
+      "side_conditions": [],
+      "operations": [
+        {
+          "source": "vec.push(x)",
+          "target": "dq.push_back(x)",
+          "spec_rewrite": "identical (both refine to Seq)",
+          "notes": "Semantic equivalence"
+        },
+        {
+          "source": "vec.remove(i) -> T",
+          "target": "dq.remove(i) -> Option<T>",
+          "spec_rewrite": "same logic, but must handle Option wrapping",
+          "notes": "Return type changes! Vec panics on OOB, VecDeque returns None"
+        },
+        {
+          "source": "N/A",
+          "target": "dq.push_front(x)",
+          "spec_rewrite": "v@ == seq![x] + old(v)@",
+          "notes": "New capability: O(1) front insert"
+        },
+        {
+          "source": "N/A",
+          "target": "dq.pop_front() -> Option<T>",
+          "spec_rewrite": "Some(x) ==> x == old(v)@[0] && v@ == old(v)@.subrange(1, len)",
+          "notes": "New capability: O(1) front removal"
+        }
+      ],
+      "proof_holes": [
+        {
+          "trigger": "dq.remove(i) return type",
+          "fix_strategy": "Wrap with .unwrap() or match; prove i < len for Some branch"
+        }
+      ],
+      "disallowed": [],
+      "rewrite_rules": [
+        {"pattern": "Vec::<T>::new()", "replacement": "VecDeque::<T>::new()", "condition": null},
+        {"pattern": "v.push(x)", "replacement": "v.push_back(x)", "condition": null},
+        {"pattern": "v.pop()", "replacement": "v.pop_back()", "condition": null}
+      ]
+    }
+  }
+}

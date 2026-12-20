@@ -1,0 +1,13 @@
+{
+  "event_id": "math_classes__varieties__groups__decode_morphism_and_ops__event_01",
+  "task_id": "math_classes__varieties__groups__decode_morphism_and_ops",
+  "title": "Expose inverse preservation",
+  "intent": "Strengthen the decoded morphism contract to expose preservation of group inverses alongside the monoid morphism.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The decoded map preserves the unit, multiplication, and inverses.",
+  "changed_symbols": [
+    "decode_morphism_and_ops"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need the full group-map contract rather than deriving inverse preservation repeatedly."
+}

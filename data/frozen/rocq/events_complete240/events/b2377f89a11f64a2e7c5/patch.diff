@@ -1,0 +1,22 @@
+--- base_task.v
++++ changed_task.v
+@@ -636,13 +636,14 @@
+   - destruct x; [ lia | ]. simpl. eapply IHe. lia.
+ Qed.
+ 
+-(* Every variable that is defined in the environment is less than the
+-   length of the environment. *)
++(* The outer option records whether a slot exists; the inner option records
++   whether an existing slot contains a binding. *)
++Definition lookup_slot A x (e : env A) : option (option A) :=
++  nth_error e x.
+ 
+ Lemma defined_implies_below_length:
+   forall A (e : env A) x k a,
+   length e <= k ->
+-  lookup x e = Some a ->
++  lookup_slot x e = Some (Some a) ->
+   x < k.
+-Proof.
+-Admitted.
++Proof. Admitted.

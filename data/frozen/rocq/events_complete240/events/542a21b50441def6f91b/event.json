@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__Ordinals__ord_lt_le__event_03",
+  "task_id": "zorns_lemma__Ordinals__ord_lt_le",
+  "title": "Include equivalent ordinals at the comparison boundary",
+  "intent": "Extend the comparison accepted by the order implication to include ordinals equivalent under the preorder.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Both strictly smaller and preorder-equivalent ordinals are bounded above by the right-hand ordinal.",
+  "changed_symbols": [
+    "ord_lt_or_eq",
+    "ord_lt_le"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A preorder API commonly supports an inclusive comparison at the equivalence boundary."
+}

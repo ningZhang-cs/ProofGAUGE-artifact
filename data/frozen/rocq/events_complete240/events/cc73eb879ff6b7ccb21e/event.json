@@ -1,0 +1,15 @@
+{
+  "event_id": "graph_theory__theories__planar__hmap_ops__genus_walkupN_eq__event_04",
+  "task_id": "graph_theory__theories__planar__hmap_ops__genus_walkupN_eq",
+  "title": "Package safe node selections",
+  "intent": "Represent a node selection together with its non-crossing proof, so walkup consumers cannot pass an unchecked dart.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A walkup using a certified dart preserves the genus without a separate premise.",
+  "changed_symbols": [
+    "safe_node_dart",
+    "certified_walkupN",
+    "genus_walkupN_eq"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Certified inputs move a recurring precondition into the API and prevent unchecked calls."
+}

@@ -1,0 +1,36 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -174,11 +174,23 @@
+     pub pml4: usize,
+ }
+ 
++// Store-buffer writes are tracked at physical page granularity.
++pub open spec fn tso_page_key_spec(addr: usize) -> usize {
++    (addr / 4096) as usize
++}
++
++#[verifier::when_used_as_spec(tso_page_key_spec)]
++pub fn tso_page_key(addr: usize) -> (key: usize)
++    ensures key == tso_page_key_spec(addr)
++{
++    addr / 4096
++}
++
+ // File: spec_t/mmu/rl3.rs
+ pub struct Writes {
+     /// Current writer core. If `all` is non-empty, all those writes were done by this core.
+     pub core: Core,
+-    /// Tracks all writes that may cause stale reads due to TSO. Set of addresses. Gets cleared
++    /// Tracks page keys for writes that may cause stale reads due to TSO. Gets cleared
+     /// when the corresponding core drains its store buffer.
+     pub tso: Set<usize>,
+     /// Tracks staleness resulting from non-atomicity and translation caching. Cleared by invlpg if
+@@ -240,7 +252,7 @@
+     }
+ 
+     pub open spec fn writer_sbuf_subset_tso_writes(self) -> bool {
+-        forall|a| self.writer_sbuf().contains_fst(a) ==> #[trigger] self.writes.tso.contains(a)
++        forall|a| self.writer_sbuf().contains_fst(a) ==> #[trigger] self.writes.tso.contains(tso_page_key(a))
+     }
+ 
+     pub open spec fn inv_sbuf_facts(self, c: Constants) -> bool {

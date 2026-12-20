@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -905,7 +905,6 @@
+ Qed.
+ 
+ Lemma injection_preserves_cardinal: forall (X Y:Type)
+-  (f:X->Y) (n:nat) (S:Ensemble X), cardinal _ S n ->
+-  injective f -> cardinal _ (Im S f) n.
+-Proof.
+-Admitted.
++ (f:X->Y) (n:nat) (S:Ensemble X), cardinal _ S n ->
++ (forall x y, In S x -> In S y -> f x = f y -> x = y) -> cardinal _ (Im S f) n.
++Proof. Admitted.

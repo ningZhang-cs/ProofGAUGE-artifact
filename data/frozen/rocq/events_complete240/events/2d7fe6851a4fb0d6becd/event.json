@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__Natex__pols_test2__event_01",
+  "task_id": "poltac__Natex__pols_test2",
+  "title": "Generalize addition monotonicity",
+  "intent": "Replace the unreachable negative-natural precondition with a useful contract comparing two offsets.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For any natural offsets y and z, y < z implies x + y < x + z.",
+  "changed_symbols": [
+    "pols_test2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need addition to preserve a comparison between arbitrary offsets rather than an impossible premise."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__verus_extra__lemma_fold_left_on_equiv_seqs__event_01",
+  "task": "IR__verus_extra__lemma_fold_left_on_equiv_seqs",
+  "task_file": "IR__verus_extra__lemma_fold_left_on_equiv_seqs.rs",
+  "title": "Relate folds with different initial states",
+  "intent": "Generalize the fold lemma to preserve a caller-supplied relation between accumulator states, including distinct starting states.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Related initial states remain related after folding pointwise-related sequences.",
+  "affected_items": [
+    "lemma_fold_left_on_equiv_seqs"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often compare computations whose accumulator representations differ."
+}

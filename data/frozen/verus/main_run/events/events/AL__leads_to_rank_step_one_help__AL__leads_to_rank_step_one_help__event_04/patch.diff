@@ -1,0 +1,31 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -83,12 +83,25 @@
+ 		unimplemented!()
+ 	}
+ 
+-proof fn leads_to_rank_step_one_help<T>(spec: TempPred<T>, p: spec_fn(nat) -> TempPred<T>, n: nat)
++#[verifier(reject_recursive_types(T))]
++pub struct RankedPredicates<T> {
++    pub predicates: spec_fn(nat) -> TempPred<T>,
++}
++
++impl<T> RankedPredicates<T> {
++    pub open spec fn at(self, rank: nat) -> TempPred<T> {
++        (self.predicates)(rank)
++    }
++}
++
++proof fn leads_to_rank_step_one_help<T>(spec: TempPred<T>, p: RankedPredicates<T>, n: nat)
+     requires
+-        forall |n: nat| #![trigger p(n)] (n > 0 ==> spec.entails(p(n).leads_to(p((n - 1) as nat)))),
++        forall |k: nat| #![trigger p.at(k)] (k > 0 ==> spec.entails(p.at(k).leads_to(p.at((k - 1) as nat)))),
+     ensures
+-        spec.entails(p(n).leads_to(p(0))),
++        spec.entails(p.at(n).leads_to(p.at(0))),
++    decreases n,
+ {
++
+ }
+ 
+ }

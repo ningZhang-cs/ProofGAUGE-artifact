@@ -1,0 +1,14 @@
+{
+  "event_id": "VE__utils__compare_slice__completion_s1_01",
+  "task": "VE__utils__compare_slice",
+  "task_file": "VE__utils__compare_slice.rs",
+  "title": "Compare prefixes including empty and short slices",
+  "intent": "Allow callers to compare a requested number of leading bytes, including an empty prefix. Return false when either slice is too short for the requested prefix.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The result is true exactly when both slices contain at least count bytes and their first count bytes are equal; count zero succeeds even when the full slices differ.",
+  "affected_items": [
+    "compare_slice"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers parsing framed or partially filled buffers often need to compare only a known prefix and need defined behavior for empty or truncated input."
+}

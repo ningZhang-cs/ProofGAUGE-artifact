@@ -1,0 +1,14 @@
+{
+  "event_id": "reglang__theories__wmso__sat_leq__event_04",
+  "task_id": "reglang__theories__wmso__sat_leq",
+  "title": "Represent non-strict order by negated reverse order",
+  "intent": "Replace the successor-based encoding of non-strict order with negated reverse strict order.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "On singleton operands the new formula still expresses natural-number <=.",
+  "changed_symbols": [
+    "Leq",
+    "sat_leq"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A formula API evolves as clients need a clearer contract or a different supported representation of order."
+}

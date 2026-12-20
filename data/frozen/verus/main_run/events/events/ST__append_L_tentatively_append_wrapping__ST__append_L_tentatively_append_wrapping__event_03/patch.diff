@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -213,7 +213,7 @@
+                 prev_info.head_log_area_offset as int,
+                 log_area_len as int,
+             );
+-            &&& num_bytes > max_len_without_wrapping
++            &&& num_bytes >= max_len_without_wrapping
+             &&& prev_info.head + prev_info.log_plus_pending_length + num_bytes <= u128::MAX
+             &&& num_bytes <= log_area_len - prev_info.log_plus_pending_length
+         }),

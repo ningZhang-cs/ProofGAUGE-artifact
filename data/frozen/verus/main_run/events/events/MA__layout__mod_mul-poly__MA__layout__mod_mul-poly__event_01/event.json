@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__layout__mod_mul-poly__event_01",
+  "task": "MA__layout__mod_mul-poly",
+  "task_file": "MA__layout__mod_mul-poly.rs",
+  "title": "Expose the quotient of a divisible product",
+  "intent": "Strengthen mod_mul to specify the exact quotient as well as the zero remainder.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For a nonzero divisor of b, the product quotient is a times the quotient of b.",
+  "affected_items": [
+    "mod_mul"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers performing exact division need the quotient identity as well as divisibility."
+}

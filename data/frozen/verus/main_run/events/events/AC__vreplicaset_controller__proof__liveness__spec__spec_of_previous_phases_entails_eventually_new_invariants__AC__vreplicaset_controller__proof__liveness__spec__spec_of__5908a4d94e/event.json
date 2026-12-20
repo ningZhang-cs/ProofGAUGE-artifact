@@ -1,0 +1,17 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__spec__spec_of_previous_phases_entails_eventually_new_invariants__completion_s1_01",
+  "task": "AC__vreplicaset_controller__proof__liveness__spec__spec_of_previous_phases_entails_eventually_new_invariants",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__spec__spec_of_previous_phases_entails_eventually_new_invariants.rs",
+  "title": "Skip scheduling resources marked for deletion",
+  "intent": "Prevent the controller scheduler from enqueuing resources already marked for deletion. Establish the corresponding ReplicaSet schedule invariant in the first liveness phase, before the reconcile phase begins.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A scheduler step is enabled only for resources without a deletion timestamp; from the first phase the proof establishes that scheduled replicasets eventually remain free of deletion timestamps. Later phases retain access to that invariant through the previous-phase specification.",
+  "affected_items": [
+    "Cluster::schedule_controller_reconcile",
+    "invariants_since_phase_i",
+    "invariants_since_phase_ii",
+    "spec_of_previous_phases_entails_eventually_new_invariants"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Controllers commonly avoid starting new reconciliation work for resources that are already being deleted, and the liveness proof must reflect when the stronger scheduling guarantee becomes available."
+}

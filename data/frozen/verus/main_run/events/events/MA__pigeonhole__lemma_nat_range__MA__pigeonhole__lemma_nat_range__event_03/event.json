@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__pigeonhole__lemma_nat_range__event_03",
+  "task": "MA__pigeonhole__lemma_nat_range",
+  "task_file": "MA__pigeonhole__lemma_nat_range.rs",
+  "title": "Support reversed interval bounds",
+  "intent": "Allow the range lemma to be called with any natural bounds, treating a reversed interval as empty.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Every interval is finite; its cardinality is hi - lo when the bounds are ordered and zero otherwise.",
+  "affected_items": [
+    "lemma_nat_range"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers may receive independently computed bounds and should not need a special case to establish finiteness."
+}

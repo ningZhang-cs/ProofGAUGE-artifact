@@ -1,0 +1,18 @@
+{
+  "event_id": "AL__init_invariant__event_04",
+  "task": "AL__init_invariant",
+  "task_file": "AL__init_invariant.rs",
+  "title": "Store the initial state separately from the execution tail",
+  "intent": "Refactor executions to store the initial state explicitly and index subsequent states from zero. Update suffix reasoning and expose the invariant at both ends of each transition.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The invariant holds in every state and at both endpoints of every transition under the head-and-tail representation.",
+  "affected_items": [
+    "Execution",
+    "Execution::head",
+    "Execution::head_next",
+    "Execution::suffix",
+    "init_invariant"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Separating the initial state from later observations matches common stream and trace representations."
+}

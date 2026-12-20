@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__excluded__K4_free_add_edge_sep_size2__event_01",
+  "task_id": "graph_theory__theories__core__excluded__K4_free_add_edge_sep_size2",
+  "title": "K4-freeness equivalence after adding the separator edge",
+  "intent": "Expose both directions of preservation so callers can recover K4-freeness of the original graph from the augmented graph.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The original and augmented graphs are K4-free exactly together when the separator conditions hold.",
+  "changed_symbols": [
+    "K4_free_add_edge_sep_size2"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need to transfer a graph invariant in both directions when simplifying augmented graphs."
+}

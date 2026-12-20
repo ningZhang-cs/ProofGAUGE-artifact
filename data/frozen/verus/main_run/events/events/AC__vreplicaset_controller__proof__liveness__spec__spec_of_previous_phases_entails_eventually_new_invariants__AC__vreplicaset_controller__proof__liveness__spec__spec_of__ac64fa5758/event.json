@@ -1,0 +1,15 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__spec__spec_of_previous_phases_entails_eventually_new_invariants__event_04",
+  "task": "AC__vreplicaset_controller__proof__liveness__spec__spec_of_previous_phases_entails_eventually_new_invariants",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__spec__spec_of_previous_phases_entails_eventually_new_invariants.rs",
+  "title": "Carry garbage-collection safety in the final phase",
+  "intent": "Make the final phase summary cumulative by recording the preceding garbage-collection safety property alongside request non-interference.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The phase-five predicate explicitly includes both garbage-collection safety and non-interference, and the theorem establishes their joint eventual stability.",
+  "affected_items": [
+    "invariants_since_phase_v",
+    "spec_of_previous_phases_entails_eventually_new_invariants"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A self-contained final-phase summary lets downstream consumers use it without separately unpacking the previous phase."
+}

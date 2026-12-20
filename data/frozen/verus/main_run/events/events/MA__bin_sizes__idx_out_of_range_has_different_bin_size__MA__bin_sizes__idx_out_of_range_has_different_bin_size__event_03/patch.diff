@@ -1,0 +1,20 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -185,7 +185,7 @@
+ {
+     valid_bin_idx(bin_idx) &&
+     !(pfd_lower(bin_idx) <= wsize <= pfd_upper(bin_idx)) && 
+-    0 <= wsize <= 128 
++    0 <= wsize <= 256 
+     ==> 
+     smallest_bin_fitting_size(wsize * INTPTR_SIZE) != bin_idx
+ }
+@@ -227,7 +227,7 @@
+     requires 
+         valid_bin_idx(bin_idx),
+         !(pfd_lower(bin_idx) <= wsize <= pfd_upper(bin_idx)),
+-        0 <= wsize <= 128,
++        0 <= wsize <= 256,
+     ensures
+         smallest_bin_fitting_size(wsize * INTPTR_SIZE) != bin_idx
+ {

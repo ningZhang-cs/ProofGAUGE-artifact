@@ -1,0 +1,14 @@
+{
+  "event_id": "VE__regular__repetition__impl5__lemma_spec_serialize_max_length__completion_s2_01",
+  "task": "VE__regular__repetition__impl5__lemma_spec_serialize_max_length",
+  "task_file": "VE__regular__repetition__impl5__lemma_spec_serialize_max_length.rs",
+  "title": "Bound repetition parts even when the total exceeds machine size",
+  "intent": "Support reasoning about repetition serializations whose mathematical length exceeds usize::MAX. Bound every element and every prefix, including the complete prefix, by the total serialized length.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Without requiring the total serialization to fit in usize, each serialized element and every prefix from zero through the full sequence has length at most the total serialized length. The original usize bounds follow whenever the total fits.",
+  "affected_items": [
+    "RepeatN::lemma_spec_serialize_max_length"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Specifications use unbounded mathematical sequences, so clients may need to reason about oversized formats before deciding whether an executable buffer can hold them."
+}

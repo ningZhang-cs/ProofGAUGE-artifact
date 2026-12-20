@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -565,8 +565,6 @@
+ Qed.
+ 
+ Lemma subst_idx_identity:
+-  forall `{Var V} v k x,
+-  k = x ->
+-  subst_idx v k x = v.
+-Proof.
+-Admitted.
++  forall `{Var V} v x,
++  subst_idx v 0 x = match x with 0 => v | S n => var n end.
++Proof. Admitted.

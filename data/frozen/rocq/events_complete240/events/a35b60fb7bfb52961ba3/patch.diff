@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -151,6 +151,10 @@
+ Qed.
+ 
+ 
+-Lemma IN_Ord_Ord : forall E E' : Ens, Ord E -> IN E' E -> Ord E'.
++Inductive IndexedMember (x : Ens) : Ens -> Prop :=
++| indexed_member : forall (A : Type) (f : A -> Ens) (a : A),
++    EQ x (f a) -> IndexedMember x (sup A f).
++
++Lemma IN_Ord_Ord : forall E E' : Ens, Ord E -> IndexedMember E' E -> Ord E'.
+ Proof.
+ Admitted.

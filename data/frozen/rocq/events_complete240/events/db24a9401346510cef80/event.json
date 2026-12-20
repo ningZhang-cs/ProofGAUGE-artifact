@@ -1,0 +1,14 @@
+{
+  "event_id": "huffman__theories__AuxLib__fold_left_permutation__event_02",
+  "task_id": "huffman__theories__AuxLib__fold_left_permutation",
+  "title": "Skip disabled inputs during folding",
+  "intent": "Add a predicate so the fold processes only enabled elements.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Filtering before folding remains invariant under permutation.",
+  "changed_symbols": [
+    "fold_left_permutation",
+    "fold_left_selected"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Selective processing is useful when disabled entries must not affect an accumulator."
+}

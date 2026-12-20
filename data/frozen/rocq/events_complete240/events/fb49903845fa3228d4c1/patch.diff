@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -20,6 +20,12 @@
+ 
+ Notation "P =p Q" := (forall x, P x <-> Q x) (at level 30).
+ 
+-Lemma dec_iff P Q : decidable P -> Q <-> P -> decidable Q.
++Record bool_decision (P : Prop) := BoolDecision {
++  decision_test : bool;
++  decision_spec : reflect P decision_test
++}.
++
++Lemma dec_iff P Q (d : bool_decision P) :
++  (Q <-> P) -> {e : bool_decision Q | decision_test e = decision_test d}.
+ Proof.
+ Admitted.

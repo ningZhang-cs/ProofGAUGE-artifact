@@ -1,0 +1,16 @@
+{
+  "event_id": "dblib__src__DemoValueTerm__lift_MyVAbs__event_04",
+  "task_id": "dblib__src__DemoValueTerm__lift_MyVAbs",
+  "title": "Expose a record for abstraction bodies",
+  "intent": "Introduce an abstraction record and a lift operation on that representation so clients can manipulate binder bodies through a named field.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Packing a lifted abstraction record agrees with lifting the packed value.",
+  "changed_symbols": [
+    "abstraction",
+    "pack_abstraction",
+    "lift_abstraction",
+    "lift_MyVAbs"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A named record offers a stable interface for passing abstraction metadata and transforming its body."
+}

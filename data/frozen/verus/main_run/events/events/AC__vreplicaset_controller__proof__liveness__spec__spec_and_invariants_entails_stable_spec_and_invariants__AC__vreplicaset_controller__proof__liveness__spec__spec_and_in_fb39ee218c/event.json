@@ -1,0 +1,14 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__spec__spec_and_invariants_entails_stable_spec_and_invariants__event_01",
+  "task": "AC__vreplicaset_controller__proof__liveness__spec__spec_and_invariants_entails_stable_spec_and_invariants",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__spec__spec_and_invariants_entails_stable_spec_and_invariants.rs",
+  "title": "Expose initialization in the bundled guarantee",
+  "intent": "Strengthen the theorem to retain the initial cluster condition alongside the stable specification and invariants.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Any execution satisfying the premise also satisfies the initial condition in the resulting bundle.",
+  "affected_items": [
+    "spec_and_invariants_entails_stable_spec_and_invariants"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients of the liveness argument need this property exposed by the temporal specification."
+}

@@ -1,0 +1,28 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -90,7 +90,7 @@
+                 Some((1, v as Self::Type))
+             }
+         } else {
+-            None
++            Some((0, 0))
+         }
+     }
+ 
+@@ -100,13 +100,12 @@
+ impl UnsignedLEB128 {
+ 
+     proof fn lemma_spec_parse_low_7_bits(&self, s: Seq<u8>)
+-        requires
+-            s.len() != 0,
+         ensures
+-            self.spec_parse(s) matches Some((_, x)) ==> {
++            s.len() == 0 ==> self.spec_parse(s) == Some((0int, 0u64)),
++            s.len() != 0 ==> (self.spec_parse(s) matches Some((_, x)) ==> {
+                 let s0 = s[0];
+                 take_low_7_bits!(x) == take_low_7_bits!(s0)
+-            },
++            }),
+     {
+     }
+ 

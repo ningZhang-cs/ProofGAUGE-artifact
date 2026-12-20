@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -1,4 +1,5 @@
+ Require Export Arith.
++Require Import Lia.
+ 
+ Theorem mult_lt_compat_l n m p : n < m -> 0 < p -> p * n < p * m.
+ Proof.
+@@ -14,6 +15,6 @@
+ Theorem mult_lt_compat_rev_l1 n m p : p * n < p * m -> 0 < p.
+ Proof. case p; auto with arith. Qed.
+ 
+-Theorem mult_lt_compat_rev_l2 n m p : p * n < p * m -> n < m.
+-Proof.
+-Admitted.
++Theorem mult_lt_compat_rev_l2 n m p :
++  p * n < p * m <-> 0 < p /\ n < m.
++Proof. Admitted.

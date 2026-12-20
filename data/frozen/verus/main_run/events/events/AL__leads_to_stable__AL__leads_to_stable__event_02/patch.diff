@@ -1,0 +1,42 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -135,12 +135,38 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn leads_to_stable<T>(spec: TempPred<T>, next: TempPred<T>, p: TempPred<T>, q: TempPred<T>)
++pub open spec fn all_prefix(f: spec_fn(nat) -> bool, n: nat) -> bool {
++    forall |i: nat| i < n ==> #[trigger] f(i)
++}
++
++pub open spec fn always_through<T>(p: TempPred<T>, n: nat) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| all_prefix(|i: nat| p.satisfied_by(ex.suffix(i)), n))
++}
++
++pub fn check_observations(values: &Vec<bool>) -> (result: bool)
++    ensures result == all_prefix(|i: nat| values@[i as int], values@.len())
++{
++    let mut i: usize = 0;
++    let mut result = true;
++    while i < values.len()
++        invariant
++            i <= values.len(),
++            result == all_prefix(|j: nat| values@[j as int], i as nat),
++        decreases values.len() - i
++    {
++        result = result && values[i];
++        i = i + 1;
++    }
++    result
++}
++
++pub proof fn leads_to_stable<T>(spec: TempPred<T>, next: TempPred<T>, p: TempPred<T>, q: TempPred<T>, horizon: nat)
+     requires
+         spec.entails(always(q.and(next).implies(later(q)))),
+         spec.entails(always(next)),
+         spec.entails(p.leads_to(q)),
+     ensures spec.entails(p.leads_to(always(q))),
++        spec.entails(p.leads_to(always_through(q, horizon))),
+ {
+ }
+ 

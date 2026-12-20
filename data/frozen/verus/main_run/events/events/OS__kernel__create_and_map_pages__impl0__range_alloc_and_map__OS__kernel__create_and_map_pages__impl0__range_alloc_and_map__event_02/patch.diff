@@ -1,0 +1,27 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -2224,6 +2224,7 @@
+     pub fn range_alloc_and_map(&mut self, target_proc_ptr: ProcPtr, va_range: &VaRange4K) -> (ret: (
+         usize,
+         Ghost<Seq<PagePtr>>,
++        usize,
+     ))
+         requires
+             old(self).wf(),
+@@ -2240,6 +2241,7 @@
+                 ).dom().contains(va_range@[i]) == false,
+             va_range.len * 4 < usize::MAX,
+         ensures
++            ret.2 == 4 * va_range.len - ret.0,
+             self.wf(),
+             self.proc_dom() == old(self).proc_dom(),
+             self.thread_dom() == old(self).thread_dom(),
+@@ -2380,7 +2382,7 @@
+ 
+             num_page = num_page + num;
+         }
+-        (num_page, page_diff)
++        (num_page, page_diff, 4 * va_range.len - num_page)
+     }
+ 
+ }

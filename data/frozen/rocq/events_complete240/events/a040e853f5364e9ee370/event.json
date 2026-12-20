@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Plump__Ord_trans__event_01",
+  "task_id": "zfc__Plump__Ord_trans",
+  "title": "Expose ordinal membership alongside inclusion",
+  "intent": "Strengthen the member contract so callers get both ordinalhood and inclusion for an element of an ordinal.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every member of an ordinal is itself an ordinal and is included in its parent.",
+  "changed_symbols": [
+    "Ord_trans"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Libraries often expose stronger contracts to avoid repeated proof steps."
+}

@@ -1,0 +1,22 @@
+--- base_task.v
++++ changed_task.v
+@@ -29,8 +29,7 @@
+ 
+ Section list_op.
+ 
+-Variable A: Set.
+-Variable o: A.
++Context (A : Set) (o : A).
+ 
+ (* Take the first n elements of l *)
+ Definition take n (l : list A) := firstn n l.
+@@ -291,6 +290,6 @@
+   end.
+ 
+ Lemma list_nat_eq_correct l1 l2 :
+-  if list_nat_eq l1 l2 then l1 = l2 else l1 <> l2.
+-Proof.
+-Admitted.
++  (list_nat_eq l1 l2 = true <-> l1 = l2) /\
++  (list_nat_eq l1 l2 = false <-> l1 <> l2).
++Proof. Admitted.

@@ -1,0 +1,18 @@
+{
+  "event_id": "IR__verus_extra__lemma_fold_left_on_equiv_seqs__event_02",
+  "task": "IR__verus_extra__lemma_fold_left_on_equiv_seqs",
+  "task_file": "IR__verus_extra__lemma_fold_left_on_equiv_seqs.rs",
+  "title": "Observe arbitrary nonzero bytes",
+  "intent": "Change byte observation to treat every nonzero byte as true, and support comparing its fold with a canonical 0/1 observation step.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable step recognizes all nonzero bytes, and related byte sequences produce equal observations even when their fold steps differ.",
+  "affected_items": [
+    "observe_byte",
+    "byte_seen",
+    "canonical_seen",
+    "lemma_fold_left_on_equiv_seqs",
+    "lemma_observation_agrees"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A byte-oriented input can contain noncanonical truth values even when another producer emits only 0 and 1."
+}

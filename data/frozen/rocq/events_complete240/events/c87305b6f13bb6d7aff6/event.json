@@ -1,0 +1,14 @@
+{
+  "event_id": "reglang__theories__misc__surj_card_bij__event_04",
+  "task_id": "reglang__theories__misc__surj_card_bij",
+  "title": "Represent finite surjectivity as a boolean",
+  "intent": "Use a computable finite quantifier representation of surjectivity in the public theorem.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A function passing the finite surjectivity check is bijective when the cardinalities match.",
+  "changed_symbols": [
+    "surj_card_bij",
+    "finite_surjective"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Finite boolean checks integrate surjectivity into executable reflection-based code."
+}

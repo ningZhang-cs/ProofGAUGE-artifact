@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__marshal_ironsht_specific_v__impl2__lemma_serialize_injective__completion_s1_03",
+  "task": "IR__marshal_ironsht_specific_v__impl2__lemma_serialize_injective",
+  "task_file": "IR__marshal_ironsht_specific_v__impl2__lemma_serialize_injective.rs",
+  "title": "Accept the final permitted payload byte",
+  "intent": "Permit map payloads one byte larger at the configured size limit, including the exact new boundary.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Payloads of size at most the old limit plus one are marshalable and serialization remains injective.",
+  "affected_items": [
+    "CKeyHashMap::is_marshalable",
+    "CKeyHashMap::lemma_serialize_injective"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A protocol limit often changes by one byte when framing overhead is budgeted separately."
+}

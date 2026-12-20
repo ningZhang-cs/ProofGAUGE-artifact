@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -19,6 +19,6 @@
+ 
+ (** Facts about Bijections *)
+ 
+-Lemma bij_bijective A B (f : bij A B) : bijective f.
+-Proof.
+-Admitted.
++Lemma bij_bijective A B (f : bij A B) :
++  bijective f /\ bijective f^-1.
++Proof. Admitted.

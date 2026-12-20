@@ -1,0 +1,14 @@
+{
+  "event_id": "sudoku__theories__ListOp__progression_list__event_03",
+  "task_id": "sudoku__theories__ListOp__progression_list",
+  "title": "Inclusive ranges with empty reversed bounds",
+  "intent": "Provide an inclusive endpoint range that is empty when the upper bound precedes the lower bound.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Inclusive ranges contain exactly values between the bounds, including equal bounds, and have no duplicates.",
+  "changed_symbols": [
+    "progression_range",
+    "progression_list"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Inclusive ranges are natural for grid coordinates, and reversed bounds should safely yield an empty list."
+}

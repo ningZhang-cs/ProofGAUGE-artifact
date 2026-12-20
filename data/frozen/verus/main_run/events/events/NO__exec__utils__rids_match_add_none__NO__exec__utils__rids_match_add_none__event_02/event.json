@@ -1,0 +1,16 @@
+{
+  "event_id": "NO__exec__utils__rids_match_add_none__event_02",
+  "task": "NO__exec__utils__rids_match_add_none",
+  "task_file": "NO__exec__utils__rids_match_add_none.rs",
+  "title": "Append an empty slot to a request buffer",
+  "intent": "Add an executable operation that appends an empty request slot and show that a match through the former end extends through the new slot.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The returned buffer has one extra empty slot and the extended range matches the same IDs.",
+  "affected_items": [
+    "ReqId",
+    "rids_match_add_none",
+    "append_empty_slot"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A request buffer may reserve an empty slot before assigning an ID."
+}

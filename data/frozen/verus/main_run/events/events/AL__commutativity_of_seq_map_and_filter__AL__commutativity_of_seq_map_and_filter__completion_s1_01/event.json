@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__commutativity_of_seq_map_and_filter__completion_s1_01",
+  "task": "AL__commutativity_of_seq_map_and_filter",
+  "task_file": "AL__commutativity_of_seq_map_and_filter.rs",
+  "title": "Preserve rejected elements across mapping",
+  "intent": "Extend the commutativity contract so callers can also move mapping across the complementary filter.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For matching predicates, filtering out matching elements commutes with mapping as well as filtering them in.",
+  "affected_items": [
+    "commutativity_of_seq_map_and_filter"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Partitioning a collection into accepted and rejected elements is common, and clients need the same mapping guarantee for both halves."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__leads_to_shortcut_temp__event_03",
+  "task": "AL__leads_to_shortcut_temp",
+  "task_file": "AL__leads_to_shortcut_temp.rs",
+  "title": "Allow completion before the intermediate state",
+  "intent": "Permit the first stage to finish directly in the final state, without first reaching the intermediate condition.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The shortcut theorem holds when the first transition reaches q, r, or s.",
+  "affected_items": [
+    "leads_to_shortcut_temp"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An optimized workflow may finish immediately and bypass its intermediate stage."
+}

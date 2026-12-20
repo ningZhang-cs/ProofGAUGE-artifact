@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__Zex__pols_test3__event_01",
+  "task_id": "poltac__Zex__pols_test3",
+  "title": "Expose the exact square gap",
+  "intent": "Strengthen the inequality contract to also specify the exact gap between the square and the product.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For positive y squared, the product is strictly smaller and its gap from x squared is exactly y squared.",
+  "changed_symbols": [
+    "pols_test3"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients may need the quantitative gap as well as the comparison."
+}

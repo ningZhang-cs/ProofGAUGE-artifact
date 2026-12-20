@@ -1,0 +1,16 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -66,10 +66,11 @@
+             old(self).abstractable(),
+             src@.valid_physical_address(),
+         ensures
+-            self@ =~= old(self)@.insert(src@, last_seqno as nat),
++            self@ =~= old(self)@.insert(src@, if last_seqno == 0 { 1nat } else { last_seqno as nat }),
+             self.abstractable(),
+     {
+-        self.epmap.insert(src, last_seqno);
++        let normalized = if last_seqno == 0 { 1 } else { last_seqno };
++        self.epmap.insert(src, normalized);
+     }
+ }
+ 

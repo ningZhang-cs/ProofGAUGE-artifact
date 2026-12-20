@@ -1,0 +1,15 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -69,9 +69,9 @@
+ 		unimplemented!()
+ 	}
+ 
+-proof fn eventually_propagate_backwards<T>(ex: Execution<T>, p: TempPred<T>, i: nat)
+-    requires eventually(p).satisfied_by(ex.suffix(i)),
+-    ensures eventually(p).satisfied_by(ex),
++proof fn eventually_propagate_backwards<T>(ex: Execution<T>, p: TempPred<T>, i: nat, earlier: nat)
++    requires eventually(p).satisfied_by(ex.suffix(i)), earlier <= i,
++    ensures eventually(p).satisfied_by(ex), eventually(p).satisfied_by(ex.suffix(earlier)),
+ {
+ }
+ 

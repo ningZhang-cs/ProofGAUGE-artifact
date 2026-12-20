@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__Partition__bertrand_fun_aux_correct__event_03",
+  "task_id": "bertrand__theories__Partition__bertrand_fun_aux_correct",
+  "title": "Support empty search intervals",
+  "intent": "Interpret the second argument as an interval length and support a zero-length search.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The search covers the half-open interval [n, n + m), including the empty interval when m is zero.",
+  "changed_symbols": [
+    "bertrand_fun_aux",
+    "bertrand_fun_aux_correct"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Length-based APIs naturally permit empty ranges and compose with slicing."
+}

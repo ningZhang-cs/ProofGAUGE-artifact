@@ -1,0 +1,13 @@
+{
+  "event_id": "sudoku__theories__Permutation__Permutation_map_ex_aux__event_04",
+  "task_id": "sudoku__theories__Permutation__Permutation_map_ex_aux",
+  "title": "Return paired source and image entries",
+  "intent": "Refactor the recovered witness into source/image pairs so callers can keep each mapped value attached to its source.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Projecting the pairs recovers a permutation of the source and the requested output, and every pair satisfies the mapping.",
+  "changed_symbols": [
+    "Permutation_map_ex_aux"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Pairing source values with their images supports downstream provenance tracking."
+}

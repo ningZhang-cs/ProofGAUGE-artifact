@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Omega__Omega_EQ_Union__event_03",
+  "task_id": "zfc__Omega__Omega_EQ_Union",
+  "title": "Allow an extra bounded union member",
+  "intent": "Allow an extra set contained in Omega to be added to the union input, including the empty set.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Adding any subset of Omega as an extra member leaves the union equal to Omega.",
+  "changed_symbols": [
+    "Omega_EQ_Union"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Union consumers may add an optional bounded component that can be empty."
+}

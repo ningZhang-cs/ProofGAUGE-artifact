@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__tla_forall_leads_to_equality1__event_02",
+  "task": "AL__tla_forall_leads_to_equality1",
+  "task_file": "AL__tla_forall_leads_to_equality1.rs",
+  "title": "Evaluate progress for constant boolean signals",
+  "intent": "Expose a runtime monitor that returns whether a constant pending signal leads to a constant completion signal, while retaining the generic distribution guarantee.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The monitor returns false exactly when pending is true and done is false, and its result matches the temporal specification.",
+  "affected_items": [
+    "tla_forall_leads_to_equality1"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A runtime monitor can report the simple steady-state case alongside the general temporal rule."
+}

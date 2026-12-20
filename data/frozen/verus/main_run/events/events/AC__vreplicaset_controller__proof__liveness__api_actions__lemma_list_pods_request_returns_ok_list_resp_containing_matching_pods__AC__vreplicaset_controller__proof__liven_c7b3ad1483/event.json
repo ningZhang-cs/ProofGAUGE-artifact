@@ -1,0 +1,16 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__api_actions__lemma_list_pods_request_returns_ok_list_resp_containing_matching_pods__event_02",
+  "task": "AC__vreplicaset_controller__proof__liveness__api_actions__lemma_list_pods_request_returns_ok_list_resp_containing_matching_pods",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__api_actions__lemma_list_pods_request_returns_ok_list_resp_containing_matching_pods.rs",
+  "title": "Exclude terminating objects from list responses",
+  "intent": "Change list handling to return only objects without a deletion timestamp, and certify this in the pod response.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "List results exclude terminating objects while retaining all matching active pods.",
+  "affected_items": [
+    "handle_list_request",
+    "resp_msg_is_ok_list_resp_containing_matching_pods",
+    "lemma_list_pods_request_returns_ok_list_resp_containing_matching_pods"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An active-object listing endpoint may deliberately hide resources already being deleted."
+}

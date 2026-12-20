@@ -1,0 +1,14 @@
+{
+  "event_id": "NR__spec_t__os_invariant__lemma_map_insert_value__event_01",
+  "task": "NR__spec_t__os_invariant__lemma_map_insert_value",
+  "task_file": "NR__spec_t__os_invariant__lemma_map_insert_value.rs",
+  "title": "Retain values at other keys",
+  "intent": "Strengthen the insertion contract to preserve values stored at every other key.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The inserted value and every value still mapped by an unaffected key occur in the resulting values set.",
+  "affected_items": [
+    "lemma_map_insert_value"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients need assurance that updating one entry does not lose values still associated with other keys."
+}

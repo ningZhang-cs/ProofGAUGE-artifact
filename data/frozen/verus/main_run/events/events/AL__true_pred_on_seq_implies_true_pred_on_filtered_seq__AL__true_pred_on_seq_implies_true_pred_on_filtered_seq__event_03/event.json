@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__true_pred_on_seq_implies_true_pred_on_filtered_seq__event_03",
+  "task": "AL__true_pred_on_seq_implies_true_pred_on_filtered_seq",
+  "task_file": "AL__true_pred_on_seq_implies_true_pred_on_filtered_seq.rs",
+  "title": "Provide a safe result for an empty filter",
+  "intent": "Support choosing the first retained element, or a caller-provided fallback when the filter returns no elements. Guarantee that the chosen element satisfies the predicate.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The selected first element or fallback satisfies the predicate even when no elements are retained.",
+  "affected_items": [
+    "true_pred_on_seq_implies_true_pred_on_filtered_seq"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers often need a safe default when a filter produces no results."
+}

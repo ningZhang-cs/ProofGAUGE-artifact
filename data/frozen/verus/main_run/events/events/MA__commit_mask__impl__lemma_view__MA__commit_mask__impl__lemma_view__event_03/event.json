@@ -1,0 +1,16 @@
+{
+  "event_id": "MA__commit_mask__impl__lemma_view__event_03",
+  "task": "MA__commit_mask__impl__lemma_view",
+  "task_file": "MA__commit_mask__impl__lemma_view.rs",
+  "title": "Support a partial ninth mask word",
+  "intent": "Extend the supported index domain through position 524 while excluding the unused bits in the final word.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The view contains only positions 0 through 524 and includes the set bits in the final 13-bit word.",
+  "affected_items": [
+    "CommitMask::mask",
+    "CommitMask::view",
+    "CommitMask::lemma_view"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A larger allocation domain may require a partially used final word without exposing padding as valid commits."
+}

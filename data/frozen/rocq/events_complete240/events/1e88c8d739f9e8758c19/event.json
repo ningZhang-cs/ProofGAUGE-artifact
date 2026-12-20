@@ -1,0 +1,14 @@
+{
+  "event_id": "reglang__theories__misc__card_set__event_02",
+  "task_id": "reglang__theories__misc__card_set",
+  "title": "Exclude blocked elements from choices",
+  "intent": "Change the subset enumerator so that blocked elements cannot be selected, and update its cardinality guarantee.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The allowed choices are the subsets of A with all blocked elements removed, and their count is 2 raised to the size of that difference.",
+  "changed_symbols": [
+    "available_choices",
+    "card_set"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Selection APIs commonly filter blocked items before enumerating possible choices."
+}

@@ -1,0 +1,17 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__helper_lemmas__only_interferes_with_itself_equivalent_to_lifted_only_interferes_with_itself_action__event_02",
+  "task": "AC__vreplicaset_controller__proof__helper_lemmas__only_interferes_with_itself_equivalent_to_lifted_only_interferes_with_itself_action",
+  "task_file": "AC__vreplicaset_controller__proof__helper_lemmas__only_interferes_with_itself_equivalent_to_lifted_only_interferes_with_itself_action.rs",
+  "title": "Replay two transitions per observation",
+  "intent": "Batch replay observations in pairs of recorded transitions and update the action safety equivalence.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Replay indices advance by two, and an action checks the current and two-steps-ahead states.",
+  "affected_items": [
+    "advance_replay_index",
+    "replay_stride",
+    "Execution::head_next",
+    "only_interferes_with_itself_equivalent_to_lifted_only_interferes_with_itself_action"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A replay engine can batch two recorded transitions to reduce observation overhead."
+}

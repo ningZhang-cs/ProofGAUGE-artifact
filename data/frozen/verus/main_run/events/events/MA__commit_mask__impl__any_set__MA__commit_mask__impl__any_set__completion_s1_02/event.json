@@ -1,0 +1,17 @@
+{
+  "event_id": "MA__commit_mask__impl__any_set__completion_s1_02",
+  "task": "MA__commit_mask__impl__any_set",
+  "task_file": "MA__commit_mask__impl__any_set.rs",
+  "title": "Group mask words into two banks",
+  "intent": "Store the eight mask words in two banks of four and express the set view directly by bit index. Preserve the overlap query semantics.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The view and overlap query still describe the same 512 bits, using bank and word offsets to access storage.",
+  "affected_items": [
+    "CommitMask::mask",
+    "CommitMask::view",
+    "CommitMask::lemma_view",
+    "CommitMask::any_set"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Banked storage supports grouping related words while preserving the public bit-set abstraction."
+}

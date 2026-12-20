@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__commit_mask__impl__is_full__completion_s1_01",
+  "task": "MA__commit_mask__impl__is_full",
+  "task_file": "MA__commit_mask__impl__is_full.rs",
+  "title": "Report the first incomplete mask word",
+  "intent": "Extend is_full to return the index of the first incomplete word when the mask is not full, alongside the existing boolean result.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The boolean retains its set-based meaning; a full mask returns None, and an incomplete mask returns the lowest incomplete word index.",
+  "affected_items": [
+    "CommitMask::word_full",
+    "CommitMask::is_full"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers diagnosing incomplete commitments need a location to inspect without rescanning the mask."
+}

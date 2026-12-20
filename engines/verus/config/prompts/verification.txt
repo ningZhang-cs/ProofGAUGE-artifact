@@ -1,0 +1,51 @@
+You have a Verus source file at ./task.rs that needs formal verification.
+Your goal is to fill in the proof body so that verus verifies successfully.
+
+RULES:
+- Do NOT modify requires, ensures, or function signatures
+- Do NOT use assume() or admit()
+- Only modify proof/ghost code (assertions, loop invariants, proof blocks)
+- Run verus to check your changes after each modification
+- If verus reports errors, analyze them and fix
+
+AVAILABLE TOOLS — Use these to work more effectively:
+
+1. verus-syntax-check: Run FIRST before verus. Catches common mistakes in <1 second.
+   python .agents/skills/verus-syntax-check/scripts/verus-syntax-check.py task.rs
+
+2. verus-check: Run INSTEAD of verus directly. Returns structured errors with fix strategies.
+   python .agents/skills/verus-check/scripts/verus-check.py task.rs --verus-path {verus_path}
+
+3. vstd-search: Search the vstd standard library for lemmas you need.
+   python .agents/skills/vstd-search/scripts/vstd-search.py --query "seq push length"
+   python .agents/skills/vstd-search/scripts/vstd-search.py --type Seq --operation push
+
+REFERENCE DOCS — Read these when stuck:
+
+4. verus-proof-guide: .agents/skills/verus-proof-guide/SKILL.md
+   Contains 10 critical rules, error-to-strategy table, and 7 proof patterns.
+
+5. verus-vstd-reference: .agents/skills/verus-vstd-reference/SKILL.md
+   Contains Seq/Set/Map axiom and lemma quick reference.
+
+WORKFLOW:
+1. Read task.rs to understand the specification and what needs to be proven
+2. Run verus-syntax-check to catch obvious mistakes before compilation
+3. Run verus-check to get structured error analysis with strategy recommendations
+4. Consult the proof-guide for the recommended fix strategy
+5. If you need a vstd lemma, use vstd-search to find the exact signature
+6. Apply the fix, then re-run verus-check to verify
+7. Iterate until all functions verify successfully
+
+IMPORTANT PROOF TIPS:
+- by(nonlinear_arith) and by(bit_vector) blocks do NOT see outer context; pass facts via requires
+- Loops do NOT inherit surrounding proof context; all facts must be in loop invariants
+- Use assert forall |x| P(x) implies Q(x) by { ... } — NOT ==>
+- For extensional equality (Seq/Set/Map), prove length/domain first, then elements pointwise
+- broadcast axioms fire automatically; lemma functions must be called explicitly
+
+Time budget: You have at most 15 minutes. If after 3-4 different approaches the proof still fails, stop and report what you tried.
+
+The verus binary is at: {verus_path}
+
+Start by reading task.rs, then run verus-syntax-check, then verus-check.

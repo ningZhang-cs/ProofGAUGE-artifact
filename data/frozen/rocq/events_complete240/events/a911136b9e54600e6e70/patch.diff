@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -151,7 +151,7 @@
+ (** Existential Quantification *)
+ 
+ Definition prj0 n (w : seq (vec n.+1)) : seq (vec n) :=
+-  map (fun v : vec (n.+1) => [tuple of behead v]) w.
++  map (@behead_tuple n.+1 bool) w.
+ Prenex Implicits prj0.
+ 
+ Definition trans_b0 n (A : nfa (vec n.+1)) (p q : A) :=
+@@ -288,5 +288,4 @@
+ 
+ Lemma prj_glue bs n (v : seq (vec n)) :
+   exists k, prj0 (glue bs v) = v ++ nseq k [tuple of nseq n false].
+-Proof.
+-Admitted.
++Proof. Admitted.

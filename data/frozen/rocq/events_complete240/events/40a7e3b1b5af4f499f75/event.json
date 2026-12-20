@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__finmap_plus__fresh_bij__dup02__event_02",
+  "task_id": "graph_theory__theories__core__finmap_plus__fresh_bij__dup02",
+  "title": "Decode elements into the extended domain",
+  "intent": "Change the API to decode elements of the extended finite set into optional original values.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Change the API to decode elements of the extended finite set into optional original values.",
+  "changed_symbols": [
+    "fresh_bij"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Finite-set clients need a stable bijection API as their data and domain representations evolve."
+}

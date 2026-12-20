@@ -1,0 +1,29 @@
+--- base_task.v
++++ changed_task.v
+@@ -20,11 +20,13 @@
+   end.
+ *)
+ 
++Record sup_branch (J : Type) := { branch_index : J }.
++
+ Inductive ord_le : Ordinal -> Ordinal -> Prop :=
+   | ord_le_respects_succ: forall alpha beta:Ordinal,
+     ord_le alpha beta -> ord_le (ordS alpha) (ordS beta)
+   | ord_le_S_sup: forall (alpha:Ordinal) (J:Type)
+-    (beta:J->Ordinal) (j:J), ord_le (ordS alpha) (beta j) ->
++    (beta:J->Ordinal) (j:sup_branch J), ord_le (ordS alpha) (beta (branch_index J j)) ->
+     ord_le (ordS alpha) (ord_sup beta)
+   | ord_sup_minimal: forall (I:Type) (alpha:I->Ordinal)
+     (beta:Ordinal), (forall i:I, ord_le (alpha i) beta) ->
+@@ -61,8 +63,9 @@
+ Proof.
+ intros.
+ inversion H.
+-exists j.
+-assumption.
++Require Import Eqdep.
++apply inj_pair2 in H3. destruct H3.
++exists (branch_index J j). assumption.
+ Qed.
+ 
+ Lemma ord_sup_minimal_converse: forall (I:Type)

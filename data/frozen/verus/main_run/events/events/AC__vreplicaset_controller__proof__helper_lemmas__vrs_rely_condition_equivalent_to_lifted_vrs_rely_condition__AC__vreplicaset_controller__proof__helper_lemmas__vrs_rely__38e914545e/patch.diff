@@ -1,0 +1,31 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -710,9 +710,9 @@
+ 
+ 
+ // File: controllers/vreplicaset_controller/proof/predicate.rs
+-pub open spec fn lifted_vrs_rely_condition(cluster: Cluster, controller_id: int) -> TempPred<ClusterState> {
++pub open spec fn lifted_vrs_rely_condition(cluster: Cluster, excluded_ids: Set<int>) -> TempPred<ClusterState> {
+     lift_state(|s| {
+-        forall |other_id| cluster.controller_models.remove(controller_id).contains_key(other_id)
++        forall |other_id| cluster.controller_models.dom().difference(excluded_ids).contains(other_id)
+             ==> #[trigger] vrs_rely(other_id)(s)
+     })
+ }
+@@ -840,13 +840,13 @@
+ 
+ // File: controllers/vreplicaset_controller/proof/helper_lemmas.rs
+ pub proof fn vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition(
+-    spec: TempPred<ClusterState>, cluster: Cluster, controller_id: int,
++    spec: TempPred<ClusterState>, cluster: Cluster, excluded_ids: Set<int>,
+ )
+     ensures
+-        (forall |other_id| cluster.controller_models.remove(controller_id).contains_key(other_id)
++        (forall |other_id| cluster.controller_models.dom().difference(excluded_ids).contains(other_id)
+             ==> spec.entails(always(lift_state(#[trigger] vrs_rely(other_id)))))
+         <==>
+-            spec.entails(always(lifted_vrs_rely_condition(cluster, controller_id))),
++            spec.entails(always(lifted_vrs_rely_condition(cluster, excluded_ids))),
+ {
+ }
+ 

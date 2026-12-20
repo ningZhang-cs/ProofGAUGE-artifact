@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -700,9 +700,8 @@
+     exists n. by rewrite (sat_succ (x := n) (y := n.+1)).
+ Qed.
+ 
+-Definition Leq X Y := All1 (succ Y.+1 0 --> Less X.+1 0).
++Definition Leq X Y := Not (Less Y X).
+ 
+ Lemma sat_leq I X x Y y : I X =i [:: x] -> I Y =i [:: y] ->
+   I |= Leq X Y <-> x <= y.
+-Proof.
+-Admitted.
++Proof. Admitted.

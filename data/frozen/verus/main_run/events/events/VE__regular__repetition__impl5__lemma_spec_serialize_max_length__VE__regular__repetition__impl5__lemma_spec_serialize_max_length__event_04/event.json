@@ -1,0 +1,16 @@
+{
+  "event_id": "VE__regular__repetition__impl5__lemma_spec_serialize_max_length__event_04",
+  "task": "VE__regular__repetition__impl5__lemma_spec_serialize_max_length",
+  "task_file": "VE__regular__repetition__impl5__lemma_spec_serialize_max_length.rs",
+  "title": "Represent serialization with a recursive prefix helper",
+  "intent": "Replace the fold serialization specification with a recursive prefix specification and bound the helper at every valid endpoint.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The recursive helper serializes the first k values in order, and its length is bounded by the complete serialization.",
+  "affected_items": [
+    "RepeatN::serialize_prefix",
+    "RepeatN::spec_serialize",
+    "RepeatN::lemma_spec_serialize_max_length"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A named prefix representation supports incremental serializers and length checks."
+}

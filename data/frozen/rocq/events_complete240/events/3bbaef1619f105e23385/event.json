@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__cp_minor__igraph_K4F_add_node__event_01",
+  "task_id": "graph_theory__theories__core__cp_minor__igraph_K4F_add_node",
+  "title": "Accept an edge-augmented certificate",
+  "intent": "Accept a K4-free certificate for an augmented source graph and require the interval endpoints to be its checkpoints.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For distinct checkpoints of the certified source edge, the augmented interval is K4-free.",
+  "changed_symbols": [
+    "igraph_K4F_add_node"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers that already maintain an edge-augmented graph can pass its certificate directly."
+}

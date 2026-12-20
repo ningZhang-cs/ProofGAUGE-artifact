@@ -1,0 +1,14 @@
+{
+  "event_id": "fourcolor__theories__color__permt_id__event_03",
+  "task_id": "fourcolor__theories__color__permt_id",
+  "title": "Support an absent trace permutation",
+  "intent": "Add an optional permutation operation where an absent permutation means no transformation, and cover both identity forms.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Both an absent permutation and an explicit identity permutation preserve every trace.",
+  "changed_symbols": [
+    "permt_optional",
+    "permt_id"
+  ],
+  "difficulty": "small",
+  "why_realistic": "An optional permutation lets callers represent a missing normalization step without manufacturing an identity permutation."
+}

@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__equiv__rel_of_pairs_mapE__event_02",
+  "task_id": "graph_theory__theories__core__equiv__rel_of_pairs_mapE",
+  "title": "Map only selected edges",
+  "intent": "Support mapping a selected subset of source edges and expose the selection condition.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A mapped edge comes from a source edge accepted by the filter.",
+  "changed_symbols": [
+    "rel_of_pairs_mapE"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Graph clients need this edge-list API to reflect evolving construction and consumption requirements."
+}

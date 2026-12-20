@@ -1,0 +1,16 @@
+{
+  "event_id": "AL__tla_forall_always_equality__event_04",
+  "task": "AL__tla_forall_always_equality",
+  "task_file": "AL__tla_forall_always_equality.rs",
+  "title": "Represent universality by absence of counterexamples",
+  "intent": "Represent the temporal universal predicate as absence of a counterexample, expose pointwise unfolding, and preserve its commutation with always.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The universal predicate has the same semantics, and the commutation rule is proved using its new representation.",
+  "affected_items": [
+    "tla_forall",
+    "tla_forall_unfold",
+    "tla_forall_always_equality"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Counterexample-based encodings are useful when temporal operators are integrated with violation reporting."
+}

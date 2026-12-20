@@ -1,0 +1,15 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -47,9 +47,10 @@
+     rids_end: nat,
+ )
+     requires
+-        0 <= bools_start <= bools_end <= bools.len(),
++        0 <= bools_start <= bools_end <= bools.len() + 1,
++        bools_start <= bools.len(),
+         0 <= rids_start <= rids_end <= rids.len(),
+-        rids_match(bools, rids, bools_start, bools_end, rids_start, rids_end),
++        rids_match(bools, rids, bools_start, if bools_end <= bools.len() { bools_end } else { bools.len() }, rids_start, rids_end),
+     ensures
+         rids_match(bools.push(Option::None), rids, bools_start, bools_end, rids_start, rids_end),
+ {

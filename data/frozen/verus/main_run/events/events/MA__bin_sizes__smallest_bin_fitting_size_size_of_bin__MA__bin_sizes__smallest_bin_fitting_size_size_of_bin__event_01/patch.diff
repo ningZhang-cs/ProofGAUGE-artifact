@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -192,7 +192,9 @@
+ 
+ pub proof fn smallest_bin_fitting_size_size_of_bin(bin_idx: int)
+     requires valid_bin_idx(bin_idx),
+-    ensures smallest_bin_fitting_size(size_of_bin(bin_idx) as int) == bin_idx,
++    ensures
++        smallest_bin_fitting_size(size_of_bin(bin_idx) as int) == bin_idx,
++        bin_idx > 1 ==> size_of_bin(bin_idx - 1) < size_of_bin(bin_idx),
+ {
+ }
+ 

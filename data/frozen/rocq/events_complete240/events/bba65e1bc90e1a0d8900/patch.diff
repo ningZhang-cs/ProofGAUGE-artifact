@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -87,7 +87,14 @@
+   end.
+ 
+ 
++(* Absent inputs denote the empty small set. *)
++Definition Power_optional (E : option Ens') : Ens' :=
++  Power' (match E with Some s => s | None => sup' False (fun x => match x with end) end).
++
++Definition embed_optional (E : option Ens') : Ens :=
++  match E with Some s => inj s | None => sup False (fun x => match x with end) end.
++
+ Theorem Power_sound_inj :
+- forall E : Ens', EQ (inj (Power' E)) (Power (inj E)).
++ forall E : option Ens', EQ (inj (Power_optional E)) (Power (embed_optional E)).
+ Proof.
+ Admitted.

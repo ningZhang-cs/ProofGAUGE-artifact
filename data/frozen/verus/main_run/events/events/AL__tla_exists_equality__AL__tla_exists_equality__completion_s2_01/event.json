@@ -1,0 +1,16 @@
+{
+  "event_id": "AL__tla_exists_equality__completion_s2_01",
+  "task": "AL__tla_exists_equality",
+  "task_file": "AL__tla_exists_equality.rs",
+  "title": "Represent existential choices with witness records",
+  "intent": "Refactor temporal existential quantification to pass choices through an ExistsWitness record. Update the lifting equality to use the record's value while preserving its meaning.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Lifting an existential state predicate equals the temporal existential of the lifted predicate, with raw state witnesses wrapped and unwrapped through ExistsWitness.",
+  "affected_items": [
+    "ExistsWitness",
+    "tla_exists",
+    "tla_exists_equality"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A dedicated witness record provides a stable boundary for evolving the representation of quantified choices and requires clients to adapt to the new API."
+}

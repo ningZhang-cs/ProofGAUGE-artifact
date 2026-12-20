@@ -1,0 +1,22 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -3703,7 +3703,7 @@
+     let resp_obj_keys = resp_objs.map_values(|obj: DynamicObjectView| obj.object_ref());
+     &&& resp_msg.content.is_list_response()
+     &&& resp_msg.content.get_list_response().res is Ok
+-    &&& matching_pods(vrs, s.resources()) == resp_objs.filter(|obj| owned_selector_match_is(vrs, obj)).to_set()
++    &&& matching_pods(vrs, s.resources()) == resp_objs.filter(|obj| owned_selector_match_is(vrs, obj)).map_values(|obj: DynamicObjectView| obj.object_ref()).to_set()
+     &&& objects_to_pods(resp_objs) is Some
+     &&& objects_to_pods(resp_objs).unwrap().no_duplicates()
+     &&& resp_objs.no_duplicates()
+@@ -3715,8 +3715,8 @@
+ 
+ 
+ // File: controllers/vreplicaset_controller/trusted/liveness_theorem.rs
+-pub open spec fn matching_pods(vrs: VReplicaSetView, resources: StoredState) -> Set<DynamicObjectView> {
+-    resources.values().filter(|obj: DynamicObjectView| owned_selector_match_is(vrs, obj))
++pub open spec fn matching_pods(vrs: VReplicaSetView, resources: StoredState) -> Set<ObjectRef> {
++    resources.dom().filter(|key: ObjectRef| owned_selector_match_is(vrs, resources[key]))
+ }
+ 
+ pub open spec fn owned_selector_match_is(vrs: VReplicaSetView, obj: DynamicObjectView) -> bool {

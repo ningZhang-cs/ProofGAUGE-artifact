@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__seq_is_unique__test_unique__event_03",
+  "task": "IR__seq_is_unique__test_unique",
+  "task_file": "IR__seq_is_unique__test_unique.rs",
+  "title": "Check a selected prefix including empty",
+  "intent": "Accept a prefix length from zero through the full endpoint count and check uniqueness only within that prefix.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A zero-length prefix is unique, a full-length prefix checks all endpoints, and intermediate prefixes ignore the suffix.",
+  "affected_items": [
+    "test_unique"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers processing partially populated endpoint lists need to validate just the populated prefix, including the empty case."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "fourcolor__theories__gtree__gtree_sub_empty__event_02",
+  "task_id": "fourcolor__theories__gtree__gtree_sub_empty",
+  "title": "Cap match counts at a fixed limit",
+  "intent": "Bound the reported match count at 255 to support consumers with a fixed-size count field, and retain the empty-tree guarantee.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The count is the minimum of 255 and the exact match count; an empty tree still reports zero.",
+  "changed_symbols": [
+    "gtree_sub",
+    "gtree_sub_empty"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers may need bounded counts when storing results in compact fields."
+}

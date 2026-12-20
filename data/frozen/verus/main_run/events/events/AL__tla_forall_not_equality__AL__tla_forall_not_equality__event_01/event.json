@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__tla_forall_not_equality__event_01",
+  "task": "AL__tla_forall_not_equality",
+  "task_file": "AL__tla_forall_not_equality.rs",
+  "title": "Add the dual quantifier-negation law",
+  "intent": "Extend the quantifier-negation rule to also equate an existential of negations with the negation of a universal.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Both De Morgan equalities hold for temporal predicates over any quantified type.",
+  "affected_items": [
+    "tla_forall_not_equality"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients transforming temporal formulas need to normalize both universal and existential negations."
+}

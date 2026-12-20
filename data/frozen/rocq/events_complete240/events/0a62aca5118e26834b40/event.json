@@ -1,0 +1,14 @@
+{
+  "event_id": "dblib__src__Environments__insert_concat__event_04",
+  "task_id": "dblib__src__Environments__insert_concat",
+  "title": "Use a left fold for concatenation",
+  "intent": "Express iterated environment extension using a standard left fold and reestablish its insertion law.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The fold-based operation preserves insertion and shifting behavior.",
+  "changed_symbols": [
+    "concat_fold",
+    "insert_concat"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Environment extensions need stable insertion laws as client requirements and representations evolve."
+}

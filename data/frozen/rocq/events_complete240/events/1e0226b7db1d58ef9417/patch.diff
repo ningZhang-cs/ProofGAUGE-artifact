@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -105,7 +105,7 @@
+ Qed.
+ 
+ Lemma le_cardinal_antisym: forall kappa lambda:Cardinal,
+-  le_cardinal kappa lambda -> le_cardinal lambda kappa ->
+-  eq_cardinal kappa lambda.
++  eq_cardinal kappa lambda <->
++  le_cardinal kappa lambda /\ le_cardinal lambda kappa.
+ Proof.
+ Admitted.

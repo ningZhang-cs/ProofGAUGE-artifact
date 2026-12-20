@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Axioms__IN_Sing_EQ__event_01",
+  "task_id": "zfc__Axioms__IN_Sing_EQ",
+  "title": "Characterize singleton membership in both directions",
+  "intent": "Strengthen the singleton membership contract to an equivalence, so clients can also construct membership from extensional equality.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Membership in Sing E' holds exactly when the element is extensionally equal to E'.",
+  "changed_symbols": [
+    "IN_Sing_EQ"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need both introduction and elimination rules for a set constructor."
+}

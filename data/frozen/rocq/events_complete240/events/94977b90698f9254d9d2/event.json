@@ -1,0 +1,13 @@
+{
+  "event_id": "reglang__theories__wmso__prj_glue__event_03",
+  "task_id": "reglang__theories__wmso__prj_glue",
+  "title": "Support short witnesses and empty input",
+  "intent": "State the projection result when the witness fits the word, including the empty-word boundary.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A short witness adds no projected columns, and an empty word produces one zero column per witness bit.",
+  "changed_symbols": [
+    "prj_glue"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Projection clients need a reliable interface when translating quantified formulas and handling padded words."
+}

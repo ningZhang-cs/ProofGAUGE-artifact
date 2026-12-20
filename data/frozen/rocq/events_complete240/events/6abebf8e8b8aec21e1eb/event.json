@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Ordinal_theory__mon_Vee__event_04",
+  "task_id": "zfc__Ordinal_theory__mon_Vee",
+  "title": "Expose the hierarchy layer family",
+  "intent": "Represent each Vee level as the union of a named family of powerset layers and state monotonicity through that representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The unions of the named layer families remain monotone as their bounds grow.",
+  "changed_symbols": [
+    "Vee_layers",
+    "mon_Vee"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Hierarchy clients need this interface to express and preserve bounds as their requirements evolve."
+}

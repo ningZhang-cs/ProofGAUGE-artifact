@@ -1,0 +1,17 @@
+{
+  "event_id": "IR__delegation_map_v__impl3__set__event_04",
+  "task": "IR__delegation_map_v__impl3__set",
+  "task_file": "IR__delegation_map_v__impl3__set.rs",
+  "title": "Represent the ghost map as initialized state",
+  "intent": "Store the ghost map in an optional initialized-state wrapper and include initialization in the validity invariant.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Every valid map has an initialized ghost map, and set preserves it while maintaining its existing contract.",
+  "affected_items": [
+    "StrictlyOrderedMap::m",
+    "StrictlyOrderedMap::view",
+    "StrictlyOrderedMap::map_valid",
+    "StrictlyOrderedMap::set"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An explicit initialized state supports future staged construction of the map."
+}

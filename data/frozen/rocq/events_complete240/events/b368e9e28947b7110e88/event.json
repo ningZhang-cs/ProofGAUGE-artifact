@@ -1,0 +1,14 @@
+{
+  "event_id": "ext_lib__theories__Data__Prop__impl_iff__event_02",
+  "task_id": "ext_lib__theories__Data__Prop__impl_iff",
+  "title": "Reflect Boolean implication evaluation",
+  "intent": "Provide the congruence lemma for executable Boolean implication so clients can rewrite the result of a decision procedure.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Equivalent Boolean inputs produce equal Boolean implication results, including the false-antecedent case.",
+  "changed_symbols": [
+    "bool_impl",
+    "impl_iff"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Verified decision procedures need propositional reasoning to agree with computed Boolean results."
+}

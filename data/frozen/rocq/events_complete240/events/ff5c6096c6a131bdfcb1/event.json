@@ -1,0 +1,13 @@
+{
+  "event_id": "reglang__theories__dfa__regular_quotR__event_03",
+  "task_id": "reglang__theories__dfa__regular_quotR",
+  "title": "Support finite suffix collections including empty",
+  "intent": "Provide a quotient closure entry point for an explicitly enumerated suffix collection, including the empty collection.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Every finite list of suffixes yields a regular quotient, with no separate regularity witness for the list.",
+  "changed_symbols": [
+    "regular_quotR"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients benefit from an explicit, usable automata interface as language-processing requirements evolve."
+}

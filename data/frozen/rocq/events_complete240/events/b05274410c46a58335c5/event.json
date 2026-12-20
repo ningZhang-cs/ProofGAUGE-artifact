@@ -1,0 +1,13 @@
+{
+  "event_id": "math_classes__implementations__fast_rationals__bigQ_div_bigQq__event_01",
+  "task_id": "math_classes__implementations__fast_rationals__bigQ_div_bigQq",
+  "title": "Expose the nonzero-denominator conversion",
+  "intent": "Strengthen the quotient contract with the exact standard-rational representation when the denominator is nonzero.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The quotient law holds and a nonzero denominator converts to the expected numerator and positive denominator.",
+  "changed_symbols": [
+    "bigQ_div_bigQq"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients converting to standard rationals may need a precise representation guarantee."
+}

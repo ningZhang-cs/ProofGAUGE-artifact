@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__Div__divides_pdiv__event_03",
+  "task_id": "bertrand__theories__Div__divides_pdiv",
+  "title": "Include zero divisors",
+  "intent": "Extend the remainder guarantee to zero divisors when divisibility holds.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Every divisor of a dividend, including zero when the dividend is zero, gives remainder zero.",
+  "changed_symbols": [
+    "pdiv",
+    "divides_pdiv"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Division APIs evolve as clients require clearer contracts, edge-case handling, or structured results."
+}

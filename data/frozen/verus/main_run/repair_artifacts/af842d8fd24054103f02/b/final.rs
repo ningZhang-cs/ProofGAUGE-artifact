@@ -1,0 +1,37 @@
+#![allow(unused_imports)]
+use vstd::prelude::*;
+use vstd::seq::*;
+use vstd::seq_lib::*;
+
+fn main() {}
+
+verus! {
+
+pub proof fn seq_unequal_preserved_by_add<A>(s1: Seq<A>, s2: Seq<A>, suffix: Seq<A>)
+    requires s1 != s2
+    ensures s1 + suffix != s2 + suffix,
+            suffix + s1 != suffix + s2
+{
+    if s1 + suffix == s2 + suffix {
+        assert((s1 + suffix).len() == s1.len() + suffix.len());
+        assert((s2 + suffix).len() == s2.len() + suffix.len());
+        assert(s1.len() == s2.len());
+        assert forall|i: int| 0 <= i < s1.len() implies s1[i] == s2[i] by {
+            assert(s1[i] == (s1 + suffix)[i]);
+            assert(s2[i] == (s2 + suffix)[i]);
+        }
+        assert(s1 =~= s2);
+    }
+    if suffix + s1 == suffix + s2 {
+        assert((suffix + s1).len() == suffix.len() + s1.len());
+        assert((suffix + s2).len() == suffix.len() + s2.len());
+        assert(s1.len() == s2.len());
+        assert forall|i: int| 0 <= i < s1.len() implies s1[i] == s2[i] by {
+            assert(s1[i] == (suffix + s1)[suffix.len() + i]);
+            assert(s2[i] == (suffix + s2)[suffix.len() + i]);
+        }
+        assert(s1 =~= s2);
+    }
+}
+
+}

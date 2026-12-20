@@ -1,0 +1,17 @@
+{
+  "event_id": "MA__commit_mask__impl__is_full__completion_s1_02",
+  "task": "MA__commit_mask__impl__is_full",
+  "task_file": "MA__commit_mask__impl__is_full.rs",
+  "title": "Store uncommitted bits in the mask",
+  "intent": "Store the complement of the commitment bits in each mask word and update the view and fullness check to use the inverted representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The public view still contains exactly the committed slices, and is_full returns true exactly when every slice is committed.",
+  "affected_items": [
+    "CommitMask",
+    "CommitMask::view",
+    "CommitMask::lemma_view",
+    "CommitMask::is_full"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A zero-initialized mask can represent a fully committed segment, which is useful when tracking only exceptions to the common committed state."
+}

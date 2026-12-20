@@ -1,0 +1,13 @@
+{
+  "event_id": "buchberger__theories__ListProps__map_in__event_01",
+  "task_id": "buchberger__theories__ListProps__map_in",
+  "title": "Strengthen map membership to an equivalence",
+  "intent": "Expose both directions of the map membership contract so clients can construct and decompose membership.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Membership in a mapped list holds exactly when a corresponding source element exists.",
+  "changed_symbols": [
+    "map_in"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need the introduction direction as well as the existing elimination direction."
+}

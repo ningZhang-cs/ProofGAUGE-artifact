@@ -1,0 +1,13 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qpositive_order__Qpositive_le_mult__event_01",
+  "task_id": "qarith_stern_brocot__theories__Qpositive_order__Qpositive_le_mult",
+  "title": "Monotonicity in both factors",
+  "intent": "Strengthen the multiplication contract to compare two products when both factors increase.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Multiplication preserves simultaneous ordering of both positive factors.",
+  "changed_symbols": [
+    "Qpositive_le_mult"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "The strengthened contract supports interval multiplication without requiring clients to chain two separate monotonicity calls."
+}

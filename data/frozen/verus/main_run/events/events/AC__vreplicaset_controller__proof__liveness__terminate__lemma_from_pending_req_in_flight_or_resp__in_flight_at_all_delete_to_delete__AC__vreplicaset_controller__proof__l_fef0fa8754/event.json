@@ -1,0 +1,19 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_pending_req_in_flight_or_resp__in_flight_at_all_delete_to_delete__completion_s1_02",
+  "task": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_pending_req_in_flight_or_resp__in_flight_at_all_delete_to_delete",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_pending_req_in_flight_or_resp__in_flight_at_all_delete_to_delete.rs",
+  "title": "Track retries of delete requests",
+  "intent": "Retry transient delete failures and extend the all-delete invariant to cover the retry state at each count.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Retryable delete failures select retry; the invariant holds for the initial delete and eligible retry at the selected count.",
+  "affected_items": [
+    "VReplicaSetRecStepView",
+    "lemma_from_pending_req_in_flight_or_resp_in_flight_at_all_delete_to_delete_n",
+    "delete_phase_all",
+    "delete_phase_selected",
+    "delete_should_retry",
+    "delete_should_retry_spec"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Controllers commonly retry transient delete failures without changing the remaining work count."
+}

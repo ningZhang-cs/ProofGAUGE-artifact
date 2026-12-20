@@ -1,0 +1,35 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -170,7 +170,7 @@
+     pub ioid: Option<IOid>,
+     pub kernel_l4_end: usize,
+     pub l4_table: Tracked<Map<PageMapPtr, PointsTo<PageMap>>>,
+-    pub l3_rev_map: Ghost<Map<PageMapPtr, (L4Index)>>,
++    pub l3_rev_map: Ghost<Map<L4Index, Set<PageMapPtr>>>,
+     pub l3_tables: Tracked<Map<PageMapPtr, PointsTo<PageMap>>>,
+     pub l2_rev_map: Ghost<Map<PageMapPtr, (L4Index, L3Index)>>,
+     pub l2_tables: Tracked<Map<PageMapPtr, PointsTo<PageMap>>>,
+@@ -266,14 +266,16 @@
+         &&& forall|p: PageMapPtr|
+             #![trigger self.l3_tables@[p].value().wf()]
+             self.l3_tables@.dom().contains(p) ==> self.l3_tables@[p].value().wf()
++        // Each L3 table is recorded in the set for its parent L4 index.
+         &&& forall|p: PageMapPtr|
+-            #![trigger self.l3_rev_map@.dom().contains(p)]
+-            #![trigger self.l3_rev_map@[p]]
+-            self.l3_tables@.dom().contains(p) ==> self.kernel_l4_end <= self.l3_rev_map@[p] < 512
+-                && self.l3_rev_map@.dom().contains(p) && self.spec_resolve_mapping_l4(
+-                self.l3_rev_map@[p],
+-            ).is_Some() && self.spec_resolve_mapping_l4(self.l3_rev_map@[p]).get_Some_0().addr
+-                == p
++            #![trigger self.l3_tables@.dom().contains(p)]
++            self.l3_tables@.dom().contains(p) ==> exists|l4i: L4Index|
++                #![trigger self.l3_rev_map@[l4i].contains(p)]
++                self.kernel_l4_end <= l4i < 512
++                && self.l3_rev_map@.dom().contains(l4i)
++                && self.l3_rev_map@[l4i].contains(p)
++                && self.spec_resolve_mapping_l4(l4i).is_Some()
++                && self.spec_resolve_mapping_l4(l4i).get_Some_0().addr == p
+             //L3 tables does not map to L4 or L1
+         &&& forall|p: PageMapPtr, i: L3Index|
+             #![trigger self.l3_tables@.dom().contains(p), self.l3_tables@[p].value()[i].perm.present, self.l3_tables@.dom().contains(self.l3_tables@[p].value()[i].addr)]

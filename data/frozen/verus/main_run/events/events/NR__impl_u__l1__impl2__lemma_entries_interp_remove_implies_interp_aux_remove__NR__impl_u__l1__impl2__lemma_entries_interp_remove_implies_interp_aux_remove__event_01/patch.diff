@@ -1,0 +1,12 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -331,7 +331,8 @@
+                 other.interp_aux(i) === self.interp_aux(i)
+             } else {
+                 other.interp_aux(i) === self.interp_aux(i).remove(vaddr)
+-            }
++            },
++            i <= idx ==> !other.interp_aux(i).contains_key(vaddr),
+     {
+     }
+ 

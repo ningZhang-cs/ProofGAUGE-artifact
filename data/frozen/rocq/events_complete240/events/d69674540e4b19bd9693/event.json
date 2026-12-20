@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__doTriplet__doTripletMonotoneEx__event_04",
+  "task_id": "stalmarck__theories__Algorithm__doTriplet__doTripletMonotoneEx",
+  "title": "Return propagation as an equation delta",
+  "intent": "Represent a propagation result by the list of added equations and restate monotonicity in terms of applying that delta to the input.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A delta-backed propagation can be replayed from a larger state with a delta whose applied result includes the earlier applied result.",
+  "changed_symbols": [
+    "doTripletDeltaP",
+    "doTripletMonotoneEx"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A delta representation avoids treating the entire state as a freshly produced result and supports incremental pipelines."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__lemma_obtain_bit_index_1_aux__event_01",
+  "task": "MA__commit_mask__lemma_obtain_bit_index_1_aux",
+  "task_file": "MA__commit_mask__lemma_obtain_bit_index_1_aux.rs",
+  "title": "Return the highest set bit",
+  "intent": "Strengthen the result to identify the highest set bit below the supplied bound.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The returned index is set, below hi, and has no higher set bits.",
+  "affected_items": [
+    "lemma_obtain_bit_index_1_aux"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers can use the index as the leading-bit position without a second search."
+}

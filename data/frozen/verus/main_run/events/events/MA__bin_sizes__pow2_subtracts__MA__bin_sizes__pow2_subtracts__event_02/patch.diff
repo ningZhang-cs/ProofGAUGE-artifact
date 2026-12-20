@@ -1,0 +1,37 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -30,11 +30,29 @@
+     unimplemented!()
+ }
+ 
+-proof fn pow2_subtracts(e1:nat, e2:nat)
++proof fn pow2_subtracts(e1:nat, e2:nat) -> (gap: nat)
+     requires e1 <= e2,
+-    ensures 
+-        pow2(e2 as int) / pow2(e1 as int) == pow2((e2 - e1) as int),
++    ensures
++        gap == e2 - e1,
++        pow2(e2 as int) / pow2(e1 as int) == pow2(gap as int),
+ {
++    (e2 - e1) as nat
+ }
+ 
+-}
+\ No newline at end of file
++// Returns the exponent gap for an ordered pair, or None for a reversed pair.
++pub fn checked_exponent_gap(e1: u32, e2: u32) -> (gap: Option<u32>)
++    ensures
++        e1 <= e2 ==> gap.is_some(),
++        e1 > e2 ==> gap.is_none(),
++        gap.is_some() ==> gap.unwrap() as int == e2 as int - e1 as int,
++        gap.is_some() ==> pow2(e2 as int) / pow2(e1 as int) == pow2(gap.unwrap() as int),
++{
++    if e1 <= e2 {
++        proof { pow2_subtracts(e1 as nat, e2 as nat); }
++        Some(e2 - e1)
++    } else {
++        None
++    }
++}
++
++}

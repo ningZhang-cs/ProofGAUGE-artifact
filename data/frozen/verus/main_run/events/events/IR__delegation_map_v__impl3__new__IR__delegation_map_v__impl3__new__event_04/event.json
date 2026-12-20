@@ -1,0 +1,16 @@
+{
+  "event_id": "IR__delegation_map_v__impl3__new__event_04",
+  "task": "IR__delegation_map_v__impl3__new",
+  "task_file": "IR__delegation_map_v__impl3__new.rs",
+  "title": "Cache the number of stored entries",
+  "intent": "Store a cached entry count in the map and maintain its agreement with the value vector when constructing a map.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The new empty map has count zero and validity requires the count to match stored values.",
+  "affected_items": [
+    "StrictlyOrderedMap",
+    "StrictlyOrderedMap::valid",
+    "StrictlyOrderedMap::new"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Caching the size supports constant-time access by later map operations."
+}

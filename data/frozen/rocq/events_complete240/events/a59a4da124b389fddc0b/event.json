@@ -1,0 +1,14 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Zaux__Zmin_cancel_Zlt__event_04",
+  "task_id": "qarith_stern_brocot__theories__Zaux__Zmin_cancel_Zlt",
+  "title": "Represent reversed order by a signed gap",
+  "intent": "Replace comparison of two negated values with a signed difference that can be shared by arithmetic clients.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The signed gap is positive exactly when the second integer is strictly smaller than the first.",
+  "changed_symbols": [
+    "Z_order_gap",
+    "Zmin_cancel_Zlt"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Arithmetic clients often store a difference as a reusable measure instead of comparing two transformed operands."
+}

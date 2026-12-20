@@ -1,0 +1,14 @@
+{
+  "event_id": "NR__impl_u__l1__impl2__lemma_interp_entries_insert_implies_interp_insert__event_03",
+  "task": "NR__impl_u__l1__impl2__lemma_interp_entries_insert_implies_interp_insert",
+  "task_file": "NR__impl_u__l1__impl2__lemma_interp_entries_insert_implies_interp_insert.rs",
+  "title": "Allow an end-of-directory cursor",
+  "intent": "Allow the insertion lemma to be called with the cursor at the end of the directory and specify the empty remaining suffix.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "An in-range cursor retains the insertion guarantee; an end cursor has an empty suffix.",
+  "affected_items": [
+    "Directory::lemma_interp_entries_insert_implies_interp_insert"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Iteration APIs naturally pass the end cursor when all entries have been visited."
+}

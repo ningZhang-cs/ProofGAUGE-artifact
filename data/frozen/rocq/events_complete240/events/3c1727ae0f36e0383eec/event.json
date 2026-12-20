@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__finmap_plus__fsetDEl__event_03",
+  "task_id": "graph_theory__theories__core__finmap_plus__fsetDEl",
+  "title": "Allow fallback elements",
+  "intent": "Allow elements from a fallback set even when they are not in the primary difference.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A selected element belongs either to the primary set A or to the fallback set C.",
+  "changed_symbols": [
+    "fsetDEl"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Fallback candidates may be supplied even when the primary difference is empty."
+}

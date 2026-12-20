@@ -1,0 +1,19 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -80,9 +80,13 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn always_tla_forall_apply<T, A>(spec: TempPred<T>, a_to_p: spec_fn(A) -> TempPred<T>, a: A)
+-    requires spec.entails(always(tla_forall(a_to_p))),
+-    ensures spec.entails(always(a_to_p(a))),
++pub open spec fn always_from<T>(temp_pred: TempPred<T>, start: nat) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| forall |i: nat| i >= start ==> #[trigger] temp_pred.satisfied_by(ex.suffix(i)))
++}
++
++pub proof fn always_tla_forall_apply<T, A>(spec: TempPred<T>, a_to_p: spec_fn(A) -> TempPred<T>, a: A, start: nat)
++    requires spec.entails(always_from(tla_forall(a_to_p), start)),
++    ensures spec.entails(always_from(a_to_p(a), start)),
+ {
+ }
+ 

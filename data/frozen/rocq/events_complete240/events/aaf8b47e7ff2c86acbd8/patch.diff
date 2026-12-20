@@ -1,0 +1,25 @@
+--- base_task.v
++++ changed_task.v
+@@ -149,6 +149,21 @@
+ unfold INC in |- *; auto with zfc.
+ Qed.
+ 
+-Theorem INC_tran : forall E E' E'' : Ens, INC E E' -> INC E' E'' -> INC E E''.
++Definition INC_indices (E F : Ens) : Prop :=
++  match E, F with
++  | sup A f, sup B g =>
++      forall a : A, EXType B (fun b => EQ (f a) (g b))
++  end.
++
++Theorem INC_indices_spec : forall E F, INC_indices E F <-> INC E F.
++Proof.
++  intros [A f] [B g]; simpl; split.
++  - intros H x [a Hx]. destruct (H a) as [b Hb].
++    exists b. eapply EQ_tran; eassumption.
++  - intros H a. apply H. exists a. apply EQ_refl.
++Qed.
++
++Theorem INC_tran : forall E E' E'' : Ens,
++  INC_indices E E' -> INC_indices E' E'' -> INC_indices E E''.
+ Proof.
+ Admitted.

@@ -1,0 +1,15 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Q_ordered_field_properties__Qle_Zero_Qminus__event_04",
+  "task_id": "qarith_stern_brocot__theories__Q_ordered_field_properties__Qle_Zero_Qminus",
+  "title": "Represent an interval by origin and offset",
+  "intent": "Replace the endpoint-pair interface with an origin and a signed displacement, so consumers can work directly with stored offsets.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The represented endpoint is at least the origin exactly when its stored displacement is nonnegative.",
+  "changed_symbols": [
+    "Qoffset",
+    "Qoffset_end",
+    "Qle_Zero_Qminus"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Interval and coordinate data are often stored as an origin and displacement rather than two endpoints."
+}

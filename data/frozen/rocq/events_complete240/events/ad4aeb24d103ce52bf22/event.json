@@ -1,0 +1,13 @@
+{
+  "event_id": "ext_lib__theories__Data__Prop__exists_iff__event_01",
+  "task_id": "ext_lib__theories__Data__Prop__exists_iff",
+  "title": "Restrict equivalence to eligible witnesses",
+  "intent": "Allow the existential rewrite to use predicate equivalence only for eligible witnesses. Both sides must retain the eligibility condition.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Existential claims over eligible witnesses are equivalent when the predicates agree on eligible values.",
+  "changed_symbols": [
+    "exists_iff"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Eligibility constraints are common when a rewrite is valid only within a domain."
+}

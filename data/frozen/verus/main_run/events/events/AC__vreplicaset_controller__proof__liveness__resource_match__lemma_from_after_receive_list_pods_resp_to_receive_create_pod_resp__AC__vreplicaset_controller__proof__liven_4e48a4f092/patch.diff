@@ -1,0 +1,10 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -4943,6 +4943,7 @@
+                     |s: ClusterState| {
+                         &&& exists_ok_resp_in_flight_at_after_create_pod_step(vrs, controller_id, (abs(diff) - 1) as nat)(s)
+                         &&& num_diff_pods_is(vrs, diff + 1)(s)
++                        &&& Cluster::desired_state_is(vrs)(s)
+                     }
+                 )
+             )

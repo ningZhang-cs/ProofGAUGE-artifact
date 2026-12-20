@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__finmap_plus__fresh_bij__dup02__event_04",
+  "task_id": "graph_theory__theories__core__finmap_plus__fresh_bij__dup02",
+  "title": "Represent the added point as a sum",
+  "intent": "Expose the added point using a unit summand instead of option, matching clients that compose disjoint unions.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Expose the added point using a unit summand instead of option, matching clients that compose disjoint unions.",
+  "changed_symbols": [
+    "fresh_bij"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Finite-set clients need a stable bijection API as their data and domain representations evolve."
+}

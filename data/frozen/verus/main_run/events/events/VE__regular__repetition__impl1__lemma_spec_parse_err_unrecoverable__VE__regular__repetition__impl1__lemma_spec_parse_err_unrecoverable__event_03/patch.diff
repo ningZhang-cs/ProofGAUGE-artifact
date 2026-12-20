@@ -1,0 +1,36 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -36,7 +36,7 @@
+     type Type = Seq<C::Type>;
+ 
+     open spec fn spec_parse(&self, s: Seq<u8>) -> Option<(int, Self::Type)> {
+-        self.spec_parse_helper(s, self.1)
++        self.spec_parse_helper(s, self.1 as nat)
+     }
+ 
+ }
+@@ -45,13 +45,13 @@
+ 
+ impl<C: SecureSpecCombinator> RepeatN<C> {
+ 
+-    pub closed spec fn spec_parse_helper(&self, s: Seq<u8>, n: usize) -> Option<(int, Seq<C::Type>)>
++    pub closed spec fn spec_parse_helper(&self, s: Seq<u8>, n: nat) -> Option<(int, Seq<C::Type>)>
+         decreases n,
+     {
+         if n == 0 {
+             Some((0, seq![]))
+         } else {
+-            match self.spec_parse_helper(s, (n - 1) as usize) {
++            match self.spec_parse_helper(s, (n - 1) as nat) {
+                 Some((m, vs)) => match self.0.spec_parse(s.skip(m as int)) {
+                     Some((k, v)) => Some((m + k, vs.push(v))),
+                     None => None,
+@@ -61,7 +61,7 @@
+         }
+     }
+ 
+-    proof fn lemma_spec_parse_err_unrecoverable(&self, s: Seq<u8>, n1: usize, n2: usize)
++    proof fn lemma_spec_parse_err_unrecoverable(&self, s: Seq<u8>, n1: nat, n2: nat)
+         ensures
+             n1 <= n2 ==> self.spec_parse_helper(s, n1) is None ==> self.spec_parse_helper(
+                 s,

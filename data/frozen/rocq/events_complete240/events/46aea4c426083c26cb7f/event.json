@@ -1,0 +1,14 @@
+{
+  "event_id": "ext_lib__theories__Data__ListFirstnSkipn__skipn_app_L__event_02",
+  "task_id": "ext_lib__theories__Data__ListFirstnSkipn__skipn_app_L",
+  "title": "Support one-based drop-through indices",
+  "intent": "Add a drop-through operation that removes the indexed element as well as its predecessors, and adapt the concatenation law.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "When the indexed element lies in the left list, drop_through preserves the entire right list.",
+  "changed_symbols": [
+    "drop_through",
+    "skipn_app_L"
+  ],
+  "difficulty": "small",
+  "why_realistic": "An inclusive index is a common executable operation for consuming an item and everything before it."
+}

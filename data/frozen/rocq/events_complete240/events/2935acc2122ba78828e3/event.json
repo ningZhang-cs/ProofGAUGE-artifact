@@ -1,0 +1,13 @@
+{
+  "event_id": "math_classes__misc__JMrelation__transitive__event_01",
+  "task_id": "math_classes__misc__JMrelation__transitive",
+  "title": "Expose a composition witness",
+  "intent": "Strengthen transitivity to return an intermediate witness along with the composed relation.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Composition returns both the related endpoints and an intermediate point connected to the final endpoint.",
+  "changed_symbols": [
+    "transitive"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients constructing paths may need to retain a witness when composing relations."
+}

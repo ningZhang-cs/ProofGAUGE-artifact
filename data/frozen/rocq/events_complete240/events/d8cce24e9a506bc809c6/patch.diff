@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -178,6 +178,6 @@
+ 
+ 
+ Theorem Paire_sound_leftC :
+- forall A A' B : Ens, EQC A A' -> EQC (Paire A B) (Paire A' B).
+-Proof.
+-Admitted.
++ forall A A' B B' : Ens, EQC A A' -> EQC B B' ->
++ EQC (Paire A B) (Paire A' B').
++Proof. Admitted.

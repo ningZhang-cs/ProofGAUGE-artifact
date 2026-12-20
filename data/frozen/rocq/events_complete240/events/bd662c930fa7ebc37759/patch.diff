@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -20,6 +20,8 @@
+   f x \in [fset f x | x in aT].
+ Proof. by rewrite in_imfset. Qed.
+ 
+-Lemma fsetDEl (T : choiceType) (A B : {fset T}) (x : A `\` B) : val x \in A.
+-Proof.
+-Admitted.
++Definition eligible (T : choiceType) (A B : {fset T}) : {fset T} :=
++  [fset z in A | z \notin B].
++
++Lemma fsetDEl (T : choiceType) (A B : {fset T}) (x : eligible A B) : val x \in A.
++Proof. Admitted.

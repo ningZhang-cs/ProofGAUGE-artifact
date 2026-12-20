@@ -1,0 +1,16 @@
+{
+  "event_id": "AL__leads_to_rank_step_one_help__event_02",
+  "task": "AL__leads_to_rank_step_one_help",
+  "task_file": "AL__leads_to_rank_step_one_help.rs",
+  "title": "Expose an executable rank-halving step",
+  "intent": "Add an executable rank-halving operation, and state the temporal progress premise in terms of its specified result.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable step halves a rank using integer division, and repeated progress through its result leads to rank zero.",
+  "affected_items": [
+    "rank_step_value",
+    "rank_step",
+    "leads_to_rank_step_one_help"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A scheduler can use the same rank transition in executable code and its liveness argument."
+}

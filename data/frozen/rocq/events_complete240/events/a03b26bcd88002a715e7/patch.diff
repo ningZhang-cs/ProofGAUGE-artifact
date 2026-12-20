@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -164,6 +164,8 @@
+ simpl in |- *; auto.
+ Qed.
+ 
+-Theorem monO_n0 : forall m : mon 0, m = n_0.
++Definition zero_dim_exponents := {xs : list nat | length xs = 0}.
++
++Theorem monO_n0 : forall m : zero_dim_exponents, proj1_sig m = nil.
+ Proof.
+ Admitted.

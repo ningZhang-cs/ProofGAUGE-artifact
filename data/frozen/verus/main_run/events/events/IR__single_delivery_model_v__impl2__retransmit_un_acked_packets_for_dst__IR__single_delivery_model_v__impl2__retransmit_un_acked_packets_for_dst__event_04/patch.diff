@@ -1,0 +1,53 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -249,22 +249,27 @@
+     AckOrInvalid,
+ }
+ 
++// Keep pending messages in a dedicated queue representation.
++pub struct PendingQueue {
++    pub messages: Vec<CSingleMessage>,
++}
++
+ #[verifier::ext_equal]
+ pub struct CAckState {
+     pub num_packets_acked: u64,
+-    pub un_acked: Vec<CSingleMessage>,
++    pub un_acked: PendingQueue,
+ }
+ 
+ impl CAckState {
+     pub open spec fn view(&self) -> AckState<Message> {
+         AckState {
+             num_packets_acked: self.num_packets_acked as nat,
+-            un_acked: abstractify_cmessage_seq(self.un_acked@),
++            un_acked: abstractify_cmessage_seq(self.un_acked.messages@),
+         }
+     }
+ 
+     pub open spec fn abstractable(&self) -> bool {
+-        forall|i: int| 0 <= i < self.un_acked.len() ==> #[trigger] self.un_acked[i].abstractable()
++        forall|i: int| 0 <= i < self.un_acked.messages.len() ==> #[trigger] self.un_acked.messages[i].abstractable()
+     }
+ 
+     pub open spec fn no_acks_in_unacked(list: Seq<CSingleMessage>) -> bool {
+@@ -313,7 +318,7 @@
+ 
+     pub open spec fn valid(&self, dst: AbstractEndPoint) -> bool {
+         &&& self.abstractable()
+-        &&& Self::valid_list(self.un_acked@, self.num_packets_acked as int, dst)
++        &&& Self::valid_list(self.un_acked.messages@, self.num_packets_acked as int, dst)
+     }
+ }
+ 
+@@ -732,8 +737,8 @@
+         match self.send_state.epmap.get(dst) {
+             Some(ack_state) => {
+                 let mut i = 0;
+-                while i < ack_state.un_acked.len() {
+-                    let sm = &ack_state.un_acked[i];
++                while i < ack_state.un_acked.messages.len() {
++                    let sm = &ack_state.un_acked.messages[i];
+                     let dst = match sm {
+                         CSingleMessage::Message { dst, .. } => dst,
+                         _ => { unreached() },

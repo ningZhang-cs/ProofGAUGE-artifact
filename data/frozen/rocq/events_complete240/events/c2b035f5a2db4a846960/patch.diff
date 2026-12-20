@@ -1,0 +1,19 @@
+--- base_task.v
++++ changed_task.v
+@@ -172,7 +172,12 @@
+ apply ord_le_trans with beta; trivial.
+ Qed.
+ 
+-Lemma ord_le_lt_trans: forall alpha beta gamma:Ordinal,
+-  alpha <= beta -> beta < gamma -> alpha < gamma.
+-Proof.
+-Admitted.
++Record OrdinalInterval : Type := {
++  interval_lower : Ordinal;
++  interval_upper : Ordinal;
++  interval_order : interval_lower <= interval_upper
++}.
++
++Lemma ord_le_lt_trans: forall (bounds:OrdinalInterval) (gamma:Ordinal),
++  interval_upper bounds < gamma -> interval_lower bounds < gamma.
++Proof. Admitted.

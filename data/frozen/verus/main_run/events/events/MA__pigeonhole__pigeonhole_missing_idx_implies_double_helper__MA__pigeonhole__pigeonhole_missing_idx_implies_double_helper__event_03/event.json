@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__pigeonhole__pigeonhole_missing_idx_implies_double_helper__event_03",
+  "task": "MA__pigeonhole__pigeonhole_missing_idx_implies_double_helper",
+  "task_file": "MA__pigeonhole__pigeonhole_missing_idx_implies_double_helper.rs",
+  "title": "Accept a fully processed prefix",
+  "intent": "Allow the prefix cursor to equal len so callers can request a duplicate after all entries have been processed.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The duplicate guarantee also holds when k equals len.",
+  "affected_items": [
+    "pigeonhole_missing_idx_implies_double_helper"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A caller may discover the missing value only after scanning the complete prefix."
+}

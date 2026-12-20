@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -259,6 +259,6 @@
+ 
+ (* The axioms of the pair *)
+ 
+-Theorem IN_Paire_left : forall E E' : Ens, IN E (Paire E E').
+-Proof.
+-Admitted.
++Theorem IN_Paire_left : forall X E : Ens,
++  IN X (Paire E E) <-> EQ X E.
++Proof. Admitted.

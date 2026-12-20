@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -35,6 +35,12 @@
+ Lemma bool_Rxx b : bool_R b b.
+ Proof. by case: b. Qed.
+ 
+-Lemma nat_Rxx n : nat_R n n.
+-Proof.
+-Admitted.
++Fixpoint nat_saturating_sub n k :=
++  match n, k with
++  | _, 0 => n
++  | 0, _ => 0
++  | S n', S k' => nat_saturating_sub n' k'
++  end.
++
++Lemma nat_Rxx n k : nat_R (nat_saturating_sub n k) (n - k).
++Proof. Admitted.

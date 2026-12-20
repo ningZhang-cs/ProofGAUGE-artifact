@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -99,6 +99,7 @@
+ by move/eqP: szt_0 t_ne; rewrite !addn_eq0 => /and3P[]; do 3?move/eqP/IHh->.
+ Qed.
+ 
+-Lemma ctree_max_size_proper h t : ctree_proper h t -> ctree_size t <= 3 ^ h.
++Lemma ctree_max_size_proper h t : ctree_proper h t ->
++  (ctree_size t <= 3 ^ h) /\ (ctree_size t = 0 <-> t = CtreeEmpty).
+ Proof.
+ Admitted.

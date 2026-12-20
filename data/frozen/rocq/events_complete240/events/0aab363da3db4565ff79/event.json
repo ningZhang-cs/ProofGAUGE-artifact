@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__equiv__rel_of_pairs_mapE__event_01",
+  "task_id": "graph_theory__theories__core__equiv__rel_of_pairs_mapE",
+  "title": "Expose source edge witnesses",
+  "intent": "Strengthen mapped-edge membership to characterize the source edge.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Mapped membership is equivalent to existence of a source pair.",
+  "changed_symbols": [
+    "rel_of_pairs_mapE"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Graph clients need this edge-list API to reflect evolving construction and consumption requirements."
+}

@@ -1,0 +1,30 @@
+--- base_task.v
++++ changed_task.v
+@@ -21,7 +21,7 @@
+ Require Import Sets.
+ Require Import Axioms.
+ 
+-Definition Class_succ (E : Ens) := Union (Paire E (Sing E)).
++Definition Class_succ (E : Ens) := Union (Paire E (Paire E Vide)).
+ 
+ (*
+ Inductive Ord : Ens -> Prop :=
+@@ -49,8 +49,7 @@
+ Definition Omega : Ens := sup nat Nat.
+ 
+ Theorem IN_Class_succ : forall E : Ens, IN E (Class_succ E).
+-intros E; unfold Class_succ in |- *; unfold Sing in |- *;
+- apply IN_Union with (Paire E E); auto with zfc.
++intros E; unfold Class_succ in |- *; apply IN_Union with (Paire E Vide); auto with zfc.
+ Qed.
+ 
+ 
+@@ -64,6 +63,5 @@
+ 
+ 
+ Theorem IN_Class_succ_or :
+- forall E E' : Ens, IN E' (Class_succ E) -> EQ E E' \/ IN E' E.
+-Proof.
+-Admitted.
++ forall E E' : Ens, IN E' (Class_succ E) -> EQ E E' \/ EQ Vide E' \/ IN E' E.
++Proof. Admitted.

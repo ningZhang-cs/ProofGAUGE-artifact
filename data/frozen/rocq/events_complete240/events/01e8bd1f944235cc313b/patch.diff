@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -31,7 +31,10 @@
+   intros E. apply (injective f). now rewrite (surjective_applied f).
+ Qed.
+ 
++Definition decode_and_normalize `{Equiv A} `{Equiv B} (f : A → B) `{!Inverse f} (x : B) : A * B :=
++  (f⁻¹ x, f (f⁻¹ x)).
++
+ Lemma bijective_cancel_inverse_left `{Equiv A} `{Equiv B} (f : A → B) `{!Inverse f} `{!Bijective f} x y :
+-  f⁻¹ x = y → x = f y.
+-Proof.
+-Admitted.
++  fst (decode_and_normalize f x) = y →
++  snd (decode_and_normalize f x) = f y ∧ snd (decode_and_normalize f x) = x.
++Proof. Admitted.

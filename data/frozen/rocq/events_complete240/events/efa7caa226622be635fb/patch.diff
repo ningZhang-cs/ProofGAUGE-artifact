@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -75,7 +75,6 @@
+ Qed.
+ 
+ Lemma forall_impl : forall {T} (P Q : T -> Prop),
+-                      (forall x, P x -> Q x) ->
+-                      (forall x, P x) -> (forall x, Q x).
+-Proof.
+-Admitted.
++                      (forall x, P x <-> Q x) ->
++                      ((forall x, P x) <-> (forall x, Q x)).
++Proof. Admitted.

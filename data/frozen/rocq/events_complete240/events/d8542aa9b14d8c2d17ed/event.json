@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__Powerset_facts__Intersection_Full_set__event_02",
+  "task_id": "zorns_lemma__Powerset_facts__Intersection_Full_set",
+  "title": "Control the ambient set with a Boolean",
+  "intent": "Allow callers to enable or disable the ambient set with a Boolean switch, and specify the resulting intersection.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The intersection is U when enabled and the empty set when disabled.",
+  "changed_symbols": [
+    "select_universe",
+    "Intersection_Full_set"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A configuration flag can enable or disable a set-valued filter while retaining a precise specification."
+}

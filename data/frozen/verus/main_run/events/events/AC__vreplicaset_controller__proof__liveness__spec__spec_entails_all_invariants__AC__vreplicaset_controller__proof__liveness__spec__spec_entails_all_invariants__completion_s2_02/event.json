@@ -1,0 +1,15 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__spec__spec_entails_all_invariants__completion_s2_02",
+  "task": "AC__vreplicaset_controller__proof__liveness__spec__spec_entails_all_invariants",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__spec__spec_entails_all_invariants.rs",
+  "title": "Cover initialization for every reconcile key",
+  "intent": "Extend the initialization invariant to arbitrary object references, including keys that cannot be represented by a VReplicaSet value.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Every reconcile key in the Init state has no pending request, including keys outside the image of VReplicaSet.object_ref.",
+  "affected_items": [
+    "derived_invariants_since_beginning",
+    "spec_entails_all_invariants"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Controller runtime maps are keyed by ObjectRef, so safety checks must also cover unusual or malformed keys."
+}

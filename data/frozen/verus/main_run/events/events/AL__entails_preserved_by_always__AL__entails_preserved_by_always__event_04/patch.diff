@@ -1,0 +1,38 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -6,14 +6,20 @@
+ 
+ // File: defs.rs
+ pub struct Execution<T> {
+-    pub nat_to_state: spec_fn(nat) -> T,
++    pub state_at: spec_fn(nat) -> T,
++    pub start: nat,
+ }
+ 
+ impl<T> Execution<T> {
+ 
++    pub open spec fn at(self, i: nat) -> T {
++        (self.state_at)(self.start + i)
++    }
++
+     pub open spec fn suffix(self, pos: nat) -> Self {
+         Execution {
+-            nat_to_state: |i: nat| (self.nat_to_state)(i + pos),
++            state_at: self.state_at,
++            start: self.start + pos,
+         }
+     }
+ 
+@@ -78,8 +84,11 @@
+ 
+ pub proof fn entails_preserved_by_always<T>(p: TempPred<T>, q: TempPred<T>)
+     requires p.entails(q),
+-    ensures always(p).entails(always(q)),
++    ensures
++        always(p).entails(always(q)),
++        forall |ex: Execution<T>, pos: nat, i: nat| #[trigger] ex.suffix(pos).at(i) == ex.at(pos + i),
+ {
++    // Proof must be repaired for this evolution.
+ }
+ 
+ 

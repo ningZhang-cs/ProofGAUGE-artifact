@@ -1,0 +1,13 @@
+{
+  "event_id": "math_classes__theory__strong_setoids__projected_strong_setoid__event_01",
+  "task_id": "math_classes__theory__strong_setoids__projected_strong_setoid",
+  "title": "Expose projection compatibility",
+  "intent": "Return the strong setoid together with evidence that the projection preserves equality.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The source is a strong setoid and the projection is proper for equality.",
+  "changed_symbols": [
+    "projected_strong_setoid"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers often need compatibility evidence as well as the constructed structure."
+}

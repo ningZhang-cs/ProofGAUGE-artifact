@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -13,7 +13,8 @@
+     let Hnf := fresh Hn "f" in
+     destruct d as [Hnt | Hnf] end.
+ 
+-Lemma decide_decideP  {P:Prop }`{Decidable P} {R:Type} (a b : R) :
+-  (if (decide P) then  a else b) = (if (decideP P) then  a else b).
++Lemma decide_decideP {P : Prop} {D : Decidable P} {R : Type} (a b : R) :
++  (if decide P then a else b) = (if decideP P then a else b) /\
++  (if decideP P then true else false) = decide P.
+ Proof.
+ Admitted.

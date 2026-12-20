@@ -1,0 +1,22 @@
+--- base_task.v
++++ changed_task.v
+@@ -148,9 +148,14 @@
+  auto.
+ Qed.
+  
++Definition Qnonnegative_mult (a b : option Qpositive) : option Qpositive :=
++  match a, b with
++  | Some x, Some y => Some (Qpositive_mult x y)
++  | _, _ => None
++  end.
++
+ Theorem Qpositive_mult_assoc :
+- forall w w' w'' : Qpositive,
+- Qpositive_mult (Qpositive_mult w w') w'' =
+- Qpositive_mult w (Qpositive_mult w' w'').
+-Proof.
+-Admitted.
++ forall a b c : option Qpositive,
++ Qnonnegative_mult (Qnonnegative_mult a b) c =
++ Qnonnegative_mult a (Qnonnegative_mult b c).
++Proof. Admitted.

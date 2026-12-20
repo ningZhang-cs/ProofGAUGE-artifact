@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__Partition__bertrand_fun_aux_correct__event_01",
+  "task_id": "bertrand__theories__Partition__bertrand_fun_aux_correct",
+  "title": "Guarantee the first prime",
+  "intent": "Strengthen the successful search contract to guarantee that no earlier candidate is prime.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A successful result is the least prime in the inclusive search interval.",
+  "changed_symbols": [
+    "bertrand_fun_aux_correct"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers often need a minimal witness rather than merely any prime."
+}

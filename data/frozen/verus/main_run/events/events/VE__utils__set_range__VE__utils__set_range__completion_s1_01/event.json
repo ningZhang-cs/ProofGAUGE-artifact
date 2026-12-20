@@ -1,0 +1,14 @@
+{
+  "event_id": "VE__utils__set_range__completion_s1_01",
+  "task": "VE__utils__set_range",
+  "task_file": "VE__utils__set_range.rs",
+  "title": "Report the number of bytes written",
+  "intent": "Return the number of bytes written and expose direct byte-level guarantees for the updated range and unchanged bytes.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The return value is the input length, each input byte appears at its destination, and bytes outside the destination range remain unchanged.",
+  "affected_items": [
+    "set_range"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers can track write progress using a return value and use byte-level guarantees directly in subsequent checks."
+}

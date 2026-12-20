@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -140,7 +140,7 @@
+             self@.inv(),
+             layer < self@.layers.len(),
+             base <= MAX_BASE,
+-            idx <= X86_NUM_ENTRIES,
++            idx <= 2 * X86_NUM_ENTRIES,
+         ensures
+             res == self@.entry_base(layer as nat, base as nat, idx as nat)
+     {

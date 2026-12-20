@@ -1,0 +1,13 @@
+{
+  "event_id": "reglang__theories__two_way__ord2P0__event_01",
+  "task_id": "reglang__theories__two_way__ord2P0",
+  "title": "Classify every proven left-marker position",
+  "intent": "Generalize the left-marker contract to arbitrary positions known to equal zero. Expose the constructor choice so callers can branch without matching a particular equality proof.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Any position equal to zero is classified as the left marker.",
+  "changed_symbols": [
+    "ord2P0"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Automaton invariants typically establish that a cursor equals a marker without expressing the cursor syntactically as ord0."
+}

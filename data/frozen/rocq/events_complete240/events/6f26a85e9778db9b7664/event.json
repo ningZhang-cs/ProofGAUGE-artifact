@@ -1,0 +1,15 @@
+{
+  "event_id": "graph_theory__theories__core__reduction__eqvEcnv__event_03",
+  "task_id": "graph_theory__theories__core__reduction__eqvEcnv",
+  "title": "Support absent edge labels",
+  "intent": "Extend the converse characterization to optional labels, including the case where both labels are absent.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Two absent labels are related; present labels use dual equivalence; mixed cases are unrelated.",
+  "changed_symbols": [
+    "eqvEcnv",
+    "option_dual",
+    "option_equiv"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Optional labels arise when an edge or its label can be absent and need explicit boundary semantics."
+}

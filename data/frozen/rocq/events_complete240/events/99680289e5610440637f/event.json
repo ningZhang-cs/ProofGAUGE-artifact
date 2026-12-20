@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Plump__IN_Ord_Ord__event_03",
+  "task_id": "zfc__Plump__IN_Ord_Ord",
+  "title": "Cover equal ordinal endpoints",
+  "intent": "Allow the queried set to be extensionally equal to the ordinal as well as a strict member.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A set equal to or contained as a member of an ordinal is an ordinal.",
+  "changed_symbols": [
+    "IN_Ord_Ord"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Ordinal APIs often need a non-strict relation that includes the equal endpoint."
+}

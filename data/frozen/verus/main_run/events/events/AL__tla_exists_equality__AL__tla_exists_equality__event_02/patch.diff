@@ -1,0 +1,46 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -72,10 +72,41 @@
+ 		unimplemented!()
+ 	}
+ 
+-proof fn tla_exists_equality<T, A>(f: spec_fn(A, T) -> bool)
+-    ensures lift_state(|t| exists |a| #[trigger] f(a, t)) == tla_exists(|a| lift_state(|t| f(a, t))),
++proof fn tla_exists_equality<T, A>(f: spec_fn(A, T) -> bool, witness: A)
++    ensures
++        lift_state(|t| exists |a| #[trigger] f(a, t)) == tla_exists(|a| lift_state(|t| f(a, t))),
++        lift_state(|t| f(witness, t)).entails(tla_exists(|a| lift_state(|t| f(a, t)))),
+ {
+ }
++// Return the first index whose state predicate holds.
++pub fn first_true(values: &Vec<bool>) -> (result: Option<usize>)
++    ensures
++        result.is_some() == tla_exists(|i: nat| lift_state(|s: Seq<bool>| i < s.len() && s[i as int])).satisfied_by(
++            Execution { nat_to_state: |n: nat| values@ }),
++        result.is_some() ==> result.unwrap() < values.len() && values@[result.unwrap() as int],
++        result.is_some() ==> forall |j: int| 0 <= j < result.unwrap() ==> !values@[j],
++{
++    let mut i: usize = 0;
++    while i < values.len()
++        invariant
++            i <= values.len(),
++            forall |j: int| 0 <= j < i ==> !values@[j],
++        decreases values.len() - i,
++    {
++        if values[i] {
++            proof {
++                tla_exists_equality(|j: nat, s: Seq<bool>| j < s.len() && s[j as int], i as nat);
++            }
++            return Some(i);
++        }
++        i = i + 1;
++    }
++    proof {
++        tla_exists_equality(|j: nat, s: Seq<bool>| j < s.len() && s[j as int], 0nat);
++    }
++    None
++}
++
+ 
+ 
+ }

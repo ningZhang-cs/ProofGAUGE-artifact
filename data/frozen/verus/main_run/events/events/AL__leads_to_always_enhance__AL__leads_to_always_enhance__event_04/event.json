@@ -1,0 +1,17 @@
+{
+  "event_id": "AL__leads_to_always_enhance__event_04",
+  "task": "AL__leads_to_always_enhance",
+  "task_file": "AL__leads_to_always_enhance.rs",
+  "title": "Represent strict progress explicitly",
+  "intent": "Represent always using current and future cases, and require leads-to witnesses to be strictly later.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Every lead-to response occurs at a positive offset and the enhancement theorem preserves that guarantee.",
+  "affected_items": [
+    "always",
+    "TempPred::leads_to",
+    "leads_to_unfold",
+    "leads_to_always_enhance"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Temporal monitoring may distinguish a future response from an immediate one and store the current case separately."
+}

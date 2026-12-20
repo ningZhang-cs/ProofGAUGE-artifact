@@ -1,0 +1,33 @@
+--- base_task.v
++++ changed_task.v
+@@ -24,8 +24,11 @@
+ 
+ (** Computing triplets return the list of triplets, the top signed variable
+     and the next free variable *)
+-Inductive tripletResult : Set :=
+-    tRC : list triplet -> rZ -> rNat -> tripletResult.
++Record tripletResult : Set := tRC {
++  resultTriplets : list triplet;
++  resultSigned : rZ;
++  resultNext : rNat
++}.
+ 
+ (** Given an expression e and an indice of free variable, computes the list of triplets *)
+ Fixpoint makeTripletsFun (l : list triplet) (n : rNat) 
+@@ -281,10 +284,10 @@
+ Qed.
+ 
+ Theorem equalBeforeMakeTriplets :
+- forall (f g : rNat -> bool) (e : rExpr) (l : list triplet) 
+-   (n : rNat) (s : rZ),
++ forall (f g : rNat -> bool) (e : rExpr),
+  equalBefore (rnext (maxVar e)) f g ->
+- realizeTriplets f l ->
+- realizeTriplets g l -> makeTriplets e = tRC l s n -> rZEval f s = rZEval g s.
+-Proof.
+-Admitted.
++ realizeTriplets f (resultTriplets (makeTriplets e)) ->
++ realizeTriplets g (resultTriplets (makeTriplets e)) ->
++ rZEval f (resultSigned (makeTriplets e)) =
++ rZEval g (resultSigned (makeTriplets e)).
++Proof. Admitted.

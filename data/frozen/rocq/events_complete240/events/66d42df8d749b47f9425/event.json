@@ -1,0 +1,17 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qhomographic_Qpositive_to_Q_properties__h_sign_equal__event_04",
+  "task_id": "qarith_stern_brocot__theories__Qhomographic_Qpositive_to_Q_properties__h_sign_equal",
+  "title": "Use a dedicated sign representation",
+  "intent": "Introduce a three-constructor sign type and adapt witness independence to the new representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Classified signs do not depend on the denominator witness and each constructor maps back to the original integer sign.",
+  "changed_symbols": [
+    "sign_class",
+    "sign_class_of_Z",
+    "sign_class_to_Z",
+    "h_sign_class",
+    "h_sign_equal"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An enumerated type makes invalid sign values unrepresentable at API boundaries."
+}

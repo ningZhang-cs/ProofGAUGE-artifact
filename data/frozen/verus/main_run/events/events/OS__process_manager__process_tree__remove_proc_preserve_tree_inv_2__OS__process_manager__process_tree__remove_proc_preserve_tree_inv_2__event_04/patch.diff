@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -386,8 +386,8 @@
+             && old_proc_perms[proc_ptr].value().uppertree_seq@.contains(p_ptr) == false
+             ==> new_proc_perms[p_ptr].value().subtree_set
+             =~= old_proc_perms[p_ptr].value().subtree_set
+-    &&& new_proc_perms[old_proc_perms[proc_ptr].value().parent.unwrap()].value().children@ 
+-        =~= old_proc_perms[old_proc_perms[proc_ptr].value().parent.unwrap()].value().children@.remove_value(proc_ptr)
++    &&& new_proc_perms[old_proc_perms[proc_ptr].value().parent.unwrap()].value().children@.to_set()
++        =~= old_proc_perms[old_proc_perms[proc_ptr].value().parent.unwrap()].value().children@.to_set().remove(proc_ptr)
+     &&&
+     forall|v:ProcPtr|
+     #![auto]

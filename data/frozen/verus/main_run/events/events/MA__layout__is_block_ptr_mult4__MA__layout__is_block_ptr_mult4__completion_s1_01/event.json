@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__layout__is_block_ptr_mult4__completion_s1_01",
+  "task": "MA__layout__is_block_ptr_mult4",
+  "task_file": "MA__layout__is_block_ptr_mult4.rs",
+  "title": "Accept segment-end sentinel pointers",
+  "intent": "Allow the alignment lemma to cover a segment-end sentinel even when it is not associated with a valid block or slice. Preserve the existing guarantee for block pointers.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Any valid block pointer or pointer whose address is the end of the given segment is divisible by four.",
+  "affected_items": [
+    "is_block_ptr_mult4"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Allocator code can use a one-past-the-segment address as a sentinel when traversing segment boundaries, without constructing a block identifier for that address."
+}

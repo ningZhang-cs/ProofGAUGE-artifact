@@ -1,0 +1,17 @@
+{
+  "event_id": "dblib__src__DemoImplicitSystemF__term_substitution__event_02",
+  "task_id": "dblib__src__DemoImplicitSystemF__term_substitution",
+  "title": "Add nonrecursive let expressions",
+  "intent": "Extend terms and reduction with a nonrecursive let that substitutes its bound expression into its body.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Typing is preserved by substitution through both the bound expression and the let body.",
+  "changed_symbols": [
+    "term",
+    "traverse_term",
+    "red",
+    "j",
+    "term_substitution"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A language implementation commonly introduces let binding and its operational beta rule."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__always_implies_to_leads_to__event_01",
+  "task": "AL__always_implies_to_leads_to",
+  "task_file": "AL__always_implies_to_leads_to.rs",
+  "title": "Compose pointwise guarantees",
+  "intent": "Extend the rule to compose two always-valid implications before deriving a leads-to guarantee.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "If the specification always implies p → q and q → r, p leads to r.",
+  "affected_items": [
+    "always_implies_to_leads_to"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A temporal rule often needs to combine adjacent stages of a protocol."
+}

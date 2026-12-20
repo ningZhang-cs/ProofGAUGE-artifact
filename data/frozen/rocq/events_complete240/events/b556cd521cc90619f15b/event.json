@@ -1,0 +1,14 @@
+{
+  "event_id": "coqeal__theory__coherent__kerE__event_02",
+  "task_id": "coqeal__theory__coherent__kerE",
+  "title": "Return negated modular kernel generators",
+  "intent": "Change the modular kernel output convention to return negated generators and preserve its kernel membership behavior.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The negated generators decide exactly the rows annihilating the input.",
+  "changed_symbols": [
+    "neg_ker_mod",
+    "kerE"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Changing the sign convention for returned generators is an observable algorithm-output change while preserving the generated kernel."
+}

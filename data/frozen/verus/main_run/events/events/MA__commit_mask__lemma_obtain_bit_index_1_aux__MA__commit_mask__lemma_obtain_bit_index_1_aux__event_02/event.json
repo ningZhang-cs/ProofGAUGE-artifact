@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__lemma_obtain_bit_index_1_aux__event_02",
+  "task": "MA__commit_mask__lemma_obtain_bit_index_1_aux",
+  "task_file": "MA__commit_mask__lemma_obtain_bit_index_1_aux.rs",
+  "title": "Make bit-index search executable",
+  "intent": "Provide an executable descending bit search with the existing preconditions and result guarantee.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Runtime callers can obtain a set-bit index using a bounded descending search.",
+  "affected_items": [
+    "lemma_obtain_bit_index_1_aux"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A runtime mask-processing path needs the index previously available only in proofs."
+}

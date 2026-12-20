@@ -1,0 +1,14 @@
+{
+  "event_id": "graph_theory__theories__core__excluded__K4_of_vseparators__event_02",
+  "task_id": "graph_theory__theories__core__excluded__K4_of_vseparators",
+  "title": "Check small separators by finite search",
+  "intent": "Add a finite boolean test for the existence of a separator of size at most two and use its result as the theorem input.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "When the search returns false for a graph of at least four vertices, the graph contains a K4 minor.",
+  "changed_symbols": [
+    "has_small_vseparator",
+    "K4_of_vseparators"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A finite boolean search lets clients compute the precondition directly."
+}

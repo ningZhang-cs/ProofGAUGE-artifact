@@ -1,0 +1,26 @@
+--- base_task.v
++++ changed_task.v
+@@ -427,11 +427,16 @@
+ apply Qpositive_plus_le.
+ Qed.
+  
++Record Qpositive_difference := {
++  difference_value : Qpositive;
++  difference_base : Qpositive
++}.
++
++Definition Qpositive_sub_pack (w c : Qpositive) : Qpositive_difference :=
++  {| difference_value := Qpositive_sub w c; difference_base := c |}.
++
+ Theorem Qpositive_sub_simpl_r :
+- forall w w' w'' : Qpositive,
+- w <> w'' :>Qpositive ->
+- w' <> w'' :>Qpositive ->
+- Qpositive_le w'' w ->
+- Qpositive_le w'' w' -> Qpositive_sub w w'' = Qpositive_sub w' w'' -> w = w'.
+-Proof.
+-Admitted.
++ forall w w' c : Qpositive,
++ w <> c -> w' <> c -> Qpositive_le c w -> Qpositive_le c w' ->
++ Qpositive_sub_pack w c = Qpositive_sub_pack w' c -> w = w'.
++Proof. Admitted.

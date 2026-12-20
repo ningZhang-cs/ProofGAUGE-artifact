@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__Ordinals__ord_le_lt_trans__event_01",
+  "task_id": "zorns_lemma__Ordinals__ord_le_lt_trans",
+  "title": "Strengthen the transitivity result",
+  "intent": "Return both the strict lower-to-upper comparison and the non-strict bound for the intermediate ordinal.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Given alpha <= beta and beta < gamma, the result contains alpha < gamma and beta <= gamma.",
+  "changed_symbols": [
+    "ord_le_lt_trans"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers that maintain a chain of bounds often need both facts and benefit from a single contract."
+}

@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -1,4 +1,5 @@
+ Require Export ZArith.
++Require Import Lia.
+ 
+ Open Scope Z_scope.
+ 
+@@ -228,6 +229,6 @@
+ apply Zopp_le; apply Zmult_le_compat_l; auto with zarith.
+ Qed.
+ 
+-Theorem Zopp_lt: forall n m, (m < n -> -n < -m)%Z.
++Theorem Zopp_lt: forall n m : Z, (-n < -m <-> m < n)%Z.
+ Proof.
+ Admitted.

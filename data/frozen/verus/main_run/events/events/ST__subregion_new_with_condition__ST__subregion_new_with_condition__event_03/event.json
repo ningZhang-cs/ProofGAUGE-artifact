@@ -1,0 +1,14 @@
+{
+  "event_id": "ST__subregion_new_with_condition__event_03",
+  "task": "ST__subregion_new_with_condition",
+  "task_file": "ST__subregion_new_with_condition.rs",
+  "title": "Canonicalize empty subregions",
+  "intent": "Accept an executable length and normalize the start of every empty subregion to zero, including when the requested start is beyond the region.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Empty requests produce a valid zero-length subregion at zero; nonempty requests retain their requested start.",
+  "affected_items": [
+    "WriteRestrictedPersistentMemorySubregion::new_with_condition"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Empty ranges arise naturally from filtering or zero-sized allocations, even with a sentinel start."
+}

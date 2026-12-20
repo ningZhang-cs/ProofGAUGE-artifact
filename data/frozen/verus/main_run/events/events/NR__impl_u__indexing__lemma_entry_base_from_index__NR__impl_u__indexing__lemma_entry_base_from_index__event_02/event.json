@@ -1,0 +1,16 @@
+{
+  "event_id": "NR__impl_u__indexing__lemma_entry_base_from_index__event_02",
+  "task": "NR__impl_u__indexing__lemma_entry_base_from_index",
+  "task_file": "NR__impl_u__indexing__lemma_entry_base_from_index.rs",
+  "title": "Calculate the last byte of an entry",
+  "intent": "Add a checked machine-word calculation for the inclusive last address and connect its specification to the indexing lemma.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The returned address is one less than the next entry base and lies within the current entry.",
+  "affected_items": [
+    "entry_last_from_index",
+    "entry_last_address",
+    "lemma_entry_base_from_index"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Hardware range registers commonly use inclusive end addresses."
+}

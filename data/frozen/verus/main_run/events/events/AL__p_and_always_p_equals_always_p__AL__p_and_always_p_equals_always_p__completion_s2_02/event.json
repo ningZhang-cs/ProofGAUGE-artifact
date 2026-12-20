@@ -1,0 +1,18 @@
+{
+  "event_id": "AL__p_and_always_p_equals_always_p__completion_s2_02",
+  "task": "AL__p_and_always_p_equals_always_p",
+  "task_file": "AL__p_and_always_p_equals_always_p.rs",
+  "title": "Wrap temporal predicate bodies",
+  "intent": "Store each temporal predicate function in a dedicated body wrapper and expose the conjunction law in both operand orders. Update the proof for the revised predicate representation and contract.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Predicate application continues to use the wrapped function, and conjunction with always(p) equals always(p) in either operand order.",
+  "affected_items": [
+    "PredicateBody",
+    "TempPred",
+    "TempPred::new",
+    "TempPred::satisfied_by",
+    "p_and_always_p_equals_always_p"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A dedicated predicate body provides a stable representation boundary for evolving temporal predicate internals while clients use either conjunction order."
+}

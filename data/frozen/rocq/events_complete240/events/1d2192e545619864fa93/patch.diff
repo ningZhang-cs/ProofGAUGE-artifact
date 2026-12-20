@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -169,9 +169,10 @@
+ auto with zfc.
+ Qed.
+ 
++Definition BoundedOrdinal (E Y : Ens) : Prop := IN Y (Succ E).
++
+ Lemma IN_Vee_Succ :
+- forall E X : Ens,
+- Ord E ->
+- forall Y : Ens, Ord Y -> INC Y E -> INC X (Vee Y) -> IN X (Vee (Succ E)).
++ forall E X Y : Ens, BoundedOrdinal E Y ->
++ INC X (Vee Y) -> IN X (Vee (Succ E)).
+ Proof.
+ Admitted.

@@ -1,0 +1,17 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_after_create_pod_rank_n_to_create_pod_rank_n_minus_1__event_02",
+  "task": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_after_create_pod_rank_n_to_create_pod_rank_n_minus_1",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_after_create_pod_rank_n_to_create_pod_rank_n_minus_1.rs",
+  "title": "Distinguish permission-denied termination",
+  "intent": "Record forbidden pod creation as a distinct terminal error and include it in the rank progress predicate.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Forbidden creation ends in PermissionDenied, and progress accounts for that terminal outcome.",
+  "affected_items": [
+    "reconcile_core",
+    "reconcile_error",
+    "after_create_pod_rank",
+    "lemma_from_after_create_pod_rank_n_to_create_pod_rank_n_minus_1"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Operators need authorization failures distinguished from other reconciliation errors."
+}

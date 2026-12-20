@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__stalmarck__stalmarckRealizeStateEval__event_04",
+  "task_id": "stalmarck__theories__Algorithm__stalmarck__stalmarckRealizeStateEval",
+  "title": "Bundle the starting state and triplets",
+  "intent": "Package the initial state and triplets in a problem record and state preservation through its projections.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A realized problem and a derivation from its starting state yield a realized result.",
+  "changed_symbols": [
+    "stalmarckProblem",
+    "stalmarckRealizeStateEval"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Bundling related inputs simplifies passing a solver problem through an API."
+}

@@ -1,0 +1,15 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -93,9 +93,9 @@
+ 	}
+ 
+ 
+-pub proof fn always_implies_to_leads_to<T>(spec: TempPred<T>, p: TempPred<T>, q: TempPred<T>)
+-    requires spec.entails(always(p.implies(q))),
+-    ensures spec.entails(p.leads_to(q)),
++pub proof fn always_implies_to_leads_to<T>(spec: TempPred<T>, p: TempPred<T>, q: TempPred<T>, r: TempPred<T>)
++    requires spec.entails(always(p.implies(q))), spec.entails(always(q.implies(r))),
++    ensures spec.entails(p.leads_to(r)),
+ {
+ }
+ 

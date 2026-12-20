@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__NatAux__lt_mult_rev_0_r__event_01",
+  "task_id": "poltac__NatAux__lt_mult_rev_0_r",
+  "title": "Characterize positive products",
+  "intent": "Strengthen the product positivity contract so callers can recover both positive factors and construct a positive product from them.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Product positivity is equivalent to positivity of both factors.",
+  "changed_symbols": [
+    "lt_mult_rev_0_r"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers often need a complete characterization rather than a single projection."
+}

@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__seq_unequal_preserved_by_add__event_02",
+  "task": "AL__seq_unequal_preserved_by_add",
+  "task_file": "AL__seq_unequal_preserved_by_add.rs",
+  "title": "Append a marker to a distinct vector",
+  "intent": "Add a callable vector operation that appends a marker and guarantees the result differs from a similarly marked comparison vector. Extend the sequence lemma to support the operation.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The returned vector is the original left vector with the marker appended and differs from the right vector with the same marker appended.",
+  "affected_items": [
+    "seq_unequal_preserved_by_add",
+    "append_marker_if_distinct"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A runtime consumer of the sequence property needs to construct marked data while retaining its distinction."
+}

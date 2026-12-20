@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__marshal_ironsht_specific_v__impl2__lemma_serialize_injective__completion_s1_04",
+  "task": "IR__marshal_ironsht_specific_v__impl2__lemma_serialize_injective",
+  "task_file": "IR__marshal_ironsht_specific_v__impl2__lemma_serialize_injective.rs",
+  "title": "Frame canonical map payloads",
+  "intent": "Represent map encodings as a start marker, canonical vector payload, and end marker.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Equal framed encodings imply equal underlying map views.",
+  "affected_items": [
+    "CKeyHashMap::ghost_serialize",
+    "CKeyHashMap::lemma_serialize_injective"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Explicit frame markers help distinguish map records in a larger stream."
+}

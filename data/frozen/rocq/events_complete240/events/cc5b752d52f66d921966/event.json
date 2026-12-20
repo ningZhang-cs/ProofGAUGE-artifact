@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__algoTrace__rIwF__event_02",
+  "task_id": "stalmarck__theories__Algorithm__algoTrace__rIwF",
+  "title": "Initialize a designated slot explicitly",
+  "intent": "Initialize a designated slot by writing the empty class after creating the default array.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The initializer performs a write at the selected index and still yields a well-formed array.",
+  "changed_symbols": [
+    "initMemoryAt",
+    "rIwF"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Memory initialization is an integration boundary between the executable array implementation and its correctness invariants."
+}

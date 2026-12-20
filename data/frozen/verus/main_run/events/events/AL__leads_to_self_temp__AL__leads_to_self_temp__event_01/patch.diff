@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -79,7 +79,9 @@
+ 	}
+ 
+ pub proof fn leads_to_self_temp<T>(p: TempPred<T>)
+-    ensures valid(p.leads_to(p)),
++    ensures
++        valid(p.leads_to(p)),
++        forall |ex: Execution<T>| p.satisfied_by(ex) ==> p.satisfied_by(ex.suffix(0)),
+ {
+ }
+ 

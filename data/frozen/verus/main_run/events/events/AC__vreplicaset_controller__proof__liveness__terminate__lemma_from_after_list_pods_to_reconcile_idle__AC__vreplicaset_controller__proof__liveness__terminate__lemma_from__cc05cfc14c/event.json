@@ -1,0 +1,14 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_after_list_pods_to_reconcile_idle__event_01",
+  "task": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_after_list_pods_to_reconcile_idle",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_after_list_pods_to_reconcile_idle.rs",
+  "title": "Include completed reconciles in the progress contract",
+  "intent": "Prove that either an after-list reconcile or one already marked done eventually reaches idle.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The enlarged initial set leads to idle.",
+  "affected_items": [
+    "lemma_from_after_list_pods_to_reconcile_idle"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers may need progress from both pending and already completed reconciliation states."
+}

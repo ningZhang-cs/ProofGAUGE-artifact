@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__verus_extra__lemma_fold_left_append_merge__event_01",
+  "task": "IR__verus_extra__lemma_fold_left_append_merge",
+  "task_file": "IR__verus_extra__lemma_fold_left_append_merge.rs",
+  "title": "Preserve a caller-provided accumulator",
+  "intent": "Allow callers to supply an initial output prefix when merging folds. Prove that the prefix is included exactly once.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Folding the concatenation from the supplied initial accumulator equals the first fold from that accumulator followed by the second fold from empty.",
+  "affected_items": [
+    "lemma_fold_left_append_merge"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Streaming clients often already have output buffered before processing another batch."
+}

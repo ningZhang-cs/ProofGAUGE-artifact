@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__commit_mask__lemma_is_bit_set__event_02",
+  "task": "MA__commit_mask__lemma_is_bit_set",
+  "task_file": "MA__commit_mask__lemma_is_bit_set.rs",
+  "title": "Add mask toggling",
+  "intent": "Add an executable mask toggle and extend the shared lemma to prove its per-bit XOR behavior.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Toggling a mask flips exactly the selected valid bits.",
+  "affected_items": [
+    "toggle_mask",
+    "lemma_is_bit_set"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Mask-based toggling is a common operation when manipulating compact flags."
+}

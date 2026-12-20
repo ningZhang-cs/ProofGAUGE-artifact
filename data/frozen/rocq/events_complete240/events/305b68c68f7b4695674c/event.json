@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__Natex__pols_test2__event_03",
+  "task_id": "poltac__Natex__pols_test2",
+  "title": "Allow the zero offset",
+  "intent": "Replace the impossible strict-negative premise with a nonpositive boundary contract that includes zero.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For natural y <= 0, adding y leaves x unchanged, including at the zero boundary.",
+  "changed_symbols": [
+    "pols_test2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Relaxing a strict boundary to include zero gives callers a usable identity case."
+}

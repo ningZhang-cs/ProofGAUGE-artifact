@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__cp_minor__link_rel_sep2__event_03",
+  "task_id": "graph_theory__theories__core__cp_minor__link_rel_sep2",
+  "title": "Allow disconnected ambient graphs",
+  "intent": "Require connectivity only between the two endpoints so the separator bound also applies inside one component of a disconnected graph.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Linked endpoints joined by a path have no separator of size less than two, even when the ambient graph is disconnected.",
+  "changed_symbols": [
+    "link_rel_sep2"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Graph algorithms often operate on a connected component without requiring the entire graph to be connected."
+}

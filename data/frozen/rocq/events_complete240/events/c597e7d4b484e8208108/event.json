@@ -1,0 +1,14 @@
+{
+  "event_id": "fourcolor__theories__cfreducible__check_reducible_in_range__event_04",
+  "task_id": "fourcolor__theories__cfreducible__check_reducible_in_range",
+  "title": "Represent ranges by relative offsets",
+  "intent": "Represent range membership using offsets into the dropped prefix.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Each offset below the range length denotes a reducible configuration in the dropped list.",
+  "changed_symbols": [
+    "reducible_in_range",
+    "check_reducible_in_range"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Offset-based indexing aligns the semantic predicate with slice-oriented code and avoids repeated index subtraction."
+}

@@ -1,0 +1,15 @@
+{
+  "event_id": "ST__pmemutil_L_ifnooutstandingwritesthenpersistentmemoryregionsviewcanonlycrashascommitted__event_04",
+  "task": "ST__pmemutil_L_ifnooutstandingwritesthenpersistentmemoryregionsviewcanonlycrashascommitted",
+  "task_file": "ST__pmemutil_L_ifnooutstandingwritesthenpersistentmemoryregionsviewcanonlycrashascommitted.rs",
+  "title": "Represent region crash checks as a result vector",
+  "intent": "Represent the collection crash relation as a vector of per-region check results, all of which must be true, and adapt the collection theorem.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A same-length crash collection is permitted exactly when every per-region crash check succeeds.",
+  "affected_items": [
+    "PersistentMemoryRegionsView::can_crash_as",
+    "lemma_if_no_outstanding_writes_then_persistent_memory_regions_view_can_only_crash_as_committed"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A per-region result vector can be reused by diagnostics and collection-level checks."
+}

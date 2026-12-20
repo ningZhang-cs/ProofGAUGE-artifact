@@ -1,0 +1,16 @@
+{
+  "event_id": "buchberger__theories__Bar__monGoodR__event_04",
+  "task_id": "buchberger__theories__Bar__monGoodR",
+  "title": "Expose a decomposed pair witness",
+  "intent": "Represent a good list by a prefix, a pivot, and a suffix containing its related element.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The decomposed witness representation remains stable under insertion.",
+  "changed_symbols": [
+    "GoodRDecomp",
+    "good_to_decomp",
+    "decomp_to_good",
+    "monGoodR"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A decomposition gives consumers direct access to the pivot and the list around it."
+}

@@ -1,0 +1,17 @@
+{
+  "event_id": "MA__commit_mask__impl__empty__completion_s1_01",
+  "task": "MA__commit_mask__impl__empty",
+  "task_file": "MA__commit_mask__impl__empty.rs",
+  "title": "Initialize the committed-entry count",
+  "intent": "Add a committed-entry count to the mask so callers can inspect the count directly. Guarantee that a newly created empty mask starts with a count of zero.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "CommitMask::empty returns a mask with an empty abstract view and a committed-entry count of zero.",
+  "affected_items": [
+    "CommitMask",
+    "CommitMask::count",
+    "CommitMask::committed_count",
+    "CommitMask::empty"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often cache an entry count to avoid scanning the mask, and need a reliable initial value when creating an empty mask."
+}

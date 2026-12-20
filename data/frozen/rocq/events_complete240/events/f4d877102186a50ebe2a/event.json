@@ -1,0 +1,15 @@
+{
+  "event_id": "zorns_lemma__Ordinals__ord_le_trans__event_03",
+  "task_id": "zorns_lemma__Ordinals__ord_le_trans",
+  "title": "Allow a zero intermediate without a second comparison",
+  "intent": "Handle the empty-supremum boundary when composing ordinal comparisons, even when no second comparison is supplied.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "If beta is zero, alpha <= beta suffices to conclude alpha <= gamma; ordinary transitivity remains supported.",
+  "changed_symbols": [
+    "ord_zero",
+    "ord_le_zero_elim",
+    "ord_le_trans"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Empty suprema represent zero and commonly need explicit treatment in generic order APIs."
+}

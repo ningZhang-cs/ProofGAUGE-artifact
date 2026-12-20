@@ -1,0 +1,14 @@
+{
+  "event_id": "OS__kernel__create_and_map_pages__impl0__range_alloc_and_map__completion_s2_01",
+  "task": "OS__kernel__create_and_map_pages__impl0__range_alloc_and_map",
+  "task_file": "OS__kernel__create_and_map_pages__impl0__range_alloc_and_map.rs",
+  "title": "Allow empty allocation ranges with arbitrary start addresses",
+  "intent": "Allow callers to pass an empty virtual-address range even when its starting address is not valid or aligned. Return zero allocated pages for this no-op while preserving the existing requirements for nonempty ranges.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "An empty range with an empty abstract view succeeds without requiring range well-formedness, allocates zero pages, returns an empty page sequence, and preserves the existing state guarantees. Nonempty ranges retain the original well-formedness and resource requirements.",
+  "affected_items": [
+    "Kernel::range_alloc_and_map"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Range-based allocation APIs commonly treat zero-length requests as no-ops, allowing callers to handle empty batches without manufacturing a valid page-aligned address."
+}

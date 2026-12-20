@@ -1,0 +1,14 @@
+{
+  "event_id": "reglang__theories__wmso__sat_orI__event_02",
+  "task_id": "reglang__theories__wmso__sat_orI",
+  "title": "Filter disabled disjuncts",
+  "intent": "Add an enablement predicate to finite disjunction construction and adapt the introduction rule.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "An enabled member whose formula holds satisfies the disjunction constructed from enabled members.",
+  "changed_symbols": [
+    "guarded_or",
+    "sat_orI"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Translation pipelines commonly suppress alternatives that are disabled by configuration."
+}

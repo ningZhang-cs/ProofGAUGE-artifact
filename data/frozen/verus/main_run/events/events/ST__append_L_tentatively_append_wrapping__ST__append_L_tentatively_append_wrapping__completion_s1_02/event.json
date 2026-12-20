@@ -1,0 +1,15 @@
+{
+  "event_id": "ST__append_L_tentatively_append_wrapping__completion_s1_02",
+  "task": "ST__append_L_tentatively_append_wrapping",
+  "task_file": "ST__append_L_tentatively_append_wrapping.rs",
+  "title": "Represent a wrapping write as one circular transformation",
+  "intent": "Expose the final wrapping write as a single circular region transformation. Relate the existing two physical writes to that representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The two-write result equals the circular write view, which remains consistent with the appended abstract state.",
+  "affected_items": [
+    "write_wrapping",
+    "lemma_tentatively_append_wrapping"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Persistent log implementations evolve their write scheduling and memory models while retaining recovery guarantees."
+}

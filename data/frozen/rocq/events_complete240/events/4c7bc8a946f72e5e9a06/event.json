@@ -1,0 +1,14 @@
+{
+  "event_id": "sudoku__theories__Div__div_is_0__event_04",
+  "task_id": "sudoku__theories__Div__div_is_0",
+  "title": "Return quotient and remainder together",
+  "intent": "Introduce a quotient/remainder pair and express the small-numerator guarantee through both projections.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For n < m, the returned quotient is zero and the remainder is n.",
+  "changed_symbols": [
+    "divmod_pair",
+    "div_is_0"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Returning quotient and remainder together gives callers one common representation for division results."
+}

@@ -1,0 +1,17 @@
+{
+  "event_id": "IR__host_impl_v__make_send_only_event_results__event_04",
+  "task": "IR__host_impl_v__make_send_only_event_results",
+  "task_file": "IR__host_impl_v__make_send_only_event_results.rs",
+  "title": "Wrap the send event sequence",
+  "intent": "Represent send events with a dedicated SendEvents wrapper and update the constructor and event specifications to use its entries.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The wrapped entries equal the supplied sends and contribute to the same event sequence and typing guarantees.",
+  "affected_items": [
+    "SendEvents",
+    "EventResults::event_seq",
+    "EventResults::well_typed_events",
+    "make_send_only_event_results"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A dedicated wrapper gives the send batch a place for future metadata while retaining its modeled contents."
+}

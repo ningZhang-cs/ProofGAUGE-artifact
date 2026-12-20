@@ -1,0 +1,17 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -88,11 +88,11 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn or_leads_to_combine<T>(spec: TempPred<T>, p: TempPred<T>, q: TempPred<T>, r: TempPred<T>)
++pub proof fn or_leads_to_combine<T>(spec: TempPred<T>, p: TempPred<T>, q: TempPred<T>, r: TempPred<T>, s: TempPred<T>)
+     requires
+         spec.entails(p.leads_to(r)),
+-        spec.entails(q.leads_to(r)),
+-    ensures spec.entails(p.or(q).leads_to(r)),
++        spec.entails(q.leads_to(s)),
++    ensures spec.entails(p.or(q).leads_to(r.or(s))),
+ {
+ }
+ 

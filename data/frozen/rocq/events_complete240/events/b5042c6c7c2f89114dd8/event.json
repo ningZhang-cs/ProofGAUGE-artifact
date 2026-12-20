@@ -1,0 +1,14 @@
+{
+  "event_id": "buchberger__theories__Bar__monExistsL1__event_02",
+  "task_id": "buchberger__theories__Bar__monExistsL1",
+  "title": "Skip unwanted prefix elements",
+  "intent": "Change prefix assembly to retain only elements selected by a boolean test before attaching the suffix.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The assembled list still contains a suffix witness regardless of which prefix elements are selected.",
+  "changed_symbols": [
+    "selectedPrefix",
+    "monExistsL1"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A prefix-building operation may filter input before appending a retained suffix."
+}

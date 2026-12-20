@@ -1,0 +1,25 @@
+--- base_task.v
++++ changed_task.v
+@@ -19,16 +19,16 @@
+                                          Laurent.Thery@inria.fr (2002)
+   *********************************************************************)
+ 
+-From Coq Require Import Arith.
++From Coq Require Import Arith Lia.
+ 
+-(**  	Factorial*)
+- 
+-Fixpoint factorial (n : nat) : nat :=
++Fixpoint factorial_acc (n acc : nat) : nat :=
+   match n with
+-  | O => 1
+-  | S n' => n * factorial n'
++  | O => acc
++  | S n' => factorial_acc n' (n * acc)
+   end.
+ 
++Definition factorial (n : nat) : nat := factorial_acc n 1.
++
+ Theorem lt_factorial_O : forall n : nat, 0 < factorial n.
+ Proof.
+ Admitted.

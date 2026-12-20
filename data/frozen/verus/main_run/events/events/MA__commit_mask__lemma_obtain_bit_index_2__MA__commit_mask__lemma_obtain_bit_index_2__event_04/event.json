@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__commit_mask__lemma_obtain_bit_index_2__event_04",
+  "task": "MA__commit_mask__lemma_obtain_bit_index_2",
+  "task_file": "MA__commit_mask__lemma_obtain_bit_index_2.rs",
+  "title": "Represent bit tests by shifting the mask",
+  "intent": "Represent bit tests as a bounded shift-and-test predicate that is false for indices outside the mask.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Bit tests reject out-of-range indices; for every non-full mask the witness is in range and its shifted bit is zero.",
+  "affected_items": [
+    "is_bit_set",
+    "lemma_obtain_bit_index_2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A shift-and-test representation aligns the specification with consumers that extract bit fields."
+}

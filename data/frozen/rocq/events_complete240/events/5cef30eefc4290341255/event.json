@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__sTactic__Contradict1__event_03",
+  "task_id": "bertrand__theories__sTactic__Contradict1",
+  "title": "Accept either source of evidence",
+  "intent": "Support contradiction when evidence may come from either of two sources, including the case where the first source is absent.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "If either b or c holds and a is incompatible with each source, then a is false.",
+  "changed_symbols": [
+    "Contradict1"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Evidence can arrive from alternate sources, and either source should support the same rejection."
+}

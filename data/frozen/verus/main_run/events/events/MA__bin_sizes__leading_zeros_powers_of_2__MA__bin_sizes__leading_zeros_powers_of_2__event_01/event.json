@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__leading_zeros_powers_of_2__event_01",
+  "task": "MA__bin_sizes__leading_zeros_powers_of_2",
+  "task_file": "MA__bin_sizes__leading_zeros_powers_of_2.rs",
+  "title": "Specify the halved power count",
+  "intent": "Strengthen the power-of-two lemma to also describe the leading zeros after halving a positive-exponent power.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For exp > 0, the leading-zero count of i / 2 is 64 - exp, in addition to the existing result.",
+  "affected_items": [
+    "leading_zeros_powers_of_2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients that move between adjacent size classes need both bit counts."
+}

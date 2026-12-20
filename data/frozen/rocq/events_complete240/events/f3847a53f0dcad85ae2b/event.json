@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Omega__IN_Class_succ_or__event_01",
+  "task_id": "zfc__Omega__IN_Class_succ_or",
+  "title": "Characterize successor membership in both directions",
+  "intent": "Strengthen the successor membership contract to an equivalence so clients can construct membership as well as decompose it.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Membership in the successor holds exactly for the predecessor itself or one of its members.",
+  "changed_symbols": [
+    "IN_Class_succ_or"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients commonly need both introduction and elimination rules for a set constructor."
+}

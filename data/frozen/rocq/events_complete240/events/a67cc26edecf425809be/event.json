@@ -1,0 +1,16 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__triplet__inTripletsFalse__event_04",
+  "task_id": "stalmarck__theories__Algorithm__triplet__inTripletsFalse",
+  "title": "Represent membership with list existence",
+  "intent": "Replace recursive membership with the standard list Exists predicate plus the reserved variable.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Membership remains decidable and false belongs to every list under the new representation.",
+  "changed_symbols": [
+    "inTriplets",
+    "inTripletsDec",
+    "inTripletsTrue",
+    "inTripletsFalse"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Standard list predicates make membership interoperable with library lemmas and other list-based code."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__tla_forall_a_p_leads_to_q_a_is_stable__event_01",
+  "task": "AL__tla_forall_a_p_leads_to_q_a_is_stable",
+  "task_file": "AL__tla_forall_a_p_leads_to_q_a_is_stable.rs",
+  "title": "Localize the stability rule",
+  "intent": "Allow callers to apply the stability rule to one execution using local stability assumptions.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "If each indexed property is stable on an execution and holds there, the family holds on every suffix.",
+  "affected_items": [
+    "tla_forall_a_p_leads_to_q_a_is_stable"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Local assumptions let clients reason about a particular trace without proving system-wide validity."
+}

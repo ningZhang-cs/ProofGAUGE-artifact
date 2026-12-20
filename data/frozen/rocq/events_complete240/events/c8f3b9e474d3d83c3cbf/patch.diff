@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -32,7 +32,8 @@
+   simpl. right. apply List.in_map. auto.
+ Qed.
+ 
++Require Import Coq.Program.Equality.
++
+ Theorem fin_case : forall n (f : fin (S n)),
+-  f = F0 \/ exists f', f = FS f'.
+-Proof.
+-Admitted.
++  f = F0 \/ exists f', f = FS f' /\ forall g, f = FS g -> f' = g.
++Proof. Admitted.

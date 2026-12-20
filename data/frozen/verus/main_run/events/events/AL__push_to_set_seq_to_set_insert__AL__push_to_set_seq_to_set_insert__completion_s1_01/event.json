@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__push_to_set_seq_to_set_insert__completion_s1_01",
+  "task": "AL__push_to_set_seq_to_set_insert",
+  "task_file": "AL__push_to_set_seq_to_set_insert.rs",
+  "title": "Guarantee set conversion after a second push",
+  "intent": "Extend the push-to-set lemma so callers can reason about a second arbitrary element appended after the first. Keep the existing single-push guarantee.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For every next element, converting the sequence after both pushes to a set equals inserting both elements into the original set, including when they are equal or already present.",
+  "affected_items": [
+    "push_to_set_eq_to_set_insert"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients that append two items before updating a set view need a directly usable guarantee for the combined update."
+}

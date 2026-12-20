@@ -1,0 +1,21 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -15,12 +15,15 @@
+ 		unimplemented!()
+ }
+ 
+-proof fn element_outside_set(s: Set<nat>) -> (r: nat)
++fn element_outside_set(bound: u64, Ghost(s): Ghost<Set<nat>>) -> (r: u64)
+     requires
+         s.finite(),
++        bound <= u64::MAX - 2,
++        forall|x: nat| #[trigger] s.contains(x) ==> x <= bound as nat,
+     ensures
+-        !s.contains(r),
++        r == bound + 2,
++        !s.contains(r as nat),
+ {
+-    arbitrary() //TODO - replace with correct return value and proof
++    bound + 2
+ }
+ }

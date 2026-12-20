@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__log2__event_04",
+  "task": "MA__bin_sizes__log2",
+  "task_file": "MA__bin_sizes__log2.rs",
+  "title": "Use natural exponents for powers of two",
+  "intent": "Represent the exponent accepted by pow2 as a natural number and update the logarithm contract accordingly.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "pow2 accepts only natural exponents and log2 retains the same power-of-two bounds using that representation.",
+  "affected_items": [
+    "pow2",
+    "log2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Exponents in this domain are nonnegative, so the type can express that invariant directly."
+}

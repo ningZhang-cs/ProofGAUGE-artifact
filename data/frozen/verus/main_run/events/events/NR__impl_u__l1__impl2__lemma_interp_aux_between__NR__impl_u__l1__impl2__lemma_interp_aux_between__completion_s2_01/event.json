@@ -1,0 +1,17 @@
+{
+  "event_id": "NR__impl_u__l1__impl2__lemma_interp_aux_between__completion_s2_01",
+  "task": "NR__impl_u__l1__impl2__lemma_interp_aux_between",
+  "task_file": "NR__impl_u__l1__impl2__lemma_interp_aux_between.rs",
+  "title": "Expose only executable pages in the execution view",
+  "intent": "Add an executable permission check and update the directory interpretation used for execution to omit pages marked execute-disabled. Keep traversing directories and preserve the address bounds guarantee for the remaining mappings.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Flags::allows_execute returns false exactly when disable_execute is set. Directory interpretation skips execute-disabled page entries at every layer, retains executable pages and directory descendants, and every retained mapping remains within its suffix and directory address bounds.",
+  "affected_items": [
+    "Flags::allows_execute_spec",
+    "Flags::allows_execute",
+    "Directory::interp_aux",
+    "Directory::lemma_interp_aux_between"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An execution-oriented page-table consumer needs to reject mappings with the hardware execute-disable bit while retaining executable descendants and the existing address-range guarantees."
+}

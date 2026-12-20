@@ -1,0 +1,14 @@
+{
+  "event_id": "math_classes__theory__adjunctions__equal_because_sole__event_04",
+  "task_id": "math_classes__theory__adjunctions__equal_because_sole",
+  "title": "Package sole witnesses in a record",
+  "intent": "Replace the conjunction-based sole witness at this interface with a record that names its existence and uniqueness evidence.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The record fields support the same pairwise equality guarantee for satisfying elements.",
+  "changed_symbols": [
+    "sole_witness",
+    "equal_because_sole"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A named record gives clients stable projections for witness data and proofs."
+}

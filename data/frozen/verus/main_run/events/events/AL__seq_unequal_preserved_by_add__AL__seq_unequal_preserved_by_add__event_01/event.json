@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__seq_unequal_preserved_by_add__event_01",
+  "task": "AL__seq_unequal_preserved_by_add",
+  "task_file": "AL__seq_unequal_preserved_by_add.rs",
+  "title": "Preserve inequality on either side",
+  "intent": "Extend the sequence lemma so callers can use a shared prefix as well as a shared suffix.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Distinct sequences remain distinct after either common prefixing or common suffixing.",
+  "affected_items": [
+    "seq_unequal_preserved_by_add"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients that wrap sequences with common context need both cancellation directions."
+}

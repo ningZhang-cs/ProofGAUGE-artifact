@@ -1,0 +1,20 @@
+--- base_task.v
++++ changed_task.v
+@@ -180,8 +180,12 @@
+       by exists i; exists o; split; rewrite /edge_rel //= iNo !eqxx.
+ Qed.
+ 
+-Lemma igraph_K4F_add_node (G : sgraph) (U : {set G}) :
+-  connected [set: G] -> forall x y, x \in CP U -> y \in CP U -> x != y ->
+-  K4_free (add_node G U) -> K4_free (add_edge (igraph G x y) istart iend).
+-Proof.
+-Admitted.
++Definition paired_interval (G : sgraph) (ends : G * G) : sgraph :=
++  igraph G ends.1 ends.2.
++Definition paired_interval_closure (G : sgraph) (ends : G * G) : sgraph :=
++  add_edge (@paired_interval G ends) istart iend.
++
++Lemma igraph_K4F_add_node (G : sgraph) (i o : G) (ends : G * G) :
++  connected [set: G] -> ends.1 \in cp i o -> ends.2 \in cp i o -> ends.1 != ends.2 ->
++  K4_free (add_edge G i o) -> K4_free (@paired_interval_closure G ends).
++Proof. Admitted.

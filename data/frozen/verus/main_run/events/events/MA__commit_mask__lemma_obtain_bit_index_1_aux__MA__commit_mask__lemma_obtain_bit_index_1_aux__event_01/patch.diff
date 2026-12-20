@@ -1,0 +1,10 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -25,6 +25,7 @@
+     ensures
+         i < hi,
+         is_bit_set!(a, i),
++        a >> (i + 1) == 0,
+ {
+     proof_from_false() // TODO: replace with appropriate return value
+ }

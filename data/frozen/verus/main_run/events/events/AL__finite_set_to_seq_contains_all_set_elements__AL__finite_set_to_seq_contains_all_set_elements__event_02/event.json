@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__finite_set_to_seq_contains_all_set_elements__event_02",
+  "task": "AL__finite_set_to_seq_contains_all_set_elements",
+  "task_file": "AL__finite_set_to_seq_contains_all_set_elements.rs",
+  "title": "Search a finite set through its sequence",
+  "intent": "Expose an executable membership search over a vector representing the finite set conversion.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The search returns true exactly when the needle belongs to the input set.",
+  "affected_items": [
+    "finite_set_to_seq_contains_all_set_elements"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers that materialize a set conversion need a verified runtime membership check."
+}

@@ -1,0 +1,21 @@
+--- base_task.v
++++ changed_task.v
+@@ -38,6 +38,15 @@
+   intros E. now rewrite <-E, (surjective_applied f).
+ Qed.
+ 
+-Lemma bijective_applied `{Equiv A} `{Equiv B} (f : A → B) `{!Inverse f} `{!Bijective f} x: f⁻¹ (f x) = x.
+-Proof.
+-Admitted.
++Definition bijective_pipeline `{Equiv A} `{Equiv B} `{Equiv C}
++    (f : A → B) (g : B → C) (x : A) : C := g (f x).
++
++Definition bijective_pipeline_inverse `{Equiv A} `{Equiv B} `{Equiv C}
++    (f : A → B) (g : B → C) `{!Inverse f} `{!Inverse g} (z : C) : A :=
++  f⁻¹ (g⁻¹ z).
++
++Lemma bijective_applied `{Equiv A} `{Equiv B} `{Equiv C}
++    (f : A → B) (g : B → C) `{!Inverse f} `{!Inverse g}
++    `{!Bijective f} `{!Bijective g} x :
++  bijective_pipeline_inverse f g (bijective_pipeline f g x) = x.
++Proof. Admitted.

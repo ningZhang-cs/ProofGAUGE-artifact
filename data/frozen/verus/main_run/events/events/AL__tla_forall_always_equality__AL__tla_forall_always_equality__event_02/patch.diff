@@ -1,0 +1,31 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -48,8 +48,18 @@
+ }
+ 
+ 
++// Advance a concrete trace cursor by one state.
++pub open spec fn next_index(i: nat) -> nat { i + 1 }
++
++pub fn next_position(pos: u64) -> (next: u64)
++    requires pos < u64::MAX,
++    ensures next as nat == next_index(pos as nat),
++{
++    pos + 1
++}
++
+ pub open spec fn always<T>(temp_pred: TempPred<T>) -> TempPred<T> {
+-    TempPred::new(|ex: Execution<T>| forall |i: nat| #[trigger] temp_pred.satisfied_by(ex.suffix(i)))
++    TempPred::new(|ex: Execution<T>| forall |i: nat| #[trigger] temp_pred.satisfied_by(ex.suffix(next_index(i))))
+ }
+ 
+ pub open spec fn tla_forall<T, A>(a_to_temp_pred: spec_fn(A) -> TempPred<T>) -> TempPred<T> {
+@@ -65,7 +75,7 @@
+ 	#[verifier::external_body]
+ proof fn always_unfold<T>(ex: Execution<T>, p: TempPred<T>)
+     requires always(p).satisfied_by(ex),
+-    ensures forall |i: nat| p.satisfied_by(#[trigger] ex.suffix(i)),
++    ensures forall |i: nat| p.satisfied_by(#[trigger] ex.suffix(next_index(i))),
+ 	{
+ 		unimplemented!()
+ 	}

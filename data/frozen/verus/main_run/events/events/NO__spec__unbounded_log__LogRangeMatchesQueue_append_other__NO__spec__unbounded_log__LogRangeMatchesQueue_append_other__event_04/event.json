@@ -1,0 +1,16 @@
+{
+  "event_id": "NO__spec__unbounded_log__LogRangeMatchesQueue_append_other__event_04",
+  "task": "NO__spec__unbounded_log__LogRangeMatchesQueue_append_other",
+  "task_file": "NO__spec__unbounded_log__LogRangeMatchesQueue_append_other.rs",
+  "title": "Store the abstract log as a sequence",
+  "intent": "Represent the contiguous abstract log as a sequence and express append using sequence push.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The same range-matching invariant holds after appending to the sequence-backed log.",
+  "affected_items": [
+    "LogContainsEntriesUpToHere",
+    "LogRangeMatchesQueue",
+    "LogRangeMatchesQueue_append_other"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A contiguous log naturally supports indexed sequence storage and append operations."
+}

@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -163,7 +163,9 @@
+     requires page_start == block_start_at(page_id, block_size as int, 0),
+         block_start_at(page_id, block_size as int, 0)
+             + idx as int * block_size as int <= segment_start(page_id.segment_id) + SEGMENT_SIZE,
+-        segment_start(page_id.segment_id) + SEGMENT_SIZE < usize::MAX,
++        segment_start(page_id.segment_id) + SEGMENT_SIZE <= usize::MAX as int + 1,
++        block_start_at(page_id, block_size as int, 0)
++            + idx as int * block_size as int <= usize::MAX,
+     ensures
+         p == block_start_at(page_id, block_size as int, idx as int),
+         p == page_start + idx as int * block_size as int

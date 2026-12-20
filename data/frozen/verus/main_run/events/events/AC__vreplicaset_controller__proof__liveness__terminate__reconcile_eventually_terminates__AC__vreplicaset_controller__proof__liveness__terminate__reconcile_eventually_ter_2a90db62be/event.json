@@ -1,0 +1,16 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__terminate__reconcile_eventually_terminates__event_02",
+  "task": "AC__vreplicaset_controller__proof__liveness__terminate__reconcile_eventually_terminates",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__terminate__reconcile_eventually_terminates.rs",
+  "title": "Abort reconciliation for deleting resources",
+  "intent": "Mark a reconcile started for a deleting resource as an error and track that the error state has no pending request.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Deletion aborts without issuing a request, and termination accounts for the error-state invariant.",
+  "affected_items": [
+    "reconcile_core",
+    "reconcile_eventually_terminates_on_vrs_object",
+    "reconcile_eventually_terminates"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Controller deployments evolve and their liveness guarantees must track the resulting operational requirements."
+}

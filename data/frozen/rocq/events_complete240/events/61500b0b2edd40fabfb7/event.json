@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__FiniteTypes__inj_finite__event_04",
+  "task_id": "zorns_lemma__FiniteTypes__inj_finite",
+  "title": "Expose finite domains as ensembles",
+  "intent": "Return finiteness in the standard Ensemble representation so downstream set operations can consume the result.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The full set of inputs is a finite Ensemble under the injection assumptions.",
+  "changed_symbols": [
+    "inj_finite"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need this domain or interface when reusing finiteness results in larger developments."
+}

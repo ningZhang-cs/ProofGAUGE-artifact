@@ -1,0 +1,30 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -122,13 +122,26 @@
+ 		unimplemented!()
+ 	}
+ 
++#[verifier(reject_recursive_types(T))]
++pub struct UntilOutcome<T> {
++    pub completed: TempPred<T>,
++    pub interrupted: TempPred<T>,
++}
++
++impl<T> UntilOutcome<T> {
++    pub open spec fn reached(self) -> TempPred<T> {
++        self.completed.or(self.interrupted)
++    }
++}
++
+ pub proof fn transform_leads_to_with_until<T>(spec: TempPred<T>, next: TempPred<T>, p1: TempPred<T>, q1: TempPred<T>, p2: TempPred<T>, q2: TempPred<T>)
+     requires
+         spec.entails(p1.leads_to(q1)),
+         spec.entails(always(p2.and(next).implies(later(p2).or(later(q2))))),
+         spec.entails(always(next)),
+     ensures
+-        spec.entails(p1.and(p2).leads_to((q1.and(p2)).or(q2))),
++        spec.entails(p1.and(p2).leads_to(UntilOutcome { completed: q1.and(p2), interrupted: q2 }.reached())),
++        spec.entails(p1.and(p2).or(q2).leads_to(UntilOutcome { completed: q1.and(p2), interrupted: q2 }.reached())),
+ {
+ }
+ 

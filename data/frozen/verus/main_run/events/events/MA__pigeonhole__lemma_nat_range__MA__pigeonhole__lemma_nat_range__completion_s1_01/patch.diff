@@ -1,0 +1,20 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -5,8 +5,15 @@
+ 
+ verus! {
+ 
+-pub open spec fn set_nat_range(lo: nat, hi: nat) -> Set<nat> {
+-    Set::new(|i: nat| lo <= i && i < hi)
++// Build the half-open range by adding its largest element at each step.
++pub open spec fn set_nat_range(lo: nat, hi: nat) -> Set<nat>
++    decreases hi,
++{
++    if hi <= lo {
++        Set::empty()
++    } else {
++        set_nat_range(lo, (hi - 1) as nat).insert((hi - 1) as nat)
++    }
+ }
+ 
+ pub proof fn lemma_nat_range(lo: nat, hi: nat)

@@ -1,0 +1,15 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -125,10 +125,10 @@
+     idx: nat,
+ )
+     requires
+-        forall|i| 0 <= i < gtail ==> i_log.contains_key(i),
++        forall|i: nat| i < idx ==> i_log.contains_key(i),
+         0 <= idx <= s_log.len(),
+         idx <= gtail,
+-        s_log == interp_log(gtail, i_log),
++        forall|i: nat| i < idx ==> s_log[i as int] == i_log[i].op,
+     ensures
+         s_nrstate_at_version::<DT>(s_log, idx) == i_nrstate_at_version::<DT>(i_log, idx),
+ {

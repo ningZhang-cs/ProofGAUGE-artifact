@@ -1,0 +1,24 @@
+--- base_task.v
++++ changed_task.v
+@@ -104,8 +104,18 @@
+ assumption.
+ Qed.
+ 
+-Lemma le_cardinal_antisym: forall kappa lambda:Cardinal,
+-  le_cardinal kappa lambda -> le_cardinal lambda kappa ->
+-  eq_cardinal kappa lambda.
++Definition cardinal_or_zero (k:option Cardinal) : Cardinal :=
++  match k with
++  | None => nat_to_cardinal 0
++  | Some c => c
++  end.
++Definition le_cardinal_optional (k l:option Cardinal) : Prop :=
++  le_cardinal (cardinal_or_zero k) (cardinal_or_zero l).
++Definition eq_cardinal_optional (k l:option Cardinal) : Prop :=
++  eq_cardinal (cardinal_or_zero k) (cardinal_or_zero l).
++
++Lemma le_cardinal_antisym: forall kappa lambda:option Cardinal,
++  le_cardinal_optional kappa lambda -> le_cardinal_optional lambda kappa ->
++  eq_cardinal_optional kappa lambda.
+ Proof.
+ Admitted.

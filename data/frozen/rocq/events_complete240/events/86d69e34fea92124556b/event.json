@@ -1,0 +1,14 @@
+{
+  "event_id": "coqeal__refinements__param__nat_Rxx__event_03",
+  "task_id": "coqeal__refinements__param__nat_Rxx",
+  "title": "Represent missing predecessors",
+  "intent": "Expose predecessor as an optional value so that zero has no predecessor, and show the optional result is self-related.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Zero yields None, successors yield Some of their predecessor, and each result is related to itself.",
+  "changed_symbols": [
+    "nat_pred_opt",
+    "nat_Rxx"
+  ],
+  "difficulty": "small",
+  "why_realistic": "An optional result distinguishes a missing predecessor from a valid zero predecessor."
+}

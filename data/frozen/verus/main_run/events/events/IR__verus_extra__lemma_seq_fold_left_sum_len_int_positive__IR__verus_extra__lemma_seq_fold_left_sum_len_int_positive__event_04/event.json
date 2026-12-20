@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__verus_extra__lemma_seq_fold_left_sum_len_int_positive__event_04",
+  "task": "IR__verus_extra__lemma_seq_fold_left_sum_len_int_positive",
+  "task_file": "IR__verus_extra__lemma_seq_fold_left_sum_len_int_positive.rs",
+  "title": "Fold over precomputed natural lengths",
+  "intent": "Refactor the lemma to consume a length mapping directly instead of requiring callers to construct sequences solely to obtain their lengths.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For a natural-valued length mapping, the fold remains at least its initial offset.",
+  "affected_items": [
+    "lemma_seq_fold_left_sum_len_int_positive"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers often cache lengths or use abstract size models without retaining the payload sequences."
+}

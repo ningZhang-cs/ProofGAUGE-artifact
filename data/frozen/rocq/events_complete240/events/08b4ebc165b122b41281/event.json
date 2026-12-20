@@ -1,0 +1,17 @@
+{
+  "event_id": "math_classes__misc__JMrelation__transitive__event_04",
+  "task_id": "math_classes__misc__JMrelation__transitive",
+  "title": "Package edge evidence",
+  "intent": "Introduce an edge record and store it in heterogeneous relation constructors.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Transitivity composes the underlying proofs and packages the result as an edge.",
+  "changed_symbols": [
+    "Edge",
+    "R",
+    "reflexive",
+    "symmetric",
+    "transitive"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A named edge record gives downstream code a stable place for edge evidence and future fields."
+}

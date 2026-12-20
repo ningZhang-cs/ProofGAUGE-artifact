@@ -1,0 +1,44 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -159,19 +159,20 @@
+ struct StrictlyOrderedMap<K: KeyTrait + VerusClone> {
+     keys: StrictlyOrderedVec<K>,
+     vals: Vec<ID>,
+-    m: Ghost<Map<K, ID>>,
++    m: Ghost<Option<Map<K, ID>>>,
+ }
+ 
+ impl<K: KeyTrait + VerusClone> StrictlyOrderedMap<K> {
+     pub closed spec fn view(self) -> Map<K, ID> {
+-        self.m@
++        self.m@.get_Some_0()
+     }
+ 
+     pub closed spec fn map_valid(self) -> bool {
+-        &&& self.m@.dom().finite()
+-        &&& self.m@.dom() == self.keys@.to_set()
++        &&& self.m@.is_some()
++        &&& self@.dom().finite()
++        &&& self@.dom() == self.keys@.to_set()
+         &&& forall|i|
+-            0 <= i < self.keys@.len() ==> #[trigger] (self.m@[self.keys@.index(i)])
++            0 <= i < self.keys@.len() ==> #[trigger] (self@[self.keys@.index(i)])
+                 == self.vals@.index(i)
+     }
+ 
+@@ -238,13 +239,13 @@
+             Some(i) => {
+                 self.vals.set(i, v);
+                 let ghost m_ghost: Map<K, ID> = arbitrary(); // TODO - replace with correct value
+-                self.m = Ghost(m_ghost);
++                self.m = Ghost(Some(m_ghost));
+             },
+             None => {
+                 let index = self.keys.insert(k.clone());
+                 self.vals.insert(index, v);
+                 let ghost m_ghost: Map<K, ID> = arbitrary(); // TODO - replace with correct value
+-                self.m = Ghost(m_ghost);
++                self.m = Ghost(Some(m_ghost));
+             },
+         }
+     }

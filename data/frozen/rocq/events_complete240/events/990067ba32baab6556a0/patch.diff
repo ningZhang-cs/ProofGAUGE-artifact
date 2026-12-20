@@ -1,0 +1,21 @@
+--- a/base_task.v
++++ b/changed_task.v
+@@ -130,9 +130,13 @@
+ 
+ Arguments ordered [A].
+ 
+-(** Ordered list are preserved by maps *)
++(** Relational list transformations preserve order when related elements
++    preserve the source relation. *)
+ Theorem ordered_map_inv :
+- forall (A B : Type) (order : A -> A -> Prop) (g : B -> A) (l : list B),
+- ordered (fun x y => order (g x) (g y)) l -> ordered order (map g l).
+-Proof.
+-Admitted.
++ forall (A B : Type) (source : B -> B -> Prop) (target : A -> A -> Prop)
++        (represents : B -> A -> Prop) (inputs : list B) (outputs : list A),
++ (forall x y u v, represents x u -> represents y v ->
++                  source x y -> target u v) ->
++ Forall2 represents inputs outputs -> ordered source inputs ->
++ ordered target outputs.
++Proof. Admitted.

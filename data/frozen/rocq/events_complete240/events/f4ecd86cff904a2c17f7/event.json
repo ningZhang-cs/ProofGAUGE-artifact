@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Ordinal_theory__Vee_sound__event_04",
+  "task_id": "zfc__Ordinal_theory__Vee_sound",
+  "title": "Expose the family of hierarchy layers",
+  "intent": "Represent the family of power-set layers as a named set before taking its union. Establish that both the exposed family and its union respect extensional equality.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Equal indices give equal layer families and equal unions of those families.",
+  "changed_symbols": [
+    "Vee_layers",
+    "Vee_sound"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Exposing intermediate layers supports clients that inspect a hierarchy before flattening it."
+}

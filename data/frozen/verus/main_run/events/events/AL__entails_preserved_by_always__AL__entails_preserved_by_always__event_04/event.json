@@ -1,0 +1,17 @@
+{
+  "event_id": "AL__entails_preserved_by_always__event_04",
+  "task": "AL__entails_preserved_by_always",
+  "task_file": "AL__entails_preserved_by_always.rs",
+  "title": "Represent execution suffixes with a cursor",
+  "intent": "Refactor executions to store a shared state function and a starting offset; make suffix advance that offset. Adapt temporal preservation to the new execution representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The theorem guarantees that a suffix observes the original execution at the advanced cursor, and always still preserves entailment.",
+  "affected_items": [
+    "Execution",
+    "Execution::at",
+    "Execution::suffix",
+    "entails_preserved_by_always"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A shared trace and cursor avoid constructing nested shifted functions when suffixes are taken repeatedly."
+}

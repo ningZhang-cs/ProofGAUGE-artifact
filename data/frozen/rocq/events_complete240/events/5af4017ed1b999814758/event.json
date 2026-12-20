@@ -1,0 +1,14 @@
+{
+  "event_id": "fourcolor__theories__hypermap__eqm_sym__event_04",
+  "task_id": "fourcolor__theories__hypermap__eqm_sym",
+  "title": "Carry equality with its size certificate",
+  "intent": "Represent validated comparisons as records that carry both extensional equality and a cached size invariant.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Reversing a comparison certificate reverses both its map equality and its size invariant.",
+  "changed_symbols": [
+    "eqm_certificate",
+    "eqm_sym"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A validated comparison can bundle a reusable size invariant alongside the underlying equality proof."
+}

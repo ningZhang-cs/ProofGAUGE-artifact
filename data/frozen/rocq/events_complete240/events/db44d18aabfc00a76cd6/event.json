@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__makeTriplet__equalBeforeMakeTriplets__event_04",
+  "task_id": "stalmarck__theories__Algorithm__makeTriplet__equalBeforeMakeTriplets",
+  "title": "Expose named translation result fields",
+  "intent": "Represent translation results as a record with named fields and state output agreement using those projections.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Clients can access the generated triplets, signed output, and next fresh index by name while retaining the agreement guarantee.",
+  "changed_symbols": [
+    "tripletResult",
+    "equalBeforeMakeTriplets"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Translation clients need this interface to integrate fresh-variable allocation and reason about generated constraints."
+}

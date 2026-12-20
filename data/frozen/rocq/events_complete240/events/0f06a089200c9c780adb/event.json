@@ -1,0 +1,14 @@
+{
+  "event_id": "graph_theory__theories__core__arc__head_arc__event_03",
+  "task_id": "graph_theory__theories__core__arc__head_arc",
+  "title": "Support coincident arc endpoints",
+  "intent": "Define a degenerate arc for coincident endpoints and extend the start-membership theorem to that case.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "An arc from a vertex to itself is the singleton containing that vertex; otherwise the existing arc behavior is retained.",
+  "changed_symbols": [
+    "arc_or_point",
+    "head_arc"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Cycle traversal APIs need a specified result for equal start and destination vertices."
+}

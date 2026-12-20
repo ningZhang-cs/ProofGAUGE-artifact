@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__FiniteTypes__Finite_ens_type__event_02",
+  "task_id": "zorns_lemma__FiniteTypes__Finite_ens_type",
+  "title": "Track routed values with a rejection marker",
+  "intent": "Add a Boolean routing operation that transforms accepted values and maps rejected values to None; prove its output carrier is finite.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The set of all routed results, including a rejection marker when applicable, has a finite carrier.",
+  "changed_symbols": [
+    "Finite_ens_type",
+    "route_value"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A routing pipeline must account for both transformed outputs and rejected inputs."
+}

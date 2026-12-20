@@ -1,0 +1,17 @@
+{
+  "event_id": "AL__leads_to_stable__event_02",
+  "task": "AL__leads_to_stable",
+  "task_file": "AL__leads_to_stable.rs",
+  "title": "Add a finite-prefix stability check",
+  "intent": "Provide an executable check for a finite Boolean observation prefix and guarantee bounded stability from the temporal theorem.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The checker returns true exactly when every observation is true, and every p occurrence eventually reaches a q-stable prefix of any requested length.",
+  "affected_items": [
+    "all_prefix",
+    "check_observations",
+    "always_through",
+    "leads_to_stable"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A runtime monitor can check finite observations using the same prefix condition supplied by the temporal proof."
+}

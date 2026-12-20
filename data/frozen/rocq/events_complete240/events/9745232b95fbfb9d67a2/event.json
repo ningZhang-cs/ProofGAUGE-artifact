@@ -1,0 +1,14 @@
+{
+  "event_id": "hoare_tut__exgcd__Zneq_bool_true__event_03",
+  "task_id": "hoare_tut__exgcd__Zneq_bool_true",
+  "title": "Handle unavailable comparison operands",
+  "intent": "Allow the inequality check to receive optional integer operands; a missing operand produces false. Characterize the true case.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The optional comparison returns true exactly when both operands are present and unequal.",
+  "changed_symbols": [
+    "Zneq_opt",
+    "Zneq_bool_true"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers may compare values obtained from partial lookups, where an operand can be absent."
+}

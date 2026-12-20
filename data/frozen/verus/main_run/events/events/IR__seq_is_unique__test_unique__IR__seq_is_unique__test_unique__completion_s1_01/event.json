@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__seq_is_unique__test_unique__completion_s1_01",
+  "task": "IR__seq_is_unique__test_unique",
+  "task_file": "IR__seq_is_unique__test_unique.rs",
+  "title": "Require nonempty endpoint identifiers",
+  "intent": "Treat an empty endpoint identifier as invalid when checking a collection for uniqueness. Update the contract and implementation so callers can rely on both identifier validity and uniqueness.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "test_unique returns true exactly when all endpoint IDs are nonempty and no two endpoint views are equal.",
+  "affected_items": [
+    "test_unique"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers often reject missing identifiers as well as duplicates before accepting endpoint configuration."
+}

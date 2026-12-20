@@ -1,0 +1,14 @@
+{
+  "event_id": "buchberger__theories__Dickson__monO_n0__event_02",
+  "task_id": "buchberger__theories__Dickson__monO_n0",
+  "title": "Initialize the canonical monomial with unit exponents",
+  "intent": "Change the canonical monomial generator to use exponent one in each dimension and characterize its one-dimensional output.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The one-dimensional canonical monomial has exponent one, and it is the only monomial with that exponent.",
+  "changed_symbols": [
+    "jj",
+    "monO_n0"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An exponent initializer may change when the generated default changes from the multiplicative identity to the product of variables."
+}

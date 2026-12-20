@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__seq_is_unique__do_vec_u8s_match__event_04",
+  "task": "IR__seq_is_unique__do_vec_u8s_match",
+  "task_file": "IR__seq_is_unique__do_vec_u8s_match.rs",
+  "title": "Represent byte equality pointwise",
+  "intent": "Expose byte matching through a reusable length-and-elements predicate in the public contract.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The comparison result satisfies the pointwise byte-matching predicate for all inputs.",
+  "affected_items": [
+    "bytes_match",
+    "do_vec_u8s_match"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A pointwise specification can be shared with consumers reasoning about individual bytes."
+}

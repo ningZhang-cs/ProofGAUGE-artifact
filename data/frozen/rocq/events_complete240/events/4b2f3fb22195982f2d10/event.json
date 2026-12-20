@@ -1,0 +1,13 @@
+{
+  "event_id": "math_classes__theory__jections__bijective_cancel_inverse_left__event_04",
+  "task_id": "math_classes__theory__jections__bijective_cancel_inverse_left",
+  "title": "Bundle cancellation inputs as a pair",
+  "intent": "Refactor the cancellation interface to take the encoded and decoded values as a single record-like pair.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For any pair of encoded and decoded values, inverse equality implies equality with the forward image.",
+  "changed_symbols": [
+    "bijective_cancel_inverse_left"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Pairing related values is a common representation change when passing a decoding result through a pipeline."
+}

@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__entails_trans__event_04",
+  "task": "AL__entails_trans",
+  "task_file": "AL__entails_trans.rs",
+  "title": "Represent entailment pointwise",
+  "intent": "Represent temporal entailment as an opaque pointwise relation over executions instead of validity of a constructed implication predicate.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Entailment remains pointwise implication, and its transitivity proof explicitly unfolds the new representation.",
+  "affected_items": [
+    "TempPred::entails",
+    "entails_trans"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Encapsulating the relation avoids constructing a temporary predicate and gives clients control over when its quantified definition unfolds."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__layout__bitand_with_mask_gives_rounding__event_01",
+  "task": "MA__layout__bitand_with_mask_gives_rounding",
+  "task_file": "MA__layout__bitand_with_mask_gives_rounding.rs",
+  "title": "Expose the discarded offset",
+  "intent": "Strengthen the rounding lemma to characterize the discarded low bits as the offset within the alignment unit.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The masked low bits equal x modulo y as well as the original rounded-down equality.",
+  "affected_items": [
+    "bitand_with_mask_gives_rounding"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers often need both the aligned address and its offset within a block."
+}

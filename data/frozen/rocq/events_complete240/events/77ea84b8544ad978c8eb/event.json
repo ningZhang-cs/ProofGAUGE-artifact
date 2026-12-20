@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Axioms__IN_Sing_EQ__event_03",
+  "task_id": "zfc__Axioms__IN_Sing_EQ",
+  "title": "Handle zero copies in a bounded singleton",
+  "intent": "Add a singleton-like set indexed by a finite number of copies and specify membership for every count, including zero.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A bounded singleton contains an element exactly when the count is nonzero and the element equals the supplied set.",
+  "changed_symbols": [
+    "BoundedSing",
+    "IN_Sing_EQ"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Finite indexed constructions commonly need a specification that covers empty as well as inhabited index types."
+}

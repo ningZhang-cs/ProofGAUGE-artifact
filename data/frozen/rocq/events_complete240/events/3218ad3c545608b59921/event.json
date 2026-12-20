@@ -1,0 +1,13 @@
+{
+  "event_id": "reglang__theories__misc__dec_iff__event_01",
+  "task_id": "reglang__theories__misc__dec_iff",
+  "title": "Transport decisions under a precondition",
+  "intent": "Allow equivalence to be established only when a caller-provided precondition holds. Require evidence of that precondition when transporting the decision.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Given R, a decision for P and an equivalence between Q and P under R yield a decision for Q.",
+  "changed_symbols": [
+    "dec_iff"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Equivalences often hold only under an invariant or validity condition that callers already establish."
+}

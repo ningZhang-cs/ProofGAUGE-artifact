@@ -1,0 +1,13 @@
+--- a/base_task.rs
++++ b/changed_task.rs
+@@ -6,7 +6,9 @@
+ 
+ 
+ pub proof fn push_to_set_eq_to_set_insert<A>(s: Seq<A>, e: A)
+-    ensures s.push(e).to_set() == s.to_set().insert(e)
++    ensures
++        s.push(e).to_set() == s.to_set().insert(e),
++        forall |next: A| s.push(e).push(next).to_set() == s.to_set().insert(e).insert(next),
+ {
+ }
+ 

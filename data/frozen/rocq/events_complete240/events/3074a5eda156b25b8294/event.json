@@ -1,0 +1,14 @@
+{
+  "event_id": "ext_lib__theories__Data__Prop__impl_True_iff__event_04",
+  "task_id": "ext_lib__theories__Data__Prop__impl_True_iff",
+  "title": "Introduce a truth evidence token",
+  "intent": "Replace the literal True premise with a dedicated record representing an always-available evidence token, and preserve the simplification equivalence.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Implication from the constructible truth token is logically equivalent to its conclusion.",
+  "changed_symbols": [
+    "truth_token",
+    "impl_True_iff"
+  ],
+  "difficulty": "small",
+  "why_realistic": "An API can wrap trivial evidence in a named record to provide a stable domain-specific representation while retaining its logical meaning."
+}

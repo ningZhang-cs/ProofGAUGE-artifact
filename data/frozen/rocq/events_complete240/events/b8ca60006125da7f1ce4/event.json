@@ -1,0 +1,13 @@
+{
+  "event_id": "sudoku__theories__ListOp__progression_list__event_01",
+  "task_id": "sudoku__theories__ListOp__progression_list",
+  "title": "Range membership contract",
+  "intent": "Strengthen the contract to characterize exactly which numbers occur, alongside uniqueness.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The list is unique and contains exactly the naturals from m inclusive to m + n exclusive.",
+  "changed_symbols": [
+    "progression_list"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers often need precise index bounds alongside uniqueness."
+}

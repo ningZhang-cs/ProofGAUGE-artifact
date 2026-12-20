@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__Rex__pols_test1__event_03",
+  "task_id": "poltac__Rex__pols_test1",
+  "title": "Support equal endpoints",
+  "intent": "Extend the translated comparison to non-strict ordering so equal endpoints are accepted.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Whenever x <= y, adding x to both sides preserves the non-strict ordering, including equality.",
+  "changed_symbols": [
+    "pols_test1"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A non-strict comparison supports threshold and equality cases that the original strict precondition excludes."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "NR__spec_t__mmu__rl2__lemma_writer_read_from_sbuf__event_03",
+  "task": "NR__spec_t__mmu__rl2__lemma_writer_read_from_sbuf",
+  "task_file": "NR__spec_t__mmu__rl2__lemma_writer_read_from_sbuf.rs",
+  "title": "Support an empty store-buffer lookup",
+  "intent": "Allow the end-of-buffer sentinel and specify that an empty writer buffer reads from backing page-table memory.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Valid entries forward their values; an empty buffer preserves the backing read.",
+  "affected_items": [
+    "lemma_writer_read_from_sbuf"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Allow the end-of-buffer sentinel and specify that an empty writer buffer reads from backing page-table memory."
+}

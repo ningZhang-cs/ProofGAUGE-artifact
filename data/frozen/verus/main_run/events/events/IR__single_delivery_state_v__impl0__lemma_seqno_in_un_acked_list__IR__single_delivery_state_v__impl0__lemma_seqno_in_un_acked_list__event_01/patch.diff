@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -264,6 +264,10 @@
+             0 <= k < self.un_acked@.len(),
+         ensures
+             self.un_acked@[k].arrow_Message_seqno() == self.num_packets_acked + k + 1,
++            self.un_acked@[k] is Message,
++            self.un_acked@[k].arrow_Message_dst()@ == dst,
++            self.un_acked@[k].arrow_Message_seqno() > self.num_packets_acked,
++        decreases k,
+     {
+     }
+ }

@@ -1,0 +1,16 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Q_denumerable__Q_is_denumerable__event_02",
+  "task_id": "qarith_stern_brocot__theories__Q_denumerable__Q_is_denumerable",
+  "title": "Reserve the first index for the next rational",
+  "intent": "Change the executable enumeration by swapping indices zero and one, and verify that the reordered encoder and decoder remain inverse.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The reordered enumeration is bijective, and its first two entries are the original entries in reverse order.",
+  "changed_symbols": [
+    "Q_is_denumerable",
+    "swap_first_two",
+    "Q_encode_reordered",
+    "Q_decode_reordered"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Changing index ordering supports consumers that rely on a particular initial enumeration order."
+}

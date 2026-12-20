@@ -1,0 +1,12 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -28,7 +28,8 @@
+             0 <= i < writes.len(),
+             forall|j| #![auto] 0 <= j < writes.len() && writes[j].0 == writes[i].0 ==> i == j,
+         ensures
+-            self.write_seq(writes).mem[writes[i].0] == writes[i].1
++            self.write_seq(writes).mem[writes[i].0] == writes[i].1,
++            self.write_seq(writes).mem.dom().contains(writes[i].0)
+     {
+     }
+ 

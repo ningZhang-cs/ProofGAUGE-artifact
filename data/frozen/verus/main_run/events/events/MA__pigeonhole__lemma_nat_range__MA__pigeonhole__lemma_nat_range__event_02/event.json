@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__pigeonhole__lemma_nat_range__event_02",
+  "task": "MA__pigeonhole__lemma_nat_range",
+  "task_file": "MA__pigeonhole__lemma_nat_range.rs",
+  "title": "Count an interval up to a limit",
+  "intent": "Add an executable interval count capped by a caller-supplied limit, and extend the range lemma to establish the cardinality of the clipped interval.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable count is the smaller of the interval width and the limit and equals the cardinality of the corresponding clipped range.",
+  "affected_items": [
+    "lemma_nat_range",
+    "range_count"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A bounded batch consumer needs to know how many interval elements it can process in one pass."
+}

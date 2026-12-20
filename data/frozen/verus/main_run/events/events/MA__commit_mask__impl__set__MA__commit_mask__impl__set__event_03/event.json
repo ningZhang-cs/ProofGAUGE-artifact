@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__impl__set__event_03",
+  "task": "MA__commit_mask__impl__set",
+  "task_file": "MA__commit_mask__impl__set.rs",
+  "title": "Merge a bounded prefix of mask words",
+  "intent": "Allow callers to merge any prefix of zero through eight words, leaving the rest unchanged.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Only incoming bits in the requested word prefix are added, including the empty and full-prefix cases.",
+  "affected_items": [
+    "CommitMask::set"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Partial commit ranges arise when only a subset of the mask is in use."
+}

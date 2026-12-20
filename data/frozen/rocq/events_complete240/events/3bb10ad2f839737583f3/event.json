@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__stalmarck__stalmarckRealizeStateEval__event_01",
+  "task_id": "stalmarck__theories__Algorithm__stalmarck__stalmarckRealizeStateEval",
+  "title": "Expose state growth with semantic preservation",
+  "intent": "Require preservation to report that the output retains all equations from the input state.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every realized derivation returns a realized state that includes the input state.",
+  "changed_symbols": [
+    "stalmarckRealizeStateEval"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need both semantic soundness and a monotonicity guarantee from one API."
+}

@@ -1,0 +1,13 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qmax_min__Qle_max_r__event_01",
+  "task_id": "qarith_stern_brocot__theories__Qmax_min__Qle_max_r",
+  "title": "Strengthen the maximum upper-bound contract",
+  "intent": "Expose both the right operand bound and the least-upper-bound property to clients.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The maximum bounds its right operand and is below every common upper bound.",
+  "changed_symbols": [
+    "Qle_max_r"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients that compose bounds need the least-upper-bound guarantee alongside the operand bound."
+}

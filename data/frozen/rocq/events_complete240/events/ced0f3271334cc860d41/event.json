@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Axioms__IN_Sing__event_01",
+  "task_id": "zfc__Axioms__IN_Sing",
+  "title": "A complete singleton membership contract",
+  "intent": "Expose both directions of singleton membership so clients can determine whether any set belongs to a singleton.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A set belongs to Sing E exactly when it is extensionally equal to E.",
+  "changed_symbols": [
+    "IN_Sing"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need the elimination direction as well as the original introduction theorem."
+}

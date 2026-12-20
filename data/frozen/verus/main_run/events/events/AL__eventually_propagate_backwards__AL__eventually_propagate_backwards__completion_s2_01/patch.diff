@@ -1,0 +1,34 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -6,14 +6,20 @@
+ 
+ // File: defs.rs
+ pub struct Execution<T> {
+-    pub nat_to_state: spec_fn(nat) -> T,
++    pub head: T,
++    pub tail: spec_fn(nat) -> T,
+ }
+ 
+ impl<T> Execution<T> {
+ 
++    pub open spec fn state_at(self, index: nat) -> T {
++        if index == 0 { self.head } else { (self.tail)((index - 1) as nat) }
++    }
++
+     pub open spec fn suffix(self, pos: nat) -> Self {
+         Execution {
+-            nat_to_state: |i: nat| (self.nat_to_state)(i + pos),
++            head: self.state_at(pos),
++            tail: |i: nat| self.state_at(i + pos + 1),
+         }
+     }
+ 
+@@ -55,7 +61,7 @@
+ 
+ #[verifier::external_body]
+ pub proof fn execution_equality<T>(ex1: Execution<T>, ex2: Execution<T>)
+-    requires forall |i: nat| #[trigger] (ex1.nat_to_state)(i) == (ex2.nat_to_state)(i),
++    requires forall |i: nat| #[trigger] ex1.state_at(i) == ex2.state_at(i),
+     ensures ex1 == ex2,
+ 	{
+ 		unimplemented!()

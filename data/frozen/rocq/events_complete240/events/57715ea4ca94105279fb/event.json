@@ -1,0 +1,15 @@
+{
+  "event_id": "buchberger__theories__ListProps__in_rev__event_03",
+  "task_id": "buchberger__theories__ListProps__in_rev",
+  "title": "Support absent input lists",
+  "intent": "Extend reversal membership to optional lists, treating a missing list as having no elements and preserving absence.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Membership is unchanged for both present and absent lists, and reversing an absent list remains absent.",
+  "changed_symbols": [
+    "option_list_in",
+    "option_rev",
+    "in_rev"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Optional inputs arise when a list-valued field may be missing; absence must be handled explicitly."
+}

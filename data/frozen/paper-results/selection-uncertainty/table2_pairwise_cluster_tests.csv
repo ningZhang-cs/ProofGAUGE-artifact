@@ -1,0 +1,11 @@
+arm,comparison,delta_accuracy,delta_cost,left_label,left_policy,p_accuracy_two_sided,p_cost_two_sided,right_label,right_policy,rows,tasks
+verus,token_greedy_vs_random,0.1618556701030928,-1.2505154639175258,Token-greedy,choose_fewer_proof_tokens,9.999000099990002e-05,0.0004999500049995,Random,random_expected,485,207
+verus,best_auc_learned_vs_random,0.15649484536082475,-1.2742268041237113,RF cls.,prob_random_forest,9.999000099990002e-05,0.00029997000299970003,Random,random_expected,485,207
+verus,best_cost_learned_vs_random,0.13855670103092785,-1.1626804123711343,ExtraTrees cls.,prob_extra_trees,9.999000099990002e-05,0.0032996700329967,Random,random_expected,485,207
+verus,rf_learned_vs_token_greedy,-0.005360824742268042,-0.02371134020618559,RF cls.,prob_random_forest,0.7505249475052495,0.8021197880211979,Token-greedy,choose_fewer_proof_tokens,485,207
+verus,et_learned_vs_token_greedy,-0.023298969072164943,0.08783505154639179,ExtraTrees cls.,prob_extra_trees,0.197980201979802,0.2883711628837116,Token-greedy,choose_fewer_proof_tokens,485,207
+rocq,token_greedy_vs_random,0.06489675516224189,-0.3974926253687316,Token-greedy,choose_fewer_proof_tokens,0.0036996300369963003,0.297970202979702,Random,random_expected,678,234
+rocq,best_auc_learned_vs_random,0.1476401179941003,-0.6715339233038348,RF cls.,prob_random_forest,9.999000099990002e-05,0.0072992700729927005,Random,random_expected,678,234
+rocq,best_cost_learned_vs_random,0.1191740412979351,-0.5989675516224189,ExtraTrees cls.,prob_extra_trees,9.999000099990002e-05,0.023797620237976203,Random,random_expected,678,234
+rocq,rf_learned_vs_token_greedy,0.0827433628318584,-0.27404129793510323,RF cls.,prob_random_forest,9.999000099990002e-05,0.0004999500049995,Token-greedy,choose_fewer_proof_tokens,678,234
+rocq,et_learned_vs_token_greedy,0.054277286135693215,-0.20147492625368732,ExtraTrees cls.,prob_extra_trees,0.0030996900309969004,0.017298270172982702,Token-greedy,choose_fewer_proof_tokens,678,234

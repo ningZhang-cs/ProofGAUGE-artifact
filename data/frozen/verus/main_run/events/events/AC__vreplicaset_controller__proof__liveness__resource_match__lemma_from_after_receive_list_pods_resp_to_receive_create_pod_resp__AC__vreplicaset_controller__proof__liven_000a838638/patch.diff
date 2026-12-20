@@ -1,0 +1,54 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -2431,7 +2431,7 @@
+                                 obj: pod.marshal(),
+                             });
+                             let state_prime = VReplicaSetReconcileState {
+-                                reconcile_step: VReplicaSetRecStepView::AfterCreatePod((diff - 1) as nat),
++                                reconcile_step: VReplicaSetRecStepView::AfterCreatePod(diff as nat),
+                                 ..state
+                             };
+                             (state_prime, Some(RequestView::KRequest(req)))
+@@ -2467,7 +2467,7 @@
+             let predicate2 = resp_o.unwrap().get_KResponse_0().get_CreateResponse_0().res;
+             if !(predicate1 && predicate2 is Ok) {
+                 (error_state(state), None)
+-            } else if diff == 0 {
++            } else if diff <= 1 {
+                 let state_prime = VReplicaSetReconcileState {
+                     reconcile_step: VReplicaSetRecStepView::Done,
+                     ..state
+@@ -4846,7 +4846,7 @@
+             ).leads_to(
+                 lift_state(
+                     |s: ClusterState| {
+-                        &&& pending_req_in_flight_at_after_create_pod_step(vrs, controller_id, (abs(diff) - 1) as nat)(s)
++                        &&& pending_req_in_flight_at_after_create_pod_step(vrs, controller_id, abs(diff) as nat)(s)
+                         &&& num_diff_pods_is(vrs, diff)(s)
+         }))),
+ 	{
+@@ -4887,13 +4887,13 @@
+         spec.entails(
+             lift_state(
+                 |s: ClusterState| {
+-                    &&& req_msg_is_the_in_flight_create_request_at_after_create_pod_step(vrs, controller_id, req_msg, (abs(diff) - 1) as nat)(s)
++                    &&& req_msg_is_the_in_flight_create_request_at_after_create_pod_step(vrs, controller_id, req_msg, abs(diff) as nat)(s)
+                     &&& num_diff_pods_is(vrs, diff)(s)
+                 }
+             ).leads_to(
+                 lift_state(
+                     |s: ClusterState| {
+-                        &&& exists_ok_resp_in_flight_at_after_create_pod_step(vrs, controller_id, (abs(diff) - 1) as nat)(s)
++                        &&& exists_ok_resp_in_flight_at_after_create_pod_step(vrs, controller_id, abs(diff) as nat)(s)
+                         &&& num_diff_pods_is(vrs, diff + 1)(s)
+         }))),
+ 	{
+@@ -4941,7 +4941,7 @@
+             ).leads_to(
+                 lift_state(
+                     |s: ClusterState| {
+-                        &&& exists_ok_resp_in_flight_at_after_create_pod_step(vrs, controller_id, (abs(diff) - 1) as nat)(s)
++                        &&& exists_ok_resp_in_flight_at_after_create_pod_step(vrs, controller_id, abs(diff) as nat)(s)
+                         &&& num_diff_pods_is(vrs, diff + 1)(s)
+                     }
+                 )

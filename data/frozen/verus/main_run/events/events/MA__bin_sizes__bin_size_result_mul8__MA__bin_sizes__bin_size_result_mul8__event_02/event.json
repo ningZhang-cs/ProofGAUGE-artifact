@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__bin_size_result_mul8__event_02",
+  "task": "MA__bin_sizes__bin_size_result_mul8",
+  "task_file": "MA__bin_sizes__bin_size_result_mul8.rs",
+  "title": "Return a normalized nonzero request",
+  "intent": "Make the bin-size check executable and return eight bytes for a zero request, otherwise return the request unchanged.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The returned request is nonzero, aligned, and at least the original size, while the original bin capacity guarantee still holds.",
+  "affected_items": [
+    "bin_size_result_mul8"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An allocator can normalize empty requests as part of its executable API."
+}

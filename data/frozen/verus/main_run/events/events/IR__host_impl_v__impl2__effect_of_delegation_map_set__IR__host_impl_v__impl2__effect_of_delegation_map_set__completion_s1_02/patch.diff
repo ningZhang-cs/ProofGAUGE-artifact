@@ -1,0 +1,53 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -13,6 +13,9 @@
+         self.id.len() < 0x100000
+     }
+ 
++    pub open spec fn effective_destination(self, fallback: Self) -> Self {
++        if self.id.len() == 0 { fallback } else { self }
++    }
+     pub open spec fn abstractable(self) -> bool {
+         self.valid_physical_address()
+     }
+@@ -27,6 +30,17 @@
+     pub open spec fn view(self) -> AbstractEndPoint {
+         AbstractEndPoint { id: self.id@ }
+     }
++
++    #[verifier(when_used_as_spec(effective_destination_spec))]
++    pub fn effective_destination<'a>(&'a self, fallback: &'a EndPoint) -> (selected: &'a EndPoint)
++        ensures selected@ == self@.effective_destination(fallback@),
++    {
++        if self.id.len() == 0 { fallback } else { self }
++    }
++
++    pub open spec fn effective_destination_spec<'a>(&'a self, fallback: &'a EndPoint) -> &'a EndPoint {
++        if self.id@.len() == 0 { fallback } else { self }
++    }
+ }
+ 
+ pub struct AbstractDelegationMap(pub Map<AbstractKey, AbstractEndPoint>);
+@@ -212,19 +226,20 @@
+     lo: &KeyIterator<CKey>,
+     hi: &KeyIterator<CKey>,
+     dst: &EndPoint,
++    fallback: &EndPoint,
+ )
+     requires
+         pre.valid(),
+         post.valid(),
+         forall|ki: KeyIterator<CKey>| #[trigger]
+-            KeyIterator::between(*lo, ki, *hi) ==> post@[*ki.get()] == dst@,
++            KeyIterator::between(*lo, ki, *hi) ==> post@[*ki.get()] == dst.effective_destination(fallback)@,
+         forall|ki: KeyIterator<CKey>|
+             !ki.is_end_spec() && !(#[trigger] KeyIterator::between(*lo, ki, *hi))
+                 ==> post@[*ki.get()] == pre@[*ki.get()],
+     ensures
+         AbstractDelegationMap(post@) == AbstractDelegationMap(pre@).update(
+             KeyRange::<AbstractKey> { lo: *lo, hi: *hi },
+-            dst@,
++            dst.effective_destination(fallback)@,
+         ),
+ {
+ }

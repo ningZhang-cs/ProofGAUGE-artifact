@@ -1,0 +1,13 @@
+{
+  "event_id": "dblib__src__DeBruijn__lift_lift_reversed__event_01",
+  "task_id": "dblib__src__DeBruijn__lift_lift_reversed",
+  "title": "Return the adjusted cutoff bound",
+  "intent": "Strengthen the reversed commutation contract to also expose that the adjusted cutoff remains at or above the inner cutoff.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The result supplies both the cutoff bound and the original commutation equation.",
+  "changed_symbols": [
+    "lift_lift_reversed"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers often need the adjusted cutoff bound for subsequent scope checks; returning it with the equation avoids repeating arithmetic at each call site."
+}

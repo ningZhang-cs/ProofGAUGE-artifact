@@ -1,0 +1,14 @@
+{
+  "event_id": "sudoku__theories__ListOp__progression_list__event_02",
+  "task_id": "sudoku__theories__ListOp__progression_list",
+  "title": "Positive-stride progressions",
+  "intent": "Allow progressions to advance by a caller-selected positive stride while retaining length and uniqueness guarantees.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A positive stride yields n distinct elements and a list of length n.",
+  "changed_symbols": [
+    "progression",
+    "progression_list"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A configurable stride supports regularly spaced selections, such as Sudoku columns."
+}

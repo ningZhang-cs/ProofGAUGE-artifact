@@ -1,0 +1,13 @@
+{
+  "event_id": "huffman__theories__UniqueKey__unique_key_map__event_03",
+  "task_id": "huffman__theories__UniqueKey__unique_key_map",
+  "title": "Support partial entry transformations",
+  "intent": "Allow an entry transformation to return None when an entry cannot be converted.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Dropping failed conversions and retaining successful conversions preserves uniqueness when successful output keys identify input keys.",
+  "changed_symbols": [
+    "unique_key_map"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Association-list clients may evolve their data conversion and require a corresponding uniqueness guarantee."
+}

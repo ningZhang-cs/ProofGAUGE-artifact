@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -116,6 +116,9 @@
+ 
+ (** Finite Sets - finset.v *)
+ 
+-Lemma card_set (T:finType) : #|{set T}| = 2^#|T|.
+-Proof.
+-Admitted.
++Definition available_choices (T : finType) (A blocked : {set T}) :=
++  powerset (A :\: blocked).
++
++Lemma card_set (T : finType) (A blocked : {set T}) :
++  #|available_choices A blocked| = 2 ^ #|A :\: blocked|.
++Proof. Admitted.

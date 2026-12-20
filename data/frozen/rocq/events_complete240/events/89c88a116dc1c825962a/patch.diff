@@ -1,0 +1,20 @@
+--- base_task.v
++++ changed_task.v
+@@ -72,9 +72,14 @@
+ auto with real.
+ Qed.
+ 
++Definition nonpositive_scale (t : R) : R :=
++  if Rlt_dec t 0 then t else 0.
++
+ Theorem polr_test2 x y z t u :
+-  t < 0 -> y = u ->
+-  x + z < y ->
+-  2 * y * t < x * t + t * u + z * t.
++  y = u -> x + z < y ->
++  2 * y * nonpositive_scale t <=
++    x * nonpositive_scale t + nonpositive_scale t * u + z * nonpositive_scale t /\
++  (t < 0 -> 2 * y * nonpositive_scale t <
++    x * nonpositive_scale t + nonpositive_scale t * u + z * nonpositive_scale t).
+ Proof.
+ Admitted.

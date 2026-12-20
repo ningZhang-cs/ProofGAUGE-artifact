@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -302,7 +302,9 @@
+ 
+     pub proof fn lemma_interp_of_entry_disjoint_mappings(self, i: nat, j: nat)
+         requires
+-            i < j < self.entries.len(),
++            i < self.entries.len(),
++            j < self.entries.len(),
++            i != j,
+             self.inv(),
+         ensures
+             forall|va, pte| self.interp_of_entry(i).contains_pair(va, pte) ==> !self.interp_of_entry(j).contains_pair(va, pte),

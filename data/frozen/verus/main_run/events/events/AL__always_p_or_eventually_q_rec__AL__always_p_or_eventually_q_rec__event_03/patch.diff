@@ -1,0 +1,15 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -47,9 +47,9 @@
+ 
+ proof fn always_p_or_eventually_q_rec<T>(ex: Execution<T>, next: TempPred<T>, p: TempPred<T>, q: TempPred<T>, i: nat)
+     requires
+-        forall |idx| p.satisfied_by(ex.suffix(idx)) && next.satisfied_by(ex.suffix(idx)) ==> p.satisfied_by(ex.suffix(idx + 1)) || q.satisfied_by(ex.suffix(idx + 1)),
+-        forall |idx| next.satisfied_by(#[trigger] ex.suffix(idx)),
+-        forall |idx| !q.satisfied_by(#[trigger] ex.suffix(idx)),
++        forall |idx: nat| idx < i && p.satisfied_by(ex.suffix(idx)) && next.satisfied_by(ex.suffix(idx)) ==> p.satisfied_by(ex.suffix(idx + 1)) || q.satisfied_by(ex.suffix(idx + 1)),
++        forall |idx: nat| idx < i ==> next.satisfied_by(#[trigger] ex.suffix(idx)),
++        forall |idx: nat| 0 < idx && idx <= i ==> !q.satisfied_by(#[trigger] ex.suffix(idx)),
+         p.satisfied_by(ex),
+     ensures p.satisfied_by(ex.suffix(i)),
+ {

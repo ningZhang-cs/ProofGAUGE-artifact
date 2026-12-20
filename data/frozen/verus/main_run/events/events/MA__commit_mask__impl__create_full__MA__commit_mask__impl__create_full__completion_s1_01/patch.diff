@@ -1,0 +1,27 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -47,10 +47,13 @@
+ 
+ pub struct CommitMask {
+     mask: [usize; 8],     // size = COMMIT_MASK_FIELD_COUNT
++    generation: u64,     // revision managed by the caller
+ }
+ 
+ impl CommitMask {
+ 
++    pub closed spec fn generation(&self) -> u64 { self.generation }
++
+     pub closed spec fn view(&self) -> Set<int> {
+         Set::new(|t: (int, usize)|
+                  0 <= t.0 < 8 && t.1 < 64
+@@ -76,7 +79,9 @@
+ 	}
+ 
+     pub fn create_full(&mut self)
+-        ensures self@ == Set::new(|i: int| 0 <= i < COMMIT_MASK_BITS),
++        ensures
++            self@ == Set::new(|i: int| 0 <= i < COMMIT_MASK_BITS),
++            self.generation() == old(self).generation(),
+     {
+         let mut i = 0;
+         while i < 8

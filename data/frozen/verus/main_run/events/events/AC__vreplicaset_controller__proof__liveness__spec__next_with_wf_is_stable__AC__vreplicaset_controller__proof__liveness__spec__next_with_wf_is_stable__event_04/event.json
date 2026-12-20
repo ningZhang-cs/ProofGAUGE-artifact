@@ -1,0 +1,16 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__spec__next_with_wf_is_stable__event_04",
+  "task": "AC__vreplicaset_controller__proof__liveness__spec__next_with_wf_is_stable",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__spec__next_with_wf_is_stable.rs",
+  "title": "Bundle network scheduler fairness",
+  "intent": "Represent API, built-in controller, and request-drop fairness as one network scheduler contract. Include request-drop fairness in that bundle and repair stability for the new structure.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The network scheduler bundle includes fairness for all three actions and the complete contract remains stable.",
+  "affected_items": [
+    "network_scheduler_wf",
+    "next_with_wf",
+    "next_with_wf_is_stable"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A shared scheduler contract makes the network-related assumptions reusable and exposes the fault-injection scheduler assumption."
+}

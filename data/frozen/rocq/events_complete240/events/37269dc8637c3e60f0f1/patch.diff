@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -124,8 +124,8 @@
+ Qed.
+ 
+ Lemma inverse_image_indexed_union :
+-  forall {A X Y:Type} (f:X->Y) (F:IndexedFamily A Y),
++  forall {A X Y:Type} (f:X->Y) (F:IndexedFamily (option A) Y),
+     inverse_image f (IndexedUnion F) =
+-    IndexedUnion (fun a:A => inverse_image f (F a)).
+-Proof.
+-Admitted.
++    Union (inverse_image f (F None))
++      (IndexedUnion (fun a:A => inverse_image f (F (Some a)))).
++Proof. Admitted.

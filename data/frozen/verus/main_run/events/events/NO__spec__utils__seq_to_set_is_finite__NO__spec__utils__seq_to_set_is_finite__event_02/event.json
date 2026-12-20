@@ -1,0 +1,15 @@
+{
+  "event_id": "NO__spec__utils__seq_to_set_is_finite__event_02",
+  "task": "NO__spec__utils__seq_to_set_is_finite",
+  "task_file": "NO__spec__utils__seq_to_set_is_finite.rs",
+  "title": "Support appending an element",
+  "intent": "Add an executable append operation and extend the finiteness lemma to cover its result.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Appending an element produces the original sequence followed by that element, and its element set is finite.",
+  "affected_items": [
+    "append_element",
+    "seq_to_set_is_finite"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A collection utility that adds an element needs its set-based invariant to survive the update."
+}

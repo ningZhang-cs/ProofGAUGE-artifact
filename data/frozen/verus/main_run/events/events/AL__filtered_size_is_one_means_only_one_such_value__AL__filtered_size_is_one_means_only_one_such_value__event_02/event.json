@@ -1,0 +1,16 @@
+{
+  "event_id": "AL__filtered_size_is_one_means_only_one_such_value__event_02",
+  "task": "AL__filtered_size_is_one_means_only_one_such_value",
+  "task_file": "AL__filtered_size_is_one_means_only_one_such_value.rs",
+  "title": "Exclude a selected value from matching",
+  "intent": "Update selection to exclude a caller-specified value, and characterize singleton results after this exclusion.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable selector rejects the excluded value; the lemma counts only non-excluded values satisfying the client predicate.",
+  "affected_items": [
+    "keep_value",
+    "keep_unless_excluded",
+    "filtered_size_is_one_means_only_one_such_value"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A selection pipeline may need to suppress a previously processed value."
+}

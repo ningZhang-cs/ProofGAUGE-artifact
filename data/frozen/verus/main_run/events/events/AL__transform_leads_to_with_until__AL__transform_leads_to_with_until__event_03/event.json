@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__transform_leads_to_with_until__event_03",
+  "task": "AL__transform_leads_to_with_until",
+  "task_file": "AL__transform_leads_to_with_until.rs",
+  "title": "Permit transitions to stop outside the invariant",
+  "intent": "Require the transition predicate only while the until invariant holds.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The same progress guarantee holds even when next is false after the invariant has ceased to hold.",
+  "affected_items": [
+    "transform_leads_to_with_until"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Systems commonly stop scheduling a transition once the state being maintained has ended."
+}

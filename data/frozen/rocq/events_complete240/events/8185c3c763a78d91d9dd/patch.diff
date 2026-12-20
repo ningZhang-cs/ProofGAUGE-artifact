@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -82,7 +82,11 @@
+       auto with arith.
+ Qed.
+ 
++Require Import Lia.
++
++Definition sum_fiber (X Y : Type) (tag : bool) : Type :=
++  if tag then X else Y.
++
+ Lemma countable_sum (X Y : Type) :
+-  CountableT X -> CountableT Y -> CountableT (X + Y).
+-Proof.
+-Admitted.
++  CountableT X -> CountableT Y -> CountableT { tag : bool & sum_fiber X Y tag }.
++Proof. Admitted.

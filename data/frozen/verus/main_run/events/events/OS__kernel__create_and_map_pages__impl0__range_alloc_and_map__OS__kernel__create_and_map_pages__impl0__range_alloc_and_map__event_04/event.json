@@ -1,0 +1,15 @@
+{
+  "event_id": "OS__kernel__create_and_map_pages__impl0__range_alloc_and_map__event_04",
+  "task": "OS__kernel__create_and_map_pages__impl0__range_alloc_and_map",
+  "task_file": "OS__kernel__create_and_map_pages__impl0__range_alloc_and_map.rs",
+  "title": "Wrap allocated pages in a batch",
+  "intent": "Return the ordered physical-page sequence inside a named ghost batch structure.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The result exposes the same ordered pages through AllocatedPageBatch.pages.",
+  "affected_items": [
+    "AllocatedPageBatch",
+    "Kernel::range_alloc_and_map"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A named batch provides a stable result representation for future allocation metadata."
+}

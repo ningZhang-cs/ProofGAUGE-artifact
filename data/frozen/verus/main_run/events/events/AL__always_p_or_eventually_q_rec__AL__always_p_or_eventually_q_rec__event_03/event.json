@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__always_p_or_eventually_q_rec__event_03",
+  "task": "AL__always_p_or_eventually_q_rec",
+  "task_file": "AL__always_p_or_eventually_q_rec.rs",
+  "title": "Require assumptions only within the requested horizon",
+  "intent": "Allow finite prefixes, including a zero-length prefix, without imposing transition assumptions beyond the requested position.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The invariant holds at i when the step and next assumptions hold before i and q is absent at successor positions through i.",
+  "affected_items": [
+    "always_p_or_eventually_q_rec"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Bounded trace checks should not require assumptions about unobserved future transitions, especially for an empty prefix."
+}

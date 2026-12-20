@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -19,6 +19,6 @@
+  intros p q; unfold Qmax; destruct (Q_le_lt_dec p q); simpl; trivial.
+ Qed.
+ 
+-Lemma Qle_max_r: forall p q, q <= Qmax p q.
+-Proof.
+-Admitted.
++Lemma Qle_max_r: forall p q, q <= Qmax p q /\
++  (forall bound, p <= bound -> q <= bound -> Qmax p q <= bound).
++Proof. Admitted.

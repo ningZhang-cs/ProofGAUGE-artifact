@@ -1,0 +1,73 @@
+--- base_task.v
++++ changed_task.v
+@@ -218,52 +218,34 @@
+ 
+ (* Pair *)
+ 
+-Definition Paire : forall E E' : Ens, Ens.
+-intros.
+-apply (sup bool).
+-simple induction 1.
+-exact E.
+-exact E'.
+-Defined.
+-
+-(* The pair construction is extentional *)
++Definition Paire (E E' : Ens) : Ens :=
++  sup (option bool) (fun i => match i with Some true => E | Some false => E' | None => Vide end).
+ 
+ Theorem Paire_sound_left :
+  forall A A' B : Ens, EQ A A' -> EQ (Paire A B) (Paire A' B).
+-unfold Paire in |- *.
+-simpl in |- *.
+-intros; split.
+-simple induction x.
+-exists true; auto with zfc.
+-
+-exists false; auto with zfc.
+-
+-simple induction y; simpl in |- *.
+-exists true; auto with zfc.
+-
+-exists false; auto with zfc.
++Proof.
++ intros A A' B H; unfold Paire; simpl; split; intros [b|].
++ - destruct b; [exists (Some true) | exists (Some false)]; simpl; auto with zfc.
++ - exists None; change (EQ Vide Vide); apply EQ_refl.
++ - destruct b; [exists (Some true) | exists (Some false)]; simpl; auto with zfc.
++ - exists None; change (EQ Vide Vide); apply EQ_refl.
+ Qed.
+ 
+ Theorem Paire_sound_right :
+  forall A B B' : Ens, EQ B B' -> EQ (Paire A B) (Paire A B').
+-unfold Paire in |- *; simpl in |- *; intros; split.
+-simple induction x.
+-exists true; auto with zfc.
+-exists false; auto with zfc.
+-simple induction y.
+-exists true; auto with zfc.
+-exists false; auto with zfc.
++Proof.
++ intros A B B' H; unfold Paire; simpl; split; intros [b|].
++ - destruct b; [exists (Some true) | exists (Some false)]; simpl; auto with zfc.
++ - exists None; change (EQ Vide Vide); apply EQ_refl.
++ - destruct b; [exists (Some true) | exists (Some false)]; simpl; auto with zfc.
++ - exists None; change (EQ Vide Vide); apply EQ_refl.
+ Qed.
+ 
+ Hint Resolve Paire_sound_right Paire_sound_left: zfc.
+ 
+-(* The axioms of the pair *)
+-
+ Theorem IN_Paire_left : forall E E' : Ens, IN E (Paire E E').
+-unfold Paire in |- *; simpl in |- *; exists true; simpl in |- *;
+- auto with zfc.
+-Qed.
++Proof. intros; unfold Paire, IN; simpl; exists (Some true); apply EQ_refl. Qed.
+ 
+-Theorem IN_Paire_right : forall E E' : Ens, IN E' (Paire E E').
+-Proof.
+-Admitted.
++Theorem IN_Paire_right : forall E E' : Ens,
++  IN E' (Paire E E') /\ IN Vide (Paire E E').
++Proof. Admitted.

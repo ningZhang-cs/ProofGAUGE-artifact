@@ -1,0 +1,50 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -63,17 +63,22 @@
+ }
+ 
+ 
++pub struct RepeatParse<T> {
++    pub consumed: int,
++    pub values: Seq<T>,
++}
++
+ impl<C: SecureSpecCombinator> RepeatN<C> {
+     /// Helper function for parsing [n] instances of [C] from [s].
+-    pub closed spec fn spec_parse_helper(&self, s: Seq<u8>, n: usize) -> Option<(int, Seq<C::Type>)>
++    pub closed spec fn spec_parse_helper(&self, s: Seq<u8>, n: usize) -> Option<RepeatParse<C::Type>>
+         decreases n,
+     {
+         if n == 0 {
+-            Some((0, seq![]))
++            Some(RepeatParse { consumed: 0, values: seq![] })
+         } else {
+             match self.spec_parse_helper(s, (n - 1) as usize) {
+-                Some((m, vs)) => match self.0.spec_parse(s.skip(m as int)) {
+-                    Some((k, v)) => Some((m + k, vs.push(v))),
++                Some(result) => match self.0.spec_parse(s.skip(result.consumed)) {
++                    Some((k, v)) => Some(RepeatParse { consumed: result.consumed + k, values: result.values.push(v) }),
+                     None => None,
+                 },
+                 None => None,
+@@ -94,7 +99,10 @@
+     }
+ 
+     open spec fn spec_parse(&self, s: Seq<u8>) -> Option<(int, Self::Type)> {
+-        self.spec_parse_helper(s, self.1)
++        match self.spec_parse_helper(s, self.1) {
++            Some(result) => Some((result.consumed, result.values)),
++            None => None,
++        }
+     }
+ 
+ }
+@@ -126,7 +134,7 @@
+             self.1 > 0,
+             self.0.is_productive(),
+         ensures
+-            n > 0 ==> (self.spec_parse_helper(s, n) matches Some((consumed, _)) ==> consumed > 0),
++            n > 0 ==> (self.spec_parse_helper(s, n) matches Some(result) ==> result.consumed > 0),
+     {
+     }
+ 

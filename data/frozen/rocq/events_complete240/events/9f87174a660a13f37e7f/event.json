@@ -1,0 +1,15 @@
+{
+  "event_id": "coqeal__refinements__trivial_seq__size_seqE__event_04",
+  "task_id": "coqeal__refinements__trivial_seq__size_seqE",
+  "title": "Use an accumulator for sequence size",
+  "intent": "Replace the non-tail-recursive size computation with an accumulator-based implementation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The tail-recursive implementation still computes the MathComp sequence size.",
+  "changed_symbols": [
+    "size_seq_acc",
+    "size_seq",
+    "size_seqE"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An accumulator avoids building a chain of pending additions during evaluation."
+}

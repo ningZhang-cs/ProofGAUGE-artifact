@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__always_p_or_eventually_q__completion_s2_01",
+  "task": "AL__always_p_or_eventually_q",
+  "task_file": "AL__always_p_or_eventually_q.rs",
+  "title": "Represent transitions by execution indices",
+  "intent": "Refactor the temporal rule to accept transitions indexed directly into the original execution, so callers with indexed transition relations can use it without packaging each step as nested temporal predicates. Preserve the conclusion for every suffix of the execution.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "If next holds at every suffix and each indexed step with p and next leads to p or q at the next index, then at every suffix where p holds, p holds forever or q eventually holds.",
+  "affected_items": [
+    "always_p_or_eventually_q"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Temporal verification libraries often expose indexed transition relations to match how execution traces and invariants are specified, while retaining suffix-based temporal conclusions."
+}

@@ -1,0 +1,17 @@
+{
+  "event_id": "MA__bin_sizes__result_bin__event_03",
+  "task": "MA__bin_sizes__result_bin",
+  "task_file": "MA__bin_sizes__result_bin.rs",
+  "title": "Accept unaligned range starts",
+  "intent": "Allow range checking to start at any integer by rounding up to the first multiple of eight before testing the bins.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "check_bin covers exactly the aligned sizes in the original half-open interval, including when its start is unaligned or negative; result_bin no longer requires an aligned start.",
+  "affected_items": [
+    "aligned_start",
+    "check_bin_aligned",
+    "check_bin",
+    "result_bin"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers often receive byte bounds that are not already word aligned and should not need to normalize them themselves."
+}

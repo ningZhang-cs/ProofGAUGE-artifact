@@ -1,0 +1,17 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -102,12 +102,13 @@
+ 
+     proof fn lemma_spec_parse_non_zero(&self, s: Seq<u8>)
+         requires
++            s.len() > 0,
+             ({
+                 let s0 = s[0];
+                 is_high_8_bit_set!(s0)
+             }),
+         ensures
+-            self.spec_parse(s) matches Some((_, x)) ==> x > 1,
++            self.spec_parse(s) matches Some((_, x)) ==> x >= 128,
+     {
+     }
+ 

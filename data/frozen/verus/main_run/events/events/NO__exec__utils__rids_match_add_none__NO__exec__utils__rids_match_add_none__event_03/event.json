@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__exec__utils__rids_match_add_none__event_03",
+  "task": "NO__exec__utils__rids_match_add_none",
+  "task_file": "NO__exec__utils__rids_match_add_none.rs",
+  "title": "Include the newly appended empty slot",
+  "intent": "Allow the matched end to extend one position beyond the original sequence when that position is the appended empty slot.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Ranges ending at the new length match whenever their original prefix matches.",
+  "affected_items": [
+    "rids_match_add_none"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers often advance an exclusive end immediately after appending a placeholder."
+}

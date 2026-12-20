@@ -1,0 +1,37 @@
+--- base_task.v
++++ changed_task.v
+@@ -77,7 +77,32 @@
+ apply H3.
+ Qed.
+ 
+-Lemma ord_le_trans: forall alpha beta gamma:Ordinal,
+-  alpha <= beta -> beta <= gamma -> alpha <= gamma.
++Definition ord_join (alpha beta : Ordinal) : Ordinal :=
++  ord_sup (fun side : bool => if side then alpha else beta).
++
++Lemma ord_le_sup_branch: forall alpha J (f : J -> Ordinal) j,
++  alpha <= f j -> alpha <= ord_sup f.
++Proof.
++  intro alpha; induction alpha as [a IH | I g IH]; intros J f j H.
++  - apply ord_le_S_sup with (j := j). exact H.
++  - apply ord_sup_minimal. intro i. eapply IH.
++    eapply ord_sup_minimal_converse; eauto.
++Qed.
++
++Lemma ord_le_refl_join: forall alpha, alpha <= alpha.
++Proof.
++  intro alpha; induction alpha as [a IH | I f IH].
++  - apply ord_le_respects_succ. exact IH.
++  - apply ord_sup_minimal. intro i. eapply ord_le_sup_branch. apply IH.
++Qed.
++
++Lemma ord_le_join_left: forall alpha beta, alpha <= ord_join alpha beta.
++Proof.
++  intros alpha beta. unfold ord_join.
++  eapply ord_le_sup_branch with (j := true). apply ord_le_refl_join.
++Qed.
++
++Lemma ord_le_trans: forall alpha beta gamma delta:Ordinal,
++  alpha <= beta -> beta <= gamma -> alpha <= ord_join gamma delta.
+ Proof.
+ Admitted.

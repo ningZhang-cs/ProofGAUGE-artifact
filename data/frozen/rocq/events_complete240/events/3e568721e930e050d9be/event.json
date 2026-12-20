@@ -1,0 +1,13 @@
+{
+  "event_id": "reglang__theories__misc__forall_consT__event_02",
+  "task_id": "reglang__theories__misc__forall_consT",
+  "title": "Respect filtering before checking elements",
+  "intent": "Change the checked sequence to the result of filtering the original cons. The head contributes evidence only when it passes the filter.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The decomposition follows the actual output of filter, including omission of a rejected head.",
+  "changed_symbols": [
+    "forall_consT"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A reusable sequence helper needs to track the data and contracts used by its callers as those APIs evolve."
+}

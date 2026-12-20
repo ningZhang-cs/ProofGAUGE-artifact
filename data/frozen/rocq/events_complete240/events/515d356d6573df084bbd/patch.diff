@@ -1,0 +1,24 @@
+--- base_task.v
++++ changed_task.v
+@@ -130,11 +130,17 @@
+ intuition.
+ Qed.
+ 
++(** Add an equation only when both endpoints are in the tracked domain. *)
++Definition addSupportedEq (S : State) (L : list rNat) (u v : rZ) : State :=
++  if In_dec rNatDec (valRz u) L then
++    if In_dec rNatDec (valRz v) L then addEq (u, v) S else S
++  else S.
++
+ Theorem InState :
+- forall (S : State) (L : list rNat),
++ forall (S : State) (L : list rNat) (u v : rZ),
+  (forall a b : rZ, In (a, b) S -> In (valRz a) L /\ In (valRz b) L) ->
+- forall a b : rZ,
+- eqStateRz S a b ->
+- a <> b -> ~ contradictory S -> In (valRz a) L /\ In (valRz b) L.
++ forall a b : rZ, eqStateRz (addSupportedEq S L u v) a b ->
++ a <> b -> ~ contradictory (addSupportedEq S L u v) ->
++ In (valRz a) L /\ In (valRz b) L.
+ Proof.
+ Admitted.

@@ -1,0 +1,26 @@
+--- base_task.v
++++ changed_task.v
+@@ -125,9 +125,19 @@
+ intros A R H' l; elim l; auto.
+ Qed.
+ 
++Record listZipper (A : Type) := makeZipper {
++ zipperPrefixRev : list A;
++ zipperSuffix : list A
++}.
++
++Definition zipperList {A : Type} (z : listZipper A) : list A :=
++ rev (zipperPrefixRev A z) ++ zipperSuffix A z.
++
++Definition zipperInsert {A : Type} (z : listZipper A) (bs : list A) : list A :=
++ rev (zipperPrefixRev A z) ++ bs ++ zipperSuffix A z.
++
+ Lemma monGRBarAux :
+  forall (A : Type) (R : Rel A) (l : list A),
+- GRBar A R l ->
+- forall xs bs cs : list A, l = xs ++ cs -> GRBar A R (xs ++ bs ++ cs).
+-Proof.
+-Admitted.
++ GRBar A R l -> forall (z : listZipper A) bs,
++ l = zipperList z -> GRBar A R (zipperInsert z bs).
++Proof. Admitted.

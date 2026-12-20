@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Omega__Omega_EQ_Union__event_04",
+  "task_id": "zfc__Omega__Omega_EQ_Union",
+  "title": "Flatten the union index",
+  "intent": "Represent the union directly by pairs of an ordinal index and one of its elements.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The flattened dependent-index representation denotes Omega extensionally.",
+  "changed_symbols": [
+    "Omega_flat",
+    "Omega_EQ_Union"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Flattening dependent indices makes the elements of a union directly available to downstream constructions."
+}

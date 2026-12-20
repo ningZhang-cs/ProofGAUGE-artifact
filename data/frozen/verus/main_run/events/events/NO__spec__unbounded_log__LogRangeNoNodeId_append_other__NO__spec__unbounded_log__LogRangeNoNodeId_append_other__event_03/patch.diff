@@ -1,0 +1,20 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -38,8 +38,7 @@
+     end: LogIdx,
+     node_id: NodeId,
+ ) -> bool {
+-    decreases_when(start <= end);
+-    decreases(end - start);
++    decreases (if start < end { end - start } else { 0 });
+     (start < end ==> {
+         &&& log.contains_key(start)
+         &&& log.index(start).node_id != node_id
+@@ -56,7 +55,6 @@
+     log_entry: LogEntry<DT>,
+ )
+     requires
+-        logIndexLower <= logIndexUpper,
+         log_entry.node_id != node_id,
+         LogRangeNoNodeId(log, logIndexLower, logIndexUpper, node_id),
+         new_log === log.insert(logIndexUpper, log_entry),

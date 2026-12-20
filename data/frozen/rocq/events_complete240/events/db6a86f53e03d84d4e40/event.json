@@ -1,0 +1,14 @@
+{
+  "event_id": "fourcolor__theories__gtree__has_matchP__event_03",
+  "task_id": "fourcolor__theories__gtree__has_matchP",
+  "title": "Match a prefix before a fixed suffix",
+  "intent": "Allow the predicate to inspect a fixed suffix after the matched trace, including when the matched chromogram is empty.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Matching reflects existence of a matching prefix whose concatenation with the supplied suffix is accepted.",
+  "changed_symbols": [
+    "has_match",
+    "has_matchP"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A matching API commonly evolves as callers need more explicit guarantees or a representation suited to their inputs."
+}

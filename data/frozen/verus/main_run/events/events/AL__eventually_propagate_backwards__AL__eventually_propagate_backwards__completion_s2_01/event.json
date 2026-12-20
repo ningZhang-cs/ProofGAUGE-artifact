@@ -1,0 +1,18 @@
+{
+  "event_id": "AL__eventually_propagate_backwards__completion_s2_01",
+  "task": "AL__eventually_propagate_backwards",
+  "task_file": "AL__eventually_propagate_backwards.rs",
+  "title": "Store executions as head and tail",
+  "intent": "Refactor execution streams to store their first state separately from the remaining states. Update suffix construction and the backwards eventuality proof to use the new representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Index zero returns the head, later indices return the corresponding tail state, and eventuality on any suffix still implies eventuality on the original execution.",
+  "affected_items": [
+    "Execution",
+    "Execution::state_at",
+    "Execution::suffix",
+    "execution_equality",
+    "eventually_propagate_backwards"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A head-and-tail stream representation exposes the current state directly and supports consumers that process executions one state at a time."
+}

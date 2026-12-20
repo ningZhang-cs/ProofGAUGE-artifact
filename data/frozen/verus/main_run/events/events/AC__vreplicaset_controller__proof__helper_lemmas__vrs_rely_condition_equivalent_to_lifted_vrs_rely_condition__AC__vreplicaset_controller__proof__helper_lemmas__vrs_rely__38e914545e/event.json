@@ -1,0 +1,15 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__helper_lemmas__vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition__event_04",
+  "task": "AC__vreplicaset_controller__proof__helper_lemmas__vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition",
+  "task_file": "AC__vreplicaset_controller__proof__helper_lemmas__vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition.rs",
+  "title": "Represent exclusions as a set",
+  "intent": "Replace the single excluded controller with a set of excluded controller IDs in the lifted rely API and its equivalence lemma.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The equivalence holds for all registered controller IDs outside the exclusion set, including empty and multi-element sets.",
+  "affected_items": [
+    "vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition",
+    "lifted_vrs_rely_condition"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A cluster may need to exclude several controllers while maintaining or upgrading them."
+}

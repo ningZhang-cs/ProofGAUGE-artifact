@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__Ordinals__ord_le_trans__event_01",
+  "task_id": "zorns_lemma__Ordinals__ord_le_trans",
+  "title": "Preserve the reverse comparison when composing with ordinal equivalence",
+  "intent": "Strengthen the composition contract to retain the reverse comparison supplied by an equivalence.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Composing alpha <= beta with beta == gamma returns alpha <= gamma and gamma <= beta.",
+  "changed_symbols": [
+    "ord_le_trans"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients composing comparisons often need evidence from both directions of an equivalence."
+}

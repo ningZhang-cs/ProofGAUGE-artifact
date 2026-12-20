@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -5034,7 +5034,7 @@
+     .and(always(lift_state(Cluster::ongoing_reconciles_is_finite(controller_id))))
+     .and(always(lift_state(Cluster::cr_objects_in_reconcile_have_correct_kind::<VReplicaSetView>(controller_id))))
+     .and(always(lift_state(Cluster::etcd_is_finite())))
+-    .and(always(tla_forall(|vrs: VReplicaSetView| lift_state(Cluster::pending_req_of_key_is_unique_with_unique_id(controller_id, vrs.object_ref())))))
++    .and(always(tla_forall(|key: ObjectRef| lift_state(Cluster::pending_req_of_key_is_unique_with_unique_id(controller_id, key)))))
+     .and(always(lift_state(Cluster::there_is_the_controller_state(controller_id))))
+     .and(always(lift_state(Cluster::there_is_no_request_msg_to_external_from_controller(controller_id))))
+     .and(always(lift_state(Cluster::cr_states_are_unmarshallable::<VReplicaSetReconcileState, VReplicaSetView>(controller_id))))

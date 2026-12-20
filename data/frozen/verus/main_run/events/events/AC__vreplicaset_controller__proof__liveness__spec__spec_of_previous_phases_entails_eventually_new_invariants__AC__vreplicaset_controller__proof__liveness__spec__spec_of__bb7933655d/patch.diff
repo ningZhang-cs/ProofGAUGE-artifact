@@ -1,0 +1,22 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -5480,7 +5480,9 @@
+ pub open spec fn spec_before_phase_n(n: nat, vrs: VReplicaSetView, cluster: Cluster, controller_id: int) -> TempPred<ClusterState>
+     decreases n,
+ {
+-    if n == 1 {
++    if n == 0 {
++        always(invariants_since_phase_n(0, vrs, cluster, controller_id))
++    } else if n == 1 {
+         invariants(vrs, cluster, controller_id).and(always(lift_state(Cluster::desired_state_is(vrs))))
+     } else if 2 <= n <= 6 {
+         spec_before_phase_n((n-1) as nat, vrs, cluster, controller_id).and(invariants_since_phase_n((n-1) as nat, vrs, cluster, controller_id))
+@@ -5587,7 +5589,7 @@
+ 
+ pub proof fn spec_of_previous_phases_entails_eventually_new_invariants(provided_spec: TempPred<ClusterState>, vrs: VReplicaSetView, cluster: Cluster, controller_id: int, i: nat)
+     requires 
+-        1 <= i <= 5,
++        i <= 5,
+         // The vrs type is installed in the cluster.
+         cluster.type_is_installed_in_cluster::<VReplicaSetView>(),
+         // The vrs controller runs in the cluster.

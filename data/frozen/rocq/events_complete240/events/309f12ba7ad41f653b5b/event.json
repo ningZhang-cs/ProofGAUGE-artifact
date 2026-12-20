@@ -1,0 +1,13 @@
+{
+  "event_id": "reglang__theories__wmso__sat_orI__event_01",
+  "task_id": "reglang__theories__wmso__sat_orI",
+  "title": "Characterize disjunction witnesses",
+  "intent": "Strengthen the introduction rule to characterize exactly when a finite disjunction is satisfied.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Satisfaction is equivalent to a satisfying member of the input sequence.",
+  "changed_symbols": [
+    "sat_orI"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need elimination as well as introduction when consuming a disjunction specification."
+}

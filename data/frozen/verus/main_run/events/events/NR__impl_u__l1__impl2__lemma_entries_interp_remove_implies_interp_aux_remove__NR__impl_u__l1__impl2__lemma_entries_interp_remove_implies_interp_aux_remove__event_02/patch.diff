@@ -1,0 +1,30 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -23,6 +23,17 @@
+     addr % size == 0
+ }
+ 
++// Check whether an address lies within a range without overflowing at its end.
++pub open spec fn address_in_range(base: nat, size: nat, addr: nat) -> bool {
++    base <= addr && addr < base + size
++}
++
++pub fn address_in_range_exec(base: u64, size: u64, addr: u64) -> (inside: bool)
++    ensures inside == address_in_range(base as nat, size as nat, addr as nat)
++{
++    addr >= base && addr - base < size
++}
++
+ pub struct MemRegion {
+     pub base: nat,
+     pub size: nat,
+@@ -331,7 +342,8 @@
+                 other.interp_aux(i) === self.interp_aux(i)
+             } else {
+                 other.interp_aux(i) === self.interp_aux(i).remove(vaddr)
+-            }
++            },
++            address_in_range(self.entry_base(idx), self.entry_size(), vaddr),
+     {
+     }
+ 

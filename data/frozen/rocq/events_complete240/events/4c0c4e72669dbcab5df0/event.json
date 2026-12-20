@@ -1,0 +1,15 @@
+{
+  "event_id": "reglang__theories__two_way__ord2P0__event_04",
+  "task_id": "reglang__theories__two_way__ord2P0",
+  "title": "Use propositional endpoint equalities",
+  "intent": "Represent endpoint evidence using propositional equality rather than boolean equality, and update the classifier contract.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Left and right cases carry ordinary equality proofs, and the classifier returns the left case at zero.",
+  "changed_symbols": [
+    "ord2_spec",
+    "ord2P",
+    "ord2P0"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Propositional equality integrates directly with rewriting and dependent transports in downstream proofs."
+}

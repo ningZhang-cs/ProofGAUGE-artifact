@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__lemma_obtain_bit_index_3_aux__event_03",
+  "task": "MA__commit_mask__lemma_obtain_bit_index_3_aux",
+  "task_file": "MA__commit_mask__lemma_obtain_bit_index_3_aux.rs",
+  "title": "Allow high bits in the current mask",
+  "intent": "Allow a to contain bits at or above hi while still requiring b to fit below hi.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A witness is returned below hi even when a has unrelated high bits set.",
+  "affected_items": [
+    "lemma_obtain_bit_index_3_aux"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A current mask may track additional flags beyond the requested range."
+}

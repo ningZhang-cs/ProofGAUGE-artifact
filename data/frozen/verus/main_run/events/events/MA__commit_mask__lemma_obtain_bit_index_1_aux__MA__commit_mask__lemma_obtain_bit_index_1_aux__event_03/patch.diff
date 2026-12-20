@@ -1,0 +1,17 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -19,12 +19,11 @@
+ 
+ proof fn lemma_obtain_bit_index_1_aux(a: u64, hi: u64) -> (i: u64)
+     requires
+-        a != 0,
+         hi <= 64,
+         a >> hi == 0,
+     ensures
+-        i < hi,
+-        is_bit_set!(a, i),
++        a == 0 ==> i == hi,
++        a != 0 ==> i < hi && is_bit_set!(a, i),
+ {
+     proof_from_false() // TODO: replace with appropriate return value
+ }

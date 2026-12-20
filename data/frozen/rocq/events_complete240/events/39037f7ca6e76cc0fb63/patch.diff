@@ -1,0 +1,22 @@
+--- base_task.v
++++ changed_task.v
+@@ -60,10 +60,13 @@
+ auto with stalmarck.
+ Qed.
+ 
++Definition stateOrEmpty (S : option State) : State :=
++  match S with Some s => s | None => nil end.
++
+ Theorem unionStatePEq :
+- forall S1 S2 S'1 S'2 S3 S'3 : State,
+- unionStateP S1 S2 S3 ->
+- unionStateP S'1 S'2 S'3 ->
+- eqState S1 S'1 -> eqState S2 S'2 -> eqState S3 S'3.
+-Proof.
+-Admitted.
++ forall S1 S2 T1 T2 : option State, forall U V : State,
++ unionStateP (stateOrEmpty S1) (stateOrEmpty S2) U ->
++ unionStateP (stateOrEmpty T1) (stateOrEmpty T2) V ->
++ eqState (stateOrEmpty S1) (stateOrEmpty T1) ->
++ eqState (stateOrEmpty S2) (stateOrEmpty T2) -> eqState U V.
++Proof. Admitted.

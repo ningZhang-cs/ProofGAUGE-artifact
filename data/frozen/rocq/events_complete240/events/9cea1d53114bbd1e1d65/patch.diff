@@ -1,0 +1,51 @@
+--- base_task.v
++++ changed_task.v
+@@ -11,13 +11,11 @@
+     | xO p => pmap_lookup' (pmap_left ts) p
+   end.
+ 
+-Record OneOf (ts : pmap Type) : Type := mkOneOf
+-{ index : positive
+-; value : match pmap_lookup' ts index with
+-            | None => Empty_set
+-            | Some T => T
+-          end
+-}.
++Definition OneOf (ts : pmap Type) : Type :=
++  { p : positive & match pmap_lookup' ts p with
++                   | None => Empty_set
++                   | Some T => T
++                   end }.
+ 
+ Definition Into {ts} {T : Type} (n : positive) (pf : pmap_lookup' ts n = Some T)
+ : T -> OneOf ts :=
+@@ -26,7 +24,10 @@
+                            | None => Empty_set
+                            end -> OneOf ts
+   with
+-  | eq_refl => @mkOneOf ts n
++  | eq_refl => @existT positive (fun p => match pmap_lookup' ts p with
++                                           | None => Empty_set
++                                           | Some T => T
++                                           end) n
+   end.
+ 
+ Fixpoint asNth' {ts : pmap Type} (p p' : positive)
+@@ -57,7 +58,7 @@
+             | None => Empty_set
+             | Some T => T
+           end) :=
+-  @asNth' ts p oe.(index ts) oe.(value ts).
++  @asNth' ts p (projT1 oe) (projT2 oe).
+ 
+ Definition OutOf {ts} {T : Type} (n : positive)
+            (pf : pmap_lookup' ts n = Some T)
+@@ -70,6 +71,7 @@
+   | eq_refl => @asNth ts n
+   end.
+ 
+-Lemma asNth'_get_lookup : forall p ts v, asNth' (ts:=ts) p p v = Some v.
++Lemma asNth'_get_lookup : forall p ts v,
++    asNth p (existT _ p v : OneOf ts) = Some v.
+ Proof.
+ Admitted.

@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -261,6 +261,10 @@
+ Theorem Nplus_neg_compat_l a b c : b <> c -> a + b <> a + c.
+ Proof. intros H1 H2; case H1; apply Nplus_reg_l with a; auto. Qed.
+ 
+-Theorem Nplus_lt_compat_l n m p : n < m -> p + n < p + m.
+-Proof.
+-Admitted.
++(* Convert an offset and a zero-based position to a one-based index. *)
++Definition Nshift_index (offset position : N) : N :=
++  offset + N.succ position.
++
++Theorem Nplus_lt_compat_l n m p :
++  n < m -> Nshift_index p n < Nshift_index p m.
++Proof. Admitted.

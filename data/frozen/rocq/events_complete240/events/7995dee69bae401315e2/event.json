@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Ordinal_theory__mon_Vee__event_03",
+  "task_id": "zfc__Ordinal_theory__mon_Vee",
+  "title": "Support an absent hierarchy bound",
+  "intent": "Allow an optional hierarchy bound, interpreting a missing bound as the empty set, and retain monotonicity over the resulting levels.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Optional bounds ordered after defaulting to Vide yield included Vee levels, including when either bound is absent.",
+  "changed_symbols": [
+    "Vee_bound",
+    "mon_Vee"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Hierarchy clients need this interface to express and preserve bounds as their requirements evolve."
+}

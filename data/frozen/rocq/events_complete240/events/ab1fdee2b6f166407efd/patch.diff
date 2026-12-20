@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -116,6 +116,6 @@
+   end.
+ 
+ Lemma has_matchP bs (ct : spec_ctree) w :
+-  reflect (exists2 et, ct et & matchpg bs et w) (has_match bs ct w).
+-Proof.
+-Admitted.
++  reflect (exists et, ct et /\ matchpg bs et w /\ size et = size w)
++          (has_match bs ct w).
++Proof. Admitted.

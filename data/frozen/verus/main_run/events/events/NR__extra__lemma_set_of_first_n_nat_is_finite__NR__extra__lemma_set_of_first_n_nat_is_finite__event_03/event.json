@@ -1,0 +1,14 @@
+{
+  "event_id": "NR__extra__lemma_set_of_first_n_nat_is_finite__event_03",
+  "task": "NR__extra__lemma_set_of_first_n_nat_is_finite",
+  "task_file": "NR__extra__lemma_set_of_first_n_nat_is_finite.rs",
+  "title": "Support inclusive upper bounds",
+  "intent": "Extend the existing lemma to cover a closed prefix including its upper endpoint, including when that endpoint is zero.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Both the naturals strictly below n and the naturals at most n form finite sets for every natural n, including zero.",
+  "affected_items": [
+    "lemma_set_of_first_n_nat_is_finite"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients frequently use inclusive limits and need the singleton zero case handled without a separate proof."
+}

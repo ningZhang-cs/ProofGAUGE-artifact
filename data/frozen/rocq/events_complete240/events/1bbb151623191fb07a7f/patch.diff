@@ -1,0 +1,24 @@
+--- base_task.v
++++ changed_task.v
+@@ -1,4 +1,4 @@
+-Require Import Reals.
++Require Import Reals Lra.
+ Require Import PolTac.
+ 
+ Open Scope R_scope.
+@@ -46,7 +46,13 @@
+ auto.
+ Qed.
+ 
+-Theorem polf_test1 x y :
+-  0 <= x -> 1 <= y -> x <= x * y.
++Record scaling_inputs := {
++  scale_amount : R;
++  scale_factor : R
++}.
++
++Theorem polf_test1 (inputs : scaling_inputs) :
++  0 <= scale_amount inputs -> 1 <= scale_factor inputs ->
++  scale_amount inputs <= scale_amount inputs * scale_factor inputs.
+ Proof.
+ Admitted.

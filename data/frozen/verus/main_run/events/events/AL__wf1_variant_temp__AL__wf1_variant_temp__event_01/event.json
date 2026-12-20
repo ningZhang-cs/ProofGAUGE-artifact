@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__wf1_variant_temp__event_01",
+  "task": "AL__wf1_variant_temp",
+  "task_file": "AL__wf1_variant_temp.rs",
+  "title": "Remove the global transition predicate",
+  "intent": "Allow the liveness rule to apply to systems where preservation and forward progress are stated directly, without a global next predicate.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Direct preservation and forward progress assumptions imply that p leads to q.",
+  "affected_items": [
+    "wf1_variant_temp"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients may have local progress invariants without a separate global transition predicate."
+}

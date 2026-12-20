@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__delegation_map_v__impl3__set__completion_s2_01",
+  "task": "IR__delegation_map_v__impl3__set",
+  "task_file": "IR__delegation_map_v__impl3__set.rs",
+  "title": "Report whether set inserted a new key",
+  "intent": "Have set report whether it inserted a previously absent key, so callers can distinguish insertion from replacement. Preserve the map and gap guarantees.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "set returns true exactly when the key was absent before the call; it still installs the supplied value, preserves validity, and maintains the specified gap behavior.",
+  "affected_items": [
+    "StrictlyOrderedMap::set"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers maintaining counts or tracking newly registered keys need to distinguish insertion from overwriting an existing value without a separate lookup."
+}

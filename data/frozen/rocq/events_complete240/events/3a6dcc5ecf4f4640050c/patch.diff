@@ -1,0 +1,22 @@
+--- base_task.v
++++ changed_task.v
+@@ -167,10 +167,13 @@
+ 
+ #[export] Hint Resolve equalBeforeTEval : stalmarck.
+ 
+-(** Only values under maxVarTriplets are important for realizability *)
++(** The executable workload contains only enabled triplets. *)
++Definition enabledTriplets (enabled : triplet -> bool) (l : list triplet) :=
++  filter enabled l.
++
+ Lemma supportTriplets :
+- forall (f g : rNat -> bool) (l : list triplet),
+- realizeTriplets f l ->
+- equalBefore (rnext (maxVarTriplets l)) f g -> realizeTriplets g l.
+-Proof.
+-Admitted.
++ forall (f g : rNat -> bool) (enabled : triplet -> bool) (l : list triplet),
++ realizeTriplets f (enabledTriplets enabled l) ->
++ equalBefore (rnext (maxVarTriplets (enabledTriplets enabled l))) f g ->
++ realizeTriplets g (enabledTriplets enabled l).
++Proof. Admitted.

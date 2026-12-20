@@ -1,0 +1,15 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__unionState__unionStatePEq__event_04",
+  "task_id": "stalmarck__theories__Algorithm__unionState__unionStatePEq",
+  "title": "Package union operands as a record",
+  "intent": "Replace the separate input arguments of the equality theorem with a record carrying the two operands.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Pointwise equivalent operand records have semantically equivalent union results.",
+  "changed_symbols": [
+    "unionOperands",
+    "unionOperandsEq",
+    "unionStatePEq"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A record keeps a pair of union operands together as interfaces grow."
+}

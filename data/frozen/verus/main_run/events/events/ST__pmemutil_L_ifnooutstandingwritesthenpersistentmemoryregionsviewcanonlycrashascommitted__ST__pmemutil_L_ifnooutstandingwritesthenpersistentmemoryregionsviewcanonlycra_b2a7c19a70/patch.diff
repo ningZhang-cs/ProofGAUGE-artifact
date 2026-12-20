@@ -1,0 +1,12 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -93,7 +93,8 @@
+ 
+     pub open spec fn can_crash_as(self, crash_regions: Seq<Seq<u8>>) -> bool {
+         &&& crash_regions.len() == self.len()
+-        &&& forall|i: int| #![auto] 0 <= i < self.len() ==> self[i].can_crash_as(crash_regions[i])
++        &&& Seq::<bool>::new(self.len(), |i: int| self[i].can_crash_as(crash_regions[i]))
++            == Seq::<bool>::new(self.len(), |_i: int| true)
+     }
+ }
+ 

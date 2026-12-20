@@ -1,0 +1,14 @@
+{
+  "event_id": "ext_lib__theories__Data__List__Forall_map__event_03",
+  "task_id": "ext_lib__theories__Data__List__Forall_map",
+  "title": "Use a fallback for empty mapped lists",
+  "intent": "Support consumers that require a nonempty result by returning a default value when the input is empty.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The Forall characterization checks the fallback for an empty input and mapped elements for a nonempty input.",
+  "changed_symbols": [
+    "Forall_map",
+    "map_or_default"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A fallback is useful when downstream consumers require at least one result."
+}

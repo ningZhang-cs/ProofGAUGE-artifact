@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__triplet__realizeTripletIncl__event_01",
+  "task_id": "stalmarck__theories__Algorithm__triplet__realizeTripletIncl",
+  "title": "Equivalence for mutually included batches",
+  "intent": "Extend the inclusion contract to establish equivalent realization when each batch is included in the other.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Mutually included triplet lists are realized by exactly the same valuations.",
+  "changed_symbols": [
+    "realizeTripletIncl"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients comparing batches that differ in ordering or duplicates need realization equivalence."
+}

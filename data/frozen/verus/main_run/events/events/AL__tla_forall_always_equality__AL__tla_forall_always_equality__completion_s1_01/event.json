@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__tla_forall_always_equality__completion_s1_01",
+  "task": "AL__tla_forall_always_equality",
+  "task_file": "AL__tla_forall_always_equality.rs",
+  "title": "Lift pointwise predicate refinement through always and forall",
+  "intent": "Extend the distribution theorem to support a second family of temporal predicates. If each original predicate entails its corresponding replacement, guarantee that the original quantified always property entails always of the quantified replacements.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The original equality remains guaranteed; additionally, pointwise entailment from P(a) to Q(a) implies that forall a: always P(a) entails always (forall a: Q(a)).",
+  "affected_items": [
+    "tla_forall_always_equality"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often refine temporal requirements into weaker properties and need to reuse an existing quantified invariant to establish the refined family."
+}

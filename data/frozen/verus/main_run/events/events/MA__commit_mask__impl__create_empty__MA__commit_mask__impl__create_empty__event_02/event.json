@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__commit_mask__impl__create_empty__event_02",
+  "task": "MA__commit_mask__impl__create_empty",
+  "task_file": "MA__commit_mask__impl__create_empty.rs",
+  "title": "Reserve the first slot on reset",
+  "intent": "Change reset to reserve slot zero after clearing all words, and expose the backing words for callers that consume the bitmap.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Word zero is one, all remaining words are zero, and the logical set contains slot zero.",
+  "affected_items": [
+    "CommitMask::mask",
+    "CommitMask::create_empty"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A bitmap allocator may reserve slot zero as a sentinel while resetting the remaining slots."
+}

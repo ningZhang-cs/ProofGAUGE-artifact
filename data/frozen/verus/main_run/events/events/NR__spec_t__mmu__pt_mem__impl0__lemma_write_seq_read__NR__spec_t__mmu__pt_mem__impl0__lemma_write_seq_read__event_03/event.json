@@ -1,0 +1,14 @@
+{
+  "event_id": "NR__spec_t__mmu__pt_mem__impl0__lemma_write_seq_read__event_03",
+  "task": "NR__spec_t__mmu__pt_mem__impl0__lemma_write_seq_read",
+  "task_file": "NR__spec_t__mmu__pt_mem__impl0__lemma_write_seq_read.rs",
+  "title": "Allow earlier writes to the same address",
+  "intent": "Allow duplicate addresses before the selected write, provided no later write targets that address.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The last write to an address determines its final value, even if earlier writes targeted it.",
+  "affected_items": [
+    "PTMem::lemma_write_seq_read"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Batched updates commonly overwrite earlier entries, so global uniqueness is unnecessarily restrictive."
+}

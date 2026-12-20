@@ -1,0 +1,15 @@
+{
+  "event_id": "fourcolor__theories__gtree__has_matchP__event_04",
+  "task_id": "fourcolor__theories__gtree__has_matchP",
+  "title": "Store trace specifications as lists",
+  "intent": "Represent finite trace specifications as explicit lists and adapt the matching interface to list membership.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Matching reflects existence of a matching trace contained in the supplied list.",
+  "changed_symbols": [
+    "spec_ctree",
+    "has_match",
+    "has_matchP"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A matching API commonly evolves as callers need more explicit guarantees or a representation suited to their inputs."
+}

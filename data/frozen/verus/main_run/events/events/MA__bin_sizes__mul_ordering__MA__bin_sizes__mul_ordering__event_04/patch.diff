@@ -1,0 +1,36 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -1,17 +1,26 @@
+ use vstd::prelude::*;
+ 
+-
+ fn main() {}
+ 
+ verus! {
+ 
+-proof fn mul_ordering(x: nat, y: nat, z: nat)
++struct BinDimensions {
++    count: nat,
++    width: nat,
++    total: nat,
++}
++
++spec fn valid_dimensions(d: BinDimensions) -> bool {
++    d.total == d.count * d.width
++}
++
++proof fn mul_ordering(d: BinDimensions)
+     requires
+-        0 < x && 1 < y && 0 < z,
+-        x * y == z,
++        0 < d.count && 1 < d.width,
++        valid_dimensions(d),
+     ensures
+-        x < z,
++        d.count < d.total,
+ {
+ }
+ 
+-}
+\ No newline at end of file
++}

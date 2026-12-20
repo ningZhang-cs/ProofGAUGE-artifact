@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__tla_forall_a_p_leads_to_q_a_is_stable__event_03",
+  "task": "AL__tla_forall_a_p_leads_to_q_a_is_stable",
+  "task_file": "AL__tla_forall_a_p_leads_to_q_a_is_stable.rs",
+  "title": "Support an absent family key",
+  "intent": "Extend the rule to optional keys, including a fallback property when the key is absent.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The quantified leads-to family is stable for both present keys and the absent-key fallback.",
+  "affected_items": [
+    "optional_q",
+    "tla_forall_a_p_leads_to_q_a_is_stable"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Optional identifiers arise when a client has no selected resource, which must have an explicit temporal guarantee."
+}

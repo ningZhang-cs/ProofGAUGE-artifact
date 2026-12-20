@@ -1,0 +1,14 @@
+{
+  "event_id": "ext_lib__theories__Data__Prop__forall_impl__event_03",
+  "task_id": "ext_lib__theories__Data__Prop__forall_impl",
+  "title": "Support optional values",
+  "intent": "Extend universal transport to optional inputs, including a separate default proposition for the missing-value case.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Pointwise implication on present values and implication between defaults transport the lifted predicate over every option.",
+  "changed_symbols": [
+    "option_predicate",
+    "forall_impl"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Optional inputs add a missing-value boundary that cannot be covered by the original pointwise hypothesis alone."
+}

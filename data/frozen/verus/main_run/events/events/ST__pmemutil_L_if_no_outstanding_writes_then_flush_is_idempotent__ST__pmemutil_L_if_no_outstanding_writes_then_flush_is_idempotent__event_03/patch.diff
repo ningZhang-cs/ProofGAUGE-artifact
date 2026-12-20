@@ -1,0 +1,34 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -56,6 +56,15 @@
+         Self { regions: self.regions.map(|_pos, pm: PersistentMemoryRegionView| pm.flush()) }
+     }
+ 
++    pub open spec fn flush_prefix(self, end: int) -> Self {
++        Self { regions: self.regions.map(|pos: int, pm: PersistentMemoryRegionView|
++            if pos < end { pm.flush() } else { pm }) }
++    }
++
++    pub open spec fn no_outstanding_writes_in_prefix(self, end: int) -> bool {
++        forall|i: int| #![auto] 0 <= i < end ==> self[i].no_outstanding_writes()
++    }
++
+     pub open spec fn no_outstanding_writes(self) -> bool {
+         forall|i: int| #![auto] 0 <= i < self.len() ==> self[i].no_outstanding_writes()
+     }
+@@ -83,11 +92,13 @@
+ #[verifier::auto_ext_equal(assert, assert_by, ensures)]
+ pub proof fn lemma_if_no_outstanding_writes_then_flush_is_idempotent(
+     regions_view: PersistentMemoryRegionsView,
++    end: int,
+ )
+     requires
+-        regions_view.no_outstanding_writes(),
++        0 <= end <= regions_view.len(),
++        regions_view.no_outstanding_writes_in_prefix(end),
+     ensures
+-        regions_view.flush() == regions_view,
++        regions_view.flush_prefix(end) == regions_view,
+ {
+ }
+ 

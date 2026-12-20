@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -65,9 +65,11 @@
+ rewrite (Nat.mul_comm (S q')); exact Hle.
+ Qed.
+  
++Require Import Lia.
++
+ Theorem Qpositive_le_mult :
+- forall w w' w'' : Qpositive,
+- Qpositive_le w w' ->
+- Qpositive_le (Qpositive_mult w w'') (Qpositive_mult w' w'').
++ forall a b c d : Qpositive,
++ Qpositive_le a b -> Qpositive_le c d ->
++ Qpositive_le (Qpositive_mult a c) (Qpositive_mult b d).
+ Proof.
+ Admitted.

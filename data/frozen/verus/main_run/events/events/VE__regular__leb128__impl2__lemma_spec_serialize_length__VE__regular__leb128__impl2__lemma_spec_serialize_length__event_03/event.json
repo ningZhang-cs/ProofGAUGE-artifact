@@ -1,0 +1,16 @@
+{
+  "event_id": "VE__regular__leb128__impl2__lemma_spec_serialize_length__event_03",
+  "task": "VE__regular__leb128__impl2__lemma_spec_serialize_length",
+  "task_file": "VE__regular__leb128__impl2__lemma_spec_serialize_length.rs",
+  "title": "Support unsigned 128-bit values",
+  "intent": "Extend the unsigned LEB128 specification to the full u128 input range.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "All u128 values are supported and their encodings contain at most 19 bytes.",
+  "affected_items": [
+    "UInt",
+    "spec_serialize_helper",
+    "lemma_spec_serialize_length"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Formats increasingly need 128-bit counters and identifiers, including their largest values."
+}

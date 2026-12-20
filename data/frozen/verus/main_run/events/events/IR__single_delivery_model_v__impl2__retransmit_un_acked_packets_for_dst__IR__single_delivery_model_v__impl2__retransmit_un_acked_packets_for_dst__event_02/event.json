@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__single_delivery_model_v__impl2__retransmit_un_acked_packets_for_dst__event_02",
+  "task": "IR__single_delivery_model_v__impl2__retransmit_un_acked_packets_for_dst",
+  "task_file": "IR__single_delivery_model_v__impl2__retransmit_un_acked_packets_for_dst.rs",
+  "title": "Bound each retransmission batch",
+  "intent": "Allow callers to cap the number of queued packets retransmitted in one call.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "At most the requested number of queued packets are appended, starting at the front of the queue.",
+  "affected_items": [
+    "CSingleDelivery::retransmit_un_acked_packets_for_dst"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A sender can limit batch size to reduce bursts and share transmission capacity."
+}

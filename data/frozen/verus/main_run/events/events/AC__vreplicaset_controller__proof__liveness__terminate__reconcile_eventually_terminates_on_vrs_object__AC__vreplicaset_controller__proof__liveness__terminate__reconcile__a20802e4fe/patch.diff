@@ -1,0 +1,12 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -4785,6 +4785,9 @@
+         spec.entails(true_pred().leads_to(
+             lift_state(|s: ClusterState| !s.ongoing_reconciles(controller_id).contains_key(vrs.object_ref()))
+         )),
++        spec.entails(true_pred().leads_to(
++            lift_state(|s: ClusterState| !s.ongoing_reconciles(controller_id).contains_key(vrs.object_ref()) && Cluster::req_drop_disabled()(s))
++        )),
+ {
+ }
+ 

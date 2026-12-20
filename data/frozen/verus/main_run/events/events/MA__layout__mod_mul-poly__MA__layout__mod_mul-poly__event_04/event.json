@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__layout__mod_mul-poly__event_04",
+  "task": "MA__layout__mod_mul-poly",
+  "task_file": "MA__layout__mod_mul-poly.rs",
+  "title": "Represent divisibility with an explicit witness",
+  "intent": "Express divisibility through a multiple witness and update mod_mul to consume and produce that representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For a nonzero c, a witness that b is a multiple of c yields a witness that a * b is a multiple of c.",
+  "affected_items": [
+    "is_multiple_of",
+    "mod_mul"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Witness-based divisibility is useful to clients that construct or manipulate exact multiples directly."
+}

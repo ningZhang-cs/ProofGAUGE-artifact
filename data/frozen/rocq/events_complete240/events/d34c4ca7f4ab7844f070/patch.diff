@@ -1,0 +1,10 @@
+--- base_task.v
++++ changed_task.v
+@@ -54,6 +54,6 @@
+ 
+ (***  *)
+ 
+-Theorem prime_2 : forall p : nat, prime p -> p = 2 \/ Nat.Odd p.
++Theorem prime_2 : forall p : nat, prime p -> p = 2 \/ p mod 2 = 1.
+ Proof.
+ Admitted.

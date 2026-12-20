@@ -1,0 +1,13 @@
+{
+  "event_id": "sudoku__theories__Div__div_is_0__event_03",
+  "task_id": "sudoku__theories__Div__div_is_0",
+  "title": "Include division by zero in the zero-quotient guarantee",
+  "intent": "Extend the zero-quotient theorem to cover Coq natural-number division by zero as well as the existing strict bound.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The quotient is zero when the divisor is zero or the numerator is smaller than it.",
+  "changed_symbols": [
+    "div_is_0"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers using total natural-number division need a documented result for the zero-divisor boundary."
+}

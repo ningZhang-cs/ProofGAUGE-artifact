@@ -1,0 +1,17 @@
+--- a/base_task.v
++++ b/changed_task.v
+@@ -229,6 +229,11 @@
+  intros x y z t Hz Ht; field; split; trivial.
+ Defined.
+ 
+-Lemma Rplus_Rdiv:forall x y z t, z<>R0 -> t<>R0 -> (x/z + y/t = (x*t+y*z)/(z*t))%R.
+-Proof.
+-Admitted.
++Definition fraction_value (p : R * R) : R := fst p / snd p.
++Definition fraction_add (p q : R * R) : R * R :=
++  (fst p * snd q + fst q * snd p, snd p * snd q).
++
++Lemma Rplus_Rdiv : forall p q : R * R,
++  snd p <> 0 -> snd q <> 0 ->
++  fraction_value (fraction_add p q) = fraction_value p + fraction_value q.
++Proof. Admitted.

@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__implies_apply_with_always__completion_s1_01",
+  "task": "AL__implies_apply_with_always",
+  "task_file": "AL__implies_apply_with_always.rs",
+  "title": "Advance a trace cursor with a temporal guarantee",
+  "intent": "Add a checked cursor advance for trace processing and carry the always-implies guarantee to the resulting trace position. Return no position if the offset overflows.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A successful advance returns the sum of the cursor and step and establishes that q holds on every suffix from that position; an overflowing advance returns None.",
+  "affected_items": [
+    "implies_apply_with_always",
+    "advance_and_apply_with_always"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Trace consumers often seek forward by an offset and need both overflow-safe cursor arithmetic and preservation of temporal guarantees at the new position."
+}

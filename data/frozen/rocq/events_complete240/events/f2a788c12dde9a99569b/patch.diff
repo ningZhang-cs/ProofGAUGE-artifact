@@ -1,0 +1,30 @@
+--- base_task.v
++++ changed_task.v
+@@ -13,7 +13,7 @@
+ (* Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA *)
+ (* 02110-1301 USA                                                     *)
+ 
+-From Coq Require Import ZArithRing.
++From Coq Require Import ZArithRing Lia.
+ From QArithSternBrocot Require Export Qhomographic_sign.
+ From QArithSternBrocot Require Export Qquadratic_sign.
+ From QArithSternBrocot Require Export Qhomographic_sign_properties.
+@@ -173,9 +173,14 @@
+             | apply Zero_le_Qpos ].
+ Qed.
+ 
++Definition inside_square_1_classify (o1 o2 : Z) : option bool :=
++ if (Z.ltb 2 o1 && Z.ltb 2 o2)%bool then Some true
++ else if (Z.ltb o1 (-2) && Z.ltb o2 (-2))%bool then Some false
++ else None.
++
+ Lemma inside_square_1_inf :
+  forall o1 o2 : Z,
+- inside_square_1 o1 o2 ->
+- {(2 < o1)%Z /\ (2 < o2)%Z} + {(o1 < -2)%Z /\ (o2 < -2)%Z}.
+-Proof.
+-Admitted.
++ (inside_square_1_classify o1 o2 = Some true <-> (2 < o1 /\ 2 < o2)%Z) /\
++ (inside_square_1_classify o1 o2 = Some false <-> (o1 < -2 /\ o2 < -2)%Z) /\
++ (inside_square_1_classify o1 o2 = None <-> ~ inside_square_1 o1 o2).
++Proof. Admitted.

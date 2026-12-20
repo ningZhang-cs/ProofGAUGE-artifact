@@ -1,0 +1,17 @@
+{
+  "event_id": "AL__pack_conditions_to_spec__event_02",
+  "task": "AL__pack_conditions_to_spec",
+  "task_file": "AL__pack_conditions_to_spec.rs",
+  "title": "Gate progress on an inhibition flag",
+  "intent": "Add an executable condition gate that suppresses progress while blocked, and incorporate the same gate into the packing rule.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The gate returns true exactly when the request and condition hold and the inhibition flag is clear; the temporal rule packs a persistently enabled, unblocked gate.",
+  "affected_items": [
+    "condition_gate",
+    "gate_spec",
+    "gated",
+    "pack_conditions_to_spec"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A system may need to inhibit a previously enabled transition during maintenance."
+}

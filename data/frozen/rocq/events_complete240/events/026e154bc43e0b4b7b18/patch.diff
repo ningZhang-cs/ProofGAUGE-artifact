@@ -1,0 +1,31 @@
+--- base_task.v
++++ changed_task.v
+@@ -306,7 +306,8 @@
+ 
+   Variable (A : dfa char).
+   Hypothesis acc_L1 : dfa_lang A =p L1.
+-  Hypothesis dec_L2 : forall (q:A), decidable (exists2 y, L2 y & dfa_accept q y).
++  Variable suffixb : A -> bool.
++  Hypothesis suffixP : forall q, reflect (exists2 y, L2 y & dfa_accept q y) (suffixb q).
+ 
+   (** It would be better to not make the DFA explicit and require
+   decidabiliy of [(exists2 y, L2 y & L1 (x ++ y))] but that would
+@@ -316,14 +317,14 @@
+   Definition dfa_quot :=
+     {| dfa_s := dfa_s A;
+        dfa_trans := @dfa_trans _ A;
+-       dfa_fin := [set q | dec_L2 q] |}.
++       dfa_fin := [set q | suffixb q] |}.
+ 
+   Lemma dfa_quotP x : reflect (quotR x) (x \in dfa_lang dfa_quot).
+-  Proof using acc_L1.
++  Proof using acc_L1 suffixP.
+     apply: (iffP idP).
+-    - rewrite inE /dfa_accept inE. case/dec_eq => y inL2.
++    - rewrite inE /dfa_accept inE. case/(suffixP _) => y inL2.
+       rewrite /dfa_accept -delta_cat => H. exists y => //. by rewrite -acc_L1.
+-    - case => y y1 y2. rewrite inE /dfa_accept inE /= dec_eq.
++    - case => y y1 y2. rewrite inE /dfa_accept inE /=. apply/(suffixP _).
+       exists y => //. by rewrite /dfa_accept -delta_cat acc_L1.
+   Qed.
+ 

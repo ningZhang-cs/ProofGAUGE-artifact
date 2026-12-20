@@ -1,0 +1,17 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -6,10 +6,12 @@
+ verus! {
+ 
+ pub open spec fn pow2(i: int) -> nat
+-    decreases i
++    decreases if i < 0 { -i } else { i }
+ {
+-    if i <= 0 {
++    if i == 0 {
+         1
++    } else if i < 0 {
++        pow2(i + 1) * 2
+     } else {
+         pow2(i - 1) * 2
+     }

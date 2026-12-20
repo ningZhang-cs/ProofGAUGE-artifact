@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__InfiniteTypes__nat_infinite__event_03",
+  "task_id": "zorns_lemma__InfiniteTypes__nat_infinite",
+  "title": "Include the lower bound in infinite tails",
+  "intent": "Generalize natural-number infinitude to every inclusive lower-bounded tail, including the zero bound.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For any lower bound, the naturals at or above it form an infinite subtype.",
+  "changed_symbols": [
+    "nat_infinite"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Range APIs need to handle the inclusive starting point and zero without special exclusions."
+}

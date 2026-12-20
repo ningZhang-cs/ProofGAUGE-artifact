@@ -1,0 +1,14 @@
+{
+  "event_id": "math_classes__varieties__groups__decode_morphism_and_ops__event_02",
+  "task_id": "math_classes__varieties__groups__decode_morphism_and_ops",
+  "title": "Decode mapped products",
+  "intent": "Add a mapped-product helper for decoded operations and certify that it agrees with mapping a source product.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The helper multiplies the two mapped operands and agrees with the image of their product.",
+  "changed_symbols": [
+    "decoded_mapped_product",
+    "decode_morphism_and_ops"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A mapped-product helper gives callers an executable way to combine mapped operands and a law connecting it to the source operation."
+}

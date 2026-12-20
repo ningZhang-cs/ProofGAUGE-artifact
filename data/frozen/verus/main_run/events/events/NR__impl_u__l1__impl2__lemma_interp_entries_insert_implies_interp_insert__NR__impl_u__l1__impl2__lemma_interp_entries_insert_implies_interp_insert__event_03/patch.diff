@@ -1,0 +1,22 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -266,13 +266,14 @@
+     pub proof fn lemma_interp_entries_insert_implies_interp_insert(self, j: nat, base: nat, n: NodeEntry, pte: PTE)
+         requires
+             self.inv(),
+-            j < self.num_entries(),
+-            // !self.interp_aux(i).contains_key(base),
+-            self.update(j, n).inv(),
+-            self.entries[j as int].interp(self.entry_base(j)).insert(base, pte) == n.interp(self.entry_base(j))
++            j <= self.num_entries(),
++            j < self.num_entries() ==> self.update(j, n).inv(),
++            j < self.num_entries() ==> self.entries[j as int].interp(self.entry_base(j)).insert(base, pte) == n.interp(self.entry_base(j)),
+         ensures
+-            self.interp().insert(base, pte) == self.update(j, n).interp(),
++            j < self.num_entries() ==> self.interp().insert(base, pte) == self.update(j, n).interp(),
++            j == self.num_entries() ==> self.interp_aux(j) == Map::<nat, PTE>::empty(),
+     {
++
+     }
+ 
+ }

@@ -1,0 +1,39 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -2395,7 +2395,7 @@
+ 
+ pub open spec fn reconcile_done(state: VReplicaSetReconcileState) -> bool {
+     match state.reconcile_step {
+-        VReplicaSetRecStepView::Done => true,
++        VReplicaSetRecStepView::Done | VReplicaSetRecStepView::ZeroReplicasDone => true,
+         _ => false,
+     }
+ }
+@@ -2447,7 +2447,9 @@
+                         (error_state(state), None)
+                     } else {
+                         let desired_replicas = replicas;
+-                        if filtered_pods.len() == desired_replicas {
++                        if desired_replicas == 0 && filtered_pods.len() == 0 {
++                            (VReplicaSetReconcileState { reconcile_step: VReplicaSetRecStepView::ZeroReplicasDone, ..state }, None)
++                        } else if filtered_pods.len() == desired_replicas {
+                             let state_prime = VReplicaSetReconcileState {
+                                 reconcile_step: VReplicaSetRecStepView::Done,
+                                 ..state
+@@ -2696,6 +2698,7 @@
+ pub enum VReplicaSetRecStepView {
+     Init,
+     AfterListPods,
++    ZeroReplicasDone,
+     AfterCreatePod(nat),
+     AfterDeletePod(nat),
+     Done,
+@@ -4468,6 +4471,8 @@
+                 vrs.object_ref(),
+                 at_step_closure(VReplicaSetRecStepView::AfterListPods)
+             )))),
++        spec.entails(lift_state(at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::ZeroReplicasDone))
++            .leads_to(lift_state(|s: ClusterState| !s.ongoing_reconciles(controller_id).contains_key(vrs.object_ref())))),
+         // Once we get to "after create" or "after delete", we can reach reconcile_idle.
+         forall |n: nat| #![auto]
+             spec.entails(lift_state(at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::AfterCreatePod(n)))

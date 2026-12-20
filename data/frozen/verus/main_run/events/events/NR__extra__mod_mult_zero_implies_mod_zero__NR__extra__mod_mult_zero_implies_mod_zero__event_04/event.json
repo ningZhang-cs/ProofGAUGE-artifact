@@ -1,0 +1,15 @@
+{
+  "event_id": "NR__extra__mod_mult_zero_implies_mod_zero__event_04",
+  "task": "NR__extra__mod_mult_zero_implies_mod_zero",
+  "task_file": "NR__extra__mod_mult_zero_implies_mod_zero.rs",
+  "title": "Represent alignment with a block count",
+  "intent": "Represent alignment as a positive size and an existential number of whole blocks, and adapt the product-alignment lemma.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Product alignment represented by a block count implies first-factor alignment under the same positive-factor preconditions.",
+  "affected_items": [
+    "aligned",
+    "mod_mult_zero_implies_mod_zero"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A block-count representation lets specifications directly express decomposition into whole units."
+}

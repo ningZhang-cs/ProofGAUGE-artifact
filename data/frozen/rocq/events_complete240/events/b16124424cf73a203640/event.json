@@ -1,0 +1,18 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Q_denumerable__Q_is_denumerable__event_04",
+  "task_id": "qarith_stern_brocot__theories__Q_denumerable__Q_is_denumerable",
+  "title": "Factor rational enumeration through a sum view",
+  "intent": "Expose a sum-of-cases view of rationals and route the natural-number encoding through this representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The view converts back to the original rational and the view-based encoder and decoder are mutual inverses.",
+  "changed_symbols": [
+    "Q_is_denumerable",
+    "Q_view",
+    "Q_to_view",
+    "Q_of_view",
+    "Q_view_encode",
+    "Q_view_decode"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A sum view decouples client code from the original inductive representation."
+}

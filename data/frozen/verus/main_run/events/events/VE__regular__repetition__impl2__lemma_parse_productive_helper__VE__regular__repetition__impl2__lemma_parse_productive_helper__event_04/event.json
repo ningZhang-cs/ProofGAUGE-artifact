@@ -1,0 +1,17 @@
+{
+  "event_id": "VE__regular__repetition__impl2__lemma_parse_productive_helper__event_04",
+  "task": "VE__regular__repetition__impl2__lemma_parse_productive_helper",
+  "task_file": "VE__regular__repetition__impl2__lemma_parse_productive_helper.rs",
+  "title": "Name repetition parse result fields",
+  "intent": "Represent successful helper results with named consumed and values fields while preserving the public parser result.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The helper uses a named record and the public parser still returns the same tuple.",
+  "affected_items": [
+    "RepeatParse",
+    "RepeatN::spec_parse_helper",
+    "RepeatN::spec_parse",
+    "RepeatN::lemma_parse_productive_helper"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Named result fields make the internal parser result easier to extend and consume."
+}

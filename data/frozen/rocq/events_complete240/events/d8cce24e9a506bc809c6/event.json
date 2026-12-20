@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Constructive__Paire_sound_leftC__event_01",
+  "task_id": "zfc__Constructive__Paire_sound_leftC",
+  "title": "Congruence for both pair members",
+  "intent": "Generalize pair congruence to accept constructive equality for both members.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Constructively equal corresponding members yield constructively equal pairs.",
+  "changed_symbols": [
+    "Paire_sound_leftC"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients replacing both members can use a single congruence result."
+}

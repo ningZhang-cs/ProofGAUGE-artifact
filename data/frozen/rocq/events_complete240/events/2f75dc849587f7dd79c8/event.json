@@ -1,0 +1,15 @@
+{
+  "event_id": "coqeal__refinements__param__nat_Rxx__event_04",
+  "task_id": "coqeal__refinements__param__nat_Rxx",
+  "title": "Box natural-number values",
+  "intent": "Wrap natural-number values in a record and update the reflexivity contract to use the generated relation for the wrapper.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Every boxed natural is related to itself through its underlying natural value.",
+  "changed_symbols": [
+    "nat_box",
+    "nat_box_R",
+    "nat_Rxx"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A wrapper provides an abstraction boundary for natural-valued domain data."
+}

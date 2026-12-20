@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__shift_is_div__event_03",
+  "task": "MA__bin_sizes__shift_is_div",
+  "task_file": "MA__bin_sizes__shift_is_div.rs",
+  "title": "Support a full-width shift",
+  "intent": "Support a shift of 64 by defining its mathematical result as zero, without executing an invalid machine shift.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For shifts through 64 inclusive, the guarded result equals division by the corresponding power of two.",
+  "affected_items": [
+    "shift_is_div"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A full-width bin boundary occurs when all bits are discarded."
+}

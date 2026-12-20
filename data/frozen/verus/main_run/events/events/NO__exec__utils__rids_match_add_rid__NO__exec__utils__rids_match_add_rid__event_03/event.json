@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__exec__utils__rids_match_add_rid__event_03",
+  "task": "NO__exec__utils__rids_match_add_rid",
+  "task_file": "NO__exec__utils__rids_match_add_rid.rs",
+  "title": "Allow missing request observations",
+  "intent": "Support appending a missing observation as well as a present request; only a present request appends an ID.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The existing windows stay matched for both Some and None observations.",
+  "affected_items": [
+    "rids_match_add_rid"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Optional observations can be absent when a polling cycle finds no request."
+}

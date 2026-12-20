@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__true_pred_on_all_element_equal_to_pred_on_all_index__event_04",
+  "task": "AL__true_pred_on_all_element_equal_to_pred_on_all_index",
+  "task_file": "AL__true_pred_on_all_element_equal_to_pred_on_all_index.rs",
+  "title": "Represent membership through a set",
+  "intent": "Represent the collection of sequence elements as a set and state the universal property using set membership.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The property over the element set is equivalent to the property over all sequence indices, including when values repeat.",
+  "affected_items": [
+    "element_set",
+    "true_pred_on_all_element_equal_to_pred_on_all_index"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A set view supports clients that combine or compare collections while retaining the indexed sequence as the underlying data."
+}

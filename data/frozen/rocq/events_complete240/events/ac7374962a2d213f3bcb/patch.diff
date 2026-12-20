@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -241,6 +241,7 @@
+ Lemma gtree_mem_empty w : gtree_mem GtreeEmpty w = false.
+ Proof. by case: w. Qed.
+ 
+-Lemma gtree_sub_empty bs et : gtree_sub GtreeEmpty bs et = 0.
++Lemma gtree_sub_empty t bs et :
++  gtree_empty t || gtree_empty4 t -> gtree_sub t bs et = 0.
+ Proof.
+ Admitted.

@@ -1,0 +1,16 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__spec__spec_entails_all_invariants__completion_s2_01",
+  "task": "AC__vreplicaset_controller__proof__liveness__spec__spec_entails_all_invariants",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__spec__spec_entails_all_invariants.rs",
+  "title": "Clear cached pods on deletion and cover completed keys",
+  "intent": "When a deleting replica set finishes immediately, discard the cached pod list. Establish that every completed reconcile key has no pending request.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Deletion immediately completes reconciliation without retaining cached pods, and completed reconciles have no pending request for any object key.",
+  "affected_items": [
+    "reconcile_core",
+    "derived_invariants_since_beginning",
+    "spec_entails_all_invariants"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A deleting resource should release stale reconciliation state, and runtime consumers need the completion guarantee for every key."
+}

@@ -1,0 +1,59 @@
+--- base_task.v
++++ changed_task.v
+@@ -1,3 +1,4 @@
++Require Import Lia.
+ Set Implicit Arguments.
+ Require Export Coq.Program.Equality.
+ Require Import Dblib.DblibTactics.
+@@ -164,6 +165,22 @@
+ 
+ (* The typing judgement of System F. *)
+ 
++Fixpoint shift_env (x : nat) (E : env ty) : env ty :=
++  match E with
++  | nil => nil
++  | cons None E' => cons None (shift_env x E')
++  | cons (Some T) E' => cons (Some (shift x T)) (shift_env x E')
++  end.
++
++Transparent map.
++Lemma shift_env_map : forall x E, shift_env x E = map (shift x) E.
++Proof.
++  intros x E. induction E as [|[T|] E IH]; simpl; congruence.
++Qed.
++Opaque map.
++
++
++
+ Inductive j : env ty -> term -> ty -> Prop :=
+   | JVar:
+       forall E x T,
+@@ -180,7 +197,7 @@
+       j E (TApp t1 t2) T2
+   | JTyAbs:
+       forall E t T,
+-      j (map (shift 0) E) t T ->
++      j (shift_env 0 E) t T ->
+       j E (TTyAbs t) (TyForall T)
+   | JTyApp:
+       forall E t T U U',
+@@ -202,7 +219,7 @@
+   insert x U E = E' ->
+   j E' (shift x t) T.
+ Proof.
+-  induction 1; intros; subst; simpl_lift_goal; econstructor;
++  induction 1; intros; subst; repeat rewrite shift_env_map in *; simpl_lift_goal; econstructor; repeat rewrite shift_env_map in *;
+   eauto with lookup_insert insert_insert map_insert.
+ Qed.
+ 
+@@ -210,8 +227,7 @@
+   forall E t T,
+   j E t T ->
+   forall x E' T',
+-  map (shift x) E = E' ->
++  shift_env x E = E' ->
+   shift x T = T' ->
+   j E' t T'.
+-Proof.
+-Admitted.
++Proof. Admitted.

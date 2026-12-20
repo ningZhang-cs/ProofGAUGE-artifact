@@ -1,0 +1,19 @@
+--- base_task.v
++++ changed_task.v
+@@ -658,10 +658,11 @@
+ 
+ Hint Resolve defined_implies_below_length : lift_idx_hints.
+ 
+-(* The empty environment has zero length. *)
++(* Reset discards every slot of an existing environment. *)
++Definition reset A (_ : env A) : env A := empty A.
+ 
+ Lemma length_empty:
+-  forall A k,
+-  length (@empty A) <= k.
+-Proof.
+-Admitted.
++  forall A (e : env A),
++  length (reset e) = 0 /\
++  forall x, lookup x (reset e) = None.
++Proof. Admitted.

@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__lemma_div_by_multiple__event_02",
+  "task": "MA__bin_sizes__lemma_div_by_multiple",
+  "task_file": "MA__bin_sizes__lemma_div_by_multiple.rs",
+  "title": "Calculate a bin count from a bounded total",
+  "intent": "Turn the mathematical lemma into an executable bin-count calculation for machine-sized inputs, requiring the total to fit in u64.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The function computes the product and divides it by the width, returning the original bin count without overflow.",
+  "affected_items": [
+    "lemma_div_by_multiple"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A bin-size calculation can move from a proof-only identity into executable size handling where overflow must be ruled out."
+}

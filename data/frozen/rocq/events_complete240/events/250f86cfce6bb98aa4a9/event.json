@@ -1,0 +1,17 @@
+{
+  "event_id": "dblib__src__DemoExplicitSystemF__type_weakening__event_02",
+  "task_id": "dblib__src__DemoExplicitSystemF__type_weakening",
+  "title": "Typing and reduction for local bindings",
+  "intent": "Add a local let binding with beta reduction and extend type weakening to the new typing rule.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Weakening preserves typing for let expressions, including their bound bodies.",
+  "changed_symbols": [
+    "term",
+    "traverse_term",
+    "red",
+    "j",
+    "type_weakening"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A typing development needs this evolution to support client programs and reusable metatheory."
+}

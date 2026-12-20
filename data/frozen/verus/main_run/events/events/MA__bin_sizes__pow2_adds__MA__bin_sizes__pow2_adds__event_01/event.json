@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__pow2_adds__event_01",
+  "task": "MA__bin_sizes__pow2_adds",
+  "task_file": "MA__bin_sizes__pow2_adds.rs",
+  "title": "Strengthen the addition lemma with a lower bound",
+  "intent": "Guarantee that adding a nonnegative exponent never decreases the resulting power.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The product identity holds and the power at the sum is at least the power at the first exponent.",
+  "affected_items": [
+    "pow2_adds"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients comparing size-class capacities need a monotonic lower bound alongside the product identity."
+}

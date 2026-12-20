@@ -1,0 +1,14 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qpositive_order__Qpositive_le_mult__event_02",
+  "task_id": "qarith_stern_brocot__theories__Qpositive_order__Qpositive_le_mult",
+  "title": "Offset inputs before scaling",
+  "intent": "Change scaling to add one to the input before multiplying, and preserve its ordering guarantee.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable offset-scaling operation maps ordered inputs to ordered outputs.",
+  "changed_symbols": [
+    "Qpositive_le_mult",
+    "Qpositive_offset_mult"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A scaling pipeline can introduce a fixed positive offset to represent shifted quantities while retaining its ordering contract."
+}

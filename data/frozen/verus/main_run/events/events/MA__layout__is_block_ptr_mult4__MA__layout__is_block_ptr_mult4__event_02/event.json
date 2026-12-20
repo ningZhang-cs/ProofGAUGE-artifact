@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__layout__is_block_ptr_mult4__event_02",
+  "task": "MA__layout__is_block_ptr_mult4",
+  "task_file": "MA__layout__is_block_ptr_mult4.rs",
+  "title": "Return a runtime alignment check",
+  "intent": "Turn the proof-only entry point into an executable alignment check that returns whether the pointer is four-byte aligned, while retaining the valid-block precondition.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable function returns true for every valid block pointer and its result matches the runtime address modulus check.",
+  "affected_items": [
+    "is_block_ptr_mult4"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Runtime allocator diagnostics can use a boolean alignment check while verification guarantees that valid blocks pass it."
+}

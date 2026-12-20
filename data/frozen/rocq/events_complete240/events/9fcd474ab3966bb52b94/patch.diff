@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -140,7 +140,12 @@
+     by apply/neighborP; exists z1; exists z2; rewrite (mem_bigcup y1) ?(mem_bigcup y2).
+ Qed.
+ 
+-Lemma minor_map_comp (G H K : sgraph) (f : G -> option H) (g : H -> option K) :
+-  minor_map f -> minor_map g -> minor_map (obind g \o f).
++Definition compose_minor_maps (G H K : sgraph) (f : G -> option H)
++    (g : H -> option K) (fallback : option H) (x : G) : option K :=
++  match f x with Some y => g y | None => obind g fallback end.
++
++Lemma minor_map_comp (G H K : sgraph) (f : G -> option H) (g : H -> option K) (fallback : option H) :
++  obind g fallback = None -> minor_map f -> minor_map g ->
++  minor_map (compose_minor_maps f g fallback).
+ Proof.
+ Admitted.

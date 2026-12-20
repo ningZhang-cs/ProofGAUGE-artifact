@@ -1,0 +1,31 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -16,13 +16,23 @@
+ { unimplemented!()}
+ 
+ 
+-pub proof fn filtered_size_is_one_means_only_one_such_value<V>(m: Multiset<V>, f: spec_fn(V) -> bool)
++pub open spec fn keep_value(value: u64, excluded: u64) -> bool {
++    value != excluded
++}
++
++pub fn keep_unless_excluded(value: u64, excluded: u64) -> (keep: bool)
++    ensures keep == keep_value(value, excluded)
++{
++    value != excluded
++}
++
++pub proof fn filtered_size_is_one_means_only_one_such_value(m: Multiset<u64>, f: spec_fn(u64) -> bool, excluded: u64)
+     ensures
+-        (m.filter(f).len() == 1) == {
+-            &&& exists |v| #[trigger] m.contains(v) && f(v)
+-            &&& forall |v| #[trigger] m.contains(v) && f(v) ==> {
++        (m.filter(|v: u64| f(v) && keep_value(v, excluded)).len() == 1) == {
++            &&& exists |v| #[trigger] m.contains(v) && (f(v) && keep_value(v, excluded))
++            &&& forall |v| #[trigger] m.contains(v) && (f(v) && keep_value(v, excluded)) ==> {
+                 &&& m.count(v) == 1
+-                &&& forall |u: V| #[trigger] m.contains(u) && f(u) ==> u == v
++                &&& forall |u: u64| #[trigger] m.contains(u) && (f(u) && keep_value(u, excluded)) ==> u == v
+             }
+         }
+ {

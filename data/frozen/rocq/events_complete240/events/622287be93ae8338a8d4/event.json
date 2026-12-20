@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__Factorial_bis__lt_factorial_O__event_01",
+  "task_id": "bertrand__theories__Factorial_bis__lt_factorial_O",
+  "title": "Expose the factorial lower bound",
+  "intent": "Strengthen the factorial contract so clients can use both positivity and the fact that each input is bounded by its factorial.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For every natural n, factorial n is positive and at least n.",
+  "changed_symbols": [
+    "lt_factorial_O"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A stronger lower bound lets downstream arithmetic proofs reuse a single factorial contract."
+}

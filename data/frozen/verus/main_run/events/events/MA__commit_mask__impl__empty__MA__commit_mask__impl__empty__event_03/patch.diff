@@ -1,0 +1,43 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -28,6 +28,7 @@
+ 	}
+ 
+ pub struct CommitMask {
++    active_bits: usize,
+     mask: [usize; 8],     // size = COMMIT_MASK_FIELD_COUNT
+ }
+ 
+@@ -35,7 +36,7 @@
+ 
+     pub closed spec fn view(&self) -> Set<int> {
+         Set::new(|t: (int, usize)|
+-                 0 <= t.0 < 8 && t.1 < 64
++                 0 <= t.0 < 8 && t.1 < 64 && t.0 * 64 + t.1 < self.active_bits
+                  && is_bit_set(self.mask[t.0], t.1)
+         ).map(|t: (int, usize)| t.0 * 64 + t.1)
+     }
+@@ -51,16 +52,19 @@
+             &&& a * 64 + b == i
+             &&& is_bit_set(self.mask[a], b)
+         }),
+-        forall|a: int, b: usize| 0 <= a < 8 && b < 64 && is_bit_set(self.mask[a], b)
++        forall|a: int, b: usize| 0 <= a < 8 && b < 64 && a * 64 + b < self.active_bits && is_bit_set(self.mask[a], b)
+             ==> #[trigger] self@.contains(a * 64 + b),
+ 	{
+ 		unimplemented!()
+ 	}
+ 
+-    pub fn empty() -> (cm: CommitMask)
+-        ensures cm@ == Set::<int>::empty()
++    pub closed spec fn capacity(&self) -> usize { self.active_bits }
++
++    pub fn empty(active_bits: usize) -> (cm: CommitMask)
++        requires active_bits <= 512
++        ensures cm@ == Set::<int>::empty(), cm.capacity() == active_bits
+     {
+-        let res = CommitMask { mask: [ 0, 0, 0, 0, 0, 0, 0, 0 ] };
++        let res = CommitMask { active_bits, mask: [ 0, 0, 0, 0, 0, 0, 0, 0 ] };
+         res
+     }
+ }

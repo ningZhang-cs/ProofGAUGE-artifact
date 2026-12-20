@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__Factorial_bis__lt_factorial_O__event_02",
+  "task_id": "bertrand__theories__Factorial_bis__lt_factorial_O",
+  "title": "Compute the successor factorial",
+  "intent": "Change factorial to compute the product through n + 1, as required by a zero-based indexing client, and retain its positivity guarantee.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For every n, factorial n computes (n + 1)! and is positive.",
+  "changed_symbols": [
+    "factorial",
+    "lt_factorial_O"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Zero-based product ranges arise when indexing successive combinatorial quantities."
+}

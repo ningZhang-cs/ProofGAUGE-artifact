@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__verus_extra__lemma_seq_fold_left_sum_le__event_01",
+  "task": "IR__verus_extra__lemma_seq_fold_left_sum_le",
+  "task_file": "IR__verus_extra__lemma_seq_fold_left_sum_le.rs",
+  "title": "Add a lower bound to the fold contract",
+  "intent": "Require a per-element lower bound as well as the existing upper bound, and guarantee both bounds on the folded sum.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The folded sum lies between init + len * low and init + len * high.",
+  "affected_items": [
+    "lemma_seq_fold_left_sum_le"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Consumers often need both minimum and maximum totals to reason about resource budgets."
+}

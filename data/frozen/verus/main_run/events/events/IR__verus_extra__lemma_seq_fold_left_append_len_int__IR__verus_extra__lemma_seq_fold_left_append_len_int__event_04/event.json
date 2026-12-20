@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__verus_extra__lemma_seq_fold_left_append_len_int__event_04",
+  "task": "IR__verus_extra__lemma_seq_fold_left_append_len_int",
+  "task_file": "IR__verus_extra__lemma_seq_fold_left_append_len_int.rs",
+  "title": "Name the recursive expanded length",
+  "intent": "Replace the numeric fold in the public length specification with a recursive expanded-length model.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The concatenated result length equals the prefix length plus the recursively computed total chunk length.",
+  "affected_items": [
+    "expanded_len",
+    "lemma_seq_fold_left_append_len_int"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A named length model can be reused by specifications without exposing fold mechanics."
+}

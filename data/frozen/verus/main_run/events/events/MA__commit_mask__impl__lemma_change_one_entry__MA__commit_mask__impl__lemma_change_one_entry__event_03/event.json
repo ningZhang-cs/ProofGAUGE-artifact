@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__impl__lemma_change_one_entry__event_03",
+  "task": "MA__commit_mask__impl__lemma_change_one_entry",
+  "task_file": "MA__commit_mask__impl__lemma_change_one_entry.rs",
+  "title": "Support the end-of-mask sentinel",
+  "intent": "Allow index 8 to represent an update past the final mask entry, with no change to the mask view.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Indices 0 through 7 retain the original update contract; index 8 requires all entries to match and preserves the view.",
+  "affected_items": [
+    "CommitMask::lemma_change_one_entry"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Commit masks evolve as their callers and supported platforms change; the specification must continue to describe the actual bit positions."
+}

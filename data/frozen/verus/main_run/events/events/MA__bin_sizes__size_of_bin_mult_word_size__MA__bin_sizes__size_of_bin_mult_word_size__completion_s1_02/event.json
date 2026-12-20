@@ -1,0 +1,16 @@
+{
+  "event_id": "MA__bin_sizes__size_of_bin_mult_word_size__completion_s1_02",
+  "task": "MA__bin_sizes__size_of_bin_mult_word_size",
+  "task_file": "MA__bin_sizes__size_of_bin_mult_word_size.rs",
+  "title": "Expose a revised huge-bucket byte limit",
+  "intent": "Change the finite huge-bucket limit to 524288 machine words and expose it through an executable byte-size function. Keep the abstract bucket size and executable result consistent and word-aligned.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The huge bucket has a finite representative size of 4194304 bytes, and huge_bin_size_bytes returns that same value; all bin sizes remain multiples of eight.",
+  "affected_items": [
+    "size_of_bin",
+    "size_of_bin_mult_word_size",
+    "huge_bin_size_bytes"
+  ],
+  "difficulty": "small",
+  "why_realistic": "An allocator may revise a boundary when coordinating the maximum medium allocation size and expose the limit to runtime callers."
+}

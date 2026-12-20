@@ -1,0 +1,14 @@
+{
+  "event_id": "NR__definitions_u__impl2__entry_base__event_02",
+  "task": "NR__definitions_u__impl2__entry_base",
+  "task_file": "NR__definitions_u__impl2__entry_base.rs",
+  "title": "Return the next entry boundary",
+  "intent": "Return the end boundary of the indexed entry for valid entry indices.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The result is base plus (idx + 1) times the layer entry size.",
+  "affected_items": [
+    "ArchExec::entry_base"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Range walkers often need the exclusive end of an entry."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Constructive__Union_soundC__event_02",
+  "task_id": "zfc__Constructive__Union_soundC",
+  "title": "Include the source set in the union result",
+  "intent": "Introduce a closure operation that includes the source set itself alongside its union, and establish congruence for that operation.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Equivalent inputs produce equivalent sets containing both the original input and its union.",
+  "changed_symbols": [
+    "Union_with_source",
+    "Union_soundC"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A client may need a bundle containing both the input family and its union."
+}

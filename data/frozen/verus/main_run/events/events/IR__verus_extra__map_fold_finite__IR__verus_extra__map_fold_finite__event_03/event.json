@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__verus_extra__map_fold_finite__event_03",
+  "task": "IR__verus_extra__map_fold_finite",
+  "task_file": "IR__verus_extra__map_fold_finite.rs",
+  "title": "Support infinite input sets",
+  "intent": "Make the mapped-set finiteness guarantee apply to infinite sets as well, documenting the existing empty fallback.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The mapped set is finite for every input, and is empty for an infinite input.",
+  "affected_items": [
+    "map_fold",
+    "map_fold_finite"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers with symbolic sets may not know finiteness and need a total, documented fallback."
+}

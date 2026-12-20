@@ -1,0 +1,31 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -4410,20 +4410,20 @@
+     )
+ }
+ 
+-pub open spec fn after_create_pod_rank(controller_id: int, vrs: VReplicaSetView, diff: nat) -> StatePred<ClusterState> {
++pub open spec fn after_pod_operation_rank(controller_id: int, vrs: VReplicaSetView, step: VReplicaSetRecStepView) -> StatePred<ClusterState> {
+     |s: ClusterState| {
+-        ||| at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::AfterCreatePod(diff))(s)
+-        // There may have been an error as well.
++        ||| at_step_state_pred(controller_id, vrs, step)(s)
+         ||| at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::Error)(s)
++        ||| at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::Done)(s)
+     }
+ }
+ 
++pub open spec fn after_create_pod_rank(controller_id: int, vrs: VReplicaSetView, diff: nat) -> StatePred<ClusterState> {
++    after_pod_operation_rank(controller_id, vrs, VReplicaSetRecStepView::AfterCreatePod(diff))
++}
++
+ pub open spec fn after_delete_pod_rank(controller_id: int, vrs: VReplicaSetView, diff: nat) -> StatePred<ClusterState> {
+-    |s: ClusterState| {
+-        ||| at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::AfterDeletePod(diff))(s)
+-        // There may have been an error as well.
+-        ||| at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::Error)(s)
+-    }
++    after_pod_operation_rank(controller_id, vrs, VReplicaSetRecStepView::AfterDeletePod(diff))
+ }
+ 
+ 	#[verifier::external_body]

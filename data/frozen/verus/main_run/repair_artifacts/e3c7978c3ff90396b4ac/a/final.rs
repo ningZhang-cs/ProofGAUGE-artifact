@@ -1,0 +1,42 @@
+use vstd::prelude::*;
+
+fn main() {}
+
+verus!{
+
+// File: spec/utils.rs
+pub open spec fn map_new_rec<V>(dom: nat, val: V) -> Map<nat, V>
+    decreases dom,
+    when dom >= 0
+{
+    if dom == 0 {
+        Map::empty()
+    } else {
+        map_new_rec((dom - 1) as nat, val).insert((dom - 1) as nat, val)
+    }
+}
+
+pub proof fn map_new_rec_dom_finite<V>(dom: nat, val: V)
+    ensures
+        map_new_rec(dom, val).dom().finite(),
+        forall|n: nat| n < dom <==> map_new_rec(dom, val).contains_key(n),
+        forall|n|
+            (#[trigger] map_new_rec(dom, val).contains_key(n)) ==> map_new_rec(dom, val)[n] == val,
+{
+    map_new_rec_dom_finite_helper(dom, val);
+}
+
+proof fn map_new_rec_dom_finite_helper<V>(dom: nat, val: V)
+    ensures
+        map_new_rec(dom, val).dom().finite(),
+        forall|n: nat| n < dom <==> map_new_rec(dom, val).contains_key(n),
+        forall|n| (#[trigger] map_new_rec(dom, val).contains_key(n)) ==> map_new_rec(dom, val)[n] == val,
+    decreases dom,
+{
+    if dom > 0 {
+        map_new_rec_dom_finite_helper((dom - 1) as nat, val);
+    }
+}
+
+
+}

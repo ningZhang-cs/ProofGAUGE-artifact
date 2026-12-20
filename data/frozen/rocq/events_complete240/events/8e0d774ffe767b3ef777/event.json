@@ -1,0 +1,14 @@
+{
+  "event_id": "dblib__src__Environments__length_empty__event_04",
+  "task_id": "dblib__src__Environments__length_empty",
+  "title": "Measure environment slots through fold",
+  "intent": "Introduce a fold-based slot count and expose its relationship to list length, including for the empty environment.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The fold-based size is zero for empty and agrees with list length for every environment.",
+  "changed_symbols": [
+    "env_size",
+    "length_empty"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Using the existing environment fold provides an abstract size operation for clients migrating away from direct list access."
+}

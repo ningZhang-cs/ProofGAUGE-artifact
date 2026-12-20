@@ -1,0 +1,13 @@
+{
+  "event_id": "dblib__src__DeBruijn__subst_idx_identity__event_03",
+  "task_id": "dblib__src__DeBruijn__subst_idx_identity",
+  "title": "Specify substitution at the outermost index",
+  "intent": "Expose the complete zero-binder substitution behavior, including the successor boundary.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "At binder zero, index zero is replaced and each successor index is decremented.",
+  "changed_symbols": [
+    "subst_idx_identity"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Outermost substitution is a common reduction step and benefits from an explicit zero/successor specification."
+}

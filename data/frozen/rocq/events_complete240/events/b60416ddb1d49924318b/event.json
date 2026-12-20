@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__Rex__polr_test2__event_03",
+  "task_id": "poltac__Rex__polr_test2",
+  "title": "Allow zero scale and equal endpoints",
+  "intent": "Extend the inequality to cover a zero multiplier and equality in the input comparison.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The reversed inequality holds non-strictly when the multiplier is nonpositive and the input comparison is non-strict.",
+  "changed_symbols": [
+    "polr_test2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Real-number APIs commonly need to include equality and zero as valid boundary inputs."
+}

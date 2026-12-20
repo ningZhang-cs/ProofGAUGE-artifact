@@ -1,0 +1,22 @@
+--- base_task.v
++++ changed_task.v
+@@ -255,8 +255,15 @@
+ 
+ #[export] Hint Resolve interMemInR : stalmarck.
+ 
++(** None denotes an unconstrained left input. *)
++Definition interStateOptional (S1 : option State) (S2 : State) : State :=
++  match S1 with
++  | None => S2
++  | Some st => interState st S2
++  end.
++
+ Theorem interMemEqStateRz :
+- forall (S1 S2 : State) (a b : rZ),
+- eqStateRz S1 a b -> eqStateRz S2 a b -> eqStateRz (interState S1 S2) a b.
+-Proof.
+-Admitted.
++ forall (S1 : option State) (S2 : State) (a b : rZ),
++ (match S1 with None => True | Some st => eqStateRz st a b end) ->
++ eqStateRz S2 a b -> eqStateRz (interStateOptional S1 S2) a b.
++Proof. Admitted.

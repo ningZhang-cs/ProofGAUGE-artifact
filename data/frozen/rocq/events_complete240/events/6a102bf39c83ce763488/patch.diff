@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -702,7 +702,6 @@
+ 
+ Definition Leq X Y := All1 (succ Y.+1 0 --> Less X.+1 0).
+ 
+-Lemma sat_leq I X x Y y : I X =i [:: x] -> I Y =i [:: y] ->
+-  I |= Leq X Y <-> x <= y.
+-Proof.
+-Admitted.
++Lemma sat_leq I X Y : I Y =i pred0 ->
++  (I |= Leq X Y <-> I X =i pred0).
++Proof. Admitted.

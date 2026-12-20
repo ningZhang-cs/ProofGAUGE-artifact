@@ -1,0 +1,33 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -18,6 +18,7 @@
+     #[verifier::external_body]
+     exec fn deserialize(data: &Vec<u8>, start: usize) -> (res: Option<(Self, usize)>)
+         ensures
++            match res { Some((_, end)) => start < end, None => true },
+             match res {
+                 Some((x, end)) => {
+                     &&& x.is_marshalable()
+@@ -141,6 +142,22 @@
+         }
+         let end = start + 8;
+         let v = u64_from_le_bytes(slice_subrange(data.as_slice(), start, end));
++        let encoded = u64_to_le_bytes(v);
++        let mut i: usize = 0;
++        while i < 8
++            invariant
++                i <= 8,
++                encoded@ == spec_u64_to_le_bytes(v),
++                encoded@.len() == 8,
++                start + 8 <= data.len(),
++                forall|j: int| 0 <= j < i ==> encoded@[j] == data@[start as int + j],
++            decreases 8 - i,
++        {
++            if encoded[i] != data[start + i] {
++                return None;
++            }
++            i = i + 1;
++        }
+         let ret = Some((v, end));
+         ret
+     }

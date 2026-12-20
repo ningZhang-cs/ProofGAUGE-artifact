@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -64,6 +64,5 @@
+ 
+ 
+ Theorem IN_Class_succ_or :
+- forall E E' : Ens, IN E' (Class_succ E) -> EQ E E' \/ IN E' E.
+-Proof.
+-Admitted.
++ forall E E' : Ens, EQ (Class_succ E) E' \/ IN E' (Class_succ E) -> EQ (Class_succ E) E' \/ EQ E E' \/ IN E' E.
++Proof. Admitted.

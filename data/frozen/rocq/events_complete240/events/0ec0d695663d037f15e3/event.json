@@ -1,0 +1,14 @@
+{
+  "event_id": "sudoku__theories__OrderedList__test_exact__event_04",
+  "task_id": "sudoku__theories__OrderedList__test_exact",
+  "title": "Expose standard comparison values",
+  "intent": "Offer the existing comparator through Coq’s standard comparison type for interoperability.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The standard comparison result is Eq exactly when the inputs are equal.",
+  "changed_symbols": [
+    "test_comparison",
+    "test_exact"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A comparator API evolves as clients need stronger guarantees and interoperable handling of values."
+}

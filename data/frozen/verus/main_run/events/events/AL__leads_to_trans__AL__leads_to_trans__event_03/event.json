@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__leads_to_trans__event_03",
+  "task": "AL__leads_to_trans",
+  "task_file": "AL__leads_to_trans.rs",
+  "title": "Allow immediate completion without an intermediate phase",
+  "intent": "Allow progress to complete immediately whenever the goal already holds at every starting state, even if no intermediate phase is guaranteed.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Transitivity holds either for a two-stage path or for direct zero-delay completion.",
+  "affected_items": [
+    "leads_to_trans"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A workflow may already be complete when a request arrives, without ever entering its usual intermediate phase."
+}

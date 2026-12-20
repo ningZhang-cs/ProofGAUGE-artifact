@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -66,8 +66,8 @@
+     version: LogIdx,
+ )
+     requires
+-        forall|i| 0 <= i < version ==> a.contains_key(i),
+-        forall|i| 0 <= i < version ==> a[i] == b[i],
++        forall|i| 0 <= i < version ==> a.contains_key(i) && b.contains_key(i),
++        forall|i| 0 <= i < version ==> a[i].op == b[i].op,
+     ensures
+         compute_nrstate_at_version(a, version) == compute_nrstate_at_version(b, version),
+ {

@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__layout__impl__align_down__event_03",
+  "task": "MA__layout__impl__align_down",
+  "task_file": "MA__layout__impl__align_down.rs",
+  "title": "Treat zero alignment as no rounding",
+  "intent": "Allow an alignment of zero and return the input unchanged in that case. Preserve the existing alignment behavior for nonzero alignment.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For y == 0 the result is x; for y > 0 all original alignment guarantees hold.",
+  "affected_items": [
+    "align_down"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A zero alignment can naturally represent an optional or disabled alignment constraint."
+}

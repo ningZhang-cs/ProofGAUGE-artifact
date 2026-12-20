@@ -1,0 +1,15 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qpositive_sub__Qpositive_sub_simpl_r__event_04",
+  "task_id": "qarith_stern_brocot__theories__Qpositive_sub__Qpositive_sub_simpl_r",
+  "title": "Store subtraction with its base",
+  "intent": "Package each positive residual with its subtrahend, preserving cancellation for the new result representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Equality of packaged differences with a common base implies equality of valid minuends.",
+  "changed_symbols": [
+    "Qpositive_difference",
+    "Qpositive_sub_pack",
+    "Qpositive_sub_simpl_r"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients maintaining positive rational arithmetic need this interface and its stated guarantees."
+}

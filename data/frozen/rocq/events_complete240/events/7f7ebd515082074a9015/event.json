@@ -1,0 +1,14 @@
+{
+  "event_id": "poltac__Rex__polr_test2__event_04",
+  "task_id": "poltac__Rex__polr_test2",
+  "title": "Package scaling inputs in a record",
+  "intent": "Group the related input values into a record and state the same scaling guarantee over its fields.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Every input record satisfying the original premises satisfies the original strict inequality.",
+  "changed_symbols": [
+    "scaling_inputs",
+    "polr_test2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A record makes related values easier to pass through a larger numerical API."
+}

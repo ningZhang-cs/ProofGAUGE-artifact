@@ -1,0 +1,15 @@
+{
+  "event_id": "ext_lib__theories__Data__SumN__asNth__event_03",
+  "task_id": "ext_lib__theories__Data__SumN__asNth",
+  "title": "Allow projection from an absent entry",
+  "intent": "Allow asNth and OutOf to accept an optional entry, returning None when no entry is present.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Absent entries return None and matching present entries still return their value.",
+  "changed_symbols": [
+    "asNth",
+    "OutOf",
+    "asNth'_get_lookup"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients of a typed heterogeneous union need a stable interface as their data and error-handling requirements evolve."
+}

@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -19,6 +19,11 @@
+                                          Laurent.Thery@inria.fr (2002)
+   *********************************************************************)
+ 
+-Theorem Contradict1 : forall a b : Prop, b -> (a -> ~ b) -> ~ a.
++Definition conflict_check (a b : bool) : bool :=
++  if a then b else false.
++
++Theorem Contradict1 : forall a b : bool,
++  b = true -> (a = true -> b = false) ->
++  conflict_check a b = false.
+ Proof.
+ Admitted.

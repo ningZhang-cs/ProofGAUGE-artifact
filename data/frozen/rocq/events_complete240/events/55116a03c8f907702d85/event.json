@@ -1,0 +1,14 @@
+{
+  "event_id": "graph_theory__theories__core__cp_minor__igraph_K4F_add_node__event_02",
+  "task_id": "graph_theory__theories__core__cp_minor__igraph_K4F_add_node",
+  "title": "Make interval closure optional",
+  "intent": "Add a flag controlling whether the interval endpoints are joined, while retaining K4-freeness for either graph.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The selected interval graph is K4-free for both flag values.",
+  "changed_symbols": [
+    "igraph_K4F_add_node",
+    "interval_with_closure"
+  ],
+  "difficulty": "small",
+  "why_realistic": "An extraction pipeline may need the unmodified interval as well as its edge closure."
+}

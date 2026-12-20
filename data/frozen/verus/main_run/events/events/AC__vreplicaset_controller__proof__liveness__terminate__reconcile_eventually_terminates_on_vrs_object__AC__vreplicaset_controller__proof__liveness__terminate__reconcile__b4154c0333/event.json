@@ -1,0 +1,16 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__terminate__reconcile_eventually_terminates_on_vrs_object__event_04",
+  "task": "AC__vreplicaset_controller__proof__liveness__terminate__reconcile_eventually_terminates_on_vrs_object",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__terminate__reconcile_eventually_terminates_on_vrs_object.rs",
+  "title": "Use signed differences for progress ranks",
+  "intent": "Represent progress-rank inputs as signed differences and guard negative values.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Nonnegative ranks describe the same create/delete steps; negative ranks describe only the Error case, and termination remains established.",
+  "affected_items": [
+    "after_create_pod_rank",
+    "after_delete_pod_rank",
+    "reconcile_eventually_terminates_on_vrs_object"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Signed differences align rank predicates with replica-count subtraction while explicitly handling negative values."
+}

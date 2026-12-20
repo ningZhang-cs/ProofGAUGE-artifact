@@ -1,0 +1,14 @@
+{
+  "event_id": "poltac__Zex__pols_test5__event_02",
+  "task_id": "poltac__Zex__pols_test5",
+  "title": "Add an executable balance check",
+  "intent": "Provide a Boolean check for the balance residual and characterize its successful result using the rearranged equation.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The check returns true exactly when the rearranged balance equation holds.",
+  "changed_symbols": [
+    "balance_check",
+    "pols_test5"
+  ],
+  "difficulty": "small",
+  "why_realistic": "An executable Boolean guard is useful when checking balances in a computation."
+}

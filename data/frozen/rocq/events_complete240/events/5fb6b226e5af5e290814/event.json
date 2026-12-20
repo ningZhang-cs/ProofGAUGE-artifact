@@ -1,0 +1,14 @@
+{
+  "event_id": "ext_lib__theories__Data__Prop__impl_True_iff__event_02",
+  "task_id": "ext_lib__theories__Data__Prop__impl_True_iff",
+  "title": "Support a configurable requirement",
+  "intent": "Make the requirement conditional on a Boolean flag, with a disabled requirement imposing no obligation. Update the implication equivalence to expose the enabled case.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The guarded requirement holds exactly when P follows from the flag being true; a false flag always satisfies it.",
+  "changed_symbols": [
+    "guarded_requirement",
+    "impl_True_iff"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Configuration flags commonly turn obligations on and off, requiring simplification lemmas to account for both execution branches."
+}

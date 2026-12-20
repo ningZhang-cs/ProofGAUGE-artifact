@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -139,6 +139,8 @@
+         ),
+         new_log === log.insert(logLen, log_entry),
+     ensures
++        logIndexUpper == logLen ==> LogRangeMatchesQueue(
++            queue, new_log, queueIndex, logIndexLower, logLen + 1, node_id, new_updates),
+         LogRangeMatchesQueue(
+             queue,
+             new_log,

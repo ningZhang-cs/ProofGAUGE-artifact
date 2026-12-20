@@ -1,0 +1,17 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__spec__derived_invariants_since_beginning_is_stable__event_02",
+  "task": "AC__vreplicaset_controller__proof__liveness__spec__derived_invariants_since_beginning_is_stable",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__spec__derived_invariants_since_beginning_is_stable.rs",
+  "title": "Track the watch request after listing pods",
+  "intent": "Introduce a watch phase and an executable next-step helper for the transition after listing pods. Extend the since-beginning invariants to cover the watch request.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The new next-step helper returns the watch phase, whose request or response must be in flight throughout satisfying executions.",
+  "affected_items": [
+    "VReplicaSetRecStepView",
+    "step_after_list_pods",
+    "derived_invariants_since_beginning",
+    "derived_invariants_since_beginning_is_stable"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A controller can add a watch phase after an initial pod list; the liveness assumptions must then account for its outstanding request."
+}

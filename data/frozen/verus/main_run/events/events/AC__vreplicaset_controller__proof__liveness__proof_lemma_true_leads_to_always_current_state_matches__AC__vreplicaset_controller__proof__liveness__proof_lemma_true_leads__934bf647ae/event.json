@@ -1,0 +1,14 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__proof_lemma_true_leads_to_always_current_state_matches__completion_s2_01",
+  "task": "AC__vreplicaset_controller__proof__liveness__proof_lemma_true_leads_to_always_current_state_matches",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__proof_lemma_true_leads_to_always_current_state_matches.rs",
+  "title": "Specify durable success from a completed reconcile",
+  "intent": "Revise the liveness contract to start at a successful, request-free Done checkpoint. Require the eventual durable outcome to include both the matching replica state and the desired resource state.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Whenever a reconcile is Done with no pending request and the replicas match, the system eventually stays in states where the replicas match and the desired VReplicaSet state holds. The revised contract no longer promises convergence from arbitrary states.",
+  "affected_items": [
+    "lemma_true_leads_to_always_current_state_matches"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A caller that separately establishes reconcile completion can consume a focused post-completion stability guarantee including continued desired state, without relying on a whole-system convergence guarantee."
+}

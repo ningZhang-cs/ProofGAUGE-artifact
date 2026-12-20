@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__layout__mod_trans__event_01",
+  "task": "MA__layout__mod_trans",
+  "task_file": "MA__layout__mod_trans.rs",
+  "title": "Expose the composed quotient",
+  "intent": "Strengthen the divisibility theorem to expose the quotient obtained by composing the two division steps.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The theorem guarantees both divisibility and that the final quotient is the product of the intermediate quotients.",
+  "affected_items": [
+    "mod_trans"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers that compute scaling factors need the composed quotient as well as a zero remainder."
+}

@@ -1,0 +1,42 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -21,20 +21,25 @@
+ 
+ 
+ #[verifier(reject_recursive_types(T))]
++pub struct PredicateBody<T> {
++    pub apply: spec_fn(Execution<T>) -> bool,
++}
++
++#[verifier(reject_recursive_types(T))]
+ pub struct TempPred<T> {
+-    pub pred: spec_fn(Execution<T>) -> bool,
++    pub pred: PredicateBody<T>,
+ }
+ 
+ impl<T> TempPred<T> {
+ 
+     pub open spec fn new(pred: spec_fn(Execution<T>) -> bool) -> Self {
+         TempPred {
+-            pred: pred,
++            pred: PredicateBody { apply: pred },
+         }
+     }
+ 
+     pub open spec fn satisfied_by(self, execution: Execution<T>) -> bool {
+-        (self.pred)(execution)
++        (self.pred.apply)(execution)
+     }
+ 
+     pub open spec fn and(self, other: Self) -> Self {
+@@ -81,7 +86,9 @@
+ 	}
+ 
+ proof fn p_and_always_p_equals_always_p<T>(p: TempPred<T>)
+-    ensures p.and(always(p)) == always(p),
++    ensures
++        p.and(always(p)) == always(p),
++        always(p).and(p) == always(p),
+ {
+ }
+ 

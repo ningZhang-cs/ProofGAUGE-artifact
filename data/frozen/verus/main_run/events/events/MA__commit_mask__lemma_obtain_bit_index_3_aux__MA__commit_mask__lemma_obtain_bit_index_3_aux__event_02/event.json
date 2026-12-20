@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__lemma_obtain_bit_index_3_aux__event_02",
+  "task": "MA__commit_mask__lemma_obtain_bit_index_3_aux",
+  "task_file": "MA__commit_mask__lemma_obtain_bit_index_3_aux.rs",
+  "title": "Compute the witness at runtime",
+  "intent": "Make the bit-index operation executable and scan from the least significant bit for a missing bit.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable function returns an index below hi that is set in b and clear in a.",
+  "affected_items": [
+    "lemma_obtain_bit_index_3_aux"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A mask comparison previously used only in proofs is now needed by runtime code."
+}

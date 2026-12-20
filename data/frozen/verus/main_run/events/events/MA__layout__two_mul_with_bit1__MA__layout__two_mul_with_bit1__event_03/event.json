@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__layout__two_mul_with_bit1__event_03",
+  "task": "MA__layout__two_mul_with_bit1",
+  "task_file": "MA__layout__two_mul_with_bit1.rs",
+  "title": "Default a zero divisor to one",
+  "intent": "Support zero divisors by normalizing them to one before applying the odd-over-even division rule.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The identity holds for every integer divisor using one when the supplied divisor is zero, and using the original divisor otherwise.",
+  "affected_items": [
+    "safe_divisor",
+    "two_mul_with_bit1"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A totalized layout calculation can use a documented fallback when a divisor has not been configured."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "reglang__theories__wmso__satNNPP__event_02",
+  "task_id": "reglang__theories__wmso__satNNPP",
+  "title": "Normalize outer double negations",
+  "intent": "Add a smart constructor removing an outer double negation and prove stability for its result.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The normalizer strips ((s -> false) -> false), preserving satisfaction under double negation.",
+  "changed_symbols": [
+    "normalize_nn",
+    "satNNPP"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Formula constructors commonly simplify redundant syntax to reduce translation work."
+}

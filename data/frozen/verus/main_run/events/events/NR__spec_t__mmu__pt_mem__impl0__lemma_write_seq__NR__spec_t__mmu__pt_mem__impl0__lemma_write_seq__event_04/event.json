@@ -1,0 +1,16 @@
+{
+  "event_id": "NR__spec_t__mmu__pt_mem__impl0__lemma_write_seq__event_04",
+  "task": "NR__spec_t__mmu__pt_mem__impl0__lemma_write_seq",
+  "task_file": "NR__spec_t__mmu__pt_mem__impl0__lemma_write_seq.rs",
+  "title": "Represent writes with named fields",
+  "intent": "Replace address-value tuples in write batches with a named PTWrite record. Keep batch order and the original memory guarantees.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Each record writes its addr and value in sequence; the root and existing memory domain are preserved.",
+  "affected_items": [
+    "PTWrite",
+    "PTMem::write_seq",
+    "PTMem::lemma_write_seq"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Named fields make page-table update records clearer and easier to extend."
+}

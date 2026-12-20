@@ -1,0 +1,16 @@
+{
+  "event_id": "IR__seq_is_unique__do_vec_u8s_match__event_02",
+  "task": "IR__seq_is_unique__do_vec_u8s_match",
+  "task_file": "IR__seq_is_unique__do_vec_u8s_match.rs",
+  "title": "Compare ASCII bytes without case",
+  "intent": "Make byte-vector matching ignore ASCII letter case while leaving all non-letter bytes unchanged.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Two vectors match exactly when their lengths and ASCII-folded bytes match.",
+  "affected_items": [
+    "ascii_fold",
+    "fold_byte",
+    "do_vec_u8s_match"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Case-insensitive protocol fields commonly retain arbitrary bytes outside ASCII letters."
+}

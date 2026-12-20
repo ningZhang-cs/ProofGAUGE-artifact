@@ -1,0 +1,32 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -1423,6 +1423,7 @@
+ pub enum VReplicaSetRecStepView {
+     Init,
+     AfterListPods,
++    AfterWatchPods,
+     AfterCreatePod(nat),
+     AfterDeletePod(nat),
+     Done,
+@@ -1430,6 +1431,13 @@
+ }
+ 
+ 
++// Reconciliation now starts a watch after the initial list completes.
++pub fn step_after_list_pods() -> (step: VReplicaSetRecStepView)
++    ensures step is AfterWatchPods,
++{
++    VReplicaSetRecStepView::AfterWatchPods
++}
++
+ // File: kubernetes_api_objects/error.rs
+ #[is_variant]
+ #[derive(Debug)]
+@@ -2147,6 +2155,7 @@
+     .and(always(tla_forall(|vrs: VReplicaSetView| lift_state(vrs_reconcile_request_only_interferes_with_itself(controller_id, vrs)))))
+     .and(always(lift_state(each_vrs_in_reconcile_implies_filtered_pods_owned_by_vrs(controller_id))))
+     .and(always(lift_state(every_msg_from_vrs_controller_carries_vrs_key(controller_id))))
++    .and(always(tla_forall(|vrs: VReplicaSetView| lift_state(Cluster::pending_req_in_flight_or_resp_in_flight_at_reconcile_state(controller_id, vrs.object_ref(), at_step_closure(VReplicaSetRecStepView::AfterWatchPods))))))
+ }
+ 
+ pub proof fn derived_invariants_since_beginning_is_stable(vrs: VReplicaSetView, cluster: Cluster, controller_id: int)

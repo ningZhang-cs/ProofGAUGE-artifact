@@ -1,0 +1,15 @@
+{
+  "event_id": "buchberger__theories__Bar__consGRBar__event_04",
+  "task_id": "buchberger__theories__Bar__consGRBar",
+  "title": "Wrap bar evidence in a dedicated type",
+  "intent": "Represent GRBar as a dedicated wrapper around bar evidence and update the extension operation and relation mapping to use the wrapper.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The wrapped representation still supports relation mapping and preserves bars when a head is added.",
+  "changed_symbols": [
+    "GRBar",
+    "subRelGRBar",
+    "consGRBar"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A dedicated constructor makes the abstraction boundary explicit and permits future metadata or invariants."
+}

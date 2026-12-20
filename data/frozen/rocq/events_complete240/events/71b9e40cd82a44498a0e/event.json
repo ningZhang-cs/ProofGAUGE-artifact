@@ -1,0 +1,16 @@
+{
+  "event_id": "buchberger__theories__Bar__monGRBarAux__event_04",
+  "task_id": "buchberger__theories__Bar__monGRBarAux",
+  "title": "Use a reversed-prefix list zipper",
+  "intent": "Represent the insertion site as a zipper with a reversed prefix and a remaining suffix.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Inserting at the zipper focus preserves the bar property of the reconstructed list.",
+  "changed_symbols": [
+    "listZipper",
+    "zipperList",
+    "zipperInsert",
+    "monGRBarAux"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A zipper makes repeated edits at a list focus efficient without reconstructing the prefix each time."
+}

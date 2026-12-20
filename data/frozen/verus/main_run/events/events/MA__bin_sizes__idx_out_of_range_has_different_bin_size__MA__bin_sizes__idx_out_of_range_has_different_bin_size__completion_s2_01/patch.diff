@@ -1,0 +1,29 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -223,13 +223,21 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn idx_out_of_range_has_different_bin_size(bin_idx: int, wsize: int)
+-    requires 
++// Byte-oriented interval corresponding to the inclusive word-size bounds.
++pub open spec fn bin_contains_byte_size(bin_idx: int, size: int) -> bool
++    recommends valid_bin_idx(bin_idx)
++{
++    (if bin_idx == 1 { 0 } else { (pfd_lower(bin_idx) as int - 1) * INTPTR_SIZE + 1 }) <= size
++        <= pfd_upper(bin_idx) * INTPTR_SIZE
++}
++
++pub proof fn idx_out_of_range_has_different_bin_size(bin_idx: int, size: int)
++    requires
+         valid_bin_idx(bin_idx),
+-        !(pfd_lower(bin_idx) <= wsize <= pfd_upper(bin_idx)),
+-        0 <= wsize <= 128,
++        !bin_contains_byte_size(bin_idx, size),
++        0 <= size <= 1024,
+     ensures
+-        smallest_bin_fitting_size(wsize * INTPTR_SIZE) != bin_idx
++        smallest_bin_fitting_size(size) != bin_idx
+ {
+ }
+ 

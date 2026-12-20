@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__impl__is_full__event_02",
+  "task": "MA__commit_mask__impl__is_full",
+  "task_file": "MA__commit_mask__impl__is_full.rs",
+  "title": "Scan high words first",
+  "intent": "Check the mask from the highest word down so masks missing recently allocated high slices can fail early.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The result still reports whether all 512 slice bits are set, using a reverse scan.",
+  "affected_items": [
+    "CommitMask::is_full"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Allocators often fill lower slices first, making a reverse scan a useful fast path."
+}

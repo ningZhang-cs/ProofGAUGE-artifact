@@ -1,0 +1,14 @@
+{
+  "event_id": "OS__slinkedlist__spec_impl_u__impl2__init__event_02",
+  "task": "OS__slinkedlist__spec_impl_u__impl2__init",
+  "task_file": "OS__slinkedlist__spec_impl_u__impl2__init.rs",
+  "title": "Construct free links directly",
+  "intent": "Initialize each free node using its index and the known capacity, including its final successor.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The free chain is constructed in ascending order with direct predecessor and successor calculations.",
+  "affected_items": [
+    "init"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Direct construction avoids repeatedly updating the previous tail while initializing a fixed-size array."
+}

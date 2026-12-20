@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__layout__mod_trans__event_02",
+  "task": "MA__layout__mod_trans",
+  "task_file": "MA__layout__mod_trans.rs",
+  "title": "Add a combined-offset remainder fast path",
+  "intent": "Add an executable operation that returns the remainder of a combined offset, using chained alignment to return zero early. Strengthen the theorem to cover the combined offset.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For positive divisors and a representable sum, the operation returns the combined offset modulo the final divisor; the theorem establishes zero remainder for both the original and combined offsets.",
+  "affected_items": [
+    "mod_trans",
+    "combined_remainder"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Layout calculations often add an aligned offset and an alignment unit before checking the resulting alignment."
+}

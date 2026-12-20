@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -240,10 +240,10 @@
+  auto with stalmarck.
+ Qed.
+ 
+-(** It is monotone *)
++(** The larger input and the earlier result are both preserved. *)
+ Theorem doTripletMonotoneEx :
+  forall (S1 S2 S3 : State) (t : triplet),
+- doTripletP S1 t S3 ->
+- inclState S1 S2 -> exists S4 : State, doTripletP S2 t S4 /\ inclState S3 S4.
++ doTripletP S1 t S3 -> inclState S1 S2 ->
++ exists S4 : State, doTripletP S2 t S4 /\ inclState S3 S4 /\ inclState S2 S4.
+ Proof.
+ Admitted.

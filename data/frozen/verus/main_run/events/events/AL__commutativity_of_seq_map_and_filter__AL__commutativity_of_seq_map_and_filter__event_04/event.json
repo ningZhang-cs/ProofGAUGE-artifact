@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__commutativity_of_seq_map_and_filter__event_04",
+  "task": "AL__commutativity_of_seq_map_and_filter",
+  "task_file": "AL__commutativity_of_seq_map_and_filter.rs",
+  "title": "Expose a fused filter-map representation",
+  "intent": "Specify the filtered mapping using an option-valued fused filter-map as well as the existing two-stage pipelines.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The fused filter-map sequence equals both the filter-then-map and map-then-filter sequences.",
+  "affected_items": [
+    "commutativity_of_seq_map_and_filter"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A fused representation is useful when a consumer combines selection and transformation in one pass."
+}

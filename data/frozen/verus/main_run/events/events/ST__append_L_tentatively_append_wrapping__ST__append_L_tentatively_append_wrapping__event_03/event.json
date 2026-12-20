@@ -1,0 +1,14 @@
+{
+  "event_id": "ST__append_L_tentatively_append_wrapping__event_03",
+  "task": "ST__append_L_tentatively_append_wrapping",
+  "task_file": "ST__append_L_tentatively_append_wrapping.rs",
+  "title": "Support appends ending at the area boundary",
+  "intent": "Allow the wrapping append lemma to include an append that exactly fills the remaining tail space.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "An exact-tail append is valid with an empty second write and retains all safety guarantees.",
+  "affected_items": [
+    "lemma_tentatively_append_wrapping"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An exact fit naturally occurs when batching writes and should not require a separate caller-side proof."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__spec__unbounded_log__compute_nrstate_at_version_preserves__event_01",
+  "task": "NO__spec__unbounded_log__compute_nrstate_at_version_preserves",
+  "task_file": "NO__spec__unbounded_log__compute_nrstate_at_version_preserves.rs",
+  "title": "Preserve state across replica metadata changes",
+  "intent": "Allow logs with different node identifiers to establish the same computed state when their operations agree.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Matching operation prefixes in two present logs produce equal states, regardless of entry node identifiers.",
+  "affected_items": [
+    "compute_nrstate_at_version_preserves"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Replica identifiers are metadata and may differ when the same operations are replayed on another node."
+}

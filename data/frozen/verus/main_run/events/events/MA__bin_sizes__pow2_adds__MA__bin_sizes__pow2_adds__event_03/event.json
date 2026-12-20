@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__pow2_adds__event_03",
+  "task": "MA__bin_sizes__pow2_adds",
+  "task_file": "MA__bin_sizes__pow2_adds.rs",
+  "title": "Support signed exponents in the addition lemma",
+  "intent": "Extend the addition lemma to signed inputs while preserving the power function’s existing convention for nonpositive exponents.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The product equals the power at the sum of the two exponents after each is clamped to zero.",
+  "affected_items": [
+    "pow2_adds"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers with signed offsets can now use the lemma without separately splitting negative cases."
+}

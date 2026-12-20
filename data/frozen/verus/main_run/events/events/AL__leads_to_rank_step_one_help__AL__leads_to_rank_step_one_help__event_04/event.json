@@ -1,0 +1,16 @@
+{
+  "event_id": "AL__leads_to_rank_step_one_help__event_04",
+  "task": "AL__leads_to_rank_step_one_help",
+  "task_file": "AL__leads_to_rank_step_one_help.rs",
+  "title": "Package ranked predicates in a family",
+  "intent": "Represent the rank-indexed predicates as a named family with an accessor, and use that representation throughout the progress lemma.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The lemma establishes progress to rank zero using the predicate family accessor for every premise and conclusion.",
+  "affected_items": [
+    "RankedPredicates",
+    "RankedPredicates::at",
+    "leads_to_rank_step_one_help"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A named family provides a stable interface for ranked properties as the surrounding API grows."
+}

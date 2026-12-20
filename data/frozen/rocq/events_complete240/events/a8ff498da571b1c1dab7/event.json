@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Ordinal_theory__ex_rk__event_01",
+  "task_id": "zfc__Ordinal_theory__ex_rk",
+  "title": "Expose closure under membership",
+  "intent": "Strengthen the rank witness so the returned hierarchy stage also contains every member of the input set.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Each input has an ordinal stage that contains both the set itself and all of its members.",
+  "changed_symbols": [
+    "ex_rk"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Consumers often need both an object and its elements available at a common hierarchy stage."
+}

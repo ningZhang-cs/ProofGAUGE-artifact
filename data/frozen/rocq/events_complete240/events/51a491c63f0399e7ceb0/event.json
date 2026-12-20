@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Plump__Ord_trans__event_03",
+  "task_id": "zfc__Plump__Ord_trans",
+  "title": "Include the ordinal itself in the closure contract",
+  "intent": "Extend the member-inclusion contract to accept a set extensionally equal to the ordinal itself.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Both a member and an extensionally equal copy of an ordinal are included in that ordinal.",
+  "changed_symbols": [
+    "Ord_trans"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Libraries often expose reflexive cases alongside strict membership for downstream reasoning."
+}

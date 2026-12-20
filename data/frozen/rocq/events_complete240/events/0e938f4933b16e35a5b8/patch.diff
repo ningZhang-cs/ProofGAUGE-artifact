@@ -1,0 +1,19 @@
+--- base_task.v
++++ changed_task.v
+@@ -138,8 +138,12 @@
+ apply H'1 with (b := rZComp f); auto with stalmarck.
+ Qed.
+ 
++Definition addConstraintIf (enabled : bool) (p : rZ * rZ) (S : State) : State :=
++  if enabled then p :: S else S.
++
+ Theorem eqConstrStateTrans :
+- forall (S : State) (a b c : rZ),
+- eqConstrState S a b -> eqConstrState S b c -> eqConstrState S a c.
+-Proof.
+-Admitted.
++ forall (S : State) (a b c x y : rZ) (enabled : bool),
++ eqConstrState S a b -> eqConstrState S b c ->
++ eqConstrState (addConstraintIf enabled (x, y) S) a c /\
++ (enabled = true -> eqConstrState (addConstraintIf enabled (x, y) S) x y).
++Proof. Admitted.

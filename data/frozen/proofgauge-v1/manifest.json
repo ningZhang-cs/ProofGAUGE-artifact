@@ -1,0 +1,85 @@
+{
+  "artifact": "ProofGAUGE-v1-unified",
+  "description": "Canonical frozen dataset and analysis index for the unified ProofGAUGE revision benchmark.",
+  "paper_pdf": null,
+  "paper_note": "Paper source/PDF is distributed separately from this code/data artifact.",
+  "provenance_policy": "All paths are repository-relative with 100% archived raw repair lineage across both Verus and Rocq under unified PLE diffing (changed -> final).",
+  "main_repair_environment": {
+    "agent": "Codex CLI 0.174.0",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "high",
+    "label": "codex-gpt61terra",
+    "attempt_timeout_seconds": 300,
+    "oracle_exposed": false
+  },
+  "primary_benchmark": {
+    "verus": {
+      "path": "data/frozen/verus/main_run",
+      "complete_tasks": 227,
+      "events": 908,
+      "repair_trials": 1816,
+      "primary_pair_event_comparisons": 485,
+      "primary_tasks": 207,
+      "comparisons": "data/frozen/verus/main_run/analysis/primary_comparisons.json"
+    },
+    "rocq": {
+      "path": "data/frozen/rocq",
+      "complete_tasks": 240,
+      "repaired_pair_event_episodes": 960,
+      "repair_trials": 1920,
+      "audited_successful_repairs": 1920,
+      "primary_pair_event_comparisons": 678,
+      "primary_tasks": 234,
+      "comparisons": "data/frozen/rocq/analysis_complete240/primary_comparisons.json",
+      "logical_run_id": "proofgauge-v2-rocq-codex-gpt61terra",
+      "raw_lineage": "data/frozen/rocq/raw_lineage_manifest.json"
+    }
+  },
+  "analyses": {
+    "cost_sensitivity": {
+      "path": "data/frozen/paper-results/cost-sensitivity",
+      "description": "Figure 4 clean 5x5 task-grouped evaluation on full_atomic_v2 features (zero pre-repair verifier costs).",
+      "verus_comparison_index": "data/frozen/verus/main_run/analysis/figure4_comparisons.csv",
+      "verus_unique_comparisons": 876
+    },
+    "model_vs_cost": {
+      "path": "data/frozen/paper-results/model-comparison",
+      "description": "Repeated 10x5 task-held-out proof-selection evaluation across 10 policies and 4 repair-cost endpoints."
+    },
+    "uncertainty": {
+      "path": "data/frozen/paper-results/selection-uncertainty",
+      "description": "Task-cluster bootstrap intervals, paired tests, and fold-level variance for Table II."
+    },
+    "feature_views": {
+      "path": "data/frozen/paper-results/features",
+      "description": "Pre-repair feature rows rebuilt directly from archived Verus and Rocq artifacts."
+    },
+    "feature_view_diagnostics": {
+      "path": "data/frozen/paper-results/feature-diagnostics",
+      "description": "Table IV repeated contrastive evaluation across all 5 feature views."
+    },
+    "event_family_auc": {
+      "path": "data/frozen/paper-results/feature-diagnostics/event_family_auc.csv",
+      "description": "Figure 7(c) event-family AUCs computed from the same 10x5 task-held-out evaluation suite as Tables II–IV using the Table IV/V reference models (Verus full_atomic_v2 RF clf.; Rocq size_and_layout Logistic)."
+    },
+    "agent_self_estimation": {
+      "path": "data/frozen/paper-results/agent-self-estimation",
+      "description": "Table V Codex CLI (gpt-6.1-terra high) self-estimation baseline across all 1,163 primary pairs."
+    },
+    "repeated_repair": {
+      "path": "data/frozen/paper-results/repeated-repair",
+      "description": "Figure 5 repeated-repair stability across 32 large-gap pairs per arm x 4 additional repeats (512 gpt-6.1-terra high trials)."
+    },
+    "agent_sensitivity": {
+      "path": "data/frozen/paper-results/agent-sensitivity",
+      "description": "Figure 8 cross-harness and cross-model repair-agent sensitivity across 150 pairs per arm for Antigravity CLI (Gemini 4 Hydrogen High) and Codex CLI (GPT-6.2-Sol High), with deterministic sensitivity_order.json for resumable expansion."
+    },
+    "real_commit_transfer": {
+      "path": "data/frozen/paper-results/real-commit-transfer",
+      "description": "Table VI automated blind-funnel real-commit transfer across verus-lang/verus and 17 compiled CoqStoq repositories, scored zero-shot with the unified full_atomic_v2 RandomForest primary classifier."
+    }
+  },
+  "case_studies": {
+    "figure1_commit_mask": "data/frozen/proofgauge-v1/case-studies/figure1-commit-mask"
+  }
+}

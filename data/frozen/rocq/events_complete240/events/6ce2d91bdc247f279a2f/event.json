@@ -1,0 +1,14 @@
+{
+  "event_id": "graph_theory__theories__core__arc__prev_iter__event_02",
+  "task_id": "graph_theory__theories__core__arc__prev_iter",
+  "title": "Stop backward traversal at the destination",
+  "intent": "Make the traversal step stop when it reaches the destination, and preserve the reachability guarantee.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Repeatedly applying the destination-aware backward step reaches the destination for members of a unique sequence.",
+  "changed_symbols": [
+    "prev_iter",
+    "prev_until"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A destination-aware step is useful in simulations that continue advancing after arrival."
+}

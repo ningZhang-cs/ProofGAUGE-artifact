@@ -1,0 +1,33 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -98,11 +98,26 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn leads_to_shortcut_temp<T>(spec: TempPred<T>, p: TempPred<T>, q: TempPred<T>, r: TempPred<T>, s: TempPred<T>)
++// The runtime monitor treats cancellation as a terminal outcome too.
++pub open spec fn terminal_outcome_spec(done: bool, skipped: bool, cancelled: bool) -> bool {
++    done || skipped || cancelled
++}
++
++pub fn terminal_outcome(done: bool, skipped: bool, cancelled: bool) -> (result: bool)
++    ensures result == terminal_outcome_spec(done, skipped, cancelled),
++{
++    done || skipped || cancelled
++}
++
++pub open spec fn terminal_pred<T>(done: TempPred<T>, skipped: TempPred<T>, cancelled: TempPred<T>) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| terminal_outcome_spec(done.satisfied_by(ex), skipped.satisfied_by(ex), cancelled.satisfied_by(ex)))
++}
++
++pub proof fn leads_to_shortcut_temp<T>(spec: TempPred<T>, p: TempPred<T>, q: TempPred<T>, r: TempPred<T>, s: TempPred<T>, cancelled: TempPred<T>)
+     requires
+-        spec.entails(p.leads_to(q.or(s))),
+-        spec.entails(q.leads_to(r.or(s))),
+-    ensures spec.entails(p.leads_to(r.or(s))),
++        spec.entails(p.leads_to(q.or(s.or(cancelled)))),
++        spec.entails(q.leads_to(terminal_pred(r, s, cancelled))),
++    ensures spec.entails(p.leads_to(terminal_pred(r, s, cancelled))),
+ {
+ }
+ 

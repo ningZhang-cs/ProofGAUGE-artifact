@@ -1,0 +1,17 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_after_create_or_delete_pod_rank_zero_to_reconcile_idle__event_04",
+  "task": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_after_create_or_delete_pod_rank_zero_to_reconcile_idle",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_after_create_or_delete_pod_rank_zero_to_reconcile_idle.rs",
+  "title": "Unify pod-operation rank states",
+  "intent": "Use a shared operation-rank predicate that includes completed reconciles as well as errors and the active operation. Preserve the create and delete entry points.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Both rank predicates include Done and retain their progress guarantee.",
+  "affected_items": [
+    "after_pod_operation_rank",
+    "after_create_pod_rank",
+    "after_delete_pod_rank",
+    "lemma_from_after_create_or_delete_pod_rank_zero_to_reconcile_idle"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A shared representation avoids divergent handling of terminal controller states."
+}

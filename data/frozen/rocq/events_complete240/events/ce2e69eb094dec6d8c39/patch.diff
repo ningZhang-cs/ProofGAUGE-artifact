@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -86,7 +86,11 @@
+ 
+ (** Finite Types - fintype.v *)
+ 
+-Lemma sub_forall (T: finType) (p q : pred T) :
+-  subpred p q -> [forall x : T, p x] -> [forall x : T, q x].
+-Proof.
+-Admitted.
++(** Search for at least one acceptable candidate.  The historical lemma name
++    is retained for clients migrating from the full-domain check. *)
++Definition candidate_check (T : finType) (p : pred T) :=
++  [exists x : T, p x].
++
++Lemma sub_forall (T : finType) (p q : pred T) :
++  subpred p q -> candidate_check p -> candidate_check q.
++Proof. Admitted.

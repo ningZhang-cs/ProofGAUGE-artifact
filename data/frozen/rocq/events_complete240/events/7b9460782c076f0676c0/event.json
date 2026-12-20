@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Cartesian__Couple_inj_left__event_02",
+  "task_id": "zfc__Cartesian__Couple_inj_left",
+  "title": "Use a nonempty sentinel in pair encoding",
+  "intent": "Change the inner sentinel from the empty set to its singleton, preserving first-component injectivity.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The constructed set uses the singleton of the empty set as its sentinel, and equality still determines the first component.",
+  "changed_symbols": [
+    "Couple",
+    "Couple_inj_left"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Changing an encoding sentinel can support integration with a revised tagging convention."
+}

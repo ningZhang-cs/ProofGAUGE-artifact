@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -9,6 +9,5 @@
+ #[global]
+ Hint Rewrite negb_orb negb_andb negb_involutive if_negb : bool_rw.
+ 
+-Lemma negb_true : forall a, negb a = true -> a = false.
+-Proof.
+-Admitted.
++Lemma negb_true : forall a, negb a = true <-> a = false.
++Proof. Admitted.

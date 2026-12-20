@@ -1,0 +1,14 @@
+{
+  "event_id": "ext_lib__theories__Core__Decision__decide_decideP__event_02",
+  "task_id": "ext_lib__theories__Core__Decision__decide_decideP",
+  "title": "Support a forced positive decision",
+  "intent": "Add a Boolean override that selects the positive branch immediately, and relate its behavior to the proof-carrying decision.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "An enabled override selects the positive value; otherwise both decision forms select the same value.",
+  "changed_symbols": [
+    "decide_with_override",
+    "decide_decideP"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An override is a common way to bypass a decision for an explicit caller-selected policy."
+}

@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -819,9 +819,7 @@
+ 
+ Lemma agree_insert:
+   forall A (e1 e2 : env A) k,
+-  agree e1 e2 k ->
+-  forall x o,
+-  x <= k ->
+-  agree (raw_insert x o e1) (raw_insert x o e2) (1 + k).
+-Proof.
+-Admitted.
++  agree e1 e2 k -> forall x o1 o2,
++  x <= k -> o1 = o2 ->
++  agree (raw_insert x o1 e1) (raw_insert x o2 e2) (1 + k).
++Proof. Admitted.

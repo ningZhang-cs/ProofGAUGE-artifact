@@ -1,0 +1,38 @@
+--- base_task.v
++++ changed_task.v
+@@ -26,8 +26,7 @@
+ Set Default Proof Using "Type".
+  
+ Section WeightTree.
+-Variable A : Type.
+-Variable f : A -> nat.
++Context (A : Type) (f : A -> nat).
+ 
+ Fixpoint sum_leaves (t : btree A) : nat :=
+   match t with
+@@ -87,14 +86,16 @@
+ Arguments weight_tree [A].
+ Arguments weight_tree_list [A].
+ 
+-(** 
+-  sum_leaves are the same for ordered list that are permutations
+-  one from the other
+-*)
++Definition slot_weights {A : Type} (f : A -> nat)
++    (slots : list (option (btree A))) : list nat :=
++  flat_map (fun slot => match slot with
++                        | Some t => sum_leaves f t :: nil
++                        | None => nil
++                        end) slots.
++
+ Theorem ordered_sum_leaves_eq :
+- forall (A : Type) (f : A -> nat) (l1 l2 : list (btree A)),
++ forall (A : Type) (f : A -> nat) (l1 l2 : list (option (btree A))),
+  Permutation l1 l2 ->
+- ordered (sum_order f) l1 ->
+- ordered (sum_order f) l2 -> map (sum_leaves f) l1 = map (sum_leaves f) l2.
+-Proof.
+-Admitted.
++ ordered le (slot_weights f l1) -> ordered le (slot_weights f l2) ->
++ slot_weights f l1 = slot_weights f l2.
++Proof. Admitted.

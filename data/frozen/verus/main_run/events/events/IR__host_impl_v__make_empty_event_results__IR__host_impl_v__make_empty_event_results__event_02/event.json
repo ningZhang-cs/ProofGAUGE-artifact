@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__host_impl_v__make_empty_event_results__event_02",
+  "task": "IR__host_impl_v__make_empty_event_results",
+  "task_file": "IR__host_impl_v__make_empty_event_results.rs",
+  "title": "Record startup clock read",
+  "intent": "Record the startup clock read in the initial results and return the number of clock reads alongside the ghost log.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The count is one, the clock and I/O logs contain the supplied timestamp, and no packets were sent.",
+  "affected_items": [
+    "make_empty_event_results"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A host may account for a clock sample taken during startup and report it to runtime monitoring."
+}

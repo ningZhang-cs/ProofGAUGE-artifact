@@ -1,0 +1,17 @@
+{
+  "event_id": "dblib__src__DeBruijn__traverse_traverse_var__event_04",
+  "task_id": "dblib__src__DeBruijn__traverse_traverse_var",
+  "title": "Package renaming and substitution into a pipeline",
+  "intent": "Represent the two stages as a reusable pipeline record and state fusion in terms of its projections.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Executing the packaged stages in sequence agrees with executing their fused callback.",
+  "changed_symbols": [
+    "traversal_pipeline",
+    "run_renaming",
+    "run_substitution",
+    "fuse_pipeline",
+    "traverse_traverse_var"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A pipeline record makes it possible to pass and store related transformation stages together."
+}

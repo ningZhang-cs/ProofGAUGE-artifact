@@ -1,0 +1,23 @@
+--- base_task.v
++++ changed_task.v
+@@ -74,8 +74,15 @@
+    intros. setoid_rewrite H. reflexivity.
+ Qed.
+ 
+-Lemma forall_impl : forall {T} (P Q : T -> Prop),
+-                      (forall x, P x -> Q x) ->
+-                      (forall x, P x) -> (forall x, Q x).
+-Proof.
+-Admitted.
++Definition option_predicate {T} (P : T -> Prop) (default : Prop)
++    (value : option T) : Prop :=
++  match value with
++  | Some x => P x
++  | None => default
++  end.
++
++Lemma forall_impl : forall {T} (P Q : T -> Prop) (missingP missingQ : Prop),
++    (forall x, P x -> Q x) -> (missingP -> missingQ) ->
++    (forall o, option_predicate P missingP o) ->
++    (forall o, option_predicate Q missingQ o).
++Proof. Admitted.

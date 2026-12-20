@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -39,6 +39,14 @@
+ intros H'2; elim H'2.
+ Qed.
+ 
+-Lemma in_rev : forall (A : Type) (a : A) (l : list A), In a l -> In a (rev l).
++Definition option_list_in {A : Type} (a : A) (l : option (list A)) : Prop :=
++ match l with Some xs => In a xs | None => False end.
++
++Definition option_rev {A : Type} (l : option (list A)) : option (list A) :=
++ option_map (@rev A) l.
++
++Lemma in_rev : forall (A : Type) (a : A) (l : option (list A)),
++ (option_list_in a l <-> option_list_in a (option_rev l)) /\
++ (l = None -> option_rev l = None).
+ Proof.
+ Admitted.

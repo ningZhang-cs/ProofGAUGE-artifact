@@ -1,0 +1,34 @@
+--- base_task.v
++++ changed_task.v
+@@ -195,11 +195,24 @@
+ 
+ (* Type preservation. *)
+ 
++
++Require Import Coq.Lists.List.
++Import ListNotations.
++
++(* Push a list of new bindings, including the empty list. *)
++Fixpoint insert_many (Us : list ty) (E : env ty) : env ty :=
++  match Us with
++  | nil => E
++  | U :: rest => insert 0 U (insert_many rest E)
++  end.
++
++Fixpoint shift_many (Us : list ty) (t : term) : term :=
++  match Us with
++  | nil => t
++  | _ :: rest => shift 0 (shift_many rest t)
++  end.
++
+ Lemma term_weakening:
+-  forall E t T,
+-  j E t T ->
+-  forall x U E',
+-  insert x U E = E' ->
+-  j E' (shift x t) T.
+-Proof.
+-Admitted.
++  forall E t T, j E t T ->
++  forall Us, j (insert_many Us E) (shift_many Us t) T.
++Proof. Admitted.

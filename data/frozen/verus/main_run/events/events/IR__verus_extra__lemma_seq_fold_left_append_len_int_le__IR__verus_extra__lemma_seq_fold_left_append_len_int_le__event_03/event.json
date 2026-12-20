@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__verus_extra__lemma_seq_fold_left_append_len_int_le__event_03",
+  "task": "IR__verus_extra__lemma_seq_fold_left_append_len_int_le",
+  "task_file": "IR__verus_extra__lemma_seq_fold_left_append_len_int_le.rs",
+  "title": "Support negative initial offsets",
+  "intent": "Allow a signed initial accumulator and replace the nonnegativity guarantee with a bound relative to that initial value.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For any integer low, the whole fold is at least low and the selected prefix does not exceed the whole fold.",
+  "affected_items": [
+    "lemma_seq_fold_left_append_len_int_le"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Offsets can be negative when accumulating relative positions or debits."
+}

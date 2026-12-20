@@ -1,0 +1,25 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -113,12 +113,21 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn bin_size_result_mul8(size: usize)
++pub proof fn aligned_bin_size_bound(size: usize)
+     requires
+         size % 8 == 0,
+         size <= 131072, //  == MEDIUM_OBJ_SIZE_MAX
+         valid_bin_idx(smallest_bin_fitting_size(size as int)),
+     ensures
++        131072 >= size_of_bin(smallest_bin_fitting_size(size as int) as int) >= size,
++{
++}
++
++pub proof fn bin_size_result_mul8(size: usize)
++    requires
++        size <= 131072, //  == MEDIUM_OBJ_SIZE_MAX
++        valid_bin_idx(smallest_bin_fitting_size(size as int)),
++    ensures
+         131072 >= size_of_bin(smallest_bin_fitting_size(size as int) as int) >= size,
+ {
+ }

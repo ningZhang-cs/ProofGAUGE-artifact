@@ -1,0 +1,28 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -88,11 +88,21 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn or_leads_to_combine<T>(spec: TempPred<T>, p: TempPred<T>, q: TempPred<T>, r: TempPred<T>)
++pub open spec fn eventually_within<T>(p: TempPred<T>, bound: nat) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| exists |i: nat| i <= bound && #[trigger] p.satisfied_by(ex.suffix(i)))
++}
++
++pub open spec fn leads_to_within<T>(p: TempPred<T>, q: TempPred<T>, bound: nat) -> TempPred<T> {
++    always(p.implies(eventually_within(q, bound)))
++}
++
++pub proof fn or_leads_to_combine<T>(spec: TempPred<T>, p: TempPred<T>, q: TempPred<T>, r: TempPred<T>, bound: nat)
+     requires
+-        spec.entails(p.leads_to(r)),
+-        spec.entails(q.leads_to(r)),
+-    ensures spec.entails(p.or(q).leads_to(r)),
++        spec.entails(leads_to_within(p, r, bound)),
++        spec.entails(leads_to_within(q, r, bound)),
++    ensures
++        spec.entails(leads_to_within(p.or(q), r, bound)),
++        spec.entails(p.or(q).leads_to(r)),
+ {
+ }
+ 

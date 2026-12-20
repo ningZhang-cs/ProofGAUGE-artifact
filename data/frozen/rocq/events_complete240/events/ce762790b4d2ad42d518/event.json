@@ -1,0 +1,15 @@
+{
+  "event_id": "graph_theory__theories__planar__hmap_ops__genus_walkupN_eq__event_03",
+  "task_id": "graph_theory__theories__planar__hmap_ops__genus_walkupN_eq",
+  "title": "Support a missing selected dart",
+  "intent": "Allow callers to omit the dart when there is no node to process, treating the missing selection as a no-op.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Optional node walkup preserves genus for no selection and for any safe selected dart.",
+  "changed_symbols": [
+    "optional_walkupN",
+    "optional_walkupN_safe",
+    "genus_walkupN_eq"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An interactive selection may be absent for empty maps or when no dart is selected."
+}

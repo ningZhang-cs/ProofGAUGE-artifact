@@ -1,0 +1,15 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__terminate__reconcile_eventually_terminates_on_vrs_object__event_02",
+  "task": "AC__vreplicaset_controller__proof__liveness__terminate__reconcile_eventually_terminates_on_vrs_object",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__terminate__reconcile_eventually_terminates_on_vrs_object.rs",
+  "title": "Signal deletion as an aborted reconcile",
+  "intent": "Report an error instead of success when reconciliation starts on a deleting replica set.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A deleting object enters Error without sending a request, and reconciliation still terminates.",
+  "affected_items": [
+    "reconcile_core",
+    "reconcile_eventually_terminates_on_vrs_object"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Controllers may distinguish an aborted operation from successful completion."
+}

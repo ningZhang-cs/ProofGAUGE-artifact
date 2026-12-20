@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -278,8 +278,7 @@
+ Lemma lift_lift_reversed:
+   forall `{Lift T},
+   LiftLift ->
+-  forall wk k ws s t,
+-  k >= s + ws ->
+-  lift wk k (lift ws s t) = lift ws s (lift wk (k - ws) t).
+-Proof.
+-Admitted.
++  forall wk gap ws s t,
++  lift wk (s + ws + gap) (lift ws s t) =
++  lift ws s (lift wk (s + gap) t).
++Proof. Admitted.

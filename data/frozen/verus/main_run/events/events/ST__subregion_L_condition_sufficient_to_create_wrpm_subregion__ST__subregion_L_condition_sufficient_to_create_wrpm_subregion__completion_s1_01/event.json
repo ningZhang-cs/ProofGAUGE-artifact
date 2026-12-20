@@ -1,0 +1,17 @@
+{
+  "event_id": "ST__subregion_L_condition_sufficient_to_create_wrpm_subregion__completion_s1_01",
+  "task": "ST__subregion_L_condition_sufficient_to_create_wrpm_subregion",
+  "task_file": "ST__subregion_L_condition_sufficient_to_create_wrpm_subregion.rs",
+  "title": "Recover erased persistence chunks",
+  "intent": "Model chunk erasure during recovery and expose the recovery byte operation. The permission guarantee must cover this additional crash outcome.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Every crash state of an allowed alternative region satisfies the permission, under the revised model and preconditions.",
+  "affected_items": [
+    "PersistentMemoryByte::recover_byte",
+    "PersistentMemoryRegionView::chunk_corresponds_after_erase",
+    "PersistentMemoryRegionView::can_crash_as",
+    "lemma_condition_sufficient_to_create_wrpm_subregion"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Storage recovery can return erased bytes when an entire chunk is unreadable."
+}

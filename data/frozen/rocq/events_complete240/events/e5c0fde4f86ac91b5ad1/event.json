@@ -1,0 +1,13 @@
+{
+  "event_id": "reglang__theories__misc__sub_forall__event_04",
+  "task_id": "reglang__theories__misc__sub_forall",
+  "title": "Use finite sets for checked predicates",
+  "intent": "Represent the checked collections as finite sets and express inclusion using the finite-set subset operation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A universal membership check transfers along finite-set inclusion.",
+  "changed_symbols": [
+    "sub_forall"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Finite sets provide canonical, decidable collection operations for APIs previously using raw predicates."
+}

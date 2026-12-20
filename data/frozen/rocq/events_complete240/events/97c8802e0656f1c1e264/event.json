@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__PolAux__Nplus_lt_compat_l__event_04",
+  "task_id": "poltac__PolAux__Nplus_lt_compat_l",
+  "title": "Represent strict comparison as a boolean",
+  "intent": "Express the translated comparison guarantee using the executable boolean comparison N.ltb.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A boolean comparison reports true after translation exactly when it reports true before translation.",
+  "changed_symbols": [
+    "Nplus_lt_compat_l"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Computational clients use boolean comparisons to branch on order while retaining the arithmetic guarantee."
+}

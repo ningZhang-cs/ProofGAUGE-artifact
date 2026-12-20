@@ -1,0 +1,25 @@
+--- base_task.v
++++ changed_task.v
+@@ -19,16 +19,18 @@
+                                          Laurent.Thery@inria.fr (2002)
+   *********************************************************************)
+ 
+-From Coq Require Import Arith.
++From Coq Require Import Arith ZArith Lia.
+ 
+-(**  	Factorial*)
+- 
+ Fixpoint factorial (n : nat) : nat :=
+   match n with
+   | O => 1
+   | S n' => n * factorial n'
+   end.
+ 
+-Theorem lt_factorial_O : forall n : nat, 0 < factorial n.
++(* Signed indices denote the factorial of their magnitude. *)
++Definition factorial_signed (z : Z) : nat :=
++  factorial (Z.to_nat (Z.abs z)).
++
++Theorem lt_factorial_O : forall z : Z, (0 < factorial_signed z)%nat.
+ Proof.
+ Admitted.

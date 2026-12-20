@@ -1,0 +1,30 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -222,7 +222,11 @@
+         decreases self, self.entries.len() - entry, 1nat
+     {
+         if entry < self.entries.len() {
+-            self.entries[entry as int].interp(self.entry_base(entry))
++            match self.entries[entry as int] {
++                NodeEntry::Page(p) => map![self.entry_base(entry) => p],
++                NodeEntry::Directory(d) => d.interp_aux(0),
++                NodeEntry::Invalid => map![],
++            }
+         } else {
+             arbitrary()
+         }
+@@ -267,12 +271,12 @@
+         requires
+             self.inv(),
+             j < self.num_entries(),
+-            // !self.interp_aux(i).contains_key(base),
+             self.update(j, n).inv(),
+-            self.entries[j as int].interp(self.entry_base(j)).insert(base, pte) == n.interp(self.entry_base(j))
++            self.interp_of_entry(j).insert(base, pte) == self.update(j, n).interp_of_entry(j),
+         ensures
+             self.interp().insert(base, pte) == self.update(j, n).interp(),
+     {
++
+     }
+ 
+ }

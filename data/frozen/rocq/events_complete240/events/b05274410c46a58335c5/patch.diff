@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -44,8 +44,8 @@
+   simpl. do 3 red in E1. do 3 red in E2. now rewrite E1, E2.
+ Qed.
+ 
+-(* Why is the below not in the stdlib? *)
+ Lemma bigQ_div_bigQq (n : bigZ) (d : bigN) :
+-  BigQ.Qq n d = 'n / 'd.
+-Proof.
+-Admitted.
++  BigQ.Qq n d = 'n / 'd /\
++  (BigN.eqb d 0%bigN ≡ false →
++   BigQ.to_Q (BigQ.Qq n d) ≡ (BigZ.to_Z n # Z.to_pos (BigN.to_Z d))%Q).
++Proof. Admitted.

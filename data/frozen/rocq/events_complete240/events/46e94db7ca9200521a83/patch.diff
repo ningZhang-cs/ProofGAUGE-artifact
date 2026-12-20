@@ -1,0 +1,10 @@
+--- base_task.v
++++ changed_task.v
+@@ -44,6 +44,6 @@
+ Qed.
+ 
+ 
+-Lemma Qle_Zero_Qminus: forall x y: Q,  Zero <= y-x -> x <= y.
++Lemma Qle_Zero_Qminus: forall x y : Q, Zero <= y-x <-> x <= y.
+ Proof.
+ Admitted.

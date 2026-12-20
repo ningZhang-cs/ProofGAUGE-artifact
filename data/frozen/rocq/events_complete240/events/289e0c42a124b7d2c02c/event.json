@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Plump__Succ_incr__event_01",
+  "task_id": "zfc__Plump__Succ_incr",
+  "title": "Characterize successor self-membership",
+  "intent": "Strengthen self-membership into a characterization of ordinal sets.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A set belongs to its successor exactly when it is an ordinal.",
+  "changed_symbols": [
+    "Succ_incr"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers often need an elimination rule as well as an introduction rule for a set constructor."
+}

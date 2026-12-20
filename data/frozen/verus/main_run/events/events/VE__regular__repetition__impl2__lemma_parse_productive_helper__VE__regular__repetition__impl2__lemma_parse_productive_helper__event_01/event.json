@@ -1,0 +1,14 @@
+{
+  "event_id": "VE__regular__repetition__impl2__lemma_parse_productive_helper__event_01",
+  "task": "VE__regular__repetition__impl2__lemma_parse_productive_helper",
+  "task_file": "VE__regular__repetition__impl2__lemma_parse_productive_helper.rs",
+  "title": "Guarantee the number of parsed values",
+  "intent": "Strengthen the repetition helper contract to guarantee that a successful parse produces exactly the requested number of values.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every successful helper result contains n values.",
+  "affected_items": [
+    "RepeatN::lemma_parse_productive_helper"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need the number of parsed items to match the requested repetition count."
+}

@@ -1,0 +1,13 @@
+{
+  "event_id": "hoare_tut__exgcd__Zgcd_minus__event_04",
+  "task_id": "hoare_tut__exgcd__Zgcd_minus",
+  "title": "Use canonical gcd values",
+  "intent": "Replace the relational gcd invariant with equality of canonical nonnegative Z.gcd values across a subtraction step.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The canonical gcd is unchanged when the first operand is subtracted from the second.",
+  "changed_symbols": [
+    "Zgcd_minus"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Canonical gcd values simplify executable specifications and equality-based invariants."
+}

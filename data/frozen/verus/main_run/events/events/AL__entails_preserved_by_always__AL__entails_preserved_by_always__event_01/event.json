@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__entails_preserved_by_always__event_01",
+  "task": "AL__entails_preserved_by_always",
+  "task_file": "AL__entails_preserved_by_always.rs",
+  "title": "Expose the current-state consequence",
+  "intent": "Strengthen the preservation theorem to also guarantee that an always-p execution satisfies q at its current position.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Under p entails q, always p entails both always q and q itself.",
+  "affected_items": [
+    "entails_preserved_by_always"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need the immediate consequence without separately unfolding the temporal operator."
+}

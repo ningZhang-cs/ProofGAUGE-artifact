@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__layout__impl__align_down__event_02",
+  "task": "MA__layout__impl__align_down",
+  "task_file": "MA__layout__impl__align_down.rs",
+  "title": "Return the discarded offset",
+  "intent": "Return the aligned value and the number of units discarded, computed using the remainder.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The first component is aligned down and the second is the exact remainder; their sum is the input.",
+  "affected_items": [
+    "align_down"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Allocation and buffer APIs commonly return both an aligned boundary and the offset within its block."
+}

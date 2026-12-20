@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Cartesian__Couple_inj_left__event_01",
+  "task_id": "zfc__Cartesian__Couple_inj_left",
+  "title": "Equality characterization with a shared second component",
+  "intent": "Strengthen the shared-component API to characterize pair equality exactly by equality of first components.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Pairs with the same second component are extensionally equal if and only if their first components are equal.",
+  "changed_symbols": [
+    "Couple_inj_left"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients comparing pairs with a common context often need both directions of an equality contract."
+}

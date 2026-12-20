@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__shift_is_div__event_02",
+  "task": "MA__bin_sizes__shift_is_div",
+  "task_file": "MA__bin_sizes__shift_is_div.rs",
+  "title": "Return the computed shifted value",
+  "intent": "Make the quotient operation executable and return the shifted value while preserving its division specification.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable function returns the quotient by the corresponding power of two.",
+  "affected_items": [
+    "shift_is_div"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers need the computed bin index rather than only a proof about an expression."
+}

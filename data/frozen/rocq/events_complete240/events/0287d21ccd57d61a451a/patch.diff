@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -116,6 +116,5 @@
+ 
+ (** Finite Sets - finset.v *)
+ 
+-Lemma card_set (T:finType) : #|{set T}| = 2^#|T|.
+-Proof.
+-Admitted.
++Lemma card_set (T : finType) : #|{ffun T -> bool}| = 2 ^ #|T|.
++Proof. Admitted.

@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Plump__Ord_trans__event_02",
+  "task_id": "zfc__Plump__Ord_trans",
+  "title": "Add one-step ordinal closure",
+  "intent": "Introduce a one-step closure that retains a set and adds its members’ members; establish that ordinals are fixed points.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For an ordinal E, Ord_closure E is extensionally equal to E.",
+  "changed_symbols": [
+    "Ord_closure",
+    "Ord_trans"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Libraries often expose a closure operation and prove fixed-point behavior for clients."
+}

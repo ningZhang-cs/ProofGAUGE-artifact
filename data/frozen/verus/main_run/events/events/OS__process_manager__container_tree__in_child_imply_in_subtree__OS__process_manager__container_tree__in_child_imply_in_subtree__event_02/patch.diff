@@ -1,0 +1,33 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -122,6 +122,22 @@
+ }
+ 
+ 
++
++impl Container {
++    pub open spec fn spec_has_children(&self) -> bool {
++        self.children@.len() > 0
++    }
++
++    /// Return whether the container has any immediate children.
++    #[verifier(when_used_as_spec(spec_has_children))]
++    pub fn has_children(&self) -> (has_children: bool)
++        requires self.children.wf(),
++        ensures has_children == (self.children@.len() > 0),
++    {
++        self.children.len() > 0
++    }
++}
++
+ // File: array.rs
+ pub struct Array<A, const N: usize>{
+     pub seq: Ghost<Seq<A>>,
+@@ -356,6 +372,7 @@
+         container_perms[c_ptr].value().children@.contains(child_ptr),
+     ensures
+         container_perms[c_ptr].value().subtree_set@.contains(child_ptr),
++        container_perms[c_ptr].value().has_children(),
+ {    
+     
+ }

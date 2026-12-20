@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__shift_is_div__event_04",
+  "task": "MA__bin_sizes__shift_is_div",
+  "task_file": "MA__bin_sizes__shift_is_div.rs",
+  "title": "Use a balanced power-of-two specification",
+  "intent": "Represent powers of two using a balanced recursive product and keep the shift/division guarantee.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The shift lemma holds with the new balanced definition of powers of two.",
+  "affected_items": [
+    "pow2",
+    "shift_is_div"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A balanced definition reduces recursion depth for clients evaluating larger exponents."
+}

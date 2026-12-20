@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Ordinal_theory__Vee_sound__event_02",
+  "task_id": "zfc__Ordinal_theory__Vee_sound",
+  "title": "Use power-closed hierarchy stages",
+  "intent": "Change the hierarchy operation so each stage takes the power set of the union of earlier stages, including at zero. Preserve extensionality for the new operation.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Extensionally equal indices yield extensionally equal power-closed stages; the empty index yields a set extensionally equal to Power Vide.",
+  "changed_symbols": [
+    "Vee_closed",
+    "Vee_sound"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A hierarchy consumer may need each stage itself closed under a power-set step."
+}

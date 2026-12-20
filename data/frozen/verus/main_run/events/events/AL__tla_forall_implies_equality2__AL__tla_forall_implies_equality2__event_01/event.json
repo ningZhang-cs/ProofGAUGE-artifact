@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__tla_forall_implies_equality2__event_01",
+  "task": "AL__tla_forall_implies_equality2",
+  "task_file": "AL__tla_forall_implies_equality2.rs",
+  "title": "Expose pointwise implication semantics",
+  "intent": "Prove distribution for both a primary and a fallback antecedent and expose the primary rule at each execution.",
+  "expected_behavior": "Both antecedents distribute over the same family, and the primary implication also holds pointwise for every execution.",
+  "affected_items": [
+    "tla_forall_implies_equality2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers that reason about a concrete trace need a directly usable pointwise contract.",
+  "change_type": "contract-evolution"
+}

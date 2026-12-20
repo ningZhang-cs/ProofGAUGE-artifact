@@ -1,0 +1,16 @@
+{
+  "event_id": "MA__bin_sizes__result_smallest_bin_fitting_size_size_of_bin__event_03",
+  "task": "MA__bin_sizes__result_smallest_bin_fitting_size_size_of_bin",
+  "task_file": "MA__bin_sizes__result_smallest_bin_fitting_size_size_of_bin.rs",
+  "title": "Accept reversed range endpoints",
+  "intent": "Allow callers to provide range endpoints in either order.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The check and its guarantee cover the half-open interval between the smaller and larger endpoint, including reversed inputs.",
+  "affected_items": [
+    "check_ordered_bins",
+    "check_smallest_bin_fitting_size_size_of_bin",
+    "result_smallest_bin_fitting_size_size_of_bin"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Range endpoints can arrive in either order from user selections or external inputs."
+}

@@ -1,0 +1,14 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -14,9 +14,9 @@
+ /// the value the alive but must have for the entry to be alive, this flips on wrap around
+ pub open spec fn log_entry_alive_value(logical: LogicalLogIdx, buffer_size: nat) -> bool
+     recommends
+-        buffer_size == LOG_SIZE,
++        buffer_size > 0,
+ {
+-    ((logical / buffer_size as int) % 2) == 0
++    logical % (2 * buffer_size as int) < buffer_size as int
+ }
+ 
+ pub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)

@@ -1,0 +1,16 @@
+{
+  "event_id": "NO__spec__unbounded_log__get_fresh_nat_not_in__event_02",
+  "task": "NO__spec__unbounded_log__get_fresh_nat_not_in",
+  "task_file": "NO__spec__unbounded_log__get_fresh_nat_not_in.rs",
+  "title": "Advance and reserve the next probe",
+  "intent": "Advance the executable probe by one and keep that probe out of the fresh-id choice.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The probe increments and the chosen fresh id differs from the advanced probe as well as all occupied ids.",
+  "affected_items": [
+    "advance_probe",
+    "get_fresh_nat",
+    "get_fresh_nat_not_in"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A retry path can reserve its next probe while allocating a separate id."
+}

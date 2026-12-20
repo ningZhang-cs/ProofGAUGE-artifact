@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Omega__Omega_EQ_Union__event_02",
+  "task_id": "zfc__Omega__Omega_EQ_Union",
+  "title": "Union over positive finite ordinals",
+  "intent": "Change the union input to enumerate only successor ordinals, omitting zero from the indexed family.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The union of the positive finite ordinals is still Omega.",
+  "changed_symbols": [
+    "Omega_positive",
+    "Omega_EQ_Union"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A producer can omit zero when enumerating the nonempty stages of a cumulative construction."
+}

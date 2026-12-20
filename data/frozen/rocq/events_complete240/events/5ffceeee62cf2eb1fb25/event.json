@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__arc__next_iter__event_03",
+  "task_id": "graph_theory__theories__core__arc__next_iter",
+  "title": "Allow zero-step reachability outside the sequence",
+  "intent": "Support the zero-step case even when the starting vertex is absent or the sequence is empty.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Equal endpoints are reachable in zero steps regardless of sequence membership; distinct members remain reachable.",
+  "changed_symbols": [
+    "next_iter"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Graph routines should handle empty inputs and reflexive reachability without special caller proofs."
+}

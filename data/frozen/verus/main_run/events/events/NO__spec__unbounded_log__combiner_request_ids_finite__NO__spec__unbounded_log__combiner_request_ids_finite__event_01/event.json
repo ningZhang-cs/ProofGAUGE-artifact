@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__spec__unbounded_log__combiner_request_ids_finite__event_01",
+  "task": "NO__spec__unbounded_log__combiner_request_ids_finite",
+  "task_file": "NO__spec__unbounded_log__combiner_request_ids_finite.rs",
+  "title": "Guarantee queued request coverage",
+  "intent": "Strengthen the finiteness lemma to guarantee that every queued request on every registered node appears in the combined request set.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The result is finite and contains every request queued by a node in the map.",
+  "affected_items": [
+    "combiner_request_ids_finite"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients need both a finite result and assurance that no queued requests were omitted."
+}

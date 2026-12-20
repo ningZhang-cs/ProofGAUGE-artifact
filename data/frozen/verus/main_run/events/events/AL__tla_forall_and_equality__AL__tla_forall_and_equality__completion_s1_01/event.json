@@ -1,0 +1,16 @@
+{
+  "event_id": "AL__tla_forall_and_equality__completion_s1_01",
+  "task": "AL__tla_forall_and_equality",
+  "task_file": "AL__tla_forall_and_equality.rs",
+  "title": "Index temporal universal quantification by a set",
+  "intent": "Represent temporal universal quantification over an explicit set of indices. Update the conjunction distribution rule to take a member witnessing that the set is nonempty.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The quantified predicate holds on an execution exactly when its predicate holds for every member of the given set. For a set containing the supplied witness, universal quantification distributes over conjunction with an index-independent temporal predicate.",
+  "affected_items": [
+    "tla_forall",
+    "tla_forall_unfold",
+    "tla_forall_and_equality"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Temporal properties often apply to a selected collection of processes or resources rather than every value of an index type; an explicit set makes that scope part of the specification."
+}

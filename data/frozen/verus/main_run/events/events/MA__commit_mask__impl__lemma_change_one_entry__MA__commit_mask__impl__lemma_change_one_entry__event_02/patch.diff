@@ -1,0 +1,42 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -4,6 +4,7 @@
+ fn main(){}
+ 
+ verus! {
++global size_of usize == 8;
+ 
+ 	#[verifier::external_body]
+ proof fn lemma_map_distribute_auto<S,T>()
+@@ -31,14 +32,25 @@
+         ).map(|t: (int, usize)| t.0 * 64 + t.1)
+     }
+ 
+-    proof fn lemma_change_one_entry(&self, other: &Self, i: int)
++    fn set_empty_entry(&self, i: usize, value: usize) -> (out: Self)
++        requires i < 8, self.mask[i as int] == 0,
++        ensures out@ == self@.union(Set::new(|b: usize| b < 64 && is_bit_set(value, b)).map(|b: usize| 64 * (i as int) + b)),
++    {
++        let mut mask = self.mask;
++        mask[i] = value;
++        let out = CommitMask { mask };
++        proof { self.lemma_change_one_entry(&out, i); }
++        out
++    }
++
++    proof fn lemma_change_one_entry(&self, other: &Self, i: usize)
+         requires
+-            0 <= i < 8,
+-            self.mask[i] == 0,
+-            forall|j: int| 0 <= j < i ==> other.mask[j] == self.mask[j],
+-            forall|j: int| i < j < 8 ==> other.mask[j] == self.mask[j],
++            i < 8,
++            self.mask[i as int] == 0,
++            forall|j: int| 0 <= j < i as int ==> other.mask[j] == self.mask[j],
++            forall|j: int| (i as int) < j < 8 ==> other.mask[j] == self.mask[j],
+         ensures
+-            other@ == self@.union(Set::new(|b: usize| b < 64 && is_bit_set(other.mask[i], b)).map(|b: usize| 64 * i + b)),
++            other@ == self@.union(Set::new(|b: usize| b < 64 && is_bit_set(other.mask[i as int], b)).map(|b: usize| 64 * (i as int) + b)),
+     {
+     }
+ }

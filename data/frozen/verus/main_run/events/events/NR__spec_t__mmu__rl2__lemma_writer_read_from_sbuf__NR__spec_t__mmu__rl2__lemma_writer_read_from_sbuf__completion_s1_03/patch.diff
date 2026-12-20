@@ -1,0 +1,74 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -240,6 +240,10 @@
+ // caching and non-atomic walks as a single concept, and replaces the explicit havoc-ing of
+ // dirty/accessed bits with underspecified reads.
+ 
++pub struct StoreBuffer {
++    pub entries: Seq<(usize, usize)>,
++}
++
+ pub struct State {
+     pub happy: bool,
+     /// Byte-indexed physical (non-page-table) memory
+@@ -251,7 +255,7 @@
+     /// In-progress page table walks
+     pub walks: Map<Core, Set<Walk>>,
+     /// Store buffers
+-    pub sbuf: Map<Core, Seq<(usize, usize)>>,
++    pub sbuf: Map<Core, StoreBuffer>,
+     pub writes: Writes,
+     pub polarity: Polarity,
+     pub hist: History,
+@@ -265,12 +269,12 @@
+ impl State {
+ 
+     #[verifier(inline)]
+-    pub open spec fn writer_sbuf(self) -> Seq<(usize, usize)> {
++    pub open spec fn writer_sbuf(self) -> StoreBuffer {
+         self.sbuf[self.writes.core]
+     }
+ 
+     pub open spec fn core_mem(self, core: Core) -> PTMem {
+-        self.pt_mem.write_seq(self.sbuf[core])
++        self.pt_mem.write_seq(self.sbuf[core].entries)
+     }
+ 
+     #[verifier(inline)]
+@@ -305,19 +309,19 @@
+ 
+     pub open spec fn non_writer_sbufs_are_empty(self, c: Constants) -> bool {
+         forall|core| #[trigger] c.valid_core(core) && core != self.writes.core
+-            ==> self.sbuf[core] === seq![]
++            ==> self.sbuf[core].entries === seq![]
+     }
+ 
+     pub open spec fn writer_sbuf_entries_are_unique(self) -> bool {
+         forall|i1, i2| #![auto]
+-               0 <= i1 < self.writer_sbuf().len()
+-            && 0 <= i2 < self.writer_sbuf().len()
++               0 <= i1 < self.writer_sbuf().entries.len()
++            && 0 <= i2 < self.writer_sbuf().entries.len()
+             && i1 != i2
+-                ==> self.writer_sbuf()[i2].0 != self.writer_sbuf()[i1].0
++                ==> self.writer_sbuf().entries[i2].0 != self.writer_sbuf().entries[i1].0
+     }
+ 
+     pub open spec fn writer_sbuf_subset_tso_writes(self) -> bool {
+-        forall|a| self.writer_sbuf().contains_fst(a) ==> #[trigger] self.writes.tso.contains(a)
++        forall|a| self.writer_sbuf().entries.contains_fst(a) ==> #[trigger] self.writes.tso.contains(a)
+     }
+ 
+     pub open spec fn inv_sbuf_facts(self, c: Constants) -> bool {
+@@ -333,9 +337,9 @@
+     requires
+         state.wf(c),
+         #[trigger] state.inv_sbuf_facts(c),
+-        0 <= i < state.writer_sbuf().len(),
++        0 <= i < state.writer_sbuf().entries.len(),
+     ensures
+-        state.writer_mem().read(state.writer_sbuf()[i].0) == (#[trigger] state.writer_sbuf()[i]).1
++        state.writer_mem().read(state.writer_sbuf().entries[i].0) == (#[trigger] state.writer_sbuf().entries[i]).1
+ {
+ }
+ 

@@ -1,0 +1,14 @@
+{
+  "event_id": "poltac__NatAux__lt_mult_rev_0_r__event_04",
+  "task_id": "poltac__NatAux__lt_mult_rev_0_r",
+  "title": "Store factors as a pair",
+  "intent": "Represent the factors together as a pair and adapt the right-factor positivity theorem to the shared product operation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A positive product of paired factors implies that the pair’s second component is positive.",
+  "changed_symbols": [
+    "pair_product",
+    "lt_mult_rev_0_r"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Bundling operands lets APIs pass and store a single product specification."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__sTactic__Contradict2__event_02",
+  "task_id": "stalmarck__theories__Algorithm__sTactic__Contradict2",
+  "title": "Detect a conflict from Boolean flags",
+  "intent": "Introduce an executable check for simultaneous positive and negative flags, and derive a contradiction from a successful check and the meanings of the flags.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "When the check returns true and each flag soundly represents its respective assertion, any proposition follows.",
+  "changed_symbols": [
+    "conflict_check",
+    "Contradict2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A Boolean conflict detector can be executed before proof-level reasoning, as in a decision procedure maintaining signed flags."
+}

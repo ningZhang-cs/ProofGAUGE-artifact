@@ -1,0 +1,14 @@
+{
+  "event_id": "graph_theory__theories__core__preliminaries__last_mem__event_04",
+  "task_id": "graph_theory__theories__core__preliminaries__last_mem",
+  "title": "Return an optional last element",
+  "intent": "Represent the last element without a caller-supplied default, using an option for empty sequences. Adapt last_mem to show that any returned element belongs to the input.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The selector returns None for an empty sequence and any element returned by it belongs to the original sequence.",
+  "changed_symbols": [
+    "last_option",
+    "last_mem"
+  ],
+  "difficulty": "small",
+  "why_realistic": "An optional result expresses absence directly and removes the need to fabricate a default value."
+}

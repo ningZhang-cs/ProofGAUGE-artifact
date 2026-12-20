@@ -1,0 +1,60 @@
+use vstd::prelude::*;
+
+
+fn main() {}
+
+verus! {
+
+    global size_of usize == 8;
+
+#[verifier::opaque]
+spec fn is_bit_set(a: usize, b: usize) -> bool {
+    a & (1usize << b) == (1usize << b)
+}
+
+#[allow(unused_macros)]
+macro_rules! is_bit_set {
+    ($a:expr, $b:expr) => {
+        $a & (1u64 << $b) == (1u64 << $b)
+    }
+}
+
+fn lemma_obtain_bit_index_3_aux(a: u64, b: u64, hi: u64) -> (i: u64)
+    requires
+        a & b != b,
+        hi <= 64,
+        a >> hi == 0,
+        b >> hi == 0,
+    ensures
+        i < hi,
+        !is_bit_set!(a, i),
+        is_bit_set!(b, i),
+{
+    assert((a >> 0u64) & (b >> 0u64) != (b >> 0u64)) by (bit_vector)
+        requires a & b != b;
+    let mut i: u64 = 0;
+    while i < hi && (is_bit_set!(a, i) || !is_bit_set!(b, i))
+        invariant
+            i <= hi,
+            hi <= 64,
+            a >> hi == 0,
+            b >> hi == 0,
+            (a >> i) & (b >> i) != (b >> i),
+        decreases hi - i,
+    {
+        assert((a >> (i + 1)) & (b >> (i + 1)) != (b >> (i + 1))) by (bit_vector)
+            requires i < hi, hi <= 64,
+                (a >> i) & (b >> i) != (b >> i),
+                is_bit_set!(a, i) || !is_bit_set!(b, i);
+        i = i + 1;
+    }
+    assert(i < hi) by {
+        if i == hi {
+            assert((a >> i) & (b >> i) == (b >> i)) by (bit_vector)
+                requires b >> i == 0;
+        }
+    }
+    i
+}
+
+}

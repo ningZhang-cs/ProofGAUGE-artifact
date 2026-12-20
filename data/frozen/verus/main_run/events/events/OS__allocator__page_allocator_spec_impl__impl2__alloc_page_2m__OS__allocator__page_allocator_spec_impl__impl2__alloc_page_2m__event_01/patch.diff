@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -609,6 +609,8 @@
+             forall|p: PagePtr|
+                 self.page_is_mapped(p) ==> self.page_mappings(p) =~= old(self).page_mappings(p)
+                     && self.page_io_mappings(p) =~= old(self).page_io_mappings(p),
++            ret.0 == old(self).free_pages_2m@[0],
++            page_ptr_2m_valid(ret.0),
+             ret.0 == ret.1@.addr(),
+             ret.1@.is_init(),
+     {

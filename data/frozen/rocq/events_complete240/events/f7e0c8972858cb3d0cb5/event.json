@@ -1,0 +1,13 @@
+{
+  "event_id": "dblib__src__DeBruijn__lift_lift_reversed__event_04",
+  "task_id": "dblib__src__DeBruijn__lift_lift_reversed",
+  "title": "Represent the outer cutoff by a gap",
+  "intent": "Represent the outer cutoff as a nonnegative gap after the inserted range, eliminating subtraction and the separate ordering premise.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A gap of zero denotes the first cutoff after the inserted range, and any gap commutes using the corresponding pre-insertion cutoff.",
+  "changed_symbols": [
+    "lift_lift_reversed"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Representing ordered positions by an origin and a nonnegative offset makes the ordering invariant structural and avoids truncated subtraction."
+}

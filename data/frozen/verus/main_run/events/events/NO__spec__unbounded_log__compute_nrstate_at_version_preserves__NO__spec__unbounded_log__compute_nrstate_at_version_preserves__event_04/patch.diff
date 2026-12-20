@@ -1,0 +1,36 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -45,7 +45,7 @@
+ /// This function recursively applies the update operations to the initial state of the
+ /// data structure and returns the state of the data structure at the given version.
+ pub open spec fn compute_nrstate_at_version<DT: Dispatch>(
+-    log: Map<LogIdx, LogEntry<DT>>,
++    log: Map<LogIdx, DT::WriteOperation>,
+     version: LogIdx,
+ ) -> DT::View
+     recommends
+@@ -56,20 +56,20 @@
+         DT::init_spec()
+     } else {
+         let ver = (version - 1) as nat;
+-        DT::dispatch_mut_spec(compute_nrstate_at_version(log, ver), log[ver].op).0
++        DT::dispatch_mut_spec(compute_nrstate_at_version::<DT>(log, ver), log[ver]).0
+     }
+ }
+ 
+ pub proof fn compute_nrstate_at_version_preserves<DT: Dispatch>(
+-    a: Map<LogIdx, LogEntry<DT>>,
+-    b: Map<LogIdx, LogEntry<DT>>,
++    a: Map<LogIdx, DT::WriteOperation>,
++    b: Map<LogIdx, DT::WriteOperation>,
+     version: LogIdx,
+ )
+     requires
+         forall|i| 0 <= i < version ==> a.contains_key(i),
+         forall|i| 0 <= i < version ==> a[i] == b[i],
+     ensures
+-        compute_nrstate_at_version(a, version) == compute_nrstate_at_version(b, version),
++        compute_nrstate_at_version::<DT>(a, version) == compute_nrstate_at_version::<DT>(b, version),
+ {
+ }
+ }

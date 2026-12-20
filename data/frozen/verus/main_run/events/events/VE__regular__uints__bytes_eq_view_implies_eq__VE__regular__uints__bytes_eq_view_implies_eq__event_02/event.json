@@ -1,0 +1,14 @@
+{
+  "event_id": "VE__regular__uints__bytes_eq_view_implies_eq__event_02",
+  "task": "VE__regular__uints__bytes_eq_view_implies_eq",
+  "task_file": "VE__regular__uints__bytes_eq_view_implies_eq.rs",
+  "title": "Compare bytes at runtime",
+  "intent": "Turn the proof-only equality check into an executable byte-by-byte comparison that returns as soon as it finds a mismatch.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The returned boolean is true exactly when the arrays and their views are equal.",
+  "affected_items": [
+    "bytes_eq_view_implies_eq"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Runtime parsers and protocol checks need an executable equality result."
+}

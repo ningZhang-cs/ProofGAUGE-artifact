@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__NatAux__mult_lt_compat_l__event_03",
+  "task_id": "poltac__NatAux__mult_lt_compat_l",
+  "title": "Support the zero multiplier",
+  "intent": "Extend the ordering contract to include a zero multiplier while retaining the strict-order guarantee for positive multipliers.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For ordered inputs, scaled values are always nondecreasing; they remain strictly ordered when the multiplier is positive.",
+  "changed_symbols": [
+    "mult_lt_compat_l"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers that permit a zero scale need a weak ordering guarantee without losing the original positive-scale property."
+}

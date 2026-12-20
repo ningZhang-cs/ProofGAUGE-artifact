@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__len_is_zero_means_count_for_each_value_is_zero__completion_s2_02",
+  "task": "AL__len_is_zero_means_count_for_each_value_is_zero",
+  "task_file": "AL__len_is_zero_means_count_for_each_value_is_zero.rs",
+  "title": "Initialize an empty vector with a fallback",
+  "intent": "Add an operation that inserts a fallback value only when a vector is empty, and extend the multiset lemma to describe the fallback count after insertion into an empty multiset.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "An empty vector becomes a singleton containing the fallback; a nonempty vector is unchanged. The multiset contract records that all initial counts were zero and inserting the fallback gives it count one.",
+  "affected_items": [
+    "len_is_zero_means_count_for_each_value_is_zero",
+    "ensure_nonempty"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An initialization path may need a guaranteed fallback entry while preserving already populated collections, with a count-level specification for downstream reasoning."
+}

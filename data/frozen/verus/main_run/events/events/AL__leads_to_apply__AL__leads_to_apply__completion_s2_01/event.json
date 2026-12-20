@@ -1,0 +1,16 @@
+{
+  "event_id": "AL__leads_to_apply__completion_s2_01",
+  "task": "AL__leads_to_apply",
+  "task_file": "AL__leads_to_apply.rs",
+  "title": "Represent leads-to with absolute execution offsets",
+  "intent": "Refactor the leads-to predicate to record a response delay relative to each position in the original execution. Update its unfolding interface and reestablish the leads-to application rule using that representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "At every position satisfying p, some nonnegative delay leads to a position satisfying q; consequently a specification that entails p and p leads to q entails eventually q.",
+  "affected_items": [
+    "TempPred::leads_to",
+    "leads_to_unfold",
+    "leads_to_apply"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Temporal reasoning clients often use absolute execution offsets to avoid repeatedly constructing nested suffixes and to extract response delays directly."
+}

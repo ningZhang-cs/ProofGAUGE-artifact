@@ -1,0 +1,14 @@
+{
+  "event_id": "buchberger__theories__Bar__consGRBar__event_02",
+  "task_id": "buchberger__theories__Bar__consGRBar",
+  "title": "Extend by a duplicated input",
+  "intent": "Change the extension operation to insert two copies of the incoming element and preserve the bar for the resulting list.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Applying pushTwice to a barred list yields another barred list.",
+  "changed_symbols": [
+    "pushTwice",
+    "consGRBar"
+  ],
+  "difficulty": "small",
+  "why_realistic": "An ingestion path may duplicate an item when recording both an observation and its retry."
+}

@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -36,6 +36,7 @@
+ Theorem mod_lt: forall n m, 0 < m -> mod n m < m.
+ Proof. intros n m H; apply Nat.mod_upper_bound; lia. Qed.
+ 
+-Theorem div_lt: forall a b c, a < b * c -> div a b < c.
+-Proof.
+-Admitted.
++Definition divmod (a b : nat) : nat * nat := (div a b, mod a b).
++
++Theorem div_lt: forall a b c, a < b * c -> fst (divmod a b) < c.
++Proof. Admitted.

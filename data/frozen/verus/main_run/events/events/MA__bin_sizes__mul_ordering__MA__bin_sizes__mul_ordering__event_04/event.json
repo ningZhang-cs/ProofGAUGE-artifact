@@ -1,0 +1,16 @@
+{
+  "event_id": "MA__bin_sizes__mul_ordering__event_04",
+  "task": "MA__bin_sizes__mul_ordering",
+  "task_file": "MA__bin_sizes__mul_ordering.rs",
+  "title": "Cache the total in the bin dimensions record",
+  "intent": "Represent bin dimensions and their cached total in one record, and require the cache to match the product when proving the ordering guarantee.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A valid record with positive count and width greater than one has a cached total greater than its count.",
+  "affected_items": [
+    "BinDimensions",
+    "valid_dimensions",
+    "mul_ordering"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A cached total avoids repeated multiplication when bin dimensions and capacity travel together."
+}

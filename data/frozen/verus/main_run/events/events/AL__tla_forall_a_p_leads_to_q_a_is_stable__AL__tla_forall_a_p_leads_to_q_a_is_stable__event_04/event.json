@@ -1,0 +1,16 @@
+{
+  "event_id": "AL__tla_forall_a_p_leads_to_q_a_is_stable__event_04",
+  "task": "AL__tla_forall_a_p_leads_to_q_a_is_stable",
+  "task_file": "AL__tla_forall_a_p_leads_to_q_a_is_stable.rs",
+  "title": "Represent predicate families with an explicit domain",
+  "intent": "Package the indexed predicates with their domain and restrict the rule to members of that domain.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Stability of each domain member implies stability of the packaged quantified family.",
+  "affected_items": [
+    "PredFamily",
+    "tla_forall",
+    "tla_forall_a_p_leads_to_q_a_is_stable"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A domain-bearing family makes the relevant set of resources explicit and permits local assumptions."
+}

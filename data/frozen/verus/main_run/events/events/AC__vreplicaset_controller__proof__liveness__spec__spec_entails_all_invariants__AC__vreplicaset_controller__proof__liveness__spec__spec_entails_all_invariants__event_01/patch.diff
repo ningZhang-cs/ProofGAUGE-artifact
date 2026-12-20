@@ -1,0 +1,10 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -5068,6 +5068,7 @@
+         cluster.type_is_installed_in_cluster::<VReplicaSetView>(),
+         cluster.controller_models.contains_pair(controller_id, vrs_controller_model()),
+     ensures spec.entails(derived_invariants_since_beginning(vrs, cluster, controller_id)),
++        spec.entails(always(tla_forall(|other: VReplicaSetView| lift_state(Cluster::no_pending_req_msg_at_reconcile_state(controller_id, other.object_ref(), cluster.reconcile_model(controller_id).done))))),
+ {
+ }
+ 

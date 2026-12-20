@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__single_delivery_state_v__impl1__insert__completion_s2_01",
+  "task": "IR__single_delivery_state_v__impl1__insert",
+  "task_file": "IR__single_delivery_state_v__impl1__insert.rs",
+  "title": "Allow inserts while a tombstone table is being repaired",
+  "intent": "Allow callers to insert a valid source into a tombstone table even when other entries are not yet abstractable. Continue to guarantee that inserting into an abstractable table preserves abstractability.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Insertion updates the abstract mapping for the supplied valid source regardless of the previous table's abstractability, and preserves abstractability whenever it held before the call.",
+  "affected_items": [
+    "CTombstoneTable::insert"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A recovery or incremental cleanup workflow may need to update valid entries before every pre-existing entry has been validated."
+}

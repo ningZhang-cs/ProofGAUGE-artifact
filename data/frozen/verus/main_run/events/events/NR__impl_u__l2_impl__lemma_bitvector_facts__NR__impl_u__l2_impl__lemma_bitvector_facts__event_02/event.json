@@ -1,0 +1,15 @@
+{
+  "event_id": "NR__impl_u__l2_impl__lemma_bitvector_facts__event_02",
+  "task": "NR__impl_u__l2_impl__lemma_bitvector_facts",
+  "task_file": "NR__impl_u__l2_impl__lemma_bitvector_facts.rs",
+  "title": "Reset flags when marking an entry accessed",
+  "intent": "Add an executable operation that clears stale dirty/access flags before marking the entry accessed, and expose the corresponding bit-vector fact.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The result retains all other bits, sets the access bit, and clears the dirty bit.",
+  "affected_items": [
+    "mark_accessed",
+    "lemma_bitvector_facts"
+  ],
+  "difficulty": "small",
+  "why_realistic": "An entry reused after a tracking reset must not inherit a stale dirty flag."
+}

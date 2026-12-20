@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -202,7 +202,9 @@
+ assumption.
+ Qed.
+ 
++Definition optional_members {X:Type} (S:Ensemble X) (o:option X) : Prop :=
++  match o with None => True | Some x => In S x end.
++
+ Lemma Finite_ens_type: forall {X:Type} (S:Ensemble X),
+-  Finite _ S -> FiniteT { x:X | In S x }.
+-Proof.
+-Admitted.
++  Finite _ S -> FiniteT {o:option X | optional_members S o}.
++Proof. Admitted.

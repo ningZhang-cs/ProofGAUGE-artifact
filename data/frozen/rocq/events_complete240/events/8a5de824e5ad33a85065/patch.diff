@@ -1,0 +1,22 @@
+--- base_task.v
++++ changed_task.v
+@@ -184,9 +184,13 @@
+ rewrite Nat.add_sub; auto; rewrite Nat.sub_diag; auto.
+ Qed.
+ 
+-(** gcd as a function *) 
+-Definition gcd (a b : nat) := proj1_sig (gcd_ex a b).
+- 
+-Lemma gcd_correct : forall a b : nat, gcd_spec a b (gcd a b).
+-Proof.
+-Admitted.
++(** Keep the result and its correctness certificate together. *)
++Definition gcd_certified (a b : nat) : {r : nat | gcd_spec a b r} :=
++  gcd_ex a b.
++
++Definition gcd (a b : nat) := proj1_sig (gcd_certified a b).
++
++Lemma gcd_correct : forall a b : nat,
++  gcd_spec a b (gcd a b) /\
++  gcd_certified a b = exist _ (gcd a b) (proj2_sig (gcd_certified a b)).
++Proof. Admitted.

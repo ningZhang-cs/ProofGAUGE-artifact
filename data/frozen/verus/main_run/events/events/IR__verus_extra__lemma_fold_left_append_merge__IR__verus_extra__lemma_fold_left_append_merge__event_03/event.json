@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__verus_extra__lemma_fold_left_append_merge__event_03",
+  "task": "IR__verus_extra__lemma_fold_left_append_merge",
+  "task_file": "IR__verus_extra__lemma_fold_left_append_merge.rs",
+  "title": "Allow missing mapped chunks",
+  "intent": "Permit the mapping to return no chunk for an input element, treating a missing chunk as empty output. Preserve the append-merge law for any placement of missing chunks.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Both sides skip None values and produce the same concatenated output, including when all chunks are absent.",
+  "affected_items": [
+    "lemma_fold_left_append_merge",
+    "chunk_or_empty"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Filtering or optional fields can naturally yield no output for an item."
+}

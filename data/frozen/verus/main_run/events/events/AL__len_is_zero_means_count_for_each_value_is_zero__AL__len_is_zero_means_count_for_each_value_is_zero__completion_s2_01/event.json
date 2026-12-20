@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__len_is_zero_means_count_for_each_value_is_zero__completion_s2_01",
+  "task": "AL__len_is_zero_means_count_for_each_value_is_zero",
+  "task_file": "AL__len_is_zero_means_count_for_each_value_is_zero.rs",
+  "title": "Expose empty identity and count bounds",
+  "intent": "Extend the multiset emptiness lemma so clients can identify the empty multiset and reason about individual counts and nonempty witnesses.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The lemma retains its original equivalence, establishes that zero length is exactly the empty multiset, bounds every count by length, and provides a positive-count witness for a nonempty multiset.",
+  "affected_items": [
+    "len_is_zero_means_count_for_each_value_is_zero"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need an empty identity or count bound to reason about collection operations without reproving multiset facts."
+}

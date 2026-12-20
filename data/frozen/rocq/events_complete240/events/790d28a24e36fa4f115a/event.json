@@ -1,0 +1,15 @@
+{
+  "event_id": "graph_theory__theories__core__bij__option_sum_unit__event_02",
+  "task_id": "graph_theory__theories__core__bij__option_sum_unit",
+  "title": "Put the missing value first",
+  "intent": "Change the wire encoding so that None uses the first sum branch and Some uses the second.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The bijection encodes None as inl tt and Some x as inr x.",
+  "changed_symbols": [
+    "option_to_unit_sum",
+    "unit_sum_to_option",
+    "option_sum_unit"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A protocol may reserve its first tag for an absent value and require a stable executable mapping."
+}

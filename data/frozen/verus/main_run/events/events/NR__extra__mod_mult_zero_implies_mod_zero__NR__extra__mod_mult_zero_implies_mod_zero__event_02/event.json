@@ -1,0 +1,15 @@
+{
+  "event_id": "NR__extra__mod_mult_zero_implies_mod_zero__event_02",
+  "task": "NR__extra__mod_mult_zero_implies_mod_zero",
+  "task_file": "NR__extra__mod_mult_zero_implies_mod_zero.rs",
+  "title": "Report both factor alignments at runtime",
+  "intent": "Add a runtime operation that reports alignment to both factors of an aligned product. Strengthen the proof lemma to establish both results.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For a product-aligned input and positive factors, the runtime operation returns two true alignment results.",
+  "affected_items": [
+    "mod_mult_zero_implies_mod_zero",
+    "factor_alignment"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Address validation code often needs the individual alignment results for both page and region sizes."
+}

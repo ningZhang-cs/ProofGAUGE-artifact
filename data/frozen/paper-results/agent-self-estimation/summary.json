@@ -1,0 +1,172 @@
+{
+  "by_arm": {
+    "verus": {
+      "table_v": [
+        {
+          "arm": "verus",
+          "method": "agent_choice",
+          "label": "Direct choice",
+          "n": 485,
+          "tasks": 207,
+          "called": 316,
+          "coverage": 0.6515463917525773,
+          "correct_called": 229,
+          "accuracy_called": 0.7246835443037974,
+          "accuracy_random_fallback": 0.6463917525773196,
+          "random_cost": 12.735051546391752,
+          "oracle_cost": 9.655670103092783,
+          "selected_cost": 11.065979381443299,
+          "regret_recovery_random_fallback": 0.5420154000669567
+        },
+        {
+          "arm": "verus",
+          "method": "agent_minutes",
+          "label": "Estimated minutes",
+          "n": 485,
+          "tasks": 207,
+          "called": 317,
+          "coverage": 0.6536082474226804,
+          "correct_called": 230,
+          "accuracy_called": 0.7255520504731862,
+          "accuracy_random_fallback": 0.6474226804123712,
+          "random_cost": 12.735051546391752,
+          "oracle_cost": 9.655670103092783,
+          "selected_cost": 11.062886597938144,
+          "regret_recovery_random_fallback": 0.5430197522597923
+        },
+        {
+          "arm": "verus",
+          "method": "agent_lines",
+          "label": "Estimated PLE lines",
+          "n": 485,
+          "tasks": 207,
+          "called": 317,
+          "coverage": 0.6536082474226804,
+          "correct_called": 230,
+          "accuracy_called": 0.7255520504731862,
+          "accuracy_random_fallback": 0.6474226804123712,
+          "random_cost": 12.735051546391752,
+          "oracle_cost": 9.655670103092783,
+          "selected_cost": 11.069072164948453,
+          "regret_recovery_random_fallback": 0.541011047874121
+        }
+      ],
+      "bootstrap_ci": [
+        {
+          "arm": "verus",
+          "method": "agent_choice",
+          "accuracy_fallback_ci_low": 0.6105409349740044,
+          "accuracy_fallback_ci_high": 0.6820063016133612,
+          "selected_cost_ci_low": 8.613963347694602,
+          "selected_cost_ci_high": 15.353997216819785,
+          "recovery_ci_low": 0.3152831646328009,
+          "recovery_ci_high": 0.6825517150076954
+        },
+        {
+          "arm": "verus",
+          "method": "agent_minutes",
+          "accuracy_fallback_ci_low": 0.6101835008085008,
+          "accuracy_fallback_ci_high": 0.6824915305425705,
+          "selected_cost_ci_low": 8.6232323409706,
+          "selected_cost_ci_high": 15.014076076852815,
+          "recovery_ci_low": 0.31443633683821176,
+          "recovery_ci_high": 0.6755376525542713
+        },
+        {
+          "arm": "verus",
+          "method": "agent_lines",
+          "accuracy_fallback_ci_low": 0.6117764471057884,
+          "accuracy_fallback_ci_high": 0.6847599164926931,
+          "selected_cost_ci_low": 8.625729790419163,
+          "selected_cost_ci_high": 15.33208052479537,
+          "recovery_ci_low": 0.31332967350069113,
+          "recovery_ci_high": 0.6876071925192436
+        }
+      ]
+    },
+    "rocq": {
+      "table_v": [
+        {
+          "arm": "rocq",
+          "method": "agent_choice",
+          "label": "Direct choice",
+          "n": 678,
+          "tasks": 234,
+          "called": 284,
+          "coverage": 0.41887905604719766,
+          "correct_called": 228,
+          "accuracy_called": 0.8028169014084507,
+          "accuracy_random_fallback": 0.6268436578171092,
+          "random_cost": 11.07448377581121,
+          "oracle_cost": 8.687315634218288,
+          "selected_cost": 10.151917404129794,
+          "regret_recovery_random_fallback": 0.3864689527340129
+        },
+        {
+          "arm": "rocq",
+          "method": "agent_minutes",
+          "label": "Estimated minutes",
+          "n": 678,
+          "tasks": 234,
+          "called": 280,
+          "coverage": 0.41297935103244837,
+          "correct_called": 223,
+          "accuracy_called": 0.7964285714285714,
+          "accuracy_random_fallback": 0.6224188790560472,
+          "random_cost": 11.07448377581121,
+          "oracle_cost": 8.687315634218288,
+          "selected_cost": 10.157817109144542,
+          "regret_recovery_random_fallback": 0.3839975285758422
+        },
+        {
+          "arm": "rocq",
+          "method": "agent_lines",
+          "label": "Estimated PLE lines",
+          "n": 678,
+          "tasks": 234,
+          "called": 277,
+          "coverage": 0.4085545722713864,
+          "correct_called": 224,
+          "accuracy_called": 0.8086642599277978,
+          "accuracy_random_fallback": 0.6261061946902655,
+          "random_cost": 11.07448377581121,
+          "oracle_cost": 8.687315634218288,
+          "selected_cost": 10.163716814159292,
+          "regret_recovery_random_fallback": 0.3815261044176707
+        }
+      ],
+      "bootstrap_ci": [
+        {
+          "arm": "rocq",
+          "method": "agent_choice",
+          "accuracy_fallback_ci_low": 0.6002790786995738,
+          "accuracy_fallback_ci_high": 0.6541815582933777,
+          "selected_cost_ci_low": 9.284502588212167,
+          "selected_cost_ci_high": 11.066576278142588,
+          "recovery_ci_low": 0.21653768174926308,
+          "recovery_ci_high": 0.5493241735524085
+        },
+        {
+          "arm": "rocq",
+          "method": "agent_minutes",
+          "accuracy_fallback_ci_low": 0.5959209248782472,
+          "accuracy_fallback_ci_high": 0.6498574561403508,
+          "selected_cost_ci_low": 9.267594808290243,
+          "selected_cost_ci_high": 11.072713109746294,
+          "recovery_ci_low": 0.20192325433167277,
+          "recovery_ci_high": 0.542046524131043
+        },
+        {
+          "arm": "rocq",
+          "method": "agent_lines",
+          "accuracy_fallback_ci_low": 0.5989037789217239,
+          "accuracy_fallback_ci_high": 0.6554575881218063,
+          "selected_cost_ci_low": 9.275975549794387,
+          "selected_cost_ci_high": 11.07333836858006,
+          "recovery_ci_low": 0.20071372437220683,
+          "recovery_ci_high": 0.538677674126789
+        }
+      ]
+    }
+  }
+}

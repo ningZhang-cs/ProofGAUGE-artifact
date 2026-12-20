@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__pigeonhole__pigeonhole_too_many_elements_implies_double__event_02",
+  "task": "MA__pigeonhole__pigeonhole_too_many_elements_implies_double",
+  "task_file": "MA__pigeonhole__pigeonhole_too_many_elements_implies_double.rs",
+  "title": "Find duplicate indices in executable input",
+  "intent": "Provide an executable duplicate search over vector inputs, backed by the pigeonhole guarantee.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For a vector longer than the value bound, the search returns two ordered indices containing equal values.",
+  "affected_items": [
+    "pigeonhole_too_many_elements_implies_double",
+    "find_duplicate"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients need an executable witness from real input data, not only an abstract existence proof."
+}

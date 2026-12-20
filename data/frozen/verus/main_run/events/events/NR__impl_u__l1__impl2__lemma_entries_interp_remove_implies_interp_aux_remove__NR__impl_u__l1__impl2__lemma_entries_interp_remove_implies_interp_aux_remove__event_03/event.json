@@ -1,0 +1,14 @@
+{
+  "event_id": "NR__impl_u__l1__impl2__lemma_entries_interp_remove_implies_interp_aux_remove__event_03",
+  "task": "NR__impl_u__l1__impl2__lemma_entries_interp_remove_implies_interp_aux_remove",
+  "task_file": "NR__impl_u__l1__impl2__lemma_entries_interp_remove_implies_interp_aux_remove.rs",
+  "title": "Allow the end-of-directory sentinel",
+  "intent": "Allow the index immediately after the last entry to represent a no-op removal.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "When the sentinel index is supplied, the interpreted suffix is unchanged.",
+  "affected_items": [
+    "Directory::lemma_entries_interp_remove_implies_interp_aux_remove"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Directory scans often return the end index when no matching entry exists."
+}

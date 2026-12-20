@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__ZAux__Zopp_lt__event_03",
+  "task_id": "poltac__ZAux__Zopp_lt",
+  "title": "Handle equal operands in order reversal",
+  "intent": "Extend the strict-order result to accept equal operands while retaining a strict result for unequal inputs.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For m <= n, negation reverses the non-strict order and either the operands are equal or the negated comparison is strict.",
+  "changed_symbols": [
+    "Zopp_lt"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Order normalization must handle equal endpoints as well as strictly ordered ones."
+}

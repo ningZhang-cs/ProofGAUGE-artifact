@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -31,6 +31,6 @@
+ apply map_app; auto.
+ Qed.
+ 
+-Lemma rev_in : forall (A : Type) (a : A) (l : list A), In a (rev l) -> In a l.
+-Proof.
+-Admitted.
++Lemma rev_in : forall (A : Type) (a : A) (l acc : list A),
++  In a (rev_append l acc) <-> In a l \/ In a acc.
++Proof. Admitted.

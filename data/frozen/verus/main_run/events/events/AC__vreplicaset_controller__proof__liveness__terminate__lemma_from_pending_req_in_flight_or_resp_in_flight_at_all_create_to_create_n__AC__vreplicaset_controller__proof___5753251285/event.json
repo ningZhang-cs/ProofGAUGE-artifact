@@ -1,0 +1,16 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_pending_req_in_flight_or_resp_in_flight_at_all_create_to_create_n__event_03",
+  "task": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_pending_req_in_flight_or_resp_in_flight_at_all_create_to_create_n",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_pending_req_in_flight_or_resp_in_flight_at_all_create_to_create_n.rs",
+  "title": "Handle the zero-create boundary without a request",
+  "intent": "Model zero remaining creates as a state with no pending request; retain the request-or-response invariant for positive counts.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "At zero the reconcile has no pending request; at positive counts its pending create request or matching response is in flight.",
+  "affected_items": [
+    "all_create_steps",
+    "zero_create_has_no_pending",
+    "lemma_from_pending_req_in_flight_or_resp_in_flight_at_all_create_to_create_n"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A controller that needs no new pods must not be required to send a create request."
+}

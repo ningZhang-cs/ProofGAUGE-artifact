@@ -1,0 +1,13 @@
+{
+  "event_id": "reglang__theories__wmso__mso_dec__event_01",
+  "task_id": "reglang__theories__wmso__mso_dec",
+  "title": "Decide universal validity",
+  "intent": "Replace the satisfiability query with a validity query over all valuations.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The decision procedure reports exactly whether every valuation satisfies the formula.",
+  "changed_symbols": [
+    "mso_dec"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need validity checks to establish properties for all interpretations."
+}

@@ -1,0 +1,13 @@
+{
+  "event_id": "reglang__theories__misc__surj_card_bij__event_01",
+  "task_id": "reglang__theories__misc__surj_card_bij",
+  "title": "Allow a cardinality upper bound",
+  "intent": "Accept an upper bound on the domain cardinality; surjectivity supplies the reverse bound.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A surjection whose domain has at most as many elements as its codomain is bijective.",
+  "changed_symbols": [
+    "surj_card_bij"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often know an inequality rather than a pre-established cardinality equality."
+}

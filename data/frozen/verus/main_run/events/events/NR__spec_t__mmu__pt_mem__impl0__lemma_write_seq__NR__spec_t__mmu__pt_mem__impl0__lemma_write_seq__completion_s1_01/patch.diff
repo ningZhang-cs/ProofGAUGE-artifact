@@ -1,0 +1,12 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -27,6 +27,9 @@
+         ensures #![trigger self.write_seq(writes)]
+             self.write_seq(writes).pml4 == self.pml4,
+             self.mem.dom().subset_of(self.write_seq(writes).mem.dom()),
++            forall |addr: usize| self.mem.dom().contains(addr)
++                && (forall |i: int| 0 <= i < writes.len() ==> writes[i].0 != addr)
++                ==> self.write_seq(writes).mem[addr] == self.mem[addr],
+     {
+     }
+ }

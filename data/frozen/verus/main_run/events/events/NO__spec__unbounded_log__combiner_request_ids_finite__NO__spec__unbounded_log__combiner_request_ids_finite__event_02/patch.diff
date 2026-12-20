@@ -1,0 +1,28 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -18,6 +18,16 @@
+         seq_to_set(seq).finite(),
+ {unimplemented!()}
+ 
++pub open spec fn request_id_is_valid(id: ReqId) -> bool {
++    id <= 0xffff_ffff
++}
++
++pub fn is_valid_request_id(id: u64) -> (valid: bool)
++    ensures valid == request_id_is_valid(id as nat),
++{
++    id <= 0xffff_ffffu64
++}
++
+ // File: spec/unbounded_log.rs
+ pub ghost enum CombinerState {
+     Ready,
+@@ -73,7 +83,7 @@
+         } else {
+             let node_id = combiners.dom().choose();
+             let req_ids = combiner_request_ids(combiners.remove(node_id));
+-            req_ids + seq_to_set(combiners[node_id].queued_ops())
++            req_ids + seq_to_set(combiners[node_id].queued_ops()).intersect(Set::new(|id: ReqId| request_id_is_valid(id)))
+         }
+     } else {
+         arbitrary()

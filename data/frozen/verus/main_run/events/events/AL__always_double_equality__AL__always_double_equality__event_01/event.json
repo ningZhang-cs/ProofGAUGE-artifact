@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__always_double_equality__event_01",
+  "task": "AL__always_double_equality",
+  "task_file": "AL__always_double_equality.rs",
+  "title": "Expose always elimination",
+  "intent": "Strengthen the idempotence lemma so clients can directly eliminate one or two always operators.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Both always(p) and always(always(p)) entail p, in addition to the original equality.",
+  "affected_items": [
+    "always_double_equality"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need a direct elimination rule in addition to an equality."
+}

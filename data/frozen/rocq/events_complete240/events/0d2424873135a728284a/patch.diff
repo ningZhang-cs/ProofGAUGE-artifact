@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -279,7 +279,6 @@
+   forall `{Lift T},
+   LiftLift ->
+   forall wk k ws s t,
+-  k >= s + ws ->
+-  lift wk k (lift ws s t) = lift ws s (lift wk (k - ws) t).
+-Proof.
+-Admitted.
++  lift wk (Nat.max k (s + ws)) (lift ws s t) =
++  lift ws s (lift wk (Nat.max k (s + ws) - ws) t).
++Proof. Admitted.

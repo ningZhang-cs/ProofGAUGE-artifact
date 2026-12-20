@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__map_values_to_set_eq_to_set_mk_map_values__event_04",
+  "task": "AL__map_values_to_set_eq_to_set_mk_map_values",
+  "task_file": "AL__map_values_to_set_eq_to_set_mk_map_values.rs",
+  "title": "Represent mapped values as a set image",
+  "intent": "Replace the intermediate key-to-value map with a direct existential set-image specification.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The result is specified directly as values obtained by mapping an element of the input set.",
+  "affected_items": [
+    "map_values_to_set_eq_to_set_mk_map_values",
+    "mapped_value_set"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A direct set-image representation removes the need to expose an intermediate map to callers."
+}

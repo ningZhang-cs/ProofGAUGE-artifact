@@ -1,0 +1,19 @@
+--- base_task.v
++++ changed_task.v
+@@ -19,7 +19,7 @@
+                                          Laurent.Thery@inria.fr (2002)
+   *********************************************************************)
+ 
+-From Coq Require Import Arith ArithRing Peano_dec Wf_nat.
++From Coq Require Import Arith ArithRing Peano_dec Wf_nat Lia.
+ From Bertrand Require Export Prime Power.
+ 
+ (*********************************************************************
+@@ -126,6 +126,6 @@
+       forall a b c : nat, b <= a -> gcd_spec (a - b) b c -> gcd_spec a b c.
+ #[export] Hint Resolve gcd_spec_ex0 gcd_spec_ex1 : core.
+ 
+-Theorem gcd_inv_Or_aux : forall a b c : nat, gcd_spec a b c -> b = 0 -> a = c.
++Theorem gcd_inv_Or_aux : forall a b c : nat, gcd_spec a b c -> b = 0 -> a = c /\ is_gcd a b c.
+ Proof.
+ Admitted.

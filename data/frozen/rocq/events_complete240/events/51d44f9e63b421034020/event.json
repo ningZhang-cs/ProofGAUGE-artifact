@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__Check128__prime_between_correct__event_01",
+  "task_id": "bertrand__theories__Check128__prime_between_correct",
+  "title": "Least prime in the interval",
+  "intent": "Strengthen the successful-search contract to identify the least prime in the interval.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The returned true result guarantees a prime witness with no earlier prime in the interval.",
+  "changed_symbols": [
+    "prime_between_correct"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A search API can evolve as callers need clearer interval semantics and usable guarantees."
+}

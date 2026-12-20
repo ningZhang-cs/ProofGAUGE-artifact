@@ -1,0 +1,21 @@
+--- base_task.v
++++ changed_task.v
+@@ -254,10 +254,12 @@
+       assumption.
+ Qed.
+ 
++Definition partial_inverse_image {X Y : Type} (f : X -> option Y)
++  (T : Ensemble Y) : Ensemble X :=
++  fun x => match f x with Some y => In T y | None => False end.
++
+ Lemma inverse_image_family_union_image
+-  {X Y : Type}
+-  (f : X -> Y)
+-  (F : Family Y) :
+-  inverse_image f (FamilyUnion F) = FamilyUnion (Im F (inverse_image f)).
+-Proof.
+-Admitted.
++  {X Y : Type} (f : X -> option Y) (F : Family Y) :
++  partial_inverse_image f (FamilyUnion F) =
++  FamilyUnion (Im F (partial_inverse_image f)).
++Proof. Admitted.

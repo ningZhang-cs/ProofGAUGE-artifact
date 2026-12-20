@@ -1,0 +1,14 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__helper_lemmas__vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition__event_01",
+  "task": "AC__vreplicaset_controller__proof__helper_lemmas__vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition",
+  "task_file": "AC__vreplicaset_controller__proof__helper_lemmas__vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition.rs",
+  "title": "Expose the initial-state rely guarantee",
+  "intent": "Strengthen the equivalence lemma to also expose the aggregate rely condition at the initial state whenever the temporal guarantee holds.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A temporal aggregate guarantee entails its initial-state counterpart.",
+  "affected_items": [
+    "vrs_rely_condition_equivalent_to_lifted_vrs_rely_condition"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need the immediate consequence of an invariant without reconstructing temporal reasoning."
+}

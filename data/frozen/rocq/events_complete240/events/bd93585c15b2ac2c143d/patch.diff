@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -129,6 +129,8 @@
+ apply IN_sound_right with T; auto with zfc.
+ Qed.
+ 
+-Lemma mon_Vee : forall E1 E2 : Ens, INC E1 E2 -> INC (Vee E1) (Vee E2).
+-Proof.
+-Admitted.
++Definition Vee_step (E : Ens) : Ens := Power (Vee E).
++
++Lemma mon_Vee : forall E1 E2 : Ens, INC E1 E2 ->
++  INC (Vee_step E1) (Vee_step E2).
++Proof. Admitted.

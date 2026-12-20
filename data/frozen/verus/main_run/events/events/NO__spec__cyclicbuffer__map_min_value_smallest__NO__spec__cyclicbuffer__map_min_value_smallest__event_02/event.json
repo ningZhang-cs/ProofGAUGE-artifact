@@ -1,0 +1,15 @@
+{
+  "event_id": "NO__spec__cyclicbuffer__map_min_value_smallest__event_02",
+  "task": "NO__spec__cyclicbuffer__map_min_value_smallest",
+  "task_file": "NO__spec__cyclicbuffer__map_min_value_smallest.rs",
+  "title": "Compute prefix minima at runtime",
+  "intent": "Add a runtime operation that scans a nonempty prefix and returns its minimum.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable result matches the specification and is no greater than every prefix value.",
+  "affected_items": [
+    "prefix_minimum",
+    "map_min_value_smallest"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A runtime buffer consumer needs to compute and validate the prefix minimum."
+}

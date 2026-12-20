@@ -1,0 +1,14 @@
+{
+  "event_id": "graph_theory__theories__core__cp_minor__igraph_K4F_add_node__event_03",
+  "task_id": "graph_theory__theories__core__cp_minor__igraph_K4F_add_node",
+  "title": "Support coincident interval endpoints",
+  "intent": "Allow the two endpoints to coincide, returning the induced interval without adding a self-edge in that case.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The interval construction remains K4-free even when both endpoints are the same.",
+  "changed_symbols": [
+    "igraph_K4F_add_node",
+    "interval_allow_equal"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Degenerate intervals arise naturally when checkpoint selections collapse to one vertex."
+}

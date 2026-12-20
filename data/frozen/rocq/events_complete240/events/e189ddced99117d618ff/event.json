@@ -1,0 +1,13 @@
+{
+  "event_id": "ext_lib__theories__Data__Prop__impl_iff__event_03",
+  "task_id": "ext_lib__theories__Data__Prop__impl_iff",
+  "title": "Support implication over indexed predicates",
+  "intent": "Generalize implication congruence to predicates indexed by an arbitrary type, including an empty type.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Pointwise equivalent guards and locally equivalent conclusions yield equivalent universally quantified implications without requiring an inhabitant.",
+  "changed_symbols": [
+    "impl_iff"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Libraries often lift propositional laws to indexed predicates, and empty index types must remain supported."
+}

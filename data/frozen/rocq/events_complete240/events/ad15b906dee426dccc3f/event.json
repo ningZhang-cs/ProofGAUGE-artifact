@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__Rex__polf_test2__event_01",
+  "task_id": "poltac__Rex__polf_test2",
+  "title": "Characterize nondecreasing scaling",
+  "intent": "Strengthen the cancellation lemma to characterize exactly when a positive scaling factor produces a nondecreasing result.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For positive x, x <= x*y holds if and only if 1 <= y.",
+  "changed_symbols": [
+    "polf_test2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "The converse gives clients a reusable equivalence for rewriting scaling comparisons."
+}

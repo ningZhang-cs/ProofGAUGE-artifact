@@ -1,0 +1,14 @@
+{
+  "event_id": "sudoku__theories__ListOp__progression_list__event_04",
+  "task_id": "sudoku__theories__ListOp__progression_list",
+  "title": "Index-based progression representation",
+  "intent": "Implement progressions by mapping an offset over a standard sequence of indices, retaining uniqueness.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The index-based implementation still produces a duplicate-free progression.",
+  "changed_symbols": [
+    "progression",
+    "progression_list"
+  ],
+  "difficulty": "small",
+  "why_realistic": "The standard index sequence composes naturally with index-based list operations."
+}

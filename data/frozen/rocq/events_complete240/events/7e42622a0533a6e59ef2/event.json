@@ -1,0 +1,14 @@
+{
+  "event_id": "graph_theory__theories__core__bij__bij_bijective__event_03",
+  "task_id": "graph_theory__theories__core__bij__bij_bijective",
+  "title": "Lift bijections to optional values",
+  "intent": "Support optional values by lifting a bijection through option, including the missing-value case.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The lifted function maps None to None and Some x to Some (f x), and is bijective.",
+  "changed_symbols": [
+    "bij_option",
+    "bij_bijective"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Optional values arise when an existing correspondence must also represent missing data."
+}

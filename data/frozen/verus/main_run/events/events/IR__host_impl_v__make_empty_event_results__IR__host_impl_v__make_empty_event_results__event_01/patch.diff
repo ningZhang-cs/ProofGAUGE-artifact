@@ -1,0 +1,18 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -302,6 +302,7 @@
+ }
+ 
+ pub struct EventResults {
++    pub failed_sends: nat,
+     pub recvs: Seq<NetEvent>,
+     pub clocks: Seq<NetEvent>,
+     pub sends: Seq<NetEvent>,
+@@ -536,6 +537,7 @@
+ 
+ pub fn make_empty_event_results() -> (res: Ghost<EventResults>)
+     ensures
++        res@.failed_sends == 0,
+         res@.recvs == Seq::<NetEvent>::empty(),
+         res@.clocks == Seq::<NetEvent>::empty(),
+         res@.sends == Seq::<NetEvent>::empty(),

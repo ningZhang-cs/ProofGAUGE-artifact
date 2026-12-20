@@ -1,0 +1,20 @@
+--- base_task.v
++++ changed_task.v
+@@ -16,8 +16,15 @@
+ exists a0; split; auto.
+ Qed.
+ 
++Definition batch_contents {A : Type} (batch : option (list A)) : list A :=
++ match batch with
++ | Some xs => xs
++ | None => nil
++ end.
++
+ Lemma map_app :
+- forall (A B : Type) (f : A -> B) (l1 l2 : list A),
+- map f (l1 ++ l2) = map f l1 ++ map f l2.
++ forall (A B : Type) (f : A -> B) (batch1 batch2 : option (list A)),
++ map f (batch_contents batch1 ++ batch_contents batch2) =
++ map f (batch_contents batch1) ++ map f (batch_contents batch2).
+ Proof.
+ Admitted.

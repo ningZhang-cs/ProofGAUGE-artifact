@@ -1,0 +1,21 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -113,13 +113,17 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn bin_size_result_mul8(size: usize)
++pub fn bin_size_result_mul8(size: usize) -> (normalized: usize)
+     requires
+         size % 8 == 0,
+         size <= 131072, //  == MEDIUM_OBJ_SIZE_MAX
+         valid_bin_idx(smallest_bin_fitting_size(size as int)),
+     ensures
++        normalized == if size == 0 { 8 } else { size },
++        normalized % 8 == 0,
++        normalized >= size,
+         131072 >= size_of_bin(smallest_bin_fitting_size(size as int) as int) >= size,
+ {
++    if size == 0 { 8 } else { size }
+ }
+ }

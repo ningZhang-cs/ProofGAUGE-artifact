@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__Product__prod_nm_le__event_01",
+  "task_id": "bertrand__theories__Product__prod_nm_le",
+  "title": "Report equality alongside monotonicity",
+  "intent": "Extend the comparison contract to also guarantee equal products when every factor is equal.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The product is monotone and pointwise equality on the interval implies equality of the products.",
+  "changed_symbols": [
+    "prod_nm_le"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients need this product interface to match evolving interval and factor-processing requirements."
+}

@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__Raux__INR_power__event_04",
+  "task_id": "bertrand__theories__Raux__INR_power",
+  "title": "Use binary natural powers",
+  "intent": "Move the power computation to Coq binary naturals and convert its result back to a real number.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The binary natural power converted through nat agrees with the real power at the converted base and exponent.",
+  "changed_symbols": [
+    "INR_power"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Binary naturals reduce the size of large arithmetic inputs while preserving the real-valued interpretation."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__sTactic__Contradict1__event_02",
+  "task_id": "bertrand__theories__sTactic__Contradict1",
+  "title": "Check a boolean conflict",
+  "intent": "Add a boolean conflict detector and prove that incompatible boolean inputs cannot trigger it.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "If b is true and setting a to true would force b to false, the conflict detector returns false.",
+  "changed_symbols": [
+    "conflict_check",
+    "Contradict1"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A boolean checker lets computational clients test for a conflict while retaining a proved correctness property."
+}

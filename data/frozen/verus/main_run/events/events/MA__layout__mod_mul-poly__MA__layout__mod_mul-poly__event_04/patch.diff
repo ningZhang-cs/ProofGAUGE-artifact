@@ -1,0 +1,20 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -5,10 +5,14 @@
+ 
+ verus! {
+ 
++pub open spec fn is_multiple_of(value: int, divisor: int) -> bool {
++    exists|k: int| value == #[trigger] (k * divisor)
++}
++
+ pub proof fn mod_mul(a: int, b: int, c: int)
+-    requires b % c == 0, c != 0
+-    ensures (a * b) % c == 0,
++    requires is_multiple_of(b, c), c != 0
++    ensures is_multiple_of(a * b, c),
+ {
+-}
+ 
+ }
++}

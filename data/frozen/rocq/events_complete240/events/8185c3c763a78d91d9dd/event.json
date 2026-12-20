@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__CountableTypes__countable_sum__event_04",
+  "task_id": "zorns_lemma__CountableTypes__countable_sum",
+  "title": "Use a boolean-indexed dependent sum",
+  "intent": "Represent the two alternatives as a boolean-indexed family and preserve countability of its total type.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A dependent pair over a boolean-indexed family is countable when each of its two fibers is countable.",
+  "changed_symbols": [
+    "sum_fiber",
+    "countable_sum"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Dependent families commonly replace ordinary sums when alternatives are indexed by a tag."
+}

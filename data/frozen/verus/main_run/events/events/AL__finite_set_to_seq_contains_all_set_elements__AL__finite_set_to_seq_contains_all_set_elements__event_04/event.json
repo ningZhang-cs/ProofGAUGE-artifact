@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__finite_set_to_seq_contains_all_set_elements__event_04",
+  "task": "AL__finite_set_to_seq_contains_all_set_elements",
+  "task_file": "AL__finite_set_to_seq_contains_all_set_elements.rs",
+  "title": "Expose membership through an index witness",
+  "intent": "Represent sequence membership in the public lemma using a valid index and indexed equality.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Every set element has a valid index in the converted sequence and every indexed element belongs to the set.",
+  "affected_items": [
+    "seq_has_element_at_index",
+    "finite_set_to_seq_contains_all_set_elements"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Index-based clients need a usable witness rather than an abstract sequence membership predicate."
+}

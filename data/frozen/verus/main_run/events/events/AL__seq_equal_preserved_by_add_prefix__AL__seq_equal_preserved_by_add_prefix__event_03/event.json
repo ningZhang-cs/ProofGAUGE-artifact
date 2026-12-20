@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__seq_equal_preserved_by_add_prefix__event_03",
+  "task": "AL__seq_equal_preserved_by_add_prefix",
+  "task_file": "AL__seq_equal_preserved_by_add_prefix.rs",
+  "title": "Support partial and empty suffix matches",
+  "intent": "Extend the equality lemma to cover prefix matches, including empty and shorter candidate suffixes.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Prefix matching is preserved and reflected after the same prefix is added, in addition to exact equality.",
+  "affected_items": [
+    "starts_with",
+    "seq_equal_preserved_by_add_prefix"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Stream and parser clients need to compare partial payloads and the empty payload as well as complete payloads."
+}

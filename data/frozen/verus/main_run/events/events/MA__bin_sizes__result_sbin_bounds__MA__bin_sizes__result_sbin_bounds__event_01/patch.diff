@@ -1,0 +1,12 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -48,6 +48,9 @@
+         check_sbin_bounds(size_start, size_end) ==>
+             (forall |size| size_start <= size < size_end ==>
+                  property_sbin_bounds(size)),
++        check_sbin_bounds(size_start, size_end) ==>
++            (forall |lo:int, hi:int| size_start <= lo <= hi <= size_end ==>
++                 check_sbin_bounds(lo, hi)),
+ {
+ }
+ 

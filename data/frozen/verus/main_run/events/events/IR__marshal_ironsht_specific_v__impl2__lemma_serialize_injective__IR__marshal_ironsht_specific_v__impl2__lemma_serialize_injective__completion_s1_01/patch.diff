@@ -1,0 +1,42 @@
+--- a/base_task.rs
++++ b/changed_task.rs
+@@ -17,11 +17,17 @@
+ 
+     #[verifier(external_body)]
+     #[verifier(when_used_as_spec(spec_to_vec))]
+-    pub fn to_vec(&self) -> (res: Vec<CKeyKV>) {
++    pub fn to_vec(&self) -> (res: Vec<CKeyKV>)
++        ensures
++            self@ == canonical_view(res),
++            forall|v: Vec<CKeyKV>| res.view_equal(&v) ==> self@ == #[trigger] canonical_view(v),
++    {
+         unimplemented!()
+     }
+ }
+ 
++pub uninterp spec fn canonical_view(v: Vec<CKeyKV>) -> Map<AbstractKey, Seq<u8>>;
++
+ pub struct CKeyKV {
+     pub k: CKey,
+     pub v: Vec<u8>,
+@@ -233,11 +239,11 @@
+ 
+ impl Marshalable for CKeyHashMap {
+     open spec fn view_equal(&self, other: &Self) -> bool {
+-        self@ === other@
++        self@ === other@ && self.to_vec().view_equal(&other.to_vec())
+     }
+ 
+     open spec fn is_marshalable(&self) -> bool {
+-        self.to_vec().is_marshalable() && spec_sorted_keys(self.to_vec())
++        self@ == canonical_view(self.to_vec()) && (forall|v: Vec<CKeyKV>| self.to_vec().view_equal(&v) ==> self@ == #[trigger] canonical_view(v)) && self.to_vec().is_marshalable() && spec_sorted_keys(self.to_vec())
+             && self.to_vec().ghost_serialize().len() <= (ckeyhashmap_max_serialized_size() as int)
+     }
+ 
+@@ -252,6 +258,4 @@
+ 
+     proof fn lemma_serialize_injective(self: &Self, other: &Self) {
+     }
+-}
+-
+ } // verus!

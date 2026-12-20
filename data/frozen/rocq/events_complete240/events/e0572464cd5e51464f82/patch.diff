@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -32,6 +32,5 @@
+ Qed.
+ 
+ Lemma bijective_cancel_inverse_left `{Equiv A} `{Equiv B} (f : A → B) `{!Inverse f} `{!Bijective f} x y :
+-  f⁻¹ x = y → x = f y.
+-Proof.
+-Admitted.
++  f⁻¹ x = y ↔ x = f y.
++Proof. Admitted.

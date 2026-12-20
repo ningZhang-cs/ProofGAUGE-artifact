@@ -1,0 +1,13 @@
+{
+  "event_id": "sudoku__theories__Div__div_mult_comp__event_03",
+  "task_id": "sudoku__theories__Div__div_mult_comp",
+  "title": "Handle a zero divisor explicitly",
+  "intent": "Extend the quotient-shift contract to include Coq natural-number division by zero.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The shifted quotient is zero when the divisor is zero and follows the usual shift law otherwise.",
+  "changed_symbols": [
+    "div_mult_comp"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A total API can specify natural-number division behavior for a zero divisor."
+}

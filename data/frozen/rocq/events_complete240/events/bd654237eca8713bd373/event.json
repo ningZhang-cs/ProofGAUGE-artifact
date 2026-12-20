@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Cartesian__Couple_inj_left__event_04",
+  "task_id": "zfc__Cartesian__Couple_inj_left",
+  "title": "Reorder the inner pair representation",
+  "intent": "Store the second-component singleton in the first inner slot and the empty sentinel in the second. Update injectivity for the revised representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The reordered inner pair still identifies the first component under extensional set equality.",
+  "changed_symbols": [
+    "Couple",
+    "Couple_inj_left"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Changing the physical slot order is a plausible representation maintenance change for consumers that inspect the encoding."
+}

@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__commit_mask__impl__set__event_04",
+  "task": "MA__commit_mask__impl__set",
+  "task_file": "MA__commit_mask__impl__set.rs",
+  "title": "Represent the abstract view by flat bit indices",
+  "intent": "Define the mask view directly using a flat bit index and quotient/remainder, instead of mapping word-bit pairs.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The view contains exactly the set bits at indices from zero through 511, and set still computes union.",
+  "affected_items": [
+    "CommitMask::view",
+    "CommitMask::set"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A flat-index specification matches how clients address commit bits and avoids an intermediate tuple set."
+}

@@ -1,0 +1,13 @@
+{
+  "event_id": "huffman__theories__UniqueKey__unique_key_map__event_01",
+  "task_id": "huffman__theories__UniqueKey__unique_key_map",
+  "title": "Localize the injectivity contract",
+  "intent": "Require key preservation only for entries actually present in the input list.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A uniquely keyed list remains uniquely keyed when the mapping is injective on keys among its entries.",
+  "changed_symbols": [
+    "unique_key_map"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Association-list clients may evolve their data conversion and require a corresponding uniqueness guarantee."
+}

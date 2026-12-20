@@ -1,0 +1,30 @@
+--- base_task.v
++++ changed_task.v
+@@ -35,7 +35,7 @@
+ (*                 proper coloring (one which does not contain identical      *)
+ (*                 adjacent colors) cannot contain Color0 at all; so we use   *)
+ (*                 [:: Color0] to signal failure of some trace operations.    *)
+-(*    permt g t == map g : edge_perm over t : colseq.                         *)
++(*    permt g t == map g over the nonzero entries of t : colseq.              *)
+ (*      ttail t == the seminormalised tail of a trace t, obtained by mapping  *)
+ (*                 edge_rot c over behead t, when c = head_color t is not     *)
+ (*                 Color0, otherwise ttail fails, returning [:: Color0].      *)
+@@ -230,7 +230,8 @@
+ Definition ptrace (lc : colseq) : colseq :=
+   if lc is c :: lc' then pairmap addc c lc' else [::].
+ 
+-Definition permt (g : edge_perm) : colseq -> colseq := map g.
++Definition permt (g : edge_perm) (et : colseq) : colseq :=
++  map g (filter (fun c => c != Color0) et).
+ 
+ Definition sumt : colseq -> color := foldr addc Color0.
+ 
+@@ -275,6 +276,7 @@
+ 
+ (* Trace permutation. *)
+ 
+-Lemma permt_id et : permt Eperm123 et = et.
++Lemma permt_id et :
++  permt Eperm123 et = filter (fun c => c != Color0) et.
+ Proof.
+ Admitted.

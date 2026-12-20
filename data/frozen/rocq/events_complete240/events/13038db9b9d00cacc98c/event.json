@@ -1,0 +1,14 @@
+{
+  "event_id": "reglang__theories__two_way__ord2P0__event_03",
+  "task_id": "reglang__theories__two_way__ord2P0",
+  "title": "Handle an absent input position",
+  "intent": "Support an uninitialized cursor in the ordinal classification API and specify its behavior alongside the left marker.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "An absent position produces None; a present left marker produces its classified dependent witness.",
+  "changed_symbols": [
+    "ord2P_opt",
+    "ord2P0"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A cursor can be absent before an automaton is initialized, so callers need a total optional interface."
+}

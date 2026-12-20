@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__leads_to_rank_step_one_usize_help__event_04",
+  "task": "AL__leads_to_rank_step_one_usize_help",
+  "task_file": "AL__leads_to_rank_step_one_usize_help.rs",
+  "title": "Store rank predicates in a sequence",
+  "intent": "Replace the rank-to-predicate function with an indexed sequence and require the selected rank to be in bounds.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For an in-bounds rank, consecutive sequence entries lead down to the entry at index zero.",
+  "affected_items": [
+    "leads_to_rank_step_one_usize_help"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients with a finite collection of phases can pass their existing sequence directly."
+}

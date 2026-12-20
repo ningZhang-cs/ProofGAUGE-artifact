@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -19,6 +19,13 @@
+ 
+ (** Facts about Bijections *)
+ 
+-Lemma bij_bijective A B (f : bij A B) : bijective f.
++Definition bij_comp A B C (f : bij A B) (g : bij B C) : bij A C.
+ Proof.
+-Admitted.
++  refine (@Bij A C (fun x => g (f x)) (fun z => f^-1 (g^-1 z)) _ _).
++  - by move=> x /=; rewrite bijK bijK.
++  - by move=> z /=; rewrite bijK' bijK'.
++Defined.
++
++Lemma bij_bijective A B C (f : bij A B) (g : bij B C) :
++  bijective (bij_comp f g).
++Proof. Admitted.

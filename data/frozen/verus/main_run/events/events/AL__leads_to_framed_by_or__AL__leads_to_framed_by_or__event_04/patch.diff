@@ -1,0 +1,31 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -111,9 +111,25 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn leads_to_framed_by_or<T>(spec: TempPred<T>, p: TempPred<T>, q: TempPred<T>, r: TempPred<T>)
+-    requires spec.entails(p.leads_to(q)),
+-    ensures spec.entails(p.or(r).leads_to(q.or(r))),
++#[verifier(reject_recursive_types(T))]
++pub struct OrFrame<T> {
++    pub source: TempPred<T>,
++    pub frame: TempPred<T>,
++}
++
++impl<T> OrFrame<T> {
++    pub open spec fn source_with_frame(self) -> TempPred<T> {
++        self.source.or(self.frame)
++    }
++
++    pub open spec fn target_with_frame(self, target: TempPred<T>) -> TempPred<T> {
++        target.or(self.frame)
++    }
++}
++
++pub proof fn leads_to_framed_by_or<T>(spec: TempPred<T>, framed: OrFrame<T>, q: TempPred<T>)
++    requires spec.entails(framed.source.leads_to(q)),
++    ensures spec.entails(framed.source_with_frame().leads_to(framed.target_with_frame(q))),
+ {
+ }
+ 

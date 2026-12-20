@@ -1,0 +1,13 @@
+{
+  "event_id": "buchberger__theories__ListProps__map_app__event_01",
+  "task_id": "buchberger__theories__ListProps__map_app",
+  "title": "Preserve output length across concatenation",
+  "intent": "Strengthen the map-over-append contract to report the length of the combined output as well as its decomposition.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Mapping the concatenation yields the concatenated mapped lists and an output whose length is the sum of the input lengths.",
+  "changed_symbols": [
+    "map_app"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers allocating storage for mapped batches need a length guarantee alongside the decomposition."
+}

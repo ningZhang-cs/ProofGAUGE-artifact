@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__delegation_map_v__impl3__new__event_03",
+  "task": "IR__delegation_map_v__impl3__new",
+  "task_file": "IR__delegation_map_v__impl3__new.rs",
+  "title": "Support empty or singleton initialization",
+  "intent": "Extend construction to accept either no entry or one key-value entry, including the singleton boundary.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "None creates an empty valid map; Some creates a valid map with exactly that entry.",
+  "affected_items": [
+    "StrictlyOrderedMap::new"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A delegation map may start with one known delegation or no delegations."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__FiniteTypes__Finite_ens_type__event_03",
+  "task_id": "zorns_lemma__FiniteTypes__Finite_ens_type",
+  "title": "Include the missing-value case",
+  "intent": "Extend the carrier to optional values, so that the missing-value case is included alongside every member of the original ensemble.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The optional carrier is finite, including when the original ensemble is empty.",
+  "changed_symbols": [
+    "Finite_ens_type",
+    "optional_members"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Optional values commonly model a missing entry even when the underlying collection is empty."
+}

@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__finite_set_to_seq_contains_all_set_elements__completion_s1_02",
+  "task": "AL__finite_set_to_seq_contains_all_set_elements",
+  "task_file": "AL__finite_set_to_seq_contains_all_set_elements.rs",
+  "title": "Handle sets without a finite enumeration",
+  "intent": "Allow the enumeration specification to accept infinite sets and define an empty fallback for them. Keep exact membership preservation for finite inputs.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For finite sets the result contains exactly the set members; for infinite sets it is the empty sequence.",
+  "affected_items": [
+    "finite_set_to_seq_or_empty",
+    "finite_set_to_seq_contains_all_set_elements"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers may encounter sets without knowing whether they are finite and need a defined fallback when enumeration is impossible."
+}

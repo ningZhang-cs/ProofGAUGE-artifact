@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -55,6 +55,8 @@
+ Proof. firstorder. Qed.
+ 
+ Lemma compose_setoid_morphism `{Equiv A} `{Equiv B} `{Equiv C} (f : A → B) (g : B → C) :
+-  Setoid_Morphism f → Setoid_Morphism g → Setoid_Morphism (g ∘ f).
+-Proof.
+-Admitted.
++  Setoid_Morphism f → Setoid_Morphism g →
++  (∀ x y, f x = f y → x = y) →
++  (∀ x y, g x = g y → x = y) →
++  Setoid_Morphism (g ∘ f) ∧ ∀ x y, (g ∘ f) x = (g ∘ f) y → x = y.
++Proof. Admitted.

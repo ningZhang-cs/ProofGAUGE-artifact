@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__leads_to_framed_by_or__event_01",
+  "task": "AL__leads_to_framed_by_or",
+  "task_file": "AL__leads_to_framed_by_or.rs",
+  "title": "Frame a third alternative",
+  "intent": "Support an additional independent alternative in the framed progress rule.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The disjunction of p, r, and s leads to the disjunction of q, r, and s.",
+  "affected_items": [
+    "leads_to_framed_by_or"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Systems commonly add another exceptional or cancellation state to a temporal rule."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__PowerDiv__div_dirac_power_div__event_04",
+  "task_id": "bertrand__theories__PowerDiv__div_dirac_power_div",
+  "title": "Expose a list of divisibility indicators",
+  "intent": "Represent the power prefix as a list of Dirac indicators and state the valuation theorem using its fold.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Folding the indicator list yields the valuation under the original cutoff condition.",
+  "changed_symbols": [
+    "dirac_power_prefix",
+    "div_dirac_power_div"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Consumers may need the individual indicator values as a list as well as their total."
+}

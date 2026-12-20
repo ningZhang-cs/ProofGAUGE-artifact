@@ -1,0 +1,10 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -4317,6 +4317,7 @@
+             ==> spec.entails(always(lift_state(#[trigger] vrs_rely(other_id)))),
+     ensures
+         spec.entails(vrs_eventually_stable_reconciliation()),
++        forall |vrs: VReplicaSetView| spec.entails(#[trigger] vrs_eventually_stable_reconciliation_per_cr(vrs)),
+ {
+ }
+ 

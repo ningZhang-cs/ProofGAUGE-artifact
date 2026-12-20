@@ -1,0 +1,16 @@
+{
+  "event_id": "NR__definitions_u__lemma_maxphyaddr_facts__event_04",
+  "task": "NR__definitions_u__lemma_maxphyaddr_facts",
+  "task_file": "NR__definitions_u__lemma_maxphyaddr_facts.rs",
+  "title": "Represent the physical mask by shifting a full word",
+  "intent": "Represent the physical-address mask as a right-shifted all-ones machine word and re-establish the existing bounds.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The mask contains exactly MAX_PHYADDR_WIDTH low bits, and the existing numeric bounds remain valid.",
+  "affected_items": [
+    "MAX_PHYADDR_SPEC",
+    "MAX_PHYADDR",
+    "lemma_maxphyaddr_facts"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A full-word mask makes the relationship to word-sized register masks explicit."
+}

@@ -1,0 +1,15 @@
+{
+  "event_id": "bertrand__theories__Factorial_bis__lt_factorial_O__event_04",
+  "task_id": "bertrand__theories__Factorial_bis__lt_factorial_O",
+  "title": "Use an accumulator for factorial",
+  "intent": "Replace the recursive multiplication after the call with an accumulator-based implementation while retaining the public factorial positivity guarantee.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The public factorial uses a tail-recursive accumulator and is positive for every natural input.",
+  "changed_symbols": [
+    "factorial_acc",
+    "factorial",
+    "lt_factorial_O"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An accumulator avoids a pending multiplication chain and supports efficient extraction."
+}

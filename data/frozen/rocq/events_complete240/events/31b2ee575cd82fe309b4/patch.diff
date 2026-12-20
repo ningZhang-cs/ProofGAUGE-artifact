@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -20,6 +20,11 @@
+ 
+ 
+ 
+-Lemma Vee_sound : forall E1 E2 : Ens, EQ E1 E2 -> EQ (Vee E1) (Vee E2).
+-Proof.
+-Admitted.
++Fixpoint Vee_closed (E : Ens) : Ens :=
++  match E with
++  | sup A f => Power (Union (sup A (fun a => Vee_closed (f a))))
++  end.
++
++Lemma Vee_sound : forall E1 E2 : Ens, EQ E1 E2 ->
++  EQ (Vee_closed E1) (Vee_closed E2).
++Proof. Admitted.

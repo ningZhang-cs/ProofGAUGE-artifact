@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Sets__EQ_INC__event_01",
+  "task_id": "zfc__Sets__EQ_INC",
+  "title": "Characterize equality by mutual inclusion",
+  "intent": "Strengthen EQ_INC into a complete characterization of extensional equality by inclusion in both directions.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Two sets are extensionally equal exactly when each is included in the other.",
+  "changed_symbols": [
+    "EQ_INC"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need equality reconstruction as well as the existing forward implication."
+}

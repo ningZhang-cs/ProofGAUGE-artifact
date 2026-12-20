@@ -1,0 +1,15 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -66,9 +66,9 @@
+         if n == 0 {
+             Some((0, seq![]))
+         } else {
+-            match self.spec_parse_helper(s, (n - 1) as usize) {
+-                Some((m, vs)) => match self.0.spec_parse(s.skip(m as int)) {
+-                    Some((k, v)) => Some((m + k, vs.push(v))),
++            match self.0.spec_parse(s) {
++                Some((k, v)) => match self.spec_parse_helper(s.skip(k), (n - 1) as usize) {
++                    Some((m, vs)) => Some((k + m, seq![v] + vs)),
+                     None => None,
+                 },
+                 None => None,

@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__NAux__Nlt_mult_0__event_01",
+  "task_id": "poltac__NAux__Nlt_mult_0",
+  "title": "Characterize positive products",
+  "intent": "Strengthen the positivity lemma to characterize exactly when a product is positive.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A product is positive if and only if both factors are positive.",
+  "changed_symbols": [
+    "Nlt_mult_0"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A bidirectional contract lets callers both prove positivity and recover factor bounds."
+}

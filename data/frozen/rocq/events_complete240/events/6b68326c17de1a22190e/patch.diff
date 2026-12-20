@@ -1,0 +1,19 @@
+--- a/base_task.v
++++ b/changed_task.v
+@@ -134,10 +134,13 @@
+ intros n; case n; auto.
+ Qed.
+  
++Definition Qpositive_difference_fits (a b c : Qpositive) : bool :=
++  if Qpositive_le_dec a b then true
++  else Qpositive_le_bool (Qpositive_sub a b) c.
++
+ Theorem add_sub_le1 :
+  forall a b c : Qpositive,
+- a <> b ->
+- Qpositive_le b a ->
+- Qpositive_le (Qpositive_sub a b) c -> Qpositive_le a (Qpositive_plus b c).
++ Qpositive_difference_fits a b c = true ->
++ Qpositive_le a (Qpositive_plus b c).
+ Proof.
+ Admitted.

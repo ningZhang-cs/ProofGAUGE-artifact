@@ -1,0 +1,20 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -22,12 +22,12 @@
+         data@.len() == old(data)@.len()
+         && data@ == seq_splice(old(data)@, i, input@),
+ {
+-    // data[i..i + input.len()].copy_from_slice(input);
+-    let mut j = 0;
+-    while j < input.len()
++    // Fill from the end so the remaining work is represented by a prefix.
++    let mut remaining = input.len();
++    while remaining > 0
+     {
+-        data.set(i + j, *slice_index_get(input, j));
+-        j = j + 1;
++        remaining = remaining - 1;
++        data.set(i + remaining, *slice_index_get(input, remaining));
+     }
+ }
+ 

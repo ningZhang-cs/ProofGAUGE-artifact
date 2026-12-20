@@ -1,0 +1,22 @@
+--- a/base_task.v
++++ b/changed_task.v
+@@ -19,16 +19,15 @@
+                                          Laurent.Thery@inria.fr (2002)
+   *********************************************************************)
+ From Coq Require Export RIneq.
+-From Coq Require Import Wf_nat Ranalysis Rtrigo ArithRing Lra.
++From Coq Require Import Wf_nat Ranalysis Rtrigo ArithRing Lra Lia.
+ From Bertrand Require Export Raux PowerBinomial Check128 PrimeDirac.
+ 
+ (** Upper Bound for (binonial 2n n) *)
+ 
+ Theorem upper_bound :
+  forall n : nat,
+- power 2 7 <= n ->
++ (n = 0 \/ power 2 7 <= n) ->
+  (forall p : nat, n < p -> p < 2 * n -> ~ prime p) ->
+- binomial (2 * n) n <
+- power (2 * n) (div (sqr (2 * n)) 2 - 1) * power 4 (div (2 * n) 3).
++ binomial (2 * n) n <= power (2 * n) (div (sqr (2 * n)) 2 - 1) * power 4 (div (2 * n) 3).
+ Proof.
+ Admitted.

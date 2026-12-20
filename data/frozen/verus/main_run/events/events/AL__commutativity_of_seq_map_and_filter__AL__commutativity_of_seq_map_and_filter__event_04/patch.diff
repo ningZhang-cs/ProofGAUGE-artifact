@@ -1,0 +1,10 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -10,6 +10,7 @@
+     // ensure filter on original sequence is identical to filter on mapped sequence
+     requires forall |i: int| 0 <= i < s.len() ==> #[trigger] pred(s[i]) == #[trigger] pred_on_mapped(map(s[i])),
+     ensures s.map_values(map).filter(pred_on_mapped) == s.filter(pred).map_values(map),
++        s.filter_map(|x: A| if pred(x) { Some(map(x)) } else { None }) == s.filter(pred).map_values(map),
+ {
+     reveal(Seq::filter);
+ }

@@ -1,0 +1,15 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__restrictState__restrictStateInZeroL__event_04",
+  "task_id": "stalmarck__theories__Algorithm__restrictState__restrictStateInZeroL",
+  "title": "Expose restricted equations as records",
+  "intent": "Provide restricted equations with named endpoint fields and update the membership theorem for that representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Each record endpoint belongs to the requested list when it contains zero.",
+  "changed_symbols": [
+    "restrictedEquation",
+    "restrictionEntries",
+    "restrictStateInZeroL"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Named fields let downstream code consume equations without relying on pair projections."
+}

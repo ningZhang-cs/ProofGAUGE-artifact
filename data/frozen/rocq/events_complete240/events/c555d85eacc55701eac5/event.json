@@ -1,0 +1,17 @@
+{
+  "event_id": "hoare_tut__exgcd__gcd_total_proof__event_04",
+  "task_id": "hoare_tut__exgcd__gcd_total_proof",
+  "title": "Store the environment in a record",
+  "intent": "Replace the pair-based variable environment with a named record and preserve the total correctness contract.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The unchanged gcd algorithm and its total correctness statement work with named state fields.",
+  "changed_symbols": [
+    "Example.Env",
+    "Example.upd",
+    "Example.get",
+    "gcd_partial_proof",
+    "gcd_total_proof"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Named state fields make the environment easier to extend and maintain."
+}

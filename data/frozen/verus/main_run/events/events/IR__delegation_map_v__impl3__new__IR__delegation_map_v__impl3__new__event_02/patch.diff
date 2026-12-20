@@ -1,0 +1,20 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -82,7 +82,7 @@
+         &&& self.map_valid()
+     }
+ 
+-    fn new() -> (s: Self)
++    fn new(capacity: usize) -> (s: Self)
+         ensures
+             s.valid(),
+             s@ == Map::<K, ID>::empty(),
+@@ -90,7 +90,7 @@
+         let keys = StrictlyOrderedVec::new();
+         let ghost m_ghost: Map<K, ID> = arbitrary(); // TODO - replace with correct value
+         let m = Ghost(m_ghost);
+-        let ret = StrictlyOrderedMap { keys, vals: Vec::new(), m };
++        let ret = StrictlyOrderedMap { keys, vals: Vec::with_capacity(capacity), m };
+         ret
+     }
+ }

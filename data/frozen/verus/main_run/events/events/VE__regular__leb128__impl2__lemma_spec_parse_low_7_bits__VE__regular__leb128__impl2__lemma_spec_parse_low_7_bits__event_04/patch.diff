@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -47,7 +47,7 @@
+ /// Take the lowest 7 bits as an u8
+ #[allow(unused_macros)]
+ macro_rules! take_low_7_bits {
+-    ($v:expr) => { $v as u8 & 0x7f };
++    ($v:expr) => { $v as u8 % 128 };
+ }
+ 
+ /// Set the highest bit to 1 as an u8

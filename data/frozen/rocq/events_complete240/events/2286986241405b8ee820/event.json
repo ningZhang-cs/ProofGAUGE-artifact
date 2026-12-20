@@ -1,0 +1,15 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__restrictState__contradictoryAddEq__event_04",
+  "task_id": "stalmarck__theories__Algorithm__restrictState__contradictoryAddEq",
+  "title": "Represent inserted equations as records",
+  "intent": "Replace the pair at the insertion interface with a named equation record and preserve the contradiction inversion guarantee.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A contradictory insertion of a record implies that its left side equals the complement of its right side in the original state.",
+  "changed_symbols": [
+    "Equation",
+    "addEquation",
+    "contradictoryAddEq"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "The state update API must retain a usable correctness guarantee as callers and data handling evolve."
+}

@@ -1,0 +1,23 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -4,6 +4,7 @@
+ fn main(){}
+ 
+ verus! {
++global size_of usize == 8;
+ 
+ 	#[verifier::external_body]
+ proof fn lemma_map_distribute_auto<S,T>()
+@@ -25,10 +26,10 @@
+ impl CommitMask{
+ 
+     pub closed spec fn view(&self) -> Set<int> {
+-        Set::new(|t: (int, usize)|
++        Set::new(|x: int| exists|t: (int, usize)|
+                  0 <= t.0 < 8 && t.1 < 64
+                  && is_bit_set(self.mask[t.0], t.1)
+-        ).map(|t: (int, usize)| t.0 * 64 + t.1)
++                 && x == t.0 * 64 + t.1)
+     }
+ 
+     proof fn lemma_change_one_entry(&self, other: &Self, i: int)

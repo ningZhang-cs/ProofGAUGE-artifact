@@ -1,0 +1,13 @@
+{
+  "event_id": "reglang__theories__misc__card_set__event_01",
+  "task_id": "reglang__theories__misc__card_set",
+  "title": "Count subsets of a supplied set",
+  "intent": "Generalize the cardinality contract to count subsets of an arbitrary finite set.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For every finite set A, its family of subsets has cardinality 2 raised to the cardinality of A.",
+  "changed_symbols": [
+    "card_set"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need a bound relative to a subset rather than the entire carrier."
+}

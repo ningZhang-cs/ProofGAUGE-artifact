@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__strengthen_next__event_01",
+  "task": "AL__strengthen_next",
+  "task_file": "AL__strengthen_next.rs",
+  "title": "Include both endpoint invariants in strengthened transitions",
+  "intent": "Strengthen the transition rule so the combined action may require the invariant at both ends of every step.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The rule derives the combined transition from the next relation and invariants at the source and destination.",
+  "affected_items": [
+    "strengthen_next"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Transition consumers often need safety guarantees for the state reached by a step."
+}

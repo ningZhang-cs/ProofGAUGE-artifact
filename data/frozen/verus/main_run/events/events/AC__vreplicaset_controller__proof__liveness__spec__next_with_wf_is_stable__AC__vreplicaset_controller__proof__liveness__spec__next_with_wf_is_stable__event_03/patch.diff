@@ -1,0 +1,15 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -3595,7 +3595,11 @@
+     .and(tla_forall(|input: (Option<Message>, Option<ObjectRef>)| cluster.controller_next().weak_fairness((controller_id, input.0, input.1))))
+     .and(tla_forall(|input| cluster.schedule_controller_reconcile().weak_fairness((controller_id, input))))
+     .and(tla_forall(|input| cluster.disable_crash().weak_fairness(input)))
+-    .and(tla_forall(|input| cluster.external_next().weak_fairness((controller_id, input))))
++    .and(if cluster.controller_models.contains_key(controller_id) && cluster.controller_models[controller_id].external_model.is_Some() {
++        tla_forall(|input| cluster.external_next().weak_fairness((controller_id, input)))
++    } else {
++        always(lift_state(|s: ClusterState| !s.controller_and_externals.contains_key(controller_id) || s.controller_and_externals[controller_id].external.is_None()))
++    })
+     .and(cluster.disable_req_drop().weak_fairness(()))
+     .and(cluster.disable_pod_monkey().weak_fairness(()))
+ }

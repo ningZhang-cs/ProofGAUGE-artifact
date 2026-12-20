@@ -1,0 +1,13 @@
+{
+  "event_id": "reglang__theories__wmso__mso_dec__event_04",
+  "task_id": "reglang__theories__wmso__mso_dec",
+  "title": "Store models as finite tuples of tracks",
+  "intent": "Represent the relevant valuation entries as a tuple indexed by the formula bound, with empty tracks beyond it.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Satisfiability is decidable for the finite tuple representation and retains all models up to agreement on the formula bound.",
+  "changed_symbols": [
+    "mso_dec"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Finite tuples make the bounded model interface explicit for downstream consumers."
+}

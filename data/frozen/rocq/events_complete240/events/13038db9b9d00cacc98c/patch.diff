@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -39,6 +39,12 @@
+   * rewrite Hj Hj2. apply/eqP. apply/ord_inj. by rewrite lift0.
+ Qed.
+ 
+-Lemma ord2P0 n : ord2P (@ord0 n.+1) = Ord20 (eqxx _).
+-Proof.
+-Admitted.
++(* Missing positions occur when an input cursor has not been initialized. *)
++Definition ord2P_opt n (m : option 'I_n.+2) : option {i : 'I_n.+2 & ord2_spec i} :=
++  if m is Some i then Some (existT _ i (ord2P i)) else None.
++
++Lemma ord2P0 n :
++  ord2P_opt (None : option 'I_n.+2) = None /\
++  ord2P_opt (Some (@ord0 n.+1)) =
++    Some (existT _ ord0 (Ord20 (eqxx _))).
++Proof. Admitted.

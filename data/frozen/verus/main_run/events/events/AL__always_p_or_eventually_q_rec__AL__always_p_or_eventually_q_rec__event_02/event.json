@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__always_p_or_eventually_q_rec__event_02",
+  "task": "AL__always_p_or_eventually_q_rec",
+  "task_file": "AL__always_p_or_eventually_q_rec.rs",
+  "title": "Advance a checked execution index",
+  "intent": "Expose the temporal invariant through an executable index-advance operation that returns the next index.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For an index below u64::MAX, return i + 1 and establish p at that returned position.",
+  "affected_items": [
+    "always_p_or_eventually_q_rec",
+    "always_p_or_eventually_q_proof"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Runtime monitors commonly advance bounded machine indices while relying on a ghost invariant about the selected position."
+}

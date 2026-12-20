@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__single_delivery_model_v__impl2__retransmit_un_acked_packets__completion_s1_01",
+  "task": "IR__single_delivery_model_v__impl2__retransmit_un_acked_packets",
+  "task_file": "IR__single_delivery_model_v__impl2__retransmit_un_acked_packets.rs",
+  "title": "Support an empty send state with an unused source",
+  "intent": "Allow retransmission with a non-abstractable source when there are no destinations. Return an empty packet list without inspecting the source.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "An empty send state produces no packets for any source; a nonempty send state still requires an abstractable source.",
+  "affected_items": [
+    "CSingleDelivery::retransmit_un_acked_packets"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers may have an uninitialized or placeholder source when there is nothing to retransmit."
+}

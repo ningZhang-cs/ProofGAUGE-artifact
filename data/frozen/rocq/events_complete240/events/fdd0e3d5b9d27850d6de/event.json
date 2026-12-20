@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__FiniteTypes__Finite_ens_type__event_01",
+  "task_id": "zorns_lemma__FiniteTypes__Finite_ens_type",
+  "title": "Expose decidable equality for finite carriers",
+  "intent": "Strengthen the finite-carrier contract to also expose that any two members are equal or unequal.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A finite ensemble yields a finite carrier and a proof of equality decidability for its members.",
+  "changed_symbols": [
+    "Finite_ens_type"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need equality information as part of a finite collection interface."
+}

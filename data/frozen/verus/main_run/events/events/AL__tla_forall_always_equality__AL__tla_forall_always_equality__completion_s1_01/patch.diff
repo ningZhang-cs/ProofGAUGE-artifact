@@ -1,0 +1,19 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -88,8 +88,14 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn tla_forall_always_equality<T, A>(a_to_p: spec_fn(A) -> TempPred<T>)
+-    ensures tla_forall(|a: A| always(a_to_p(a))) == always(tla_forall(a_to_p)),
++pub proof fn tla_forall_always_equality<T, A>(
++    a_to_p: spec_fn(A) -> TempPred<T>,
++    a_to_q: spec_fn(A) -> TempPred<T>,
++)
++    ensures
++        tla_forall(|a: A| always(a_to_p(a))) == always(tla_forall(a_to_p)),
++        (forall |a: A| #[trigger] a_to_p(a).entails(a_to_q(a))) ==>
++            tla_forall(|a: A| always(a_to_p(a))).entails(always(tla_forall(a_to_q))),
+ {
+ }
+ 

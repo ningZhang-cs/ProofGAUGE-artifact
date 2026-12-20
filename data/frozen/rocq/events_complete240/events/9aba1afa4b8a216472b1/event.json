@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__FiniteTypes__injection_preserves_cardinal__event_04",
+  "task_id": "zorns_lemma__FiniteTypes__injection_preserves_cardinal",
+  "title": "Expose images as existential predicates",
+  "intent": "Represent image membership with an existential witness instead of the Im constructor.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The witness-based image of an injective function retains the source cardinality.",
+  "changed_symbols": [
+    "image_by_witness",
+    "injection_preserves_cardinal"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Predicate-based membership exposes witnesses directly to downstream proofs."
+}

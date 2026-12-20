@@ -1,0 +1,18 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -369,6 +369,15 @@
+         ensures
+             forall|p: PageMapPtr, i: L3Index|
+                 #![trigger self.l3_tables@[p].value()[i].addr]
++                self.l3_tables@.dom().contains(p) && i < 512
++                    && self.l3_tables@[p].value()[i].perm.present
++                    && self.l3_tables@[p].value()[i].perm.ps ==>
++                    self.mapping_1g@.dom().contains(spec_index2va((self.l3_rev_map@[p], i, 0, 0)))
++                    && self.mapping_1g@[spec_index2va((self.l3_rev_map@[p], i, 0, 0))].addr == self.l3_tables@[p].value()[i].addr
++                    && self.mapping_1g@[spec_index2va((self.l3_rev_map@[p], i, 0, 0))].write == self.l3_tables@[p].value()[i].perm.write
++                    && self.mapping_1g@[spec_index2va((self.l3_rev_map@[p], i, 0, 0))].execute_disable == self.l3_tables@[p].value()[i].perm.execute_disable,
++            forall|p: PageMapPtr, i: L3Index|
++                #![trigger self.l3_tables@[p].value()[i].addr]
+                 self.l3_tables@.dom().contains(p) && 0 <= i < 512
+                     && self.l3_tables@[p].value()[i].perm.present
+                     && self.l3_tables@[p].value()[i].perm.ps ==> self.page_not_mapped(

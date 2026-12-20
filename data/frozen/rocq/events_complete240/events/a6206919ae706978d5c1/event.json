@@ -1,0 +1,14 @@
+{
+  "event_id": "sudoku__theories__ListAux__in_list_prod_inv__event_04",
+  "task_id": "sudoku__theories__ListAux__in_list_prod_inv",
+  "title": "Use a right-major flat-map product",
+  "intent": "Change the product helper to enumerate right-hand elements first and preserve the witness contract.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Every pair in the right-major product comes from the corresponding two input lists.",
+  "changed_symbols": [
+    "list_prod_right_major",
+    "in_list_prod_inv"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Changing enumeration order supports consumers that group results by the right input."
+}

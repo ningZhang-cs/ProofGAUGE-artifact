@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__leads_to_trans__completion_s2_01",
+  "task": "AL__leads_to_trans",
+  "task_file": "AL__leads_to_trans.rs",
+  "title": "Represent leads-to with absolute execution positions",
+  "intent": "Refactor the leads-to temporal predicate to describe its response witness using an absolute position in the original execution. Update the transitivity proof to compose those ordered positions.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Whenever the first predicate holds at a position, the second holds at some position at or after it; leads-to remains transitive under an entailing specification.",
+  "affected_items": [
+    "TempPred::leads_to",
+    "leads_to_trans"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Absolute trace positions make temporal witnesses easier to align with trace indices and other position-based specifications."
+}

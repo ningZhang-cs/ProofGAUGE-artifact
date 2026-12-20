@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__leads_to_rank_step_one_help__event_01",
+  "task": "AL__leads_to_rank_step_one_help",
+  "task_file": "AL__leads_to_rank_step_one_help.rs",
+  "title": "Stop at a requested rank",
+  "intent": "Allow a client to prove progress to any lower bound, rather than only rank zero.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For m <= n, progress from each rank above m to its predecessor implies progress from n to m.",
+  "affected_items": [
+    "leads_to_rank_step_one_help"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers often need progress to an intermediate threshold rather than a full drain."
+}

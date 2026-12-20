@@ -1,0 +1,13 @@
+{
+  "event_id": "sudoku__theories__Permutation__Permutation_map_ex_aux__event_02",
+  "task_id": "sudoku__theories__Permutation__Permutation_map_ex_aux",
+  "title": "Support reverse-ordered mapped output",
+  "intent": "Adapt inversion to a producer that emits mapped elements in reverse order.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Every permutation of the reverse-ordered output is the reverse-ordered map of a permutation of the input.",
+  "changed_symbols": [
+    "Permutation_map_ex_aux"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Enumeration pipelines may reverse output to support accumulator-based or reverse-order consumers."
+}

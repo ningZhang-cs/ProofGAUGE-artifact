@@ -1,0 +1,14 @@
+{
+  "event_id": "NR__impl_u__l2_impl__lemma_bitvector_facts__event_01",
+  "task": "NR__impl_u__l2_impl__lemma_bitvector_facts",
+  "task_file": "NR__impl_u__l2_impl__lemma_bitvector_facts.rs",
+  "title": "Guarantee flag clearing and idempotence",
+  "intent": "Strengthen the bit-vector facts so clients can rely on clearing both flags and safely repeat the operation.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Masking an entry removes both flags and applying the clear mask again has no effect.",
+  "affected_items": [
+    "lemma_bitvector_facts"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers often need to establish that a sanitized page-table entry stays sanitized."
+}

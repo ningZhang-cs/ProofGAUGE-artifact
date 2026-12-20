@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Ordinal_theory__IN_Vee_Succ__event_03",
+  "task_id": "zfc__Ordinal_theory__IN_Vee_Succ",
+  "title": "Accept the current stage as a boundary witness",
+  "intent": "Extend the introduction theorem to accept subsets of Vee E directly as well as subsets witnessed by an ordinal bounded by E.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Both the current-stage boundary and the existing bounded-witness case imply successor-stage membership.",
+  "changed_symbols": [
+    "IN_Vee_Succ"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers often have the current stage itself at hand rather than a separately packaged bounded ordinal witness."
+}

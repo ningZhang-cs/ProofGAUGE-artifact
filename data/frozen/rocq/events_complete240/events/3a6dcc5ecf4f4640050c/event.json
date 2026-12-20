@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__equalBefore__supportTriplets__event_02",
+  "task_id": "stalmarck__theories__Algorithm__equalBefore__supportTriplets",
+  "title": "Support only enabled triplets",
+  "intent": "Allow clients to enable triplets with a Boolean predicate and transfer realization of the resulting filtered workload.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The enabled triplets remain realized when valuations agree up to the enabled list maximum.",
+  "changed_symbols": [
+    "enabledTriplets",
+    "supportTriplets"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Solvers commonly enable or disable constraints before evaluating a workload."
+}

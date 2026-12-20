@@ -1,0 +1,12 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -258,7 +258,8 @@
+         pre.writes.tso === set![],
+         #[trigger] c.valid_core(core),
+     ensures
+-        #[trigger] pre.sbuf[core] === seq![]
++        #[trigger] pre.sbuf[core] === seq![],
++        pre.writer_sbuf() === seq![]
+ {
+ }
+ 

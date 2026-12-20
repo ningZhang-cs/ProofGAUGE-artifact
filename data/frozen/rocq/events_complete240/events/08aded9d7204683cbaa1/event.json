@@ -1,0 +1,15 @@
+{
+  "event_id": "bertrand__theories__sTactic__Contradict3__event_04",
+  "task_id": "bertrand__theories__sTactic__Contradict3",
+  "title": "Package positive evidence in a record",
+  "intent": "Represent a positive premise with a named evidence record and adapt the double-negation helper to consume that representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Unpacking evidence for a proposition supplies its double negation.",
+  "changed_symbols": [
+    "PositiveEvidence",
+    "evidence_proof",
+    "Contradict3"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A named evidence wrapper lets APIs evolve their representation while preserving a logical guarantee."
+}

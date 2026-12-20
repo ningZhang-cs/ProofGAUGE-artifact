@@ -1,0 +1,24 @@
+use vstd::prelude::*;
+fn main() {}
+verus! {
+
+pub open spec fn encoded_len<B>(payload: Seq<B>) -> nat {
+    (payload.len() + 1) as nat
+}
+
+pub fn encoded_entry_len(bytes: &Vec<u8>) -> (n: usize)
+    requires bytes.len() < usize::MAX,
+    ensures n == encoded_len(bytes@),
+{
+    bytes.len() + 1
+}
+
+pub proof fn lemma_seq_fold_left_sum_len_int_positive<A, B>(
+    s: Seq<A>, low: nat, f: spec_fn(A) -> Seq<B>,
+)
+    ensures
+        s.fold_left(low as int, |acc: int, x: A| acc + encoded_len(f(x))) >= low as int + s.len(),
+{
+}
+
+} // verus!

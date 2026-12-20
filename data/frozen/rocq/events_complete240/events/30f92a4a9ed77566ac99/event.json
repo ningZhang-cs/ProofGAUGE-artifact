@@ -1,0 +1,14 @@
+{
+  "event_id": "sudoku__theories__OrderedList__test_exact__event_03",
+  "task_id": "sudoku__theories__OrderedList__test_exact",
+  "title": "Compare optional natural numbers",
+  "intent": "Extend exact comparison to optional natural numbers, including missing values.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Two optional values compare equal exactly when they are equal, including None versus None.",
+  "changed_symbols": [
+    "test_option",
+    "test_exact"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A comparator API evolves as clients need stronger guarantees and interoperable handling of values."
+}

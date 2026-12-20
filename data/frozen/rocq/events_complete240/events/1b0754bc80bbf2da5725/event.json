@@ -1,0 +1,14 @@
+{
+  "event_id": "dblib__src__DemoLambda__substitution__event_01",
+  "task_id": "dblib__src__DemoLambda__substitution",
+  "title": "Substitute into two typed terms",
+  "intent": "Provide a paired substitution contract for clients transforming two terms under the same binder.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Both transformed terms retain their respective types.",
+  "changed_symbols": [
+    "substitution",
+    "substitution_single"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A language or client API can evolve while its metatheory must continue to establish type-safe substitution."
+}

@@ -1,0 +1,13 @@
+{
+  "event_id": "math_classes__theory__finite_sets__fset_map_correct_applied__event_01",
+  "task_id": "math_classes__theory__finite_sets__fset_map_correct_applied",
+  "title": "Preserve mapping of a pair",
+  "intent": "Strengthen the mapping contract to cover a two-element finite set.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Mapping a set containing two elements equals the join of their mapped singletons.",
+  "changed_symbols": [
+    "fset_map_correct_applied"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Finite-set clients need this operation and its algebraic behavior to remain explicit as the API evolves."
+}

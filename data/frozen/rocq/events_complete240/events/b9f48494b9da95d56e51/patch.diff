@@ -1,0 +1,34 @@
+--- base_task.v
++++ changed_task.v
+@@ -33,14 +33,13 @@
+ 
+ Section CfReducible.
+ 
+-Variable cf : config.
+-
+-Definition check_reducible :=
++Definition check_reducible (cf : config) :=
+   oapp (ctree_disjoint (Kempe_tree (cfprog cf))) false (contract_ctree cf).
+ 
+-Definition cfreducible := C_reducible (cfring cf) (cfcontract cf).
++Definition cfreducible (cf : config) := C_reducible (cfring cf) (cfcontract cf).
+ 
+-Lemma check_reducible_valid : check_reducible -> cfreducible.
++Lemma check_reducible_valid (cf : config) :
++  check_reducible cf -> cfreducible cf.
+ Proof.
+ rewrite /check_reducible /cfreducible; have:= contract_ctreeP cf.
+ move: (cfcontract cf) (contract_ctree cf) => cc [] // cct [cc_ok cc_col] cc'K.
+@@ -82,8 +81,10 @@
+   forall i, j1 <= i -> i < j2 -> cfreducible (nth cf000 cfs i).
+ 
+ Lemma check_reducible_in_range j1 j2 (cfs : seq config) :
+-    (forall i, let n := j2 - j1 in
++  j2 <= size cfs ->
++  (forall i, let n := j2 - j1 in
+     n <= i \/ check_reducible (nth cf000 (take n (drop j1 cfs)) i)) ->
+-  reducible_in_range j1 j2 cfs.
++  forall i, j1 <= i -> i < j2 ->
++    i < size cfs /\ cfreducible (nth cf000 cfs i).
+ Proof.
+ Admitted.

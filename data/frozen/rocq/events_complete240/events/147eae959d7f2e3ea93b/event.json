@@ -1,0 +1,14 @@
+{
+  "event_id": "dblib__src__DeBruijn__traverse_traverse_var__event_03",
+  "task_id": "dblib__src__DeBruijn__traverse_traverse_var",
+  "title": "Support partial renamings",
+  "intent": "Allow a renaming callback to decline an index; a missing result leaves that index unchanged.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Fusion handles both a returned index and the missing-result boundary without losing the original variable.",
+  "changed_symbols": [
+    "complete_renaming",
+    "traverse_traverse_var"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Partial maps are a common representation for sparse renaming environments, with absent entries denoting identity."
+}

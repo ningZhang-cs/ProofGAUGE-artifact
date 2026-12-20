@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -91,6 +91,6 @@
+ 
+ Theorem realizeTripletIncl :
+  forall (f : rNat -> bool) (L1 L2 : list triplet),
+- realizeTriplets f L1 -> incl L2 L1 -> realizeTriplets f L2.
+-Proof.
+-Admitted.
++ incl L2 L1 -> incl L1 L2 ->
++ (realizeTriplets f L1 <-> realizeTriplets f L2).
++Proof. Admitted.

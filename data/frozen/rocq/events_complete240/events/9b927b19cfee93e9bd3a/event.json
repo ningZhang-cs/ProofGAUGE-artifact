@@ -1,0 +1,14 @@
+{
+  "event_id": "reglang__theories__misc__size_induction__event_04",
+  "task_id": "reglang__theories__misc__size_induction",
+  "title": "Use a lexicographic size pair",
+  "intent": "Replace the scalar measure with a pair of natural-number measures ordered lexicographically. Permit a decrease in the second component when the first is unchanged.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The induction hypothesis applies when the first component decreases or when it stays equal and the second component decreases.",
+  "changed_symbols": [
+    "size_induction",
+    "size_lt"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Multiphase recursive algorithms often track remaining phases and work within a phase separately."
+}

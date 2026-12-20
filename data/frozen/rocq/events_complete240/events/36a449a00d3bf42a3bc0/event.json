@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Plump__Ord_trans__event_04",
+  "task_id": "zfc__Plump__Ord_trans",
+  "title": "Expose pointwise transitivity",
+  "intent": "Represent transitivity as a reusable pointwise predicate over membership, and state the ordinal theorem using that interface.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Every ordinal satisfies the pointwise transitivity predicate.",
+  "changed_symbols": [
+    "Transitive",
+    "Ord_trans"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Libraries often expose shared semantic predicates so other results can use a consistent interface."
+}

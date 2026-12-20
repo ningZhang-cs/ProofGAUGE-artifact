@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -9,6 +9,9 @@
+ #[global]
+ Hint Rewrite negb_orb negb_andb negb_involutive if_negb : bool_rw.
+ 
+-Lemma negb_true : forall a, negb a = true -> a = false.
+-Proof.
+-Admitted.
++Definition gated_negb (enabled a : bool) : bool :=
++  if enabled then negb a else a.
++
++Lemma negb_true : forall enabled a,
++  gated_negb enabled a = true <-> a = negb enabled.
++Proof. Admitted.

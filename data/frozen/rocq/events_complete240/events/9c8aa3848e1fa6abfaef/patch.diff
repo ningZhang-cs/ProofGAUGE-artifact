@@ -1,0 +1,10 @@
+--- base_task.v
++++ changed_task.v
+@@ -120,6 +120,6 @@
+ 
+ Lemma decode_morphism_and_ops
+   `{InVariety theory x} `{InVariety theory y} `{!HomoMorphism theory x y f}:
+-    Monoid_Morphism (f tt).
++    Monoid_Morphism (f tt) /\ (∀ a, f tt (-a) = - f tt a).
+ Proof.
+ Admitted.

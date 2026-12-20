@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__layout__two_mul_with_bit0__event_04",
+  "task": "MA__layout__two_mul_with_bit0",
+  "task_file": "MA__layout__two_mul_with_bit0.rs",
+  "title": "Represent a ratio as a pair",
+  "intent": "Group numerator and denominator into a ratio pair and express doubling through a shared pair transformer.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For any pair with a nonzero denominator, the transformed pair has the same quotient as the original pair.",
+  "affected_items": [
+    "double_ratio",
+    "two_mul_with_bit0"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Passing a ratio as one value keeps its components together when downstream transformations are composed."
+}

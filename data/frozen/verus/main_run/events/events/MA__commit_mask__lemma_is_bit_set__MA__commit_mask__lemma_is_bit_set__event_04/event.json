@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__commit_mask__lemma_is_bit_set__event_04",
+  "task": "MA__commit_mask__lemma_is_bit_set",
+  "task_file": "MA__commit_mask__lemma_is_bit_set.rs",
+  "title": "Represent bit tests by right shifts",
+  "intent": "Express the bit query using a shifted word and a low-bit test, retaining its existing out-of-range semantics.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The right-shift representation satisfies the existing bit-mask lemma for every index.",
+  "affected_items": [
+    "is_bit_set",
+    "lemma_is_bit_set"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Right-shift bit extraction is a standard representation useful when sharing index-based bit operations."
+}

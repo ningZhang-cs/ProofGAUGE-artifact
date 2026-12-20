@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__CountableTypes__countable_sum__event_01",
+  "task_id": "zorns_lemma__CountableTypes__countable_sum",
+  "title": "Characterize countability of a sum",
+  "intent": "Strengthen the sum theorem to characterize countability of both branches.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A binary sum is countable exactly when each summand is countable.",
+  "changed_symbols": [
+    "countable_sum"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need to derive countability of individual branches as well as construct it for the sum."
+}

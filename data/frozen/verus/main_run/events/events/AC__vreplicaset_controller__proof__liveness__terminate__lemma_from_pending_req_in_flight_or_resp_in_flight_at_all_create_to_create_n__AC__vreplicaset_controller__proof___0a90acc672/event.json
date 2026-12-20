@@ -1,0 +1,17 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_pending_req_in_flight_or_resp_in_flight_at_all_create_to_create_n__event_04",
+  "task": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_pending_req_in_flight_or_resp_in_flight_at_all_create_to_create_n",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_pending_req_in_flight_or_resp_in_flight_at_all_create_to_create_n.rs",
+  "title": "Represent create progress with remaining and total",
+  "intent": "Replace the bare create counter with a progress record and quantify the liveness claim over any total for the selected remaining count.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For any create progress record with remaining equal to n, the pending request or matching response is in flight, regardless of the total.",
+  "affected_items": [
+    "CreateProgress",
+    "VReplicaSetRecStepView",
+    "selected_create_step",
+    "lemma_from_pending_req_in_flight_or_resp_in_flight_at_all_create_to_create_n"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Tracking the batch total alongside the remaining work supports progress reporting while retaining the termination invariant."
+}

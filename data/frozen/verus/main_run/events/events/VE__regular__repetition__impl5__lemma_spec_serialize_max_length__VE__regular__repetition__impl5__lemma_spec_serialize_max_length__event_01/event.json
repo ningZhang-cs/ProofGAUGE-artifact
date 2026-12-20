@@ -1,0 +1,14 @@
+{
+  "event_id": "VE__regular__repetition__impl5__lemma_spec_serialize_max_length__event_01",
+  "task": "VE__regular__repetition__impl5__lemma_spec_serialize_max_length",
+  "task_file": "VE__regular__repetition__impl5__lemma_spec_serialize_max_length.rs",
+  "title": "Bound prefix and next item",
+  "intent": "Strengthen the length contract to bound a prefix together with its next serialized item.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The prefix and next item together fit within usize::MAX.",
+  "affected_items": [
+    "RepeatN::lemma_spec_serialize_max_length"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Appending an item requires a bound on the combined length."
+}

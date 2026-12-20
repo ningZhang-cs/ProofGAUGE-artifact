@@ -1,0 +1,17 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -109,11 +109,12 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn init_invariant<T>(spec: TempPred<T>, init: StatePred<T>, next: ActionPred<T>, inv: StatePred<T>)
++pub proof fn init_invariant<T>(spec: TempPred<T>, init: StatePred<T>, next: ActionPred<T>, inv: StatePred<T>, guard: StatePred<T>)
+     requires
+         forall |s: T| #[trigger] init(s) ==> inv(s),
+-        forall |s, s_prime: T| inv(s) && #[trigger] next(s, s_prime) ==> inv(s_prime),
++        forall |s, s_prime: T| inv(s) && guard(s) && #[trigger] next(s, s_prime) ==> inv(s_prime),
+         spec.entails(lift_state(init)),
++        spec.entails(always(lift_state(guard))),
+         spec.entails(always(lift_action(next))),
+     ensures spec.entails(always(lift_state(inv))),
+ {

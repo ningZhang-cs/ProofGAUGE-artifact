@@ -1,0 +1,19 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -856,8 +856,14 @@
+     .and(always(lift_state(Cluster::pending_req_in_flight_xor_resp_in_flight_if_has_pending_req_msg(controller_id, vrs.object_ref()))))
+ }
+ 
+-pub proof fn invariants_since_phase_ii_is_stable(controller_id: int, vrs: VReplicaSetView)
+-    ensures valid(stable(invariants_since_phase_ii(controller_id, vrs))),
++pub proof fn invariants_since_phase_ii_is_stable(
++    controller_id: int, vrs: VReplicaSetView,
++    other_controller_id: int, other_vrs: VReplicaSetView,
++)
++    ensures
++        valid(stable(invariants_since_phase_ii(controller_id, vrs))),
++        valid(stable(invariants_since_phase_ii(controller_id, vrs).and(
++            invariants_since_phase_ii(other_controller_id, other_vrs)))),
+ {
+ }
+ 

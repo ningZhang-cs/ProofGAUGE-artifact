@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__verus_extra__lemma_fold_left_on_equiv_seqs__event_04",
+  "task": "IR__verus_extra__lemma_fold_left_on_equiv_seqs",
+  "task_file": "IR__verus_extra__lemma_fold_left_on_equiv_seqs.rs",
+  "title": "Compare elements through a shared key",
+  "intent": "Replace the caller-provided binary equivalence relation with a key projection and require the fold step to respect equal keys.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Sequences with matching keys at each position fold to the same value for any key-respecting step.",
+  "affected_items": [
+    "lemma_fold_left_on_equiv_seqs"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Systems often identify equivalent records by a normalized key rather than maintaining a separate binary relation."
+}

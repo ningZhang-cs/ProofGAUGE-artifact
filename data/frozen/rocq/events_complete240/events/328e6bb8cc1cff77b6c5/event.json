@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__triplet__inTripletsFalse__event_03",
+  "task_id": "stalmarck__theories__Algorithm__triplet__inTripletsFalse",
+  "title": "Support absent triplet collections",
+  "intent": "Allow the false-literal membership guarantee to cover an absent collection, interpreting it as empty.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "False is present for both a supplied list and a missing collection.",
+  "changed_symbols": [
+    "inOptionalTriplets",
+    "inTripletsFalse"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A caller may have no triplet collection yet, and treating absence as empty avoids a special case."
+}

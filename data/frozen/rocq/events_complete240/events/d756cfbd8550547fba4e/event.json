@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__FiniteTypes__inj_finite__event_01",
+  "task_id": "zorns_lemma__FiniteTypes__inj_finite",
+  "title": "Support a supplied retraction",
+  "intent": "Accept a left inverse for the injection, allowing callers to avoid proving decidability of the image.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A map with a left inverse into a finite type has a finite domain.",
+  "changed_symbols": [
+    "inj_finite"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need this domain or interface when reusing finiteness results in larger developments."
+}

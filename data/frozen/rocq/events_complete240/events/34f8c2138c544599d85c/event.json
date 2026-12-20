@@ -1,0 +1,13 @@
+{
+  "event_id": "ext_lib__theories__Core__Decision__decide_decideP__event_01",
+  "task_id": "ext_lib__theories__Core__Decision__decide_decideP",
+  "title": "Expose the Boolean decision in the contract",
+  "intent": "Strengthen the decision correspondence to expose the Boolean obtained from the proof-carrying decision as well as the selected result.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The selected values agree and converting decideP to a Boolean recovers decide.",
+  "changed_symbols": [
+    "decide_decideP"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need a direct Boolean correspondence for rewriting and API interoperability."
+}

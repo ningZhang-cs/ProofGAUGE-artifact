@@ -1,0 +1,18 @@
+{
+  "event_id": "VE__regular__leb128__impl2__lemma_spec_parse_low_7_bits__event_02",
+  "task": "VE__regular__leb128__impl2__lemma_spec_parse_low_7_bits",
+  "task_file": "VE__regular__leb128__impl2__lemma_spec_parse_low_7_bits.rs",
+  "title": "Reserve the 0xff marker",
+  "intent": "Reserve 0xff as a framing marker and add an executable decoder for complete one-byte values.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Parsing rejects 0xff at every position, and the executable one-byte decoder agrees with the parser specification.",
+  "affected_items": [
+    "parse_terminal_byte",
+    "is_reserved_marker",
+    "is_reserved_marker_spec",
+    "UnsignedLEB128::spec_parse",
+    "UnsignedLEB128::lemma_spec_parse_low_7_bits"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A surrounding byte protocol may reserve a marker for framing."
+}

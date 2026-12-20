@@ -1,0 +1,16 @@
+{
+  "event_id": "NO__spec__unbounded_log__LogRangeMatchesQueue_append_other__event_02",
+  "task": "NO__spec__unbounded_log__LogRangeMatchesQueue_append_other",
+  "task_file": "NO__spec__unbounded_log__LogRangeMatchesQueue_append_other.rs",
+  "title": "Batch two incoming log entries",
+  "intent": "Change log ingestion to append two entries in arrival order and update the remote-append proof for a two-entry batch.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable batch appends both entries; two remote entries preserve the old match and extend an adjacent range by two.",
+  "affected_items": [
+    "LogEntry",
+    "append_remote_pair",
+    "LogRangeMatchesQueue_append_other"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Batching incoming replica records reduces per-entry ingestion overhead."
+}

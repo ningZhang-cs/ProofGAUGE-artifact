@@ -1,0 +1,14 @@
+{
+  "event_id": "dblib__src__DemoImplicitSystemF__type_preservation__event_03",
+  "task_id": "dblib__src__DemoImplicitSystemF__type_preservation",
+  "title": "Preservation for zero or more steps",
+  "intent": "Extend the preservation guarantee to complete finite executions, including an execution with no steps.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Typing is preserved by the reflexive transitive closure of reduction.",
+  "changed_symbols": [
+    "red_steps",
+    "type_preservation"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Execution APIs commonly include the empty execution and arbitrary finite traces."
+}

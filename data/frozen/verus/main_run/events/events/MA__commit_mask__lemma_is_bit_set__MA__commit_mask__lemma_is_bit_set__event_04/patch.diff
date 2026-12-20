@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -9,7 +9,7 @@
+ 
+ #[verifier::opaque]
+ spec fn is_bit_set(a: usize, b: usize) -> bool {
+-    a & (1usize << b) == (1usize << b)
++    if b < 64 { (a >> b) & 1usize == 1usize } else { true }
+ }
+ 
+ proof fn lemma_is_bit_set()

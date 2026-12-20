@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__InverseImage__inverse_image_family_union_image__event_01",
+  "task_id": "zorns_lemma__InverseImage__inverse_image_family_union_image",
+  "title": "Expose a membership witness",
+  "intent": "Strengthen the union preimage contract with a pointwise witness characterization.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The equality holds and membership is equivalent to a family member containing the mapped element.",
+  "changed_symbols": [
+    "inverse_image_family_union_image"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need an explicit witness to consume a set equality."
+}

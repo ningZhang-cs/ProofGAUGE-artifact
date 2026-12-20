@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__InverseImage__inverse_image_indexed_union__event_02",
+  "task_id": "zorns_lemma__InverseImage__inverse_image_indexed_union",
+  "title": "Support partial mappings",
+  "intent": "Support inverse images of partial functions, treating missing results as outside every target set.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A partial preimage distributes over indexed union and excludes inputs mapped to None.",
+  "changed_symbols": [
+    "partial_inverse_image",
+    "inverse_image_indexed_union"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Partial lookup and parsing functions can fail and should not contribute members."
+}

@@ -1,0 +1,29 @@
+--- base_task.v
++++ changed_task.v
+@@ -240,7 +240,23 @@
+ 
+ Definition ord_eq n := (inj_eq (@ord_inj n)).
+ 
+-Lemma isubgraph_Lovasz (G : sgraph) (m' m : G -> nat) : 
+-  (forall x, m' x <= m x) -> Lovasz m' ⇀ Lovasz m.
++Definition lovasz_map (G : sgraph) (m' m : G -> nat)
++    (f : forall x, 'I_(m' x) -> 'I_(m x)) (u : Lovasz m') : Lovasz m :=
++  match u with existT x i => existT _ x (f x i) end.
++
++Lemma lovasz_map_inj (G : sgraph) (m' m : G -> nat)
++    (f : forall x, 'I_(m' x) -> 'I_(m x)) :
++    (forall x, injective (f x)) -> injective (lovasz_map f).
+ Proof.
+-Admitted.
++move=> inj_f [x i] [y j] /= E.
++have xy : x = y := congr1 (@tag _ _) E; subst y.
++apply: eq_sigT => /=; apply: (inj_f x).
++move/eqP: E; rewrite -tag_eqE /tag_eq /= eqxx tagged_asE /=.
++by move/eqP.
++Qed.
++
++
++Lemma isubgraph_Lovasz (G : sgraph) (m' m : G -> nat)
++    (f : forall x, 'I_(m' x) -> 'I_(m x)) :
++  (forall x, injective (f x)) -> Lovasz m' ⇀ Lovasz m.
++Proof. Admitted.

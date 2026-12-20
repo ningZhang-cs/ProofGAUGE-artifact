@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -145,6 +145,7 @@
+ (** ** Partial correctness proof of [gcd] *)
+ Lemma gcd_partial_proof:
+  forall x0 y0, (fun e => (VX e)=x0 /\ (VY e)=y0)
+-   |= gcd  {= fun e => (Zis_gcd x0 y0 (VX e)) =}.
++   |= gcd  {= fun e => VX e = VY e /\
++       Zis_gcd x0 y0 (VX e) /\ Zis_gcd x0 y0 (VY e) =}.
+ Proof.
+ Admitted.

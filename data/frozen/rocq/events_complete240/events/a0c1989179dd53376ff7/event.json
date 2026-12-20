@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__finmap_plus__fresh_bij__dup02__event_03",
+  "task_id": "graph_theory__theories__core__finmap_plus__fresh_bij__dup02",
+  "title": "Allow inserting an existing element",
+  "intent": "Support insertion whether or not the requested element is already in the set, choosing the corresponding domain.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Support insertion whether or not the requested element is already in the set, choosing the corresponding domain.",
+  "changed_symbols": [
+    "fresh_bij"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Finite-set clients need a stable bijection API as their data and domain representations evolve."
+}

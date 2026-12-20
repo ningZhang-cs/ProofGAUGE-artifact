@@ -1,0 +1,14 @@
+{
+  "event_id": "sudoku__theories__Div__div_mult_comp__event_04",
+  "task_id": "sudoku__theories__Div__div_mult_comp",
+  "title": "Return quotient and remainder together",
+  "intent": "Package division results as a quotient/remainder pair and state the shift law over that representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For positive divisors, adding a multiple of the divisor increments the quotient and preserves the remainder in the returned pair.",
+  "changed_symbols": [
+    "divmod_pair",
+    "div_mult_comp"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Returning quotient and remainder together makes a division result convenient to pass between consumers."
+}

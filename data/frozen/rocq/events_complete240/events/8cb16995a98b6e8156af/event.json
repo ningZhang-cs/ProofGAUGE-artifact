@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__sTactic__Contradict1__event_03",
+  "task_id": "stalmarck__theories__Algorithm__sTactic__Contradict1",
+  "title": "Handle either source of evidence",
+  "intent": "Allow the supporting evidence to come from either of two sources, each with its own incompatibility proof.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Either b or c excludes a when a refutes both alternatives.",
+  "changed_symbols": [
+    "Contradict1"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A contradiction may be established by either of two available fact sources, including the case where only the second source succeeds."
+}

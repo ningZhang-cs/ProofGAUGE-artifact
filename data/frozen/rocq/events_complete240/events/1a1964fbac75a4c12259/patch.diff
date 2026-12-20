@@ -1,0 +1,19 @@
+--- base_task.v
++++ changed_task.v
+@@ -83,9 +83,13 @@
+ apply unionStateAssoc; auto with stalmarck.
+ Qed.
+ 
+-(** The state always grows *)
++(** A disabled propagation pass is a no-op. *)
++Definition doTripletsRun (enabled : bool) (S1 : State) (L : list triplet)
++    (S2 : State) : Prop :=
++  if enabled then doTripletsP S1 L S2 else eqState S1 S2.
++
+ Theorem doTripletsIncl :
+- forall (S1 S2 : State) (L : list triplet),
+- doTripletsP S1 L S2 -> inclState S1 S2.
++ forall (enabled : bool) (S1 S2 : State) (L : list triplet),
++ doTripletsRun enabled S1 L S2 -> inclState S1 S2.
+ Proof.
+ Admitted.

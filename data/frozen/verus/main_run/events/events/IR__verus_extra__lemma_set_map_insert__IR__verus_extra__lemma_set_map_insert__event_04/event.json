@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__verus_extra__lemma_set_map_insert__event_04",
+  "task": "IR__verus_extra__lemma_set_map_insert",
+  "task_file": "IR__verus_extra__lemma_set_map_insert.rs",
+  "title": "Represent set images by source witnesses",
+  "intent": "Introduce an explicit source-witness image specification and express mapped insertion through it while retaining compatibility with Set::map.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The witness-based image distributes over insertion and agrees with the existing mapped image.",
+  "affected_items": [
+    "set_image",
+    "lemma_set_map_insert"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A named witness-based image is useful when clients need to reason about source elements directly."
+}

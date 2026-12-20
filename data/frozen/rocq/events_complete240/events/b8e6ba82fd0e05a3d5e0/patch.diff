@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -97,6 +97,7 @@
+  auto with real.
+ Qed.
+ 
+-Theorem INR_power : forall n m : nat, INR (power n m) = (INR n ^ m)%R.
+-Proof.
+-Admitted.
++Theorem INR_power : forall n m k : nat,
++  INR (power n m) = (INR n ^ m)%R /\
++  INR (power n (m + k)) = (INR n ^ m * INR n ^ k)%R.
++Proof. Admitted.

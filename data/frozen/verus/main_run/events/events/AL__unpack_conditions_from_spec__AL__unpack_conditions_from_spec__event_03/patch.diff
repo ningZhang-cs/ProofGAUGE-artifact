@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -110,9 +110,8 @@
+ 
+ pub proof fn unpack_conditions_from_spec<T>(spec: TempPred<T>, c: TempPred<T>, p: TempPred<T>, q: TempPred<T>)
+     requires
+-        valid(stable(spec)),
+         spec.and(c).entails(p.leads_to(q)),
+-    ensures spec.entails(p.and(c).leads_to(q)),
++    ensures spec.and(always(spec)).entails(p.and(c).leads_to(q)),
+ {
+ }
+ 

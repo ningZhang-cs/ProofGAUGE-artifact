@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__doTriplets__doTripletsIncl__event_03",
+  "task_id": "stalmarck__theories__Algorithm__doTriplets__doTripletsIncl",
+  "title": "Characterize empty propagation input",
+  "intent": "Extend the growth guarantee with the precise behavior of an empty triplet list.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Propagation preserves the input, and an empty triplet list leaves the state equivalent to its input.",
+  "changed_symbols": [
+    "doTripletsIncl"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers handling an empty worklist need a precise no-change guarantee."
+}

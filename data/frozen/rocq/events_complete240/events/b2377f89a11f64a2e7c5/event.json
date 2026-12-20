@@ -1,0 +1,14 @@
+{
+  "event_id": "dblib__src__Environments__defined_implies_below_length__event_04",
+  "task_id": "dblib__src__Environments__defined_implies_below_length",
+  "title": "Expose indexed slots through the list API",
+  "intent": "Refactor the lookup-facing contract to use an indexed slot result that distinguishes an absent slot from a present empty slot.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A present occupied indexed slot lies below the environment length and any upper bound on it.",
+  "changed_symbols": [
+    "lookup_slot",
+    "defined_implies_below_length"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Separating out-of-range indices from empty slots makes the backing representation usable by clients that need both cases."
+}

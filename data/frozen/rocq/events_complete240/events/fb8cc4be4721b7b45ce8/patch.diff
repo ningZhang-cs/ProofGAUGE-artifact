@@ -1,0 +1,10 @@
+--- base_task.v
++++ changed_task.v
+@@ -125,6 +125,6 @@
+ unfold Sing in |- *; auto with zfc.
+ Qed.
+ 
+-Theorem IN_Sing_EQ : forall E E' : Ens, IN E (Sing E') -> EQ E E'.
++Theorem IN_Sing_EQ : forall E E' : Ens, IN E (Sing E') <-> EQ E E'.
+ Proof.
+ Admitted.

@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -118,8 +118,14 @@
+   @HomoMorphism sig (λ _, A) (λ _, B) _ _ ( _) ( _) (λ _, f).
+ Proof. intros. apply encode_morphism_only; assumption. Qed.
+ 
++Record DecodedGroupMorphism `{InVariety theory x} `{InVariety theory y}
++  (f : ∀ u, x u → y u) : Prop := {
++  decoded_monoid_morphism : Monoid_Morphism (f tt);
++  decoded_inverse : ∀ a, f tt (-a) = - f tt a
++}.
++
+ Lemma decode_morphism_and_ops
+   `{InVariety theory x} `{InVariety theory y} `{!HomoMorphism theory x y f}:
+-    Monoid_Morphism (f tt).
++    DecodedGroupMorphism f.
+ Proof.
+ Admitted.

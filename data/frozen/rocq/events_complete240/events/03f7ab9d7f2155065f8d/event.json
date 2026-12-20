@@ -1,0 +1,16 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__triplet__realizeTripletIncl__event_04",
+  "task_id": "stalmarck__theories__Algorithm__triplet__realizeTripletIncl",
+  "title": "Represent realization with Forall",
+  "intent": "Store the realization predicate using the standard list-wide Forall proposition and preserve the inclusion theorem.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A realized list is represented by Forall, and realization still transfers along list inclusion.",
+  "changed_symbols": [
+    "realizeTriplets",
+    "realizeTripletNil",
+    "realizeTripletCons",
+    "realizeTripletIncl"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Using the standard list predicate enables reuse of the Coq list library across validators."
+}

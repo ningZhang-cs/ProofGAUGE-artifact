@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__result2_idx_in_range_has_bin_size__event_02",
+  "task": "MA__bin_sizes__result2_idx_in_range_has_bin_size",
+  "task_file": "MA__bin_sizes__result2_idx_in_range_has_bin_size.rs",
+  "title": "Add checked range membership query",
+  "intent": "Add an executable membership query for checked bin-size rectangles that also certifies the remaining suffix after a successful lookup.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The query reports membership; a successful query certifies the bin-size property and preserves the checked bin suffix for subsequent queries.",
+  "affected_items": [
+    "result2_idx_in_range_has_bin_size",
+    "checked_range_contains"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Allocation diagnostics need a fast runtime membership check backed by the existing batch validation."
+}

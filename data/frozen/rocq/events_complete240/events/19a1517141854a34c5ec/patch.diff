@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -85,8 +85,8 @@
+     move => {x y} x y /=. by rewrite !bijK -surjective_pairing.
+ Qed.
+ 
+-(* TOTHINK: eliminate? *)
+-Lemma equiv_of_sub (T : finType) (e1 e2 : rel T) :
+-  subrel e1 e2 -> reflexive e2 -> symmetric e2 -> transitive e2 -> subrel (equiv_of e1) e2.
+-Proof.
+-Admitted.
++Lemma equiv_of_sub (T : finType) (edges : pairs T) (e2 : rel T) :
++  (forall x y, (x, y) \in edges -> e2 x y) ->
++  reflexive e2 -> symmetric e2 -> transitive e2 ->
++  subrel (eqv_clot edges) e2.
++Proof. Admitted.

@@ -1,0 +1,12 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -26,7 +26,8 @@
+     requires a != !0usize
+     ensures
+         b < 64,
+-        !is_bit_set(a, b)
++        !is_bit_set(a, b),
++        a & 1usize == 0 ==> b == 0,
+ {
+     proof_from_false() // TODO: replace with appropriate return value
+ }

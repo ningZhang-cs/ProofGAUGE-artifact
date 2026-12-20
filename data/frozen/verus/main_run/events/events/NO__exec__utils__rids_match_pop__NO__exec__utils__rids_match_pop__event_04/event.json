@@ -1,0 +1,15 @@
+{
+  "event_id": "NO__exec__utils__rids_match_pop__event_04",
+  "task": "NO__exec__utils__rids_match_pop",
+  "task_file": "NO__exec__utils__rids_match_pop.rs",
+  "title": "Represent matching from the front",
+  "intent": "Switch the recursive match specification to consume the front of each range, and expose a corresponding tail-pop guarantee for callers that traverse backwards.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The match is defined from the front, and a matching nonempty range can also be decomposed at its tail.",
+  "affected_items": [
+    "rids_match",
+    "rids_match_pop"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A front-recursive representation aligns the specification with consumers that scan forward while preserving backward traversal support."
+}

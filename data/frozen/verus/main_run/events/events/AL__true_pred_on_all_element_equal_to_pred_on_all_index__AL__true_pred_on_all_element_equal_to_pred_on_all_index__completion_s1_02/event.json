@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__true_pred_on_all_element_equal_to_pred_on_all_index__completion_s1_02",
+  "task": "AL__true_pred_on_all_element_equal_to_pred_on_all_index",
+  "task_file": "AL__true_pred_on_all_element_equal_to_pred_on_all_index.rs",
+  "title": "Add a nonnegative measurement scan",
+  "intent": "Add an executable scan that reports whether every measurement is nonnegative. Extend the sequence theorem with indexed membership so a failing position can be connected to the element-based contract.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The scan returns true exactly when every contained measurement is nonnegative, including true for an empty vector; it returns false as soon as it encounters a negative measurement.",
+  "affected_items": [
+    "true_pred_on_all_element_equal_to_pred_on_all_index",
+    "all_nonnegative"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A verified sequence property is commonly used to give an executable validation pass a client-facing element-based specification."
+}

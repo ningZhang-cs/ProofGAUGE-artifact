@@ -1,0 +1,47 @@
+--- base_task.v
++++ changed_task.v
+@@ -842,19 +842,19 @@
+ 
+ Section Subsume.
+ 
+-  Variable A : Type.
++  Context (A : Type).
+ 
+-  Variable sub : A -> A -> Prop.
++  Context (sub : A -> A -> Prop).
+ 
+-  Variable sub_reflexive:
++  Context (sub_reflexive :
+     forall a,
+-    sub a a.
++    sub a a).
+ 
+-  Variable sub_transitive:
++  Context (sub_transitive :
+     forall a1 a2 a3,
+     sub a1 a2 ->
+     sub a2 a3 ->
+-    sub a1 a3.
++    sub a1 a3).
+ 
+   (* Subsumption is first extended to options. *)
+ 
+@@ -1115,10 +1115,12 @@
+ 
+ (* Concatenation and insertion commute. *)
+ 
++(* A left fold expresses successive environment extensions. *)
++Definition concat_fold A (e : env A) (bindings : list A) : env A :=
++  List.fold_left (fun acc a => insert 0 a acc) bindings e.
++
+ Lemma insert_concat:
+-  forall (A : Type) n x nx (o : option A) e1 e2,
+-  length e2 = n ->
+-  n + x = nx ->
+-  raw_insert nx o (concat e1 e2) = concat (raw_insert x o e1) e2.
+-Proof.
+-Admitted.
++  forall (A : Type) x (o : option A) e1 e2,
++  raw_insert (length e2 + x) o (concat_fold e1 e2) =
++  concat_fold (raw_insert x o e1) e2.
++Proof. Admitted.

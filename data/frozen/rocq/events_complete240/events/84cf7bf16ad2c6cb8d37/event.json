@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__Nex__pols_test2__event_03",
+  "task_id": "poltac__Nex__pols_test2",
+  "title": "Handle the zero increment",
+  "intent": "Extend the unsigned addition contract to include the zero boundary and specify the resulting accumulator.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "An unsigned increment at most zero leaves the accumulator unchanged.",
+  "changed_symbols": [
+    "pols_test2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Zero is a common input for counters and is the boundary excluded by strict growth contracts."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__verus_extra__lemma_set_map_insert__completion_s1_01",
+  "task": "IR__verus_extra__lemma_set_map_insert",
+  "task_file": "IR__verus_extra__lemma_set_map_insert.rs",
+  "title": "Support mapping two successive set insertions",
+  "intent": "Extend the set-map insertion lemma to describe a batch of two successive insertions while retaining the existing single-insertion guarantee. The result must hold even when the inserted elements or their mapped values coincide.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Mapping a set after inserting x and y equals mapping the original set and inserting f(x) and f(y), and the original single-insertion equality still holds.",
+  "affected_items": [
+    "lemma_set_map_insert"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers that add two elements before mapping need a reusable batch-update guarantee, including when the mapping is not injective."
+}

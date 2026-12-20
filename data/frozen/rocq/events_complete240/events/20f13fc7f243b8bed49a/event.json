@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__PrimeDirac__prod_prime_lt__event_02",
+  "task_id": "bertrand__theories__PrimeDirac__prod_prime_lt",
+  "title": "Exclude primes below a configurable cutoff",
+  "intent": "Support a product that ignores primes below a caller-provided cutoff while retaining the exponential bound.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The cutoff-filtered prime product is strictly below 4^n for n greater than one.",
+  "changed_symbols": [
+    "prime_dirac_from",
+    "prod_prime_lt"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Range-filtered prime products support computations that omit small primes."
+}

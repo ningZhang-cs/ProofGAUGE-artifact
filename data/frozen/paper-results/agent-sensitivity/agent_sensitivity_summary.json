@@ -1,0 +1,36 @@
+{
+  "runners": {
+    "agy-gemini-4-hydrogen-high": {
+      "verus": {
+        "audited_pairs": 146,
+        "non_tied_pairs": 125,
+        "direction_agreement": 0.784,
+        "selector_accuracy": 0.7472,
+        "regret_recovery": 0.3991935483870968
+      },
+      "rocq": {
+        "audited_pairs": 150,
+        "non_tied_pairs": 119,
+        "direction_agreement": 0.7310924369747899,
+        "selector_accuracy": 0.692436974789916,
+        "regret_recovery": 0.2947807933194155
+      }
+    },
+    "codex-gpt-6.2-sol-high": {
+      "verus": {
+        "audited_pairs": 149,
+        "non_tied_pairs": 124,
+        "direction_agreement": 0.75,
+        "selector_accuracy": 0.6604838709677419,
+        "regret_recovery": 0.3237558685446009
+      },
+      "rocq": {
+        "audited_pairs": 149,
+        "non_tied_pairs": 119,
+        "direction_agreement": 0.7394957983193278,
+        "selector_accuracy": 0.6739495798319328,
+        "regret_recovery": 0.49648562300319493
+      }
+    }
+  }
+}

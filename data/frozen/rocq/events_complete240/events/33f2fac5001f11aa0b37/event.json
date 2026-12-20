@@ -1,0 +1,14 @@
+{
+  "event_id": "graph_theory__theories__core__equiv__rel_of_pairs_mapE__event_04",
+  "task_id": "graph_theory__theories__core__equiv__rel_of_pairs_mapE",
+  "title": "Map pairs with a fold",
+  "intent": "Replace pair mapping at this API boundary with a fold while retaining source-edge witnesses.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The fold representation produces the same mapped relation and source endpoint witnesses.",
+  "changed_symbols": [
+    "rel_of_pairs_mapE",
+    "fold_map_pairs"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Graph clients need this edge-list API to reflect evolving construction and consumption requirements."
+}

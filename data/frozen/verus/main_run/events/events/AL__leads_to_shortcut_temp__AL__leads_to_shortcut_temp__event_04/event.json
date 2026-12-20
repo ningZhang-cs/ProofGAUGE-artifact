@@ -1,0 +1,16 @@
+{
+  "event_id": "AL__leads_to_shortcut_temp__event_04",
+  "task": "AL__leads_to_shortcut_temp",
+  "task_file": "AL__leads_to_shortcut_temp.rs",
+  "title": "Represent shortcut outcomes as a pair",
+  "intent": "Replace the single shortcut predicate with a structured pair for primary and fallback outcomes, and expose both in the conclusion.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Either shortcut outcome is propagated alongside the normal final outcome.",
+  "affected_items": [
+    "Shortcut",
+    "Shortcut::reached",
+    "leads_to_shortcut_temp"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A workflow can distinguish its regular shortcut from a fallback while retaining a combined reachability rule."
+}

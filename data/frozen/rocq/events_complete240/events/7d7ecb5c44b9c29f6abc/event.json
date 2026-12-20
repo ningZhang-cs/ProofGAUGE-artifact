@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__stalmarck__stalmarckRealizeStateEval__event_02",
+  "task_id": "stalmarck__theories__Algorithm__stalmarck__stalmarckRealizeStateEval",
+  "title": "Return a state retaining the original equations",
+  "intent": "Have the result assembly merge the derived state with the original input before returning it.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The assembled result remains realized for every model of the input and triplets.",
+  "changed_symbols": [
+    "assembleStalmarckResult",
+    "stalmarckRealizeStateEval"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A result assembly step can preserve incoming equations when consumers need an explicit merged state."
+}

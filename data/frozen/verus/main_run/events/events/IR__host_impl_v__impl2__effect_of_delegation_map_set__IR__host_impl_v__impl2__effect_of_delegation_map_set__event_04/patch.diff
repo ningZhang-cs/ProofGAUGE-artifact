@@ -1,0 +1,14 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -44,7 +44,10 @@
+         recommends
+             self.is_complete(),
+     {
+-        AbstractDelegationMap(self@.union_prefer_right(Map::new(|k| newkr.contains(k), |k| host)))
++        AbstractDelegationMap(Map::new(
++            |k: AbstractKey| self@.dom().contains(k) || newkr.contains(k),
++            |k: AbstractKey| if newkr.contains(k) { host } else { self@[k] },
++        ))
+     }
+ }
+ 

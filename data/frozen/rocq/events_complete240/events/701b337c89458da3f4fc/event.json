@@ -1,0 +1,14 @@
+{
+  "event_id": "sudoku__theories__ListAux__in_list_prod_inv__event_03",
+  "task_id": "sudoku__theories__ListAux__in_list_prod_inv",
+  "title": "Preserve left elements when the right list is empty",
+  "intent": "Support an empty right input by emitting a None partner for each left element.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Membership identifies either an absent partner for an empty right list or a present partner from that list.",
+  "changed_symbols": [
+    "list_prod_optional",
+    "in_list_prod_inv"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Optional partners model a left outer product without losing rows when the right input is empty."
+}

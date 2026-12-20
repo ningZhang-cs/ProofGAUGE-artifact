@@ -1,0 +1,15 @@
+--- a/base_task.v
++++ b/changed_task.v
+@@ -229,6 +229,9 @@
+  intros x y z t Hz Ht; field; split; trivial.
+ Defined.
+ 
+-Lemma Rplus_Rdiv:forall x y z t, z<>R0 -> t<>R0 -> (x/z + y/t = (x*t+y*z)/(z*t))%R.
+-Proof.
+-Admitted.
++Lemma Rplus_Rdiv : forall x y z t,
++  x / z + y / t =
++    if Req_EM_T z 0 then y / t
++    else if Req_EM_T t 0 then x / z
++    else (x * t + y * z) / (z * t).
++Proof. Admitted.

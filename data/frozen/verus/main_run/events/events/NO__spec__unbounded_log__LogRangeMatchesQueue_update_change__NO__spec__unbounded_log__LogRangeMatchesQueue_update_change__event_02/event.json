@@ -1,0 +1,18 @@
+{
+  "event_id": "NO__spec__unbounded_log__LogRangeMatchesQueue_update_change__event_02",
+  "task": "NO__spec__unbounded_log__LogRangeMatchesQueue_update_change",
+  "task_file": "NO__spec__unbounded_log__LogRangeMatchesQueue_update_change.rs",
+  "title": "Skip maintenance entries when advancing the queue cursor",
+  "intent": "Allow local log entries that do not represent queued updates and skip them when advancing the executable queue cursor.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Only local queued entries consume a queue item; local maintenance and remote entries leave the cursor unchanged.",
+  "affected_items": [
+    "LogEntry",
+    "advance_queue_cursor",
+    "queue_cursor_after_entry",
+    "LogRangeMatchesQueue",
+    "LogRangeMatchesQueue_update_change"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Logs may include local maintenance records that have no client request in the update queue."
+}

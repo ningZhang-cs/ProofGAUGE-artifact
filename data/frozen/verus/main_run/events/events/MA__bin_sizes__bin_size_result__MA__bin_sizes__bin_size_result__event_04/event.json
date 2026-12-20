@@ -1,0 +1,16 @@
+{
+  "event_id": "MA__bin_sizes__bin_size_result__event_04",
+  "task": "MA__bin_sizes__bin_size_result",
+  "task_file": "MA__bin_sizes__bin_size_result.rs",
+  "title": "Represent bin capacities in words",
+  "intent": "Factor bin capacity into a word-count specification and derive byte capacity from it, exposing the alignment invariant.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Bin byte capacity is eight times its word count and every selected capacity is word aligned.",
+  "affected_items": [
+    "bin_size_words",
+    "size_of_bin",
+    "bin_size_result"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Keeping the canonical capacity in words matches allocator accounting and provides a useful alignment guarantee."
+}

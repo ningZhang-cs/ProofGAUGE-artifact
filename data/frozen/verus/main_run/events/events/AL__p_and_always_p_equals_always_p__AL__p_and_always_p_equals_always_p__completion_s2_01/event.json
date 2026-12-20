@@ -1,0 +1,17 @@
+{
+  "event_id": "AL__p_and_always_p_equals_always_p__completion_s2_01",
+  "task": "AL__p_and_always_p_equals_always_p",
+  "task_file": "AL__p_and_always_p_equals_always_p.rs",
+  "title": "Finite monitoring horizons",
+  "intent": "Add a finite observation window and an executable membership check for monitors that inspect only a bounded run. Adapt the conjunction law to the bounded always operator.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A horizon includes index zero through the specified final index; bounded always implies the predicate at the current state, and conjunction with it is redundant.",
+  "affected_items": [
+    "in_horizon",
+    "is_in_horizon",
+    "always_through",
+    "p_and_always_p_equals_always_p"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Runtime monitors often cap observation at a configured number of transitions and need their executable bounds check to agree with the temporal specification."
+}

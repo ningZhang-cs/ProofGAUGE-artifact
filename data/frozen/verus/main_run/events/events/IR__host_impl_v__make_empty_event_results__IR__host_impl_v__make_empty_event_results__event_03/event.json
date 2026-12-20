@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__host_impl_v__make_empty_event_results__event_03",
+  "task": "IR__host_impl_v__make_empty_event_results",
+  "task_file": "IR__host_impl_v__make_empty_event_results.rs",
+  "title": "Initialize with an optional receive",
+  "intent": "Allow initialization after either no receive or one already-observed receive or timeout, preserving the event in the receive and I/O logs.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "None produces empty logs; a receive or timeout produces a singleton receive and I/O log with no sent packets.",
+  "affected_items": [
+    "make_empty_event_results"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Startup can happen immediately after polling the network, including the no-event and timeout cases."
+}

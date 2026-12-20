@@ -1,0 +1,19 @@
+--- base_task.v
++++ changed_task.v
+@@ -636,13 +636,10 @@
+   - destruct x; [ lia | ]. simpl. eapply IHe. lia.
+ Qed.
+ 
+-(* Every variable that is defined in the environment is less than the
+-   length of the environment. *)
+-
++(* Successful lookup provides both the tight and the caller-provided bound. *)
+ Lemma defined_implies_below_length:
+   forall A (e : env A) x k a,
+   length e <= k ->
+   lookup x e = Some a ->
+-  x < k.
+-Proof.
+-Admitted.
++  x < length e /\ x < k.
++Proof. Admitted.

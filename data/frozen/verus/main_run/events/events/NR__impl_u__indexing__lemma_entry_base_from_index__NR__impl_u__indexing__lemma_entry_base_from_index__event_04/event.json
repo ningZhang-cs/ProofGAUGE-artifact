@@ -1,0 +1,17 @@
+{
+  "event_id": "NR__impl_u__indexing__lemma_entry_base_from_index__event_04",
+  "task": "NR__impl_u__indexing__lemma_entry_base_from_index",
+  "task_file": "NR__impl_u__indexing__lemma_entry_base_from_index.rs",
+  "title": "Factor entry offsets from addresses",
+  "intent": "Represent entry offsets separately and derive the next base from the current base and the entry size.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Entry addresses retain their meaning and the lemma exposes their offset from base.",
+  "affected_items": [
+    "entry_offset",
+    "entry_base_from_index",
+    "next_entry_base_from_index",
+    "lemma_entry_base_from_index"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Offset calculations can be shared across regions with different bases."
+}

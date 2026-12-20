@@ -1,0 +1,13 @@
+{
+  "event_id": "sudoku__theories__ListAux__in_list_prod_inv__event_01",
+  "task_id": "sudoku__theories__ListAux__in_list_prod_inv",
+  "title": "Characterize product membership in both directions",
+  "intent": "Strengthen the product membership contract to an equivalence on the components of a pair.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A pair belongs to the product exactly when each component belongs to its input list.",
+  "changed_symbols": [
+    "in_list_prod_inv"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need both introduction and elimination from the same membership interface."
+}

@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -711,6 +711,8 @@
+  apply False_ind; apply (Q_to_R_not_eq _ _ Hxy); assumption.
+ Qed.
+   
+-Lemma Z_to_Q_to_R_IZR: forall z, Q_to_R (Z_to_Q z) = IZR z.
++Lemma Z_to_Q_to_R_IZR: forall z w : Z,
++  Q_to_R (Z_to_Q z) = IZR z /\
++  Q_to_R (Qplus (Z_to_Q z) (Z_to_Q w)) = IZR (z + w).
+ Proof.
+ Admitted.

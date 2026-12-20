@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__cp_minor__link_rel_sep2__event_01",
+  "task_id": "graph_theory__theories__core__cp_minor__link_rel_sep2",
+  "title": "Expose singleton separator exclusion",
+  "intent": "Drop the unnecessary non-adjacency precondition and expose the absence of singleton separators alongside the cardinality guarantee.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For linked endpoints in a connected graph, every separator has at least two vertices and no singleton separates them.",
+  "changed_symbols": [
+    "link_rel_sep2"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need an explicit exclusion fact as well as a numerical connectivity guarantee."
+}

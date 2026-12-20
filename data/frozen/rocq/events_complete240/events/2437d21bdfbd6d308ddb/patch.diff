@@ -1,0 +1,21 @@
+--- base_task.v
++++ changed_task.v
+@@ -20,7 +20,7 @@
+   *********************************************************************)
+ 
+ From Coq Require Export Arith.
+-From Coq Require Import ZArith Classical_Prop.
++From Coq Require Import ZArith NArith Classical_Prop.
+ From Coq Require Import Rbase Rfunctions Ranalysis Rtrigo.
+ From Coq Require Export Rpower.
+ From Bertrand Require Export Misc Div.
+@@ -97,6 +97,6 @@
+  auto with real.
+ Qed.
+ 
+-Theorem INR_power : forall n m : nat, INR (power n m) = (INR n ^ m)%R.
+-Proof.
+-Admitted.
++Theorem INR_power : forall n m : N,
++  INR (N.to_nat (N.pow n m)) = (INR (N.to_nat n) ^ N.to_nat m)%R.
++Proof. Admitted.

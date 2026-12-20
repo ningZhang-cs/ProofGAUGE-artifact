@@ -1,0 +1,15 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -123,10 +123,10 @@
+     proof fn lemma_parse_productive_helper(&self, s: Seq<u8>, n: usize)
+         requires
+             self.requires(),
+-            self.1 > 0,
+-            self.0.is_productive(),
++            n > 0 ==> self.0.is_productive(),
+         ensures
+             n > 0 ==> (self.spec_parse_helper(s, n) matches Some((consumed, _)) ==> consumed > 0),
++            n == 0 ==> self.spec_parse_helper(s, n) == Some((0int, Seq::<C::Type>::empty())),
+     {
+     }
+ 

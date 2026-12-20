@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__pow2_subtracts__completion_s1_01",
+  "task": "MA__bin_sizes__pow2_subtracts",
+  "task_file": "MA__bin_sizes__pow2_subtracts.rs",
+  "title": "Represent exponent ranges by a base and distance",
+  "intent": "Refactor the power-of-two division lemma to accept a lower exponent and a nonnegative distance, as used by range-based callers. Specify both the quotient and the zero remainder for the resulting upper exponent.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For every natural base and distance, dividing 2^(base + distance) by 2^base yields 2^distance with remainder zero; no ordering precondition is needed.",
+  "affected_items": [
+    "pow2_subtracts"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Code that stores a size class and a relative exponent can pass its existing representation directly, without reconstructing an ordered endpoint pair or proving the order at each call."
+}

@@ -1,0 +1,25 @@
+--- base_task.v
++++ changed_task.v
+@@ -427,11 +427,15 @@
+ apply Qpositive_plus_le.
+ Qed.
+  
++Definition Qpositive_eq_dec (x y : Qpositive) : {x = y} + {x <> y}.
++Proof. decide equality. Defined.
++
++Definition Qpositive_sub_checked (w c : Qpositive) : option Qpositive :=
++  if Qpositive_eq_dec w c then None
++  else if Qpositive_le_bool c w then Some (Qpositive_sub w c) else None.
++
+ Theorem Qpositive_sub_simpl_r :
+- forall w w' w'' : Qpositive,
+- w <> w'' :>Qpositive ->
+- w' <> w'' :>Qpositive ->
+- Qpositive_le w'' w ->
+- Qpositive_le w'' w' -> Qpositive_sub w w'' = Qpositive_sub w' w'' -> w = w'.
+-Proof.
+-Admitted.
++ forall w w' c r : Qpositive,
++ Qpositive_sub_checked w c = Some r ->
++ Qpositive_sub_checked w' c = Some r -> w = w'.
++Proof. Admitted.

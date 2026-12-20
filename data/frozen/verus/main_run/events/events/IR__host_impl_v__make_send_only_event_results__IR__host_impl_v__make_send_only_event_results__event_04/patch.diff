@@ -1,0 +1,45 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -2,10 +2,14 @@
+ fn main() {}
+ verus! {
+ 
++pub struct SendEvents {
++    pub entries: Seq<NetEvent>,
++}
++
+ pub struct EventResults {
+     pub recvs: Seq<NetEvent>,
+     pub clocks: Seq<NetEvent>,
+-    pub sends: Seq<NetEvent>,
++    pub sends: SendEvents,
+     #[doc = " What we were trying to make happen:"]
+     #[doc =
+     " ios may claim an event that doesn't appear in event_seq() if, say, the netc socket broke on"]
+@@ -19,7 +23,7 @@
+ 
+ impl EventResults {
+     pub open spec fn event_seq(self) -> Seq<NetEvent> {
+-        self.recvs + self.clocks + self.sends
++        self.recvs + self.clocks + self.sends.entries
+     }
+ 
+     pub open spec fn well_typed_events(self) -> bool {
+@@ -27,7 +31,7 @@
+         &&& forall|i|
+             0 <= i < self.clocks.len() ==> self.clocks[i] is ReadClock
+                 || self.clocks[i] is TimeoutReceive
+-        &&& forall|i| 0 <= i < self.sends.len() ==> self.sends[i] is Send
++        &&& forall|i| 0 <= i < self.sends.entries.len() ==> self.sends.entries[i] is Send
+         &&& self.clocks.len() <= 1
+     }
+ }
+@@ -114,7 +118,7 @@
+     ensures
+         res@.recvs == Seq::<NetEvent>::empty(),
+         res@.clocks == Seq::<NetEvent>::empty(),
+-        res@.sends == net_events@,
++        res@.sends.entries == net_events@,
+         res@.ios == net_events@,
+         res@.event_seq() == net_events@,
+         res@.well_typed_events(),

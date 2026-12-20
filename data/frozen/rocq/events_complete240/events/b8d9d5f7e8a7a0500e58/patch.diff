@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -22,6 +22,12 @@
+ 
+ #[export] Set Asymmetric Patterns.
+ 
+-Theorem Contradict1 : forall a b : Prop, b -> (a -> ~ b) -> ~ a.
++Record contradiction_evidence (a b : Prop) : Prop := {
++  evidence_witness : b;
++  evidence_incompatible : a -> ~ b
++}.
++
++Theorem Contradict1 : forall a b : Prop,
++  contradiction_evidence a b -> ~ a.
+ Proof.
+ Admitted.

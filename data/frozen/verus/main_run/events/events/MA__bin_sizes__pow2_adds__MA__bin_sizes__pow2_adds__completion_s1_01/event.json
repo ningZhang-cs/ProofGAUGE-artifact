@@ -1,0 +1,16 @@
+{
+  "event_id": "MA__bin_sizes__pow2_adds__completion_s1_01",
+  "task": "MA__bin_sizes__pow2_adds",
+  "task_file": "MA__bin_sizes__pow2_adds.rs",
+  "title": "Represent powers of two with an accumulator",
+  "intent": "Refactor the power-of-two specification to carry an accumulator through its recursive calls, while keeping the existing power and addition theorem interfaces. Repair the proof of the addition theorem for the new representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For every integer exponent, pow2 retains its original value, including 1 for nonpositive exponents; for natural exponents, multiplying powers still equals the power of their sum.",
+  "affected_items": [
+    "pow2_acc",
+    "pow2",
+    "pow2_adds"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An accumulator-based helper provides a reusable specification for computations that start from a scale factor and aligns the mathematical model with tail-recursive implementations."
+}

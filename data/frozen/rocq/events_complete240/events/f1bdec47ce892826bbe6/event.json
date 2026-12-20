@@ -1,0 +1,14 @@
+{
+  "event_id": "poltac__RAux__Rplus_neg_compat_l__event_02",
+  "task_id": "poltac__RAux__Rplus_neg_compat_l",
+  "title": "Support selectable translation direction",
+  "intent": "Extend the translation operation with a direction flag so callers can shift by either a value or its opposite. Preserve inequality for both choices.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The selected forward or reverse translation preserves inequality of real operands.",
+  "changed_symbols": [
+    "signed_translate",
+    "Rplus_neg_compat_l"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A direction flag is a common way to reuse an operation for forward and reverse coordinate shifts."
+}

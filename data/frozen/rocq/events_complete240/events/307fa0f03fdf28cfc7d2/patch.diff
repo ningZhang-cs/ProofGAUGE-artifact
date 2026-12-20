@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -126,8 +126,7 @@
+ Qed.
+ 
+ Lemma monGRBarAux :
+- forall (A : Type) (R : Rel A) (l : list A),
+- GRBar A R l ->
+- forall xs bs cs : list A, l = xs ++ cs -> GRBar A R (xs ++ bs ++ cs).
+-Proof.
+-Admitted.
++ forall (A : Type) (R S : Rel A) (l : list A),
++ (forall a b, R a b -> S a b) -> GRBar A R l ->
++ forall xs bs cs : list A, l = xs ++ cs -> GRBar A S (xs ++ bs ++ cs).
++Proof. Admitted.

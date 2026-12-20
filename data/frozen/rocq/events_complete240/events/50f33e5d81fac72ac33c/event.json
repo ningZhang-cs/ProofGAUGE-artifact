@@ -1,0 +1,14 @@
+{
+  "event_id": "buchberger__theories__Bar__consGRBar__event_03",
+  "task_id": "buchberger__theories__Bar__consGRBar",
+  "title": "Support an optional new head",
+  "intent": "Allow an absent input as well as a present head when extending a barred list.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A missing head leaves the list barred, and a present head preserves the bar.",
+  "changed_symbols": [
+    "pushOptional",
+    "consGRBar"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Optional inputs occur when a producer has no new element to emit."
+}

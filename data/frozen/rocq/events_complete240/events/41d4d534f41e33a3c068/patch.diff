@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -119,7 +119,9 @@
+ Proof. intros. apply encode_morphism_only; assumption. Qed.
+ 
+ Lemma decode_morphism_and_ops
+-  `{InVariety theory x} `{InVariety theory y} `{!HomoMorphism theory x y f}:
++  `{AlgebraOps theory x} `{∀ u, Equiv (x u)}
++  `{AlgebraOps theory y} `{∀ u, Equiv (y u)}
++  `{!Monoid (x tt)} `{!Monoid (y tt)} `{!HomoMorphism theory x y f}:
+     Monoid_Morphism (f tt).
+ Proof.
+ Admitted.

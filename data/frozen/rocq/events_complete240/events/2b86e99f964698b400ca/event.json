@@ -1,0 +1,13 @@
+{
+  "event_id": "reglang__theories__wmso__sat_leq__event_01",
+  "task_id": "reglang__theories__wmso__sat_leq",
+  "title": "Generalize the left operand",
+  "intent": "Support arbitrary finite sets on the left when the right operand is a singleton.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The formula holds exactly when every member of the left set is at most the right element.",
+  "changed_symbols": [
+    "sat_leq"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A formula API evolves as clients need a clearer contract or a different supported representation of order."
+}

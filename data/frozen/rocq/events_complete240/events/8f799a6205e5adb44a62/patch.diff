@@ -1,0 +1,23 @@
+--- a/base_task.v
++++ b/changed_task.v
+@@ -130,9 +130,16 @@
+ 
+ Arguments ordered [A].
+ 
+-(** Ordered list are preserved by maps *)
++(** Emit two copies of each mapped element. *)
++Fixpoint map_twice {A B : Type} (g : B -> A) (l : list B) : list A :=
++ match l with
++ | [] => []
++ | x :: xs => g x :: g x :: map_twice g xs
++ end.
++
+ Theorem ordered_map_inv :
+  forall (A B : Type) (order : A -> A -> Prop) (g : B -> A) (l : list B),
+- ordered (fun x y => order (g x) (g y)) l -> ordered order (map g l).
+-Proof.
+-Admitted.
++ (forall x, order x x) ->
++ ordered (fun x y => order (g x) (g y)) l ->
++ ordered order (map_twice g l).
++Proof. Admitted.

@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__seq_filter_preserves_no_duplicates__event_03",
+  "task": "AL__seq_filter_preserves_no_duplicates",
+  "task_file": "AL__seq_filter_preserves_no_duplicates.rs",
+  "title": "Permit repeated rejected values",
+  "intent": "Allow inputs containing duplicates when every pair of retained positions has distinct values.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Filtering is duplicate-free even if rejected values occur more than once.",
+  "affected_items": [
+    "seq_filter_preserves_no_duplicates"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Input data may contain repeated irrelevant records that are removed by a filter."
+}

@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -44,7 +44,8 @@
+ Lemma or_True_iff : forall P, (P \/ True) <-> True.
+ Proof. intuition. Qed.
+ 
+-(** Implication **)
+-Lemma impl_True_iff : forall (P : Prop), (True -> P) <-> P.
++(** Implication: support families over arbitrary, possibly empty types. **)
++Lemma impl_True_iff : forall (A : Type) (P : A -> Prop),
++    (forall x : A, True -> P x) <-> (forall x : A, P x).
+ Proof.
+ Admitted.

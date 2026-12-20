@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__impl__all_set__event_03",
+  "task": "MA__commit_mask__impl__all_set",
+  "task_file": "MA__commit_mask__impl__all_set.rs",
+  "title": "Support checking an empty or partial word prefix",
+  "intent": "Allow callers to restrict all_set to the first zero through eight words. An empty prefix must succeed.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The result reports inclusion only for bits below words * 64, including the empty prefix.",
+  "affected_items": [
+    "CommitMask::all_set"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A caller may have a partially populated mask or no active words yet."
+}

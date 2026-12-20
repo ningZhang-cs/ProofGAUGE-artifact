@@ -1,0 +1,16 @@
+{
+  "event_id": "NO__spec__utils__map_new_rec_dom_finite__event_02",
+  "task": "NO__spec__utils__map_new_rec_dom_finite",
+  "task_file": "NO__spec__utils__map_new_rec_dom_finite.rs",
+  "title": "Materialize a map with a distinguished first value",
+  "intent": "Allow callers to choose a separate value for key zero and provide an executable vector materialization of the resulting map.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The vector covers all keys from zero through dom; its first entry is first and all later entries are val, matching the map.",
+  "affected_items": [
+    "map_new_rec",
+    "map_new_rec_dom_finite",
+    "map_values"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Executable callers need a bounded concrete representation of the map."
+}

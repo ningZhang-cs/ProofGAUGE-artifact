@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -261,6 +261,5 @@
+ Theorem Nplus_neg_compat_l a b c : b <> c -> a + b <> a + c.
+ Proof. intros H1 H2; case H1; apply Nplus_reg_l with a; auto. Qed.
+ 
+-Theorem Nplus_lt_compat_l n m p : n < m -> p + n < p + m.
+-Proof.
+-Admitted.
++Theorem Nplus_lt_compat_l n m p : n < m <-> p + n < p + m.
++Proof. Admitted.

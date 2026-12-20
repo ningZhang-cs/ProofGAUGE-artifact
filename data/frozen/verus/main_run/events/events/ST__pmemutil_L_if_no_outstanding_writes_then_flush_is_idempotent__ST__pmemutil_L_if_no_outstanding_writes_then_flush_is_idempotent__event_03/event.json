@@ -1,0 +1,16 @@
+{
+  "event_id": "ST__pmemutil_L_if_no_outstanding_writes_then_flush_is_idempotent__event_03",
+  "task": "ST__pmemutil_L_if_no_outstanding_writes_then_flush_is_idempotent",
+  "task_file": "ST__pmemutil_L_if_no_outstanding_writes_then_flush_is_idempotent.rs",
+  "title": "Support flushing an empty or partial prefix",
+  "intent": "Generalize the idempotence lemma to flush any prefix, including an empty prefix, while requiring clean writes only in that prefix.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Flushing a clean prefix leaves the entire collection unchanged for every end from zero through the collection length.",
+  "affected_items": [
+    "PersistentMemoryRegionsView::flush_prefix",
+    "PersistentMemoryRegionsView::no_outstanding_writes_in_prefix",
+    "lemma_if_no_outstanding_writes_then_flush_is_idempotent"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Incremental persistence operations often flush only a bounded subset, including an empty batch."
+}

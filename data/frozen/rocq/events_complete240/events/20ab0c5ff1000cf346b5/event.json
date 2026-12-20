@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__Divides__divides_plus2__event_01",
+  "task_id": "bertrand__theories__Divides__divides_plus2",
+  "title": "Equivalence for cancellation of a divisible addend",
+  "intent": "Expose cancellation in both directions when the first addend is divisible.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For a divisible first addend, the sum is divisible if and only if the second addend is divisible.",
+  "changed_symbols": [
+    "divides_plus2"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients need both directions of cancellation as a reusable specification."
+}

@@ -1,0 +1,18 @@
+{
+  "event_id": "AL__entails_preserved_by_always__event_02",
+  "task": "AL__entails_preserved_by_always",
+  "task_file": "AL__entails_preserved_by_always.rs",
+  "title": "Advance before checking temporal invariants",
+  "intent": "Add an executable offset advance and make always check states beginning at the next step. Update the preservation theorem for this strict-future behavior.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable advance returns the next offset, and entailment is preserved when always ranges over strictly positive offsets.",
+  "affected_items": [
+    "advance_offset",
+    "next_offset",
+    "always",
+    "always_unfold",
+    "entails_preserved_by_always"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Step-based monitoring often starts after performing a transition, so its executable cursor and temporal specification must agree."
+}

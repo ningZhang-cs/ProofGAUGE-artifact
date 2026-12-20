@@ -1,0 +1,21 @@
+--- base_task.v
++++ changed_task.v
+@@ -1,7 +1,14 @@
+ From Coq Require Import Setoid.
+ 
+-(** NOTE: These should fit into a larger picture, e.g. lattices or monoids **)
+ (** And/Conjunction **)
+-Lemma and_True_iff : forall P, (P /\ True) <-> P.
+-Proof.
+-Admitted.
++Record guarded_prop : Type := {
++  payload : Prop;
++  side_condition : Prop
++}.
++
++Definition guard_holds (g : guarded_prop) : Prop :=
++  payload g /\ side_condition g.
++
++Lemma and_True_iff : forall g : guarded_prop,
++  side_condition g = True -> (guard_holds g <-> payload g).
++Proof. Admitted.

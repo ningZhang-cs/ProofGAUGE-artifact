@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__seq_pred_false_on_all_elements_implies_empty_filter__event_02",
+  "task": "AL__seq_pred_false_on_all_elements_implies_empty_filter",
+  "task_file": "AL__seq_pred_false_on_all_elements_implies_empty_filter.rs",
+  "title": "Return rejected values when no positive values exist",
+  "intent": "Add an executable collector that retains zero-valued readings, and strengthen the rejection lemma to provide an empty sequence equality.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The collector returns exactly the zero-valued inputs in order, and filtering its result for positive values is empty.",
+  "affected_items": [
+    "seq_pred_false_on_all_elements_implies_empty_filter",
+    "collect_nonpositive"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A data pipeline may need to retain zero-valued readings and prove that no positive readings were retained."
+}

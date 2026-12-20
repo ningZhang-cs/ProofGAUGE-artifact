@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -24,9 +24,10 @@
+ From Stalmarck Require Import stalmarck.
+ From Stalmarck Require Import ltState.
+ 
+-(** Inversion theorem for contradictory state *)
++Definition addEqChecked (a b : rZ) (S : State) : State :=
++ if eqStateRzDec S a (rZComp b) then S else addEq (a,b) S.
++
+ Theorem contradictoryAddEq :
+  forall (S : State) (a b : rZ),
+- contradictory (addEq (a, b) S) -> eqStateRz S a (rZComp b).
+-Proof.
+-Admitted.
++ contradictory (addEqChecked a b S) <-> contradictory S.
++Proof. Admitted.

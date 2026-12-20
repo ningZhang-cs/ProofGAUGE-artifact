@@ -1,0 +1,31 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -223,11 +223,12 @@
+         unimplemented!()
+     }
+ 
+-    fn set(&mut self, k: K, v: ID)
++    fn set(&mut self, k: K, v: ID) -> (inserted: bool)
+         requires
+             old(self).valid(),
+         ensures
+             self.valid(),
++            inserted == !old(self)@.contains_key(k),
+             self@ == old(self)@.insert(k, v),
+             forall|lo, hi|
+                 self.gap(lo, hi) <==> old(self).gap(lo, hi) && !(lo.lt_spec(
+@@ -239,12 +240,14 @@
+                 self.vals.set(i, v);
+                 let ghost m_ghost: Map<K, ID> = arbitrary(); // TODO - replace with correct value
+                 self.m = Ghost(m_ghost);
++                false
+             },
+             None => {
+                 let index = self.keys.insert(k.clone());
+                 self.vals.insert(index, v);
+                 let ghost m_ghost: Map<K, ID> = arbitrary(); // TODO - replace with correct value
+                 self.m = Ghost(m_ghost);
++                true
+             },
+         }
+     }

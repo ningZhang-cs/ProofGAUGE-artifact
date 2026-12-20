@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__marshal_v__impl1__lemma_serialization_is_not_a_prefix_of__event_03",
+  "task": "IR__marshal_v__impl1__lemma_serialization_is_not_a_prefix_of",
+  "task_file": "IR__marshal_v__impl1__lemma_serialization_is_not_a_prefix_of.rs",
+  "title": "Handle either serialization length ordering",
+  "intent": "Allow the non-prefix lemma to be used regardless of which serialization is shorter.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For different views, neither shorter serialization is a prefix of the longer one, including equal lengths.",
+  "affected_items": [
+    "Marshalable::lemma_serialization_is_not_a_prefix_of",
+    "usize::lemma_serialization_is_not_a_prefix_of"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers comparing records should not need to reorder arguments before using the prefix guarantee."
+}

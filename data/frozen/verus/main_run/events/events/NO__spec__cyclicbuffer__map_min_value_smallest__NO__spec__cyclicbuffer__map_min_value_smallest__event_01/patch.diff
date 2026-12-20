@@ -1,0 +1,10 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -40,6 +40,7 @@
+     ensures
+         forall|n| 0 <= n <= idx as nat ==> map_min_value(m, idx) <= m.index(n),
+         map_contains_value(m, map_min_value(m, idx)),
++        exists|i: nat| i <= idx && m.contains_key(i) && m.index(i) == map_min_value(m, idx),
+ {
+ }
+ 

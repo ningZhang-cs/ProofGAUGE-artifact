@@ -1,0 +1,16 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -32,10 +32,9 @@
+ impl CommitMask{
+ 
+     pub closed spec fn view(&self) -> Set<int> {
+-        Set::new(|t: (int, usize)|
+-                 0 <= t.0 < 8 && t.1 < 64
+-                 && is_bit_set(self.mask[t.0], t.1)
+-        ).map(|t: (int, usize)| t.0 * 64 + t.1)
++        Set::new(|index: int|
++            0 <= index < 512
++            && is_bit_set(self.mask[index / 64], (index % 64) as usize))
+     }
+ 
+ 	#[verifier::external_body]

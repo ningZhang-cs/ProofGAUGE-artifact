@@ -1,0 +1,12 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -4512,6 +4512,9 @@
+     ensures
+         spec.entails(lift_state(after_create_pod_rank(controller_id, vrs, n))
+             .leads_to(lift_state(after_create_pod_rank(controller_id, vrs, (n - 1) as nat)))),
++        n > 1 ==> spec.entails(lift_state(after_create_pod_rank(controller_id, vrs, n))
++            .leads_to(lift_state(after_create_pod_rank(controller_id, vrs, (n - 2) as nat)))),
++    decreases n,
+ {
+ }
+ }

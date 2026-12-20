@@ -1,0 +1,24 @@
+--- base_task.v
++++ changed_task.v
+@@ -153,8 +153,17 @@
+   constructor. apply traverse_my_term_var_is_identity.
+ Qed.
+ 
++Definition lift_optional_abs (w k : nat) (body : option my_term) : option my_value :=
++  match body with
++  | None => None
++  | Some t => Some (lift w k (MyVAbs t))
++  end.
++
+ Lemma lift_MyVAbs:
+-  forall w k t,
+-  lift w k (MyVAbs t) = MyVAbs (lift w (1 + k) t).
+-Proof.
+-Admitted.
++  forall w k body,
++  lift_optional_abs w k body =
++  match body with
++  | None => None
++  | Some t => Some (MyVAbs (lift w (1 + k) t))
++  end.
++Proof. Admitted.

@@ -1,0 +1,15 @@
+{
+  "event_id": "zfc__Hierarchy__Power_sound_inj__event_03",
+  "task_id": "zfc__Hierarchy__Power_sound_inj",
+  "title": "Support absent input as the empty set",
+  "intent": "Extend the powerset interface to accept optional small sets, interpreting an absent input as empty.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For both present and absent inputs, the embedded optional powerset equals the powerset of the corresponding embedded set.",
+  "changed_symbols": [
+    "Power_optional",
+    "embed_optional",
+    "Power_sound_inj"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Optional inputs occur when a set-valued lookup has no result, and an empty default provides a total interface."
+}

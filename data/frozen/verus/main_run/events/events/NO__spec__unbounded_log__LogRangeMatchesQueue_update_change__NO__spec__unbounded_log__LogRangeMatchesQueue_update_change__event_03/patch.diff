@@ -1,0 +1,22 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -61,10 +61,9 @@
+     updates: Map<ReqId, UpdateState<DT>>,
+ ) -> bool {
+     recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);
+-    decreases_when(logIndexLower <= logIndexUpper);
+     decreases(logIndexUpper - logIndexLower);
+     // if we hit the end of the log range, we should be at the end of the queue
+-    &&& (logIndexLower == logIndexUpper ==> queueIndex
++    &&& (logIndexLower >= logIndexUpper ==> queueIndex
+         == queue.len())
+     // otherwise, we check the log
+ 
+@@ -116,7 +115,6 @@
+ )
+     requires
+         0 <= queueIndex <= queue.len(),
+-        logIndexLower <= logIndexUpper,
+         LogRangeMatchesQueue(
+             queue,
+             log,

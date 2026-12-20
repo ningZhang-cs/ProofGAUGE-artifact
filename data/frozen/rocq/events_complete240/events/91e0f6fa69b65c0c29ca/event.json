@@ -1,0 +1,15 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Q_to_R__Z_to_Q_to_R_IZR__event_04",
+  "task_id": "qarith_stern_brocot__theories__Q_to_R__Z_to_Q_to_R_IZR",
+  "title": "Represent signed integers as natural pairs",
+  "intent": "Use a pair of natural counts for signed input, interpreted as their difference.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Embedding the rational difference of the counts equals embedding their integer difference.",
+  "changed_symbols": [
+    "signed_counts",
+    "counts_to_Q",
+    "Z_to_Q_to_R_IZR"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Separate positive and negative counters arise naturally in aggregation and signed tally representations."
+}

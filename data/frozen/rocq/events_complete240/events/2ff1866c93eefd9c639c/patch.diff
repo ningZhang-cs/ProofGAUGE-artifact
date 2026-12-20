@@ -1,0 +1,33 @@
+--- base_task.v
++++ changed_task.v
+@@ -61,6 +61,9 @@
+   | MINUS => Zminus
+  end.
+ 
++(** Share the standard equality test for the inequality operator. *)
++Definition neq_bool (x y : Z) : bool := negb (Z.eqb x y).
++
+ (** I consider only three comparison operators [EQ], [NEQ] and
+ [LE]. Their meaning is given by [eval_relOP] below *)
+ Inductive relOP: Type := EQ | NEQ | LE.
+@@ -68,7 +71,7 @@
+ Definition eval_relOP: relOP -> Z -> Z -> bool :=
+  fun op => match op with
+   | EQ => Zeq_bool
+-  | NEQ => Zneq_bool
++  | NEQ => neq_bool
+   | LE => Zle_bool
+  end.
+ 
+@@ -124,8 +127,6 @@
+ 
+ Global Hint Resolve Zgcd_minus: zarith.
+ 
+-(** Two other lemmas relating [Zneq_bool] function with inequality
+-relation *)
+-Lemma Zneq_bool_false: forall x y, Zneq_bool x y=false -> x=y.
+-Proof.
+-Admitted.
++(** Relate the new Boolean representation to integer equality. *)
++Lemma Zneq_bool_false: forall x y, neq_bool x y = false -> x = y.
++Proof. Admitted.

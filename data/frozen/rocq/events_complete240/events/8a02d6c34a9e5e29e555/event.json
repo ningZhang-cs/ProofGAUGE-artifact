@@ -1,0 +1,14 @@
+{
+  "event_id": "math_classes__interfaces__additional_operations__shiftl_spec_from_int_pow__event_02",
+  "task_id": "math_classes__interfaces__additional_operations__shiftl_spec_from_int_pow",
+  "title": "Define shifts using integer powers",
+  "intent": "Provide a canonical executable shift operation as multiplication by a power of two, and prove it satisfies the shift interface.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The defined operation computes by the power formula and satisfies ShiftLSpec.",
+  "changed_symbols": [
+    "shiftl_from_int_pow",
+    "shiftl_spec_from_int_pow"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A reusable operation needs a canonical implementation and a proof of its interface."
+}

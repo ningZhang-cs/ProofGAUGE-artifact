@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__always_implies_to_leads_to__event_03",
+  "task": "AL__always_implies_to_leads_to",
+  "task_file": "AL__always_implies_to_leads_to.rs",
+  "title": "Guarantee an immediate response",
+  "intent": "Expose bounded eventuality and establish that the rule supports the zero-step response boundary.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Whenever p holds, q holds within zero steps, as well as eventually.",
+  "affected_items": [
+    "eventually_within",
+    "always_implies_to_leads_to"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients with strict latency bounds need the immediate-response case explicitly."
+}

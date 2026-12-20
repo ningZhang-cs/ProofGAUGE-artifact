@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -31,7 +31,6 @@
+   intros E. apply (injective f). now rewrite (surjective_applied f).
+ Qed.
+ 
+-Lemma bijective_cancel_inverse_left `{Equiv A} `{Equiv B} (f : A → B) `{!Inverse f} `{!Bijective f} x y :
+-  f⁻¹ x = y → x = f y.
+-Proof.
+-Admitted.
++Lemma bijective_cancel_inverse_left `{Equiv A} `{Equiv B} (f : A → B) `{!Inverse f} `{!Bijective f} (values : B * A) :
++  f⁻¹ (fst values) = snd values → fst values = f (snd values).
++Proof. Admitted.

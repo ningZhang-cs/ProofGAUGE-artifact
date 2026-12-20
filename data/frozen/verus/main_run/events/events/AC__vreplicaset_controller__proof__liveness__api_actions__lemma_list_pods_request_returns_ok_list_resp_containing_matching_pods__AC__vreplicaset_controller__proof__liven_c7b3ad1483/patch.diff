@@ -1,0 +1,18 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -2618,6 +2618,7 @@
+     ListResponse{res: Ok(s.resources.values().filter(|o: DynamicObjectView| {
+         &&& o.object_ref().namespace == req.namespace
+         &&& o.object_ref().kind == req.kind
++        &&& o.metadata.deletion_timestamp is None
+     }).to_seq())}
+ }
+ 
+@@ -3708,6 +3709,7 @@
+     &&& objects_to_pods(resp_objs).unwrap().no_duplicates()
+     &&& resp_objs.no_duplicates()
+     &&& resp_obj_keys.no_duplicates()
++    &&& forall |obj| resp_objs.contains(obj) ==> #[trigger] obj.metadata.deletion_timestamp is None
+     &&& forall |obj| resp_objs.contains(obj) ==> #[trigger] PodView::unmarshal(obj) is Ok
+     &&& forall |obj| resp_objs.contains(obj) ==> #[trigger] PodView::unmarshal(obj).unwrap().metadata.namespace is Some
+     &&& forall |obj| resp_objs.contains(obj) ==> #[trigger] PodView::unmarshal(obj).unwrap().metadata.namespace == vrs.metadata.namespace

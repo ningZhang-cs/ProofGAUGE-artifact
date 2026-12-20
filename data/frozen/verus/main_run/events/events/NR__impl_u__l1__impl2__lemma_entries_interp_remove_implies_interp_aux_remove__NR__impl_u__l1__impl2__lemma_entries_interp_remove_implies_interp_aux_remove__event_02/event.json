@@ -1,0 +1,16 @@
+{
+  "event_id": "NR__impl_u__l1__impl2__lemma_entries_interp_remove_implies_interp_aux_remove__event_02",
+  "task": "NR__impl_u__l1__impl2__lemma_entries_interp_remove_implies_interp_aux_remove",
+  "task_file": "NR__impl_u__l1__impl2__lemma_entries_interp_remove_implies_interp_aux_remove.rs",
+  "title": "Add an overflow-safe address range check",
+  "intent": "Expose an executable range check and require the removal lemma to establish that its address falls in the removed entry range.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable check agrees with the mathematical range, and removed addresses are within the entry range.",
+  "affected_items": [
+    "address_in_range_exec",
+    "address_in_range",
+    "Directory::lemma_entries_interp_remove_implies_interp_aux_remove"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A page-table caller needs an overflow-safe runtime range check with the same bounds used by the proof."
+}

@@ -1,0 +1,34 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -300,15 +300,30 @@
+ 	}
+ 
+ 
++
++    /// Sort two distinct entry indices for callers that enumerate entries in arbitrary order.
++    pub fn ordered_entry_indices(&self, i: usize, j: usize) -> (result: (usize, usize))
++        requires self.inv(), i < self.entries.len(), j < self.entries.len(), i != j,
++        ensures
++            result.0 < result.1,
++            (result.0 == i && result.1 == j) || (result.0 == j && result.1 == i),
++            forall|va: nat| self.interp_of_entry(result.0 as nat).contains_key(va) ==> !self.interp_of_entry(result.1 as nat).contains_key(va),
++    {
++        let result = if i < j { (i, j) } else { (j, i) };
++        proof { self.lemma_interp_of_entry_disjoint_mappings(i as nat, j as nat); }
++        result
++    }
++
+     pub proof fn lemma_interp_of_entry_disjoint_mappings(self, i: nat, j: nat)
+         requires
+-            i < j < self.entries.len(),
++            i < self.entries.len(), j < self.entries.len(), i != j,
+             self.inv(),
+         ensures
+             forall|va, pte| self.interp_of_entry(i).contains_pair(va, pte) ==> !self.interp_of_entry(j).contains_pair(va, pte),
+             forall|va| self.interp_of_entry(i).contains_key(va) ==> !self.interp_of_entry(j).contains_key(va),
+             forall|va, pte| self.interp_of_entry(j).contains_pair(va, pte) ==> !self.interp_of_entry(i).contains_pair(va, pte),
+             forall|va| self.interp_of_entry(j).contains_key(va) ==> !self.interp_of_entry(i).contains_key(va),
++        decreases if i < j { 0nat } else { 1nat },
+     {
+     }
+ 

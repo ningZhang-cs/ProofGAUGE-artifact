@@ -1,0 +1,15 @@
+{
+  "event_id": "NO__spec__utils__map_new_rec_dom_finite__event_03",
+  "task": "NO__spec__utils__map_new_rec_dom_finite",
+  "task_file": "NO__spec__utils__map_new_rec_dom_finite.rs",
+  "title": "Support empty maps by count",
+  "intent": "Interpret the argument as an entry count, including zero, rather than an inclusive maximum key.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The map contains precisely keys below dom and is empty when dom is zero.",
+  "affected_items": [
+    "map_new_rec",
+    "map_new_rec_dom_finite"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A count-based API naturally supports zero entries and avoids underflow at the boundary."
+}

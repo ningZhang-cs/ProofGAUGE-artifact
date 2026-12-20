@@ -1,0 +1,13 @@
+{
+  "event_id": "ext_lib__theories__Data__ListFirstnSkipn__skipn_app_L__event_03",
+  "task_id": "ext_lib__theories__Data__ListFirstnSkipn__skipn_app_L",
+  "title": "Clamp oversized drop counts to the left segment",
+  "intent": "Support arbitrary drop counts by clamping the count at the end of the left list before dropping from the concatenation.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The right list is preserved even when the requested count exceeds the left list length.",
+  "changed_symbols": [
+    "skipn_app_L"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers of segmented buffers often clamp offsets to a segment boundary, including oversized offsets."
+}

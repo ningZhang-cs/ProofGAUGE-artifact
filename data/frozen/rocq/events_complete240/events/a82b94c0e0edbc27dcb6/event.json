@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Sets__EQ_INC__event_03",
+  "task_id": "zfc__Sets__EQ_INC",
+  "title": "Include an empty source in any set",
+  "intent": "Extend EQ_INC to cover an empty source even when the two sets are not equal.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Inclusion holds when the sets are equal or the source has no members.",
+  "changed_symbols": [
+    "IsEmpty",
+    "EQ_INC"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Empty inputs occur naturally in set-processing pipelines and should not require equality with the destination."
+}

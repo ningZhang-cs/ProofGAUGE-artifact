@@ -1,0 +1,18 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -64,8 +64,14 @@
+ 		unimplemented!()
+ 	}
+ 
++    pub closed spec fn word_at(&self, i: int) -> usize {
++        self.mask[i]
++    }
++
+     pub fn any_set(&self, other: &CommitMask) -> (res: bool)
+-        ensures res == !self@.disjoint(other@)
++        ensures
++            res == !self@.disjoint(other@),
++            res == (exists|i: int| 0 <= i < 8 && self.word_at(i) & other.word_at(i) != 0),
+     {
+         let mut i = 0;
+         while i < 8

@@ -1,0 +1,61 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -350,6 +350,47 @@
+     &&& proc_subtree_set_exclusive(root_proc, proc_tree_dom, proc_perms)
+ }
+ 
++// The compacting pass emits surviving children in reverse order.
++pub open spec fn reverse_child_slot_spec(slot: usize, len: usize) -> usize {
++    (len - 1 - slot) as usize
++}
++
++#[verifier::when_used_as_spec(reverse_child_slot_spec)]
++pub fn reverse_child_slot(slot: usize, len: usize) -> (out: usize)
++    requires slot < len,
++    ensures out == reverse_child_slot_spec(slot, len), out < len,
++{
++    len - 1 - slot
++}
++
++// Reverse the live portion of a compacted child array.
++pub fn reverse_compacted_children(input: [ProcPtr; PROC_CHILD_LIST_LEN], len: usize)
++    -> (output: [ProcPtr; PROC_CHILD_LIST_LEN])
++    requires len <= PROC_CHILD_LIST_LEN,
++    ensures
++        forall|i: int| 0 <= i < len ==> output@[i] == input@[reverse_child_slot_spec(i as usize, len) as int],
++        forall|i: int| len <= i < PROC_CHILD_LIST_LEN ==> output@[i] == input@[i],
++{
++    let mut output = input;
++    let mut i = 0usize;
++    while i < len
++        invariant
++            i <= len <= PROC_CHILD_LIST_LEN,
++            forall|j: int| 0 <= j < i ==> output@[j] == input@[reverse_child_slot_spec(j as usize, len) as int],
++            forall|j: int| i <= j < PROC_CHILD_LIST_LEN ==> output@[j] == input@[j],
++        decreases len - i,
++    {
++        let from = reverse_child_slot(i, len);
++        output[i] = input[from];
++        i = i + 1;
++    }
++    output
++}
++
++pub closed spec fn reverse_child_order(s: Seq<ProcPtr>) -> Seq<ProcPtr> {
++    Seq::new(s.len(), |i: int| s[reverse_child_slot_spec(i as usize, s.len() as usize) as int])
++}
++
+ pub open spec fn remove_proc_ensures(
+     root_proc: ProcPtr,
+     proc_tree_dom: Set<ProcPtr>,
+@@ -386,8 +427,9 @@
+             && old_proc_perms[proc_ptr].value().uppertree_seq@.contains(p_ptr) == false
+             ==> new_proc_perms[p_ptr].value().subtree_set
+             =~= old_proc_perms[p_ptr].value().subtree_set
++    &&& old_proc_perms[old_proc_perms[proc_ptr].value().parent.unwrap()].value().children@.remove_value(proc_ptr).len() <= usize::MAX
+     &&& new_proc_perms[old_proc_perms[proc_ptr].value().parent.unwrap()].value().children@ 
+-        =~= old_proc_perms[old_proc_perms[proc_ptr].value().parent.unwrap()].value().children@.remove_value(proc_ptr)
++        =~= reverse_child_order(old_proc_perms[old_proc_perms[proc_ptr].value().parent.unwrap()].value().children@.remove_value(proc_ptr))
+     &&&
+     forall|v:ProcPtr|
+     #![auto]

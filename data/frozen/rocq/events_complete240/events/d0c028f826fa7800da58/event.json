@@ -1,0 +1,13 @@
+{
+  "event_id": "dblib__src__DeBruijn__traverse_traverse_var__event_01",
+  "task_id": "dblib__src__DeBruijn__traverse_traverse_var",
+  "title": "Generalize the fused substitution contract",
+  "intent": "Allow callers to supply a separately defined fused substitution, provided it agrees pointwise with the renaming followed by the substitution.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The two traversals equal a traversal using any pointwise equivalent fused substitution.",
+  "changed_symbols": [
+    "traverse_traverse_var"
+  ],
+  "difficulty": "small",
+  "why_realistic": "The fusion law can now be applied to an existing substitution without first rewriting it into a lambda."
+}

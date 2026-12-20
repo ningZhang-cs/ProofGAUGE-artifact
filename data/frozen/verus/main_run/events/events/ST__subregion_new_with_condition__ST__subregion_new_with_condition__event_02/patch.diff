@@ -1,0 +1,41 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -270,17 +270,19 @@
+     pub exec fn new_with_condition<Perm, PMRegion>(
+         wrpm: &WriteRestrictedPersistentMemoryRegion<Perm, PMRegion>,
+         Tracked(perm): Tracked<&Perm>,
+-        start: u64,
++        base: u64,
++        offset: u64,
+         Ghost(len): Ghost<nat>,
+         Ghost(is_writable_absolute_addr_fn): Ghost<spec_fn(int) -> bool>,
+         Ghost(condition): Ghost<spec_fn(Seq<u8>) -> bool>,
+     ) -> (result: Self) where Perm: CheckPermission<Seq<u8>>, PMRegion: PersistentMemoryRegion
+         requires
+             wrpm.inv(),
++            (base as int) + (offset as int) <= u64::MAX,
+             condition_sufficient_to_create_wrpm_subregion(
+                 wrpm@,
+                 perm,
+-                start,
++                (base + offset) as u64,
+                 len,
+                 is_writable_absolute_addr_fn,
+                 condition,
+@@ -288,13 +290,14 @@
+         ensures
+             result.inv(wrpm, perm),
+             result.constants() == wrpm.constants(),
+-            result.start() == start,
++            result.start() == base + offset,
+             result.len() == len,
+             result.initial_region_view() == wrpm@,
+             result.is_writable_absolute_addr_fn() == is_writable_absolute_addr_fn,
+             result.view(wrpm) == result.initial_subregion_view(),
+-            result.view(wrpm) == get_subregion_view(wrpm@, start as nat, len),
++            result.view(wrpm) == get_subregion_view(wrpm@, (base + offset) as nat, len),
+     {
++        let start = base + offset;
+         let ghost self_ghost0: nat = arbitrary(); // TODO - replace with correct value
+         let ghost self_ghost1: PersistentMemoryConstants = arbitrary(); // TODO - replace with correct value
+         let ghost self_ghost2: PersistentMemoryRegionView = arbitrary(); // TODO - replace with correct value

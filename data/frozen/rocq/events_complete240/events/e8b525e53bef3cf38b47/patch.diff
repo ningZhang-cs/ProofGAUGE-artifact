@@ -1,0 +1,31 @@
+--- base_task.v
++++ changed_task.v
+@@ -75,14 +75,10 @@
+ Qed.
+ 
+ 
+-Section projection.   
+- Variable A : Type.
+- Variable P : A -> Prop.
+- 
+- Definition projP1 (H : sig P) := let (x, h) := H in x.
+- Definition projP2 (H : sig P) :=
+-   let (x, h) as H return (P (projP1 H)) := H in h.
+-End projection.
++Definition projP1 (A : Type) (P : A -> Prop) (H : sig P) :=
++  let (x, h) := H in x.
++Definition projP2 (A : Type) (P : A -> Prop) (H : sig P) :=
++  let (x, h) as H return (P (projP1 A P H)) := H in h.
+ 
+ 
+ (*###########################################################################*)
+@@ -899,6 +895,6 @@
+ Qed.
+ 
+ Lemma Zgt_mult_reg_absorb_l :
+- forall a x y : Z, (a > 0)%Z -> (a * x > a * y)%Z -> (x > y)%Z. (*QC*)
+-Proof.
+-Admitted.
++ forall (a : positive) (x y : Z),
++   (Z.pos a * x > Z.pos a * y)%Z -> (x > y)%Z.
++Proof. Admitted.

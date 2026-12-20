@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__sTactic__Contradict3__event_01",
+  "task_id": "bertrand__theories__sTactic__Contradict3",
+  "title": "Preserve double negation through an implication",
+  "intent": "Generalize the helper so callers can establish double negation of a consequence from a witness and an implication.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For propositions a and b, a proof of a and an implication from a to b entail double negation of b.",
+  "changed_symbols": [
+    "Contradict3"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need contradiction reasoning on consequences of an available premise."
+}

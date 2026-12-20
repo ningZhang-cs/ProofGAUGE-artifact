@@ -1,0 +1,16 @@
+--- a/base_task.v
++++ b/changed_task.v
+@@ -296,7 +296,9 @@
+ 
+ End ker_col.
+ 
+-Lemma kerE (R : coherentRingType) m n (M : 'M[R]_(m, n)) :
+-   ker M = castmx (congr1 _ (col_0mx _), erefl) (0.-ker M).
+-Proof.
+-Admitted.
++Definition neg_ker_mod (R : coherentRingType) m n (M : 'M[R]_(m,n)) :=
++  - ((0 : 'M[R]_(0,n)).-ker M).
++
++Lemma kerE (R : coherentRingType) m n k (M : 'M[R]_(m,n)) (X : 'M[R]_(k,m)) :
++  (neg_ker_mod M %| X) = (X *m M == 0).
++Proof. Admitted.

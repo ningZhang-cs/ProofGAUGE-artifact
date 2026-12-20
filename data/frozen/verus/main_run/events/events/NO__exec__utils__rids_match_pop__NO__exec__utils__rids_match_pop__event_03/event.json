@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__exec__utils__rids_match_pop__event_03",
+  "task": "NO__exec__utils__rids_match_pop",
+  "task_file": "NO__exec__utils__rids_match_pop.rs",
+  "title": "Characterize matches with no request IDs",
+  "intent": "Expose the full empty-ID boundary case: when the matched ID range is empty, every input entry in the range is None.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "An empty matched ID range implies all entries in the input range are None.",
+  "affected_items": [
+    "rids_match_pop"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Empty batches and all-absent batches are common in queue processing and need explicit handling."
+}

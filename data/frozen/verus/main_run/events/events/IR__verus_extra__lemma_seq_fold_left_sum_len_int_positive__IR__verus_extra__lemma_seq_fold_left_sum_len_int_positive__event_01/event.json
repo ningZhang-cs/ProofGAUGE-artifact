@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__verus_extra__lemma_seq_fold_left_sum_len_int_positive__event_01",
+  "task": "IR__verus_extra__lemma_seq_fold_left_sum_len_int_positive",
+  "task_file": "IR__verus_extra__lemma_seq_fold_left_sum_len_int_positive.rs",
+  "title": "Preserve the initial accumulator as a lower bound",
+  "intent": "Strengthen the sum-of-lengths lemma so callers can recover the initial budget as a lower bound, not just nonnegativity.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The final fold is at least low for every sequence and mapping.",
+  "affected_items": [
+    "lemma_seq_fold_left_sum_len_int_positive"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients tracking an initial offset need to know that adding lengths never reduces it."
+}

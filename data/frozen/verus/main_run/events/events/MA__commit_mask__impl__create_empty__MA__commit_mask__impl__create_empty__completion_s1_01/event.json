@@ -1,0 +1,16 @@
+{
+  "event_id": "MA__commit_mask__impl__create_empty__completion_s1_01",
+  "task": "MA__commit_mask__impl__create_empty",
+  "task_file": "MA__commit_mask__impl__create_empty.rs",
+  "title": "Track successful mask clears in the contract",
+  "intent": "Expose a verification-only count of completed clear operations so clients can track reset events. Each call to create_empty must advance that count exactly once, including when the mask is already empty.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The resulting mask view is empty and the abstract clear count is one greater than at method entry; the counter is ghost state and does not affect runtime representation.",
+  "affected_items": [
+    "CommitMask",
+    "CommitMask::clear_count",
+    "CommitMask::create_empty"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients verifying reset protocols may need to distinguish consecutive resets even when both leave the same empty mask, without adding a runtime counter."
+}

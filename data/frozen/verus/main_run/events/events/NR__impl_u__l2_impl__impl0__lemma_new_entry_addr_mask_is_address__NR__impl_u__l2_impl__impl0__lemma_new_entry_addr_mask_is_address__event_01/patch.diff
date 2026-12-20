@@ -1,0 +1,10 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -169,6 +169,7 @@
+                &&& (is_page && layer == 2 ==> e & MASK_PG_FLAG_PAT == 0)
+                &&& e & bit!(5) == 0
+                &&& e & bit!(6) == 0
++               &&& e & 0xe00usize == 0
+             }),
+     {
+     }

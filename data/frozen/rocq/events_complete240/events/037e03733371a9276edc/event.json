@@ -1,0 +1,15 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__stateDec__eqConstrStateRef__event_04",
+  "task_id": "stalmarck__theories__Algorithm__stateDec__eqConstrStateRef",
+  "title": "Store constructive state equations in reverse order",
+  "intent": "Represent the internal constructive relation over equations in reverse storage order while preserving the public state-facing relation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For every externally ordered state, the reversed internal representation still relates each literal to itself.",
+  "changed_symbols": [
+    "eqConstrStateCore",
+    "eqConstrState",
+    "eqConstrStateRef"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Changing internal storage order can improve integration with a different state-building convention."
+}

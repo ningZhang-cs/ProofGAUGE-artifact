@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__commit_mask__lemma_obtain_bit_index_3_aux__event_04",
+  "task": "MA__commit_mask__lemma_obtain_bit_index_3_aux",
+  "task_file": "MA__commit_mask__lemma_obtain_bit_index_3_aux.rs",
+  "title": "Represent witnesses through the missing mask",
+  "intent": "Express the witness using a shifted bit of the missing mask b & !a.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The returned index identifies a set bit in the missing mask and lies below hi.",
+  "affected_items": [
+    "missing_bit",
+    "lemma_obtain_bit_index_3_aux"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A shared difference-mask representation gives callers a direct way to discuss missing flags."
+}

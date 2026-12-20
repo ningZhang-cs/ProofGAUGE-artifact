@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -35,6 +35,11 @@
+ Lemma bool_Rxx b : bool_R b b.
+ Proof. by case: b. Qed.
+ 
+-Lemma nat_Rxx n : nat_R n n.
+-Proof.
+-Admitted.
++Definition nat_pred_opt n :=
++  match n with
++  | 0 => None
++  | S p => Some p
++  end.
++
++Lemma nat_Rxx n : option_R nat_R (nat_pred_opt n) (nat_pred_opt n).
++Proof. Admitted.

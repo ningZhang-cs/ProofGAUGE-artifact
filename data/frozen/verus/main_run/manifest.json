@@ -1,0 +1,29 @@
+{
+  "dataset_id": "verus-main",
+  "ecosystem": "verus",
+  "agent": {
+    "type": "codex-cli",
+    "codex_cli_version": "codex-cli 0.174.0",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "high",
+    "label": "codex-gpt61terra"
+  },
+  "paths": {
+    "pairs": "data/frozen/verus/main_run/pairs/pairs.json",
+    "events": "data/frozen/verus/main_run/events/repair_event_index.json",
+    "repairs": "data/frozen/verus/main_run/repairs/repair_results.json",
+    "primary_comparisons": "data/frozen/verus/main_run/analysis/primary_comparisons.json"
+  },
+  "paper_counts": {
+    "complete_4event_tasks": 227,
+    "events": 908,
+    "repair_trials": 1816,
+    "primary_pair_event_comparisons": 485,
+    "primary_tasks": 207
+  },
+  "figure4": {
+    "index": "data/frozen/verus/main_run/analysis/figure4_comparisons.csv",
+    "retained_comparisons": 876,
+    "scope": "Union of distinct comparisons across the three clean cost-sensitivity rules (zero pre-repair verifier costs)."
+  }
+}

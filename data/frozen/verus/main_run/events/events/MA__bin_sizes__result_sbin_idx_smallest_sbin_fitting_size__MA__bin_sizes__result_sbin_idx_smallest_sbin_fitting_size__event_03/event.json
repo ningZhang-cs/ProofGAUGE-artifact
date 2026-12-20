@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__result_sbin_idx_smallest_sbin_fitting_size__event_03",
+  "task": "MA__bin_sizes__result_sbin_idx_smallest_sbin_fitting_size",
+  "task_file": "MA__bin_sizes__result_sbin_idx_smallest_sbin_fitting_size.rs",
+  "title": "Include the upper endpoint",
+  "intent": "Extend the range check and its theorem to include the upper endpoint, including singleton ranges.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For a nonempty inclusive interval the check covers every size from start through end; a singleton checks its one size.",
+  "affected_items": [
+    "check_sbin_idx_smallest_sbin_fitting_size",
+    "result_sbin_idx_smallest_sbin_fitting_size"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A client supplying inclusive bounds expects the final size and singleton ranges to be checked."
+}

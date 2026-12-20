@@ -1,0 +1,26 @@
+--- base_task.v
++++ changed_task.v
+@@ -301,7 +301,20 @@
+ 
+ #[export] Hint Resolve interStateEq : stalmarck.
+ 
++(** None represents the top state, which entails every equation. *)
++Definition interStateOpt (S1 S2 : option State) : option State :=
++  match S1, S2 with
++  | None, x | x, None => x
++  | Some A, Some B => Some (interState A B)
++  end.
++
++Definition eqStateOpt (S1 S2 : option State) : Prop :=
++  match S1, S2 with
++  | None, None => True
++  | Some A, Some B => eqState A B
++  | _, _ => False
++  end.
++
+ Theorem interStateSym :
+- forall S1 S2 : State, eqState (interState S1 S2) (interState S2 S1).
+-Proof.
+-Admitted.
++ forall S1 S2 : option State, eqStateOpt (interStateOpt S1 S2) (interStateOpt S2 S1).
++Proof. Admitted.

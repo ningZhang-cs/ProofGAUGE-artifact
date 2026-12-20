@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -25,6 +25,14 @@
+ repeat rewrite nat_of_P_o_P_of_succ_nat_eq_succ; auto with arith.
+ Qed.
+ 
+-Theorem Nle_le_rev n m : n <= m -> (N.to_nat n <= N.to_nat m)%nat.
++Definition N_within (value : N) (limit : option N) : Prop :=
++  match limit with Some bound => value <= bound | None => True end.
++
++Definition nat_within (value : nat) (limit : option nat) : Prop :=
++  match limit with Some bound => (value <= bound)%nat | None => True end.
++
++Theorem Nle_le_rev value limit :
++  N_within value limit <->
++  nat_within (N.to_nat value) (option_map N.to_nat limit).
+ Proof.
+ Admitted.

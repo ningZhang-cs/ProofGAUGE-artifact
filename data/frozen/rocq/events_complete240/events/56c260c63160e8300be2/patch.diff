@@ -1,0 +1,10 @@
+--- base_task.v
++++ changed_task.v
+@@ -111,6 +111,6 @@
+ 
+ Lemma consGRBar :
+  forall (A : Type) (R : Rel A) (l : list A),
+- GRBar A R l -> forall a : A, GRBar A R (a :: l).
++ GRBar A R l -> forall a : A, (GRBar A R l * GRBar A R (a :: l))%type.
+ Proof.
+ Admitted.

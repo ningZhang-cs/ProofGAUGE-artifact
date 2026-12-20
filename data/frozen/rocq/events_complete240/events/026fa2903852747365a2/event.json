@@ -1,0 +1,14 @@
+{
+  "event_id": "ext_lib__theories__Data__Prop__forall_impl__event_04",
+  "task_id": "ext_lib__theories__Data__Prop__forall_impl",
+  "title": "Compose predicate inclusion",
+  "intent": "Introduce a named predicate-inclusion relation and state universal implication transport as its transitivity.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Predicate inclusion composes from P to Q and Q to R to yield inclusion from P to R.",
+  "changed_symbols": [
+    "predicate_includes",
+    "forall_impl"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A library may expose predicate inclusion as a reusable relation so that clients can compose refinements directly."
+}

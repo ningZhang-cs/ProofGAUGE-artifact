@@ -1,0 +1,32 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -178,9 +178,9 @@
+ pub struct Writes {
+     /// Current writer core. If `all` is non-empty, all those writes were done by this core.
+     pub core: Core,
+-    /// Tracks all writes that may cause stale reads due to TSO. Set of addresses. Gets cleared
++    /// Tracks all writes that may cause stale reads due to TSO. Map keyed by addresses. Gets cleared
+     /// when the corresponding core drains its store buffer.
+-    pub tso: Set<usize>,
++    pub tso: Map<usize, ()>,
+     /// Tracks staleness resulting from non-atomicity and translation caching. Cleared by invlpg if
+     /// store buffers are empty.
+     pub nonpos: Set<Core>,
+@@ -240,7 +240,7 @@
+     }
+ 
+     pub open spec fn writer_sbuf_subset_tso_writes(self) -> bool {
+-        forall|a| self.writer_sbuf().contains_fst(a) ==> #[trigger] self.writes.tso.contains(a)
++        forall|a| self.writer_sbuf().contains_fst(a) ==> #[trigger] self.writes.tso.contains_key(a)
+     }
+ 
+     pub open spec fn inv_sbuf_facts(self, c: Constants) -> bool {
+@@ -255,7 +255,7 @@
+ broadcast proof fn lemma_writes_tso_empty_implies_sbuf_empty(pre: State, c: Constants, core: Core)
+     requires
+         pre.inv_sbuf_facts(c),
+-        pre.writes.tso === set![],
++        pre.writes.tso.dom() === set![],
+         #[trigger] c.valid_core(core),
+     ensures
+         #[trigger] pre.sbuf[core] === seq![]

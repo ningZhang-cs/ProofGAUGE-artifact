@@ -1,0 +1,15 @@
+{
+  "event_id": "OS__process_manager__container_tree__in_child_imply_in_subtree__event_02",
+  "task": "OS__process_manager__container_tree__in_child_imply_in_subtree",
+  "task_file": "OS__process_manager__container_tree__in_child_imply_in_subtree.rs",
+  "title": "Expose whether a container has children",
+  "intent": "Add an executable child-presence query and establish its positive case when proving a listed child is in the subtree.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The new query reports whether the child list is nonempty, and the lemma guarantees it is nonempty for a listed child.",
+  "affected_items": [
+    "Container::has_children",
+    "in_child_imply_in_subtree"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A scheduler or management interface needs a fast child-presence query before offering leaf-only operations."
+}

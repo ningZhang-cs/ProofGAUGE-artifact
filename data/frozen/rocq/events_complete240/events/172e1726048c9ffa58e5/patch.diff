@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -25,10 +25,9 @@
+ 
+ Theorem power_div_binomial :
+  forall n p r : nat,
+- prime p ->
+- 0 < n ->
+- 2 * n < power p (2 + r) ->
+- power_div (binomial (2 * n) n) p =
+- sum_nm 1 r (fun x => div (2 * n) (power p x) - 2 * div n (power p x)).
++ prime p -> 0 < n -> 2 * n < power p (2 + r) ->
++ let e := sum_nm 1 r (fun x => div (2 * n) (power p x) - 2 * div n (power p x)) in
++ power_div (binomial (2 * n) n) p = e /\
++ divides (power p e) (binomial (2 * n) n).
+ Proof.
+ Admitted.

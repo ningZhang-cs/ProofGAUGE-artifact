@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -43,8 +43,8 @@
+     let mut i: usize = 0;
+     while i < endpoints.len() {
+         let mut j: usize = 0;
+-        while j < endpoints.len() {
+-            if i != j && do_end_points_match(&endpoints[i], &endpoints[j]) {
++        while j < i {
++            if do_end_points_match(&endpoints[i], &endpoints[j]) {
+                 return false;
+             }
+             j = j + 1;

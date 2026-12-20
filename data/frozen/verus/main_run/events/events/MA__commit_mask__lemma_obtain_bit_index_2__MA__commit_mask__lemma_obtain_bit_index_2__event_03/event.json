@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__lemma_obtain_bit_index_2__event_03",
+  "task": "MA__commit_mask__lemma_obtain_bit_index_2",
+  "task_file": "MA__commit_mask__lemma_obtain_bit_index_2.rs",
+  "title": "Handle a fully committed mask",
+  "intent": "Allow the witness lookup to accept a full mask and report that no free bit exists.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The result is None exactly for the full mask; otherwise it contains a valid clear-bit index.",
+  "affected_items": [
+    "lemma_obtain_bit_index_2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers can handle exhaustion directly without first checking the mask."
+}

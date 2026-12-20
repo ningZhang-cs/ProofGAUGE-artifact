@@ -1,0 +1,15 @@
+{
+  "event_id": "zfc__Plump__Succ_incr__event_02",
+  "task_id": "zfc__Plump__Succ_incr",
+  "title": "Use the full power set as successor",
+  "intent": "Remove the ordinal filter so successor contains every subset, including non-ordinal ones. Update its inclusion guarantee and self-membership theorem.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Succ E is Power E, and every set belongs to its successor without an ordinal premise.",
+  "changed_symbols": [
+    "Succ",
+    "Ord_Succ",
+    "Succ_incr"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A library may broaden a constructor to model all subsets and remove a filter that clients no longer require."
+}

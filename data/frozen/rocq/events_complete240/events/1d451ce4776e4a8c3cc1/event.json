@@ -1,0 +1,14 @@
+{
+  "event_id": "poltac__RAux__Rplus_neg_compat_l__event_03",
+  "task_id": "poltac__RAux__Rplus_neg_compat_l",
+  "title": "Allow an empty sequence of offsets",
+  "intent": "Generalize translation from a single offset to a list of offsets, including the empty list. Unequal operands must remain unequal after all offsets are applied.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A folded list of offsets preserves inequality, including when the list is empty.",
+  "changed_symbols": [
+    "offset_total",
+    "Rplus_neg_compat_l"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Batching translations naturally introduces an empty batch that must behave as the identity."
+}

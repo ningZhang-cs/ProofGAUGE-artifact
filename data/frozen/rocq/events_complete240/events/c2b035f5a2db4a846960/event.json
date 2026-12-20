@@ -1,0 +1,17 @@
+{
+  "event_id": "zorns_lemma__Ordinals__ord_le_lt_trans__event_04",
+  "task_id": "zorns_lemma__Ordinals__ord_le_lt_trans",
+  "title": "Package the lower and upper bounds as an interval",
+  "intent": "Represent the first comparison as a certified ordinal interval and adapt mixed transitivity to consume that interval.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For a certified interval, a strict bound on its upper endpoint is also a strict bound on its lower endpoint.",
+  "changed_symbols": [
+    "OrdinalInterval",
+    "interval_lower",
+    "interval_upper",
+    "interval_order",
+    "ord_le_lt_trans"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Packaging endpoints with their ordering invariant prevents clients from passing unrelated bounds and is a common API refactoring."
+}

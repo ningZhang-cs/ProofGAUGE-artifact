@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -108,9 +108,9 @@
+ (** ** A [gcd] computation in this language *)
+ Definition gcd :=
+   (Iwhile (NEQ VX VY)
+-          (Iif (LE VX VY)
+-               (Iset VY (MINUS VY VX))
+-               (Iset VX (MINUS VX VY)))).
++          (Iif (LE VY VX)
++               (Iset VX (MINUS VX VY))
++               (Iset VY (MINUS VY VX)))).
+ 
+ (** A small technical lemma on the mathematical notion of gcd (called
+ [Zis_gcd]) *)

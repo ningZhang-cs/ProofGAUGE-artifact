@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__Partition__prime_2__event_02",
+  "task_id": "bertrand__theories__Partition__prime_2",
+  "title": "Classify primes using executable parity",
+  "intent": "Expose a classification that follows the result of the executable Nat.even test.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For a prime, the true parity branch identifies 2 and the false branch proves oddness.",
+  "changed_symbols": [
+    "prime_2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients that branch on executable parity need a theorem aligned with the computed branch."
+}

@@ -1,0 +1,16 @@
+{
+  "event_id": "IR__verus_extra__lemma_seq_fold_left_append_len_int_le__event_02",
+  "task": "IR__verus_extra__lemma_seq_fold_left_append_len_int_le",
+  "task_file": "IR__verus_extra__lemma_seq_fold_left_append_len_int_le.rs",
+  "title": "Clamp requested prefix indices",
+  "intent": "Add a runtime prefix-index clamp and make the fold lemma use the same clamping policy for nonnegative requested indices.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Requests past the end select the full sequence, while the prefix fold remains bounded by the whole fold.",
+  "affected_items": [
+    "prefix_end",
+    "clamp_prefix_index",
+    "lemma_seq_fold_left_append_len_int_le"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A runtime consumer can safely accept oversized prefix requests without rejecting them."
+}

@@ -1,0 +1,10 @@
+--- base_task.v
++++ changed_task.v
+@@ -27,6 +27,6 @@
+ intuition.
+ Qed.
+ 
+-Theorem Contradict3 : forall a : Prop, a -> ~ ~ a.
++Theorem Contradict3 : forall a b : Prop, (a -> b) -> a -> ~ ~ b.
+ Proof.
+ Admitted.

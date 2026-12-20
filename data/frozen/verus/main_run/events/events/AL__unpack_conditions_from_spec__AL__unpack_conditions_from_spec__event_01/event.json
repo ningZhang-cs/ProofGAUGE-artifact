@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__unpack_conditions_from_spec__event_01",
+  "task": "AL__unpack_conditions_from_spec",
+  "task_file": "AL__unpack_conditions_from_spec.rs",
+  "title": "Expose the immediate conditional guarantee",
+  "intent": "Expose the leads-to guarantee directly whenever the specification and condition hold, in addition to the existing unpacked guarantee.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The theorem proves both the original leads-to result and the conditional leads-to result.",
+  "affected_items": [
+    "unpack_conditions_from_spec"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients need an immediately usable conditional consequence as well as a temporal rule."
+}

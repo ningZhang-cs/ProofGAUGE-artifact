@@ -1,0 +1,13 @@
+{
+  "event_id": "math_classes__theory__jections__bijective_applied__event_03",
+  "task_id": "math_classes__theory__jections__bijective_applied",
+  "title": "Allow a locally valid inverse",
+  "intent": "Allow cancellation at an input even when the chosen inverse is only known to work at that input’s image, rather than requiring global surjectivity.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Any injective map with a chosen inverse that round-trips f x recovers x at that input.",
+  "changed_symbols": [
+    "bijective_applied"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A chosen inverse may only be validated on a subset of outputs, while injectivity remains global."
+}

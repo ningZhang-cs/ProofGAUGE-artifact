@@ -1,0 +1,13 @@
+{
+  "event_id": "buchberger__theories__Bar__subRelGRBar__event_03",
+  "task_id": "buchberger__theories__Bar__subRelGRBar",
+  "title": "Support universal target relations without surjectivity",
+  "intent": "Permit a non-surjective translation when the target relation relates every pair.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The transported bar holds when either the map is surjective or the target relation is universal.",
+  "changed_symbols": [
+    "subRelGRBar"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Universal target relations arise in coarse abstractions, including abstractions with target values absent from the source."
+}

@@ -1,0 +1,16 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__helper_lemmas__only_interferes_with_itself_equivalent_to_lifted_only_interferes_with_itself_action__completion_s1_01",
+  "task": "AC__vreplicaset_controller__proof__helper_lemmas__only_interferes_with_itself_equivalent_to_lifted_only_interferes_with_itself_action",
+  "task_file": "AC__vreplicaset_controller__proof__helper_lemmas__only_interferes_with_itself_equivalent_to_lifted_only_interferes_with_itself_action.rs",
+  "title": "Represent interference safety as a state invariant",
+  "intent": "Replace the two-endpoint action representation of replica-set request interference with a grouped state invariant. Update the equivalence lemma to show that the existing per-replica-set temporal guarantee is preserved.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The lifted predicate describes safety at the current state only; requiring it always is equivalent to requiring every replica-set request-safety predicate always. A single evaluation no longer asserts safety of the next state.",
+  "affected_items": [
+    "lifted_vrs_reconcile_request_only_interferes_with_itself_action",
+    "lifted_vrs_reconcile_request_only_interferes_with_itself_state",
+    "only_interferes_with_itself_equivalent_to_lifted_only_interferes_with_itself_action"
+  ],
+  "difficulty": "small",
+  "why_realistic": "State invariants can be shared by temporal properties and state-based reasoning without encoding a redundant successor check; callers retaining the always modality preserve the original temporal safety guarantee."
+}

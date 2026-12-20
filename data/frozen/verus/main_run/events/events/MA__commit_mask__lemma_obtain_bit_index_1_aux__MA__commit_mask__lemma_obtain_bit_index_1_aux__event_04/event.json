@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__commit_mask__lemma_obtain_bit_index_1_aux__event_04",
+  "task": "MA__commit_mask__lemma_obtain_bit_index_1_aux",
+  "task_file": "MA__commit_mask__lemma_obtain_bit_index_1_aux.rs",
+  "title": "Represent bit membership with a shift",
+  "intent": "Change bit membership to the low bit of the right-shifted mask and use that spec in the lemma.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The lemma returns an index satisfying the shift-based bit-membership predicate.",
+  "affected_items": [
+    "is_bit_set",
+    "lemma_obtain_bit_index_1_aux"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A shared shift-based predicate provides a direct representation of bit membership for other mask operations."
+}

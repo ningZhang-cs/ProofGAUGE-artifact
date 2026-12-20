@@ -1,0 +1,14 @@
+{
+  "event_id": "buchberger__theories__ListProps__map_app__event_04",
+  "task_id": "buchberger__theories__ListProps__map_app",
+  "title": "Use a reverse accumulator for mapped batches",
+  "intent": "Represent mapped output with a tail-recursive reverse accumulator and adapt the append law to accumulator composition.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Processing the first batch into an accumulator and then the second gives the same result as processing their concatenation.",
+  "changed_symbols": [
+    "rev_map_acc",
+    "map_app"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A reverse accumulator supports tail-recursive batch processing without repeatedly appending output."
+}

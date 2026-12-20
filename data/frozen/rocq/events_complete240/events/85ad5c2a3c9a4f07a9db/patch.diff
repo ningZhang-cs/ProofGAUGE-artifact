@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -61,9 +61,8 @@
+ Qed.
+ 
+ Theorem unionStatePEq :
+- forall S1 S2 S'1 S'2 S3 S'3 : State,
+- unionStateP S1 S2 S3 ->
+- unionStateP S'1 S'2 S'3 ->
+- eqState S1 S'1 -> eqState S2 S'2 -> eqState S3 S'3.
+-Proof.
+-Admitted.
++ forall S1 S2 T1 T2 U V : State,
++ unionStateP S1 S2 U -> unionStateP T1 T2 V ->
++ (inclState S1 T1 -> inclState S2 T2 -> inclState U V) /\
++ (eqState S1 T1 -> eqState S2 T2 -> eqState U V).
++Proof. Admitted.

@@ -1,0 +1,16 @@
+{
+  "event_id": "NO__spec__utils__map_new_rec_dom_finite__event_04",
+  "task": "NO__spec__utils__map_new_rec_dom_finite",
+  "task_file": "NO__spec__utils__map_new_rec_dom_finite.rs",
+  "title": "Build inclusive maps from an empty count-based core",
+  "intent": "Replace the inclusive recursive builder with an empty-based count builder while preserving the public inclusive API.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The public map still contains exactly 0 through dom, with every entry equal to val.",
+  "affected_items": [
+    "map_new_rec",
+    "map_new_count",
+    "map_new_rec_dom_finite"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A count-based internal builder makes the recursive base case an empty map."
+}

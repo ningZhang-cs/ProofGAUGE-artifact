@@ -1,0 +1,25 @@
+--- base_task.v
++++ changed_task.v
+@@ -278,11 +278,16 @@
+ Qed.
+ 
+ 
++Definition h_sign_optional (a b c d : Z) (p : Qpositive)
++  (H : option (Qhomographic_sg_denom_nonzero c d p)) : option Z :=
++  match H with
++  | Some witness => Some (h_sign a b c d p witness)
++  | None => None
++  end.
++
+ Lemma h_sign_equal :
+  forall (a b c d : Z) (p : Qpositive)
+-   (H_Qhomographic_sg_denom_nonzero1
+-    H_Qhomographic_sg_denom_nonzero2 : Qhomographic_sg_denom_nonzero c d p),
+- h_sign a b c d p H_Qhomographic_sg_denom_nonzero1 =
+- h_sign a b c d p H_Qhomographic_sg_denom_nonzero2.
+-Proof.
+-Admitted.
++   (H1 H2 : Qhomographic_sg_denom_nonzero c d p),
++ h_sign_optional a b c d p (Some H1) = h_sign_optional a b c d p (Some H2) /\
++ h_sign_optional a b c d p None = None.
++Proof. Admitted.

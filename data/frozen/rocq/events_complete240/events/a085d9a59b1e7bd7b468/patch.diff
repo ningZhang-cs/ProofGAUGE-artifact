@@ -1,0 +1,23 @@
+--- base_task.v
++++ changed_task.v
+@@ -248,11 +248,17 @@
+ (* The typing judgement is compatible with substitution, i.e., substituting a
+    well-typed term for a term variable. *)
+ 
++Fixpoint subst_term (v : term) (k : nat) (t : term) : term :=
++  match t with
++  | TVar x => subst_idx v k x
++  | TAbs body => TAbs (subst_term (shift 0 v) (1 + k) body)
++  | TApp tleft tright => TApp (subst_term v k tleft) (subst_term v k tright)
++  end.
++
+ Lemma substitution:
+   forall E x t2 T1 T2,
+   j (insert x T1 E) t2 T2 ->
+   forall t1,
+   j E t1 T1 ->
+-  j E (subst t1 x t2) T2.
+-Proof.
+-Admitted.
++  j E (subst_term t1 x t2) T2.
++Proof. Admitted.

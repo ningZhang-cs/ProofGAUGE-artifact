@@ -1,0 +1,22 @@
+--- base_task.v
++++ changed_task.v
+@@ -232,6 +232,10 @@
+ 
+ Definition permt (g : edge_perm) : colseq -> colseq := map g.
+ 
++(* Missing permutation means that no normalization is requested. *)
++Definition permt_optional (g : option edge_perm) (et : colseq) : colseq :=
++  if g is Some p then permt p et else et.
++
+ Definition sumt : colseq -> color := foldr addc Color0.
+ 
+ Definition ctrace (et : colseq) : colseq := rcons et (sumt et).
+@@ -275,6 +279,7 @@
+ 
+ (* Trace permutation. *)
+ 
+-Lemma permt_id et : permt Eperm123 et = et.
++Lemma permt_id et :
++  permt_optional None et = et /\ permt_optional (Some Eperm123) et = et.
+ Proof.
+ Admitted.

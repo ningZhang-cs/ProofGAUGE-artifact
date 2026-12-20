@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -17,7 +17,7 @@
+ 
+ proof fn log2(i:u64) -> (e:nat)
+     requires i >= 1,
+-    ensures pow2(e as int) <= i < pow2((e+1) as int),
++    ensures pow2(e as int) <= i < pow2((e+1) as int), e <= 63,
+ {
+     proof_from_false() // TODO: replace with appropriate return value
+ }

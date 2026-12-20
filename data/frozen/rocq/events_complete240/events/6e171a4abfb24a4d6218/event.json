@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__equiv__rel_of_pairs_mapE__event_03",
+  "task_id": "graph_theory__theories__core__equiv__rel_of_pairs_mapE",
+  "title": "Retain a fallback edge",
+  "intent": "Add a fallback source edge when constructing mapped edges, including for an empty input.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The result contains the mapped original edges and the mapped fallback edge.",
+  "changed_symbols": [
+    "rel_of_pairs_mapE"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Graph clients need this edge-list API to reflect evolving construction and consumption requirements."
+}

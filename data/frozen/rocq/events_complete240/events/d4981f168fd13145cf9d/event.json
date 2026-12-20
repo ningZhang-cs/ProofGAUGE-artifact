@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__Gcd__gcd_inv_Or_aux__event_01",
+  "task_id": "bertrand__theories__Gcd__gcd_inv_Or_aux",
+  "title": "Expose the zero-case gcd certificate",
+  "intent": "Strengthen the zero-right-operand contract to return both the result equality and an is_gcd certificate.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For a trace with a zero right operand, the result equals the left operand and satisfies the gcd predicate.",
+  "changed_symbols": [
+    "gcd_inv_Or_aux"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients and implementations of gcd traces need stable, explicit behavior as the interface and execution rules evolve."
+}

@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__leads_to_rank_step_one_help__event_03",
+  "task": "AL__leads_to_rank_step_one_help",
+  "task_file": "AL__leads_to_rank_step_one_help.rs",
+  "title": "Allow two-rank progress at the lower boundary",
+  "intent": "Support systems that reduce rank by two, including a final step from rank one directly to zero.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Progress by two with saturation at zero implies eventual progress from every rank to zero.",
+  "affected_items": [
+    "rank_step_two",
+    "leads_to_rank_step_one_help"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Batch processing can remove two outstanding items at a time and must handle an odd final item."
+}

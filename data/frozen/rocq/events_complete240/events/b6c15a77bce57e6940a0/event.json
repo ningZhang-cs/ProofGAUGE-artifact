@@ -1,0 +1,16 @@
+{
+  "event_id": "zfc__Plump__Succ_incr__event_04",
+  "task_id": "zfc__Plump__Succ_incr",
+  "title": "Expose the ordinal-subset predicate",
+  "intent": "Represent successor using a reusable predicate that records both ordinalhood and inclusion in its input. Adapt the ordinal preservation and self-membership proofs to that representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Succ retains the same members, while its comprehension predicate explicitly carries the subset invariant.",
+  "changed_symbols": [
+    "OrdinalSubset",
+    "Succ",
+    "Ord_Succ",
+    "Succ_incr"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Naming the predicate exposes an invariant to clients and makes the successor representation reusable."
+}

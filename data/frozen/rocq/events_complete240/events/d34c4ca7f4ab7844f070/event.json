@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__Partition__prime_2__event_04",
+  "task_id": "bertrand__theories__Partition__prime_2",
+  "title": "Use modular parity in the prime classification",
+  "intent": "Replace the existential oddness predicate with its remainder modulo 2 representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Every prime is either 2 or has remainder 1 upon division by 2.",
+  "changed_symbols": [
+    "prime_2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Modular arithmetic clients consume a concrete remainder instead of an existential parity witness."
+}

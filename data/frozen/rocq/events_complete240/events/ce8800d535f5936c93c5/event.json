@@ -1,0 +1,14 @@
+{
+  "event_id": "graph_theory__theories__core__reduction__eqvEcnv__event_02",
+  "task_id": "graph_theory__theories__core__reduction__eqvEcnv",
+  "title": "Select converse using an orientation flag",
+  "intent": "Allow the caller to choose normal or reversed label interpretation with a Boolean orientation flag.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The indexed equivalence agrees with comparing against the label selected by the flag.",
+  "changed_symbols": [
+    "eqvEcnv",
+    "orient_label"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Graph algorithms often carry an executable direction flag when traversing edges in either direction."
+}

@@ -1,0 +1,17 @@
+{
+  "event_id": "OS__slinkedlist__spec_impl_u__impl2__init__event_04",
+  "task": "OS__slinkedlist__spec_impl_u__impl2__init",
+  "task_file": "OS__slinkedlist__spec_impl_u__impl2__init.rs",
+  "title": "Represent free endpoints as options",
+  "intent": "Replace sentinel-valued free-list head and tail fields with optional indices.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Empty free lists use None and nonempty free lists use Some(index), while node links retain their sentinel representation.",
+  "affected_items": [
+    "StaticLinkedList",
+    "wf_free_node_head",
+    "wf_free_node_tail",
+    "init"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Optional endpoints make absence explicit at the representation boundary."
+}

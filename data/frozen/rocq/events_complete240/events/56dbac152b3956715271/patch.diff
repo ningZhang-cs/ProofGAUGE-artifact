@@ -1,0 +1,23 @@
+--- base_task.v
++++ changed_task.v
+@@ -329,12 +329,14 @@
+   eapply map_map_vanish. apply subst_lift.
+ Qed.
+ 
++(* Clients of the typing API do not need to expose derivation heights. *)
++Definition has_type (E : env ty) (t : term) (T : ty) : Prop :=
++  exists n, j n E t T.
++
+ Lemma type_preservation:
+-  forall m E t1 T,
+-  j m E t1 T ->
++  forall E t1 T,
++  has_type E t1 T ->
+   forall t2,
+   red t1 t2 ->
+-  exists n,
+-  j n E t2 T.
+-Proof.
+-Admitted.
++  has_type E t2 T.
++Proof. Admitted.

@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__verus_extra__map_set_finite_auto__event_03",
+  "task": "IR__verus_extra__map_set_finite_auto",
+  "task_file": "IR__verus_extra__map_set_finite_auto.rs",
+  "title": "Support constant images of infinite sets",
+  "intent": "Extend the automatic finiteness lemma to cover constant mappings even when the source set is infinite.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The image of any set under a constant mapping is finite, in addition to the existing finite-source guarantee.",
+  "affected_items": [
+    "constant_image",
+    "map_set_finite_auto"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A deduplication or classification operation may map an unbounded domain to a single category."
+}

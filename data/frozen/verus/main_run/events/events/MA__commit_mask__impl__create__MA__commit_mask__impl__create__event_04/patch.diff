@@ -1,0 +1,39 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -29,7 +29,7 @@
+ spec fn mod64(x: usize) -> usize { x % 64 }
+ 
+ #[verifier::opaque]
+-spec fn is_bit_set(a: usize, b: usize) -> bool {
++pub closed spec fn is_bit_set(a: usize, b: usize) -> bool {
+     a & (1usize << b) == (1usize << b)
+ }
+ 
+@@ -73,15 +73,13 @@
+ 	}
+ 
+ pub struct CommitMask {
+-    mask: [usize; 8],     // size = COMMIT_MASK_FIELD_COUNT
++    pub mask: [usize; 8],     // size = COMMIT_MASK_FIELD_COUNT
+ }
+ 
+ impl CommitMask{
+     pub closed spec fn view(&self) -> Set<int> {
+-        Set::new(|t: (int, usize)|
+-                 0 <= t.0 < 8 && t.1 < 64
+-                 && is_bit_set(self.mask[t.0], t.1)
+-        ).map(|t: (int, usize)| t.0 * 64 + t.1)
++        Set::new(|i: int| 0 <= i < 512
++            && is_bit_set(self.mask[i / 64], (i % 64) as usize))
+     }
+ 
+ 	#[verifier::external_body]
+@@ -126,6 +124,8 @@
+             idx + count <= COMMIT_MASK_BITS,
+             old(self)@ == Set::<int>::empty(),
+         ensures self@ == Set::new(|i: int| idx <= i < idx + count),
++            forall|j: int, b: usize| 0 <= j < 8 && b < 64 ==>
++                (#[trigger] is_bit_set(self.mask[j], b) <==> idx <= j * 64 + b < idx + count),
+     {
+         if count == COMMIT_MASK_BITS as usize {
+             self.create_full();

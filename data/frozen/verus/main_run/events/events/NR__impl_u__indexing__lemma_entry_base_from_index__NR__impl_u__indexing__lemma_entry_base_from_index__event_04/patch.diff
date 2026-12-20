@@ -1,0 +1,29 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -5,12 +5,16 @@
+ verus!{
+ 
+ // File: spec_t/mmu/defs.rs
++pub open spec fn entry_offset(idx: nat, entry_size: nat) -> nat {
++    entry_size * idx
++}
++
+ pub open spec fn entry_base_from_index(base: nat, idx: nat, entry_size: nat) -> nat {
+-    base + idx * entry_size
++    base + entry_offset(idx, entry_size)
+ }
+ 
+ pub open spec fn next_entry_base_from_index(base: nat, idx: nat, entry_size: nat) -> nat {
+-    base + (idx + 1) * entry_size
++    entry_base_from_index(base, idx, entry_size) + entry_size
+ }
+ 
+ pub open spec(checked) fn aligned(addr: nat, size: nat) -> bool {
+@@ -73,6 +77,7 @@
+             0 < n && aligned(base, n) && aligned(entry_size, n) ==> #[trigger] aligned(next_entry_base_from_index(base, idx, entry_size), n),
+         aligned(base, entry_size) ==> aligned(entry_base_from_index(base, idx, entry_size), entry_size),
+         base <= entry_base_from_index(base, idx, entry_size),
++        entry_base_from_index(base, idx, entry_size) - base == entry_offset(idx, entry_size),
+ {
+ }
+ }

@@ -1,0 +1,14 @@
+{
+  "event_id": "OS__allocator__page_allocator_spec_impl__impl2__alloc_page_2m__event_03",
+  "task": "OS__allocator__page_allocator_spec_impl__impl2__alloc_page_2m",
+  "task_file": "OS__allocator__page_allocator_spec_impl__impl2__alloc_page_2m.rs",
+  "title": "Handle an empty 2 MiB free list",
+  "intent": "Return None without changing the allocator when no 2 MiB page is available; otherwise return the allocation.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Empty lists are supported without a precondition, while successful allocations preserve the original guarantees.",
+  "affected_items": [
+    "alloc_page_2m"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Allocator clients need this information or behavior to manage scarce large pages safely."
+}

@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__bin_sizes__bin_size_result_mul8__event_03",
+  "task": "MA__bin_sizes__bin_size_result_mul8",
+  "task_file": "MA__bin_sizes__bin_size_result_mul8.rs",
+  "title": "Accept unaligned byte requests",
+  "intent": "Extend the medium-bin capacity guarantee to every byte size, including requests between word boundaries.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Every request from zero through the medium limit fits its selected bin, regardless of alignment.",
+  "affected_items": [
+    "bin_size_result_mul8",
+    "aligned_bin_size_bound"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Byte-oriented clients may request sizes that are not word aligned."
+}

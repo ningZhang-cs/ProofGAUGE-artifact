@@ -1,0 +1,20 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qquadratic__Qquadratic_11__event_04",
+  "task_id": "qarith_stern_brocot__theories__Qquadratic__Qquadratic_11",
+  "title": "Bundle denominator coefficients",
+  "intent": "Replace the four positional denominator coefficients in the public extraction interface with a named coefficient record.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The extraction theorem works on a single record whose fields supply both denominator predicates.",
+  "changed_symbols": [
+    "Qquadratic_11",
+    "Qquadratic_denominator",
+    "qden_e",
+    "qden_f",
+    "qden_g",
+    "qden_h",
+    "Qquadratic_denominator_nonzero",
+    "Qquadratic_denominator_sg_nonzero"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A caller-facing denominator interface must evolve as rational arithmetic support and coefficient handling change."
+}

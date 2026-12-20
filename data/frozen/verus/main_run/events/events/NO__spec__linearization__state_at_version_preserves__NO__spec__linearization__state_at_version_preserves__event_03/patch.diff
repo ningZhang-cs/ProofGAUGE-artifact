@@ -1,0 +1,46 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -1,7 +1,7 @@
+ use vstd::prelude::*;
+ 
+ fn main() {}
+-pub type LogIdx = nat;
++pub type LogIdx = int;
+ 
+ verus!{
+ 
+@@ -31,21 +31,21 @@
+ ///
+ /// This function recursively applies the update operations to the initial state of the
+ /// data structure and returns the state of the data structure at the given version. The
+-/// version must be within the log's range.
++/// Nonpositive versions return the initial state; positive versions must be within the log.
+ 
+ pub open spec fn compute_nrstate_at_version<DT: Dispatch>(
+     log: Seq<DT::WriteOperation>,
+     version: LogIdx,
+ ) -> DT::View
+     recommends
+-        0 <= version <= log.len(),
+-    decreases version,
++        version <= log.len(),
++    decreases if version > 0 { version } else { 0 },
+ {
+-    if version == 0 {
++    if version <= 0 {
+         DT::init_spec()
+     } else {
+         DT::dispatch_mut_spec(
+-            compute_nrstate_at_version::<DT>(log, (version - 1) as nat),
++            compute_nrstate_at_version::<DT>(log, version - 1),
+             log[version - 1],
+         ).0
+     }
+@@ -67,6 +67,7 @@
+         i <= b.len(),
+     ensures
+         compute_nrstate_at_version::<DT>(a, i) == compute_nrstate_at_version::<DT>(b, i),
++    decreases if i > 0 { i } else { 0 },
+ {
+ }
+ 

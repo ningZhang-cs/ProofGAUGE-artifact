@@ -1,0 +1,41 @@
+--- base_task.v
++++ changed_task.v
+@@ -54,6 +54,13 @@
+       lookup x e
+   end.
+ 
++(* List indexing uses the same implicit None padding as lookup. *)
++Lemma lookup_nth:
++  forall A x (e : env A), lookup x e = nth x e None.
++Proof.
++  induction x; intros [|entry e]; simpl; auto.
++Qed.
++
+ (* [insert x a e] inserts a new variable [x], associated with data [a], in the
+    environment [e]. The pre-existing environment entries at index [x] and
+    above are shifted up. Thus, [insert x] is closely analogous to [shift x]
+@@ -782,7 +789,7 @@
+ Definition agree A (e1 e2 : env A) (k : nat) :=
+   forall x,
+   x < k ->
+-  lookup x e1 = lookup x e2.
++  nth x e1 None = nth x e2 None.
+ 
+ (* A simple consequence of the definition. *)
+ 
+@@ -794,7 +801,7 @@
+   lookup x e2 = Some a.
+ Proof.
+   do 6 intro. intros hlookup ? ?.
+-  rewrite <- hlookup. symmetry.
++  rewrite !lookup_nth in *. rewrite <- hlookup. symmetry.
+   eauto.
+ Qed.
+ 
+@@ -823,5 +830,4 @@
+   forall x o,
+   x <= k ->
+   agree (raw_insert x o e1) (raw_insert x o e2) (1 + k).
+-Proof.
+-Admitted.
++Proof. Admitted.

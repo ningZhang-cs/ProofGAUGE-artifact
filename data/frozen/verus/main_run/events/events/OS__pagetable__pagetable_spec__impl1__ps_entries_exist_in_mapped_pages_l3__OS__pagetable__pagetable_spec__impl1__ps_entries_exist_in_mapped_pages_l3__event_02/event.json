@@ -1,0 +1,16 @@
+{
+  "event_id": "OS__pagetable__pagetable_spec__impl1__ps_entries_exist_in_mapped_pages_l3__event_02",
+  "task": "OS__pagetable__pagetable_spec__impl1__ps_entries_exist_in_mapped_pages_l3",
+  "task_file": "OS__pagetable__pagetable_spec__impl1__ps_entries_exist_in_mapped_pages_l3.rs",
+  "title": "Construct virtual addresses from index fields",
+  "intent": "Correct virtual-address assembly to combine the index fields and provide an executable constructor with the same specification.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The constructor assembles all four fields; the L3 huge-page guarantee identifies the resulting 1 GiB mapping and its permissions.",
+  "affected_items": [
+    "spec_index2va",
+    "index2va",
+    "ps_entries_exist_in_mapped_pages_l3"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Address construction must preserve each page-table index when used by runtime code."
+}

@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Plump__Succ_incr__event_03",
+  "task_id": "zfc__Plump__Succ_incr",
+  "title": "Include every ordinal subset",
+  "intent": "Generalize successor introduction to ordinal subsets of arbitrary sets, including the full set when it is ordinal.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Every ordinal included in E belongs to Succ E, even when E itself is not ordinal.",
+  "changed_symbols": [
+    "Succ_incr"
+  ],
+  "difficulty": "small",
+  "why_realistic": "General introduction rules allow applications to use subsets of non-ordinal sets and cover the original self-inclusion case."
+}

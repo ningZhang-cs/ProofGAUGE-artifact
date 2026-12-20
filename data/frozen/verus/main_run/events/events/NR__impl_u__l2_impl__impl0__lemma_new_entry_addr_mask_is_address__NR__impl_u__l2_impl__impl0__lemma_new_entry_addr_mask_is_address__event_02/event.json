@@ -1,0 +1,15 @@
+{
+  "event_id": "NR__impl_u__l2_impl__impl0__lemma_new_entry_addr_mask_is_address__event_02",
+  "task": "NR__impl_u__l2_impl__impl0__lemma_new_entry_addr_mask_is_address",
+  "task_file": "NR__impl_u__l2_impl__impl0__lemma_new_entry_addr_mask_is_address.rs",
+  "title": "Support global entries in the constructor",
+  "intent": "Allow callers to request the global translation flag when constructing a present entry.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The constructor sets the global bit exactly when requested while preserving the physical address.",
+  "affected_items": [
+    "PDE::new_entry",
+    "PDE::lemma_new_entry_addr_mask_is_address"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An operating system may keep selected mappings cached across address-space switches."
+}

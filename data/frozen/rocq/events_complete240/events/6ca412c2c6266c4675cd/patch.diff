@@ -1,0 +1,50 @@
+--- base_task.v
++++ changed_task.v
+@@ -842,19 +842,19 @@
+ 
+ Section Subsume.
+ 
+-  Variable A : Type.
++  Context (A : Type).
+ 
+-  Variable sub : A -> A -> Prop.
++  Context (sub : A -> A -> Prop).
+ 
+-  Variable sub_reflexive:
++  Context (sub_reflexive :
+     forall a,
+-    sub a a.
++    sub a a).
+ 
+-  Variable sub_transitive:
++  Context (sub_transitive :
+     forall a1 a2 a3,
+     sub a1 a2 ->
+     sub a2 a3 ->
+-    sub a1 a3.
++    sub a1 a3).
+ 
+   (* Subsumption is first extended to options. *)
+ 
+@@ -1115,10 +1115,15 @@
+ 
+ (* Concatenation and insertion commute. *)
+ 
++(* A batch may explicitly reserve vacant environment slots. *)
++Fixpoint concat_slots A (e : env A) (slots : list (option A)) : env A :=
++  match slots with
++  | nil => e
++  | o :: slots => concat_slots (raw_insert 0 o e) slots
++  end.
++
+ Lemma insert_concat:
+-  forall (A : Type) n x nx (o : option A) e1 e2,
+-  length e2 = n ->
+-  n + x = nx ->
+-  raw_insert nx o (concat e1 e2) = concat (raw_insert x o e1) e2.
+-Proof.
+-Admitted.
++  forall (A : Type) x (o : option A) e1 slots,
++  raw_insert (length slots + x) o (concat_slots e1 slots) =
++  concat_slots (raw_insert x o e1) slots.
++Proof. Admitted.

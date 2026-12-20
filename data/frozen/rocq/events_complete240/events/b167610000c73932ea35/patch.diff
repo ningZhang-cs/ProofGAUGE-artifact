@@ -1,0 +1,19 @@
+--- base_task.v
++++ changed_task.v
+@@ -10,11 +10,11 @@
+ 
+ Set Asymmetric Patterns.
+ 
+-Inductive FiniteT : Type -> Prop :=
+-  | empty_finite: FiniteT False
+-  | add_finite: forall T:Type, FiniteT T -> FiniteT (option T)
+-  | bij_finite: forall (X Y:Type) (f:X->Y), FiniteT X ->
+-    invertible f -> FiniteT Y.
++Require Import List.
++Import ListNotations.
++
++Definition FiniteT (T : Type) : Prop :=
++  exists elements : list T, forall x : T, In x elements.
+ 
+ Lemma True_finite: FiniteT True.
+ Proof.

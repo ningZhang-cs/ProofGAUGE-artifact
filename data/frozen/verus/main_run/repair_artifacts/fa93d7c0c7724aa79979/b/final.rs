@@ -1,0 +1,22 @@
+use vstd::prelude::*;
+
+
+fn main() {}
+
+verus! {
+
+fn mul_ordering(x: u32, y: u32) -> (z: u64)
+    requires
+        0 < x && 1 < y,
+    ensures
+        z as nat == (x as nat) * (y as nat),
+        (x as nat) < z as nat,
+{
+    assert((x as nat) < (x as nat) * (y as nat)) by (nonlinear_arith)
+        requires x > 0, y > 1;
+    assert((x as nat) * (y as nat) <= u64::MAX) by (nonlinear_arith)
+        requires x <= u32::MAX, y <= u32::MAX;
+    (x as u64) * (y as u64)
+}
+
+}

@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -37,8 +37,11 @@
+ auto.
+ Qed.
+ 
++Definition balance_check (x y z : Z) : bool :=
++  Z.eqb (2 * z - (x + y * (y + z))) 0.
++
+ Theorem pols_test5 x y z :
+-  x + y * (y + z) = 2 * z ->
++  balance_check x y z = true <->
+   2 * x + y * (y + z) = (x + z) + z.
+ Proof.
+ Admitted.

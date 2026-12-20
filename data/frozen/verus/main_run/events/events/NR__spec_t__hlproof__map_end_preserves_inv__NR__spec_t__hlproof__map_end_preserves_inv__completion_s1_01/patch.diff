@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -231,6 +231,8 @@
+         s1.thread_state.contains_key(lbl->MapEnd_thread_id),
+     ensures
+         s2.sound ==> inv(c, s2),
++        s2.thread_state[lbl->MapEnd_thread_id] is Idle,
++        !s2.thread_state.values().contains(s1.thread_state[lbl->MapEnd_thread_id]),
+ {
+ 
+ }

@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -273,8 +273,6 @@
+ Qed.
+ 
+ Theorem in_list_prod_inv:
+- forall (A B : Set) a l1 l2,
+- In a (list_prod l1 l2) ->
+-  (exists b : A , exists c : B , a = (b, c) /\ (In b l1 /\ In c l2)  ).
+-Proof.
+-Admitted.
++ forall (A B : Set) (a : A) (b : B) l1 l2,
++ In (a, b) (list_prod l1 l2) <-> In a l1 /\ In b l2.
++Proof. Admitted.

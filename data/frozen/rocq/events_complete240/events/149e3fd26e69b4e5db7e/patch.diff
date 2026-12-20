@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -238,6 +238,6 @@
+ 
+ Theorem ulist_list_prod:
+   forall (A : Set) (l1 l2 : list A),
+-    ulist l1 -> ulist l2 ->  ulist (list_prod l1 l2).
+-Proof.
+-Admitted.
++    ulist l1 -> ulist l2 ->
++    ulist (list_prod l1 l2) /\ length (list_prod l1 l2) = length l1 * length l2.
++Proof. Admitted.

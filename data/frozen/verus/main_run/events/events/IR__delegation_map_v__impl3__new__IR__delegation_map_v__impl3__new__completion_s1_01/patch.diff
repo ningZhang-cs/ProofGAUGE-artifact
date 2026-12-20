@@ -1,0 +1,25 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -82,15 +82,18 @@
+         &&& self.map_valid()
+     }
+ 
+-    fn new() -> (s: Self)
++    fn new(key: K, val: ID) -> (s: Self)
+         ensures
+             s.valid(),
+-            s@ == Map::<K, ID>::empty(),
++            s@ == Map::<K, ID>::empty().insert(key, val),
+     {
+-        let keys = StrictlyOrderedVec::new();
++        let mut keys = StrictlyOrderedVec::new();
++        keys.v.push(key);
++        let mut vals = Vec::new();
++        vals.push(val);
+         let ghost m_ghost: Map<K, ID> = arbitrary(); // TODO - replace with correct value
+         let m = Ghost(m_ghost);
+-        let ret = StrictlyOrderedMap { keys, vals: Vec::new(), m };
++        let ret = StrictlyOrderedMap { keys, vals, m };
+         ret
+     }
+ }

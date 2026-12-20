@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -274,6 +274,7 @@
+ Definition realizeState (f : rNat -> bool) (S : State) : Prop :=
+   forall i j : rZ, In (i, j) S -> rZEval f i = rZEval f j.
+ 
+-Theorem realizeStateNil : forall f : rNat -> bool, realizeState f nil.
++Theorem realizeStateNil : forall (f : rNat -> bool) (S : State),
++  realizeState f nil /\ (realizeState f (nil ++ S) <-> realizeState f S).
+ Proof.
+ Admitted.

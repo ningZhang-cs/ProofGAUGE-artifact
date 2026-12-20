@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -113,7 +113,7 @@
+         requires
+             self.requires(),
+         ensures
+-            self.spec_parse_helper(s, n) matches Some((m, _)) ==> 0 <= m <= s.len(),
++            self.spec_parse_helper(s, n) matches Some((m, vs)) ==> 0 <= m <= s.len() && vs.len() == n,
+     {
+     }
+ 

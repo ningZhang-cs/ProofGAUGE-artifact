@@ -1,0 +1,16 @@
+{
+  "event_id": "OS__process_manager__spec_proof__impl2__endpoint_inv__completion_s2_01",
+  "task": "OS__process_manager__spec_proof__impl2__endpoint_inv",
+  "task_file": "OS__process_manager__spec_proof__impl2__endpoint_inv.rs",
+  "title": "Represent endpoint queue invariants by position",
+  "intent": "Refactor endpoint queue well-formedness around an encapsulated, position-indexed predicate. Expose in endpoint_inv that every queued thread points back to its containing endpoint.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "For every valid queue position, the thread exists, is blocked, and records that endpoint as its blocking endpoint; queue and container guarantees remain available.",
+  "affected_items": [
+    "ProcessManager::endpoints_queue_wf",
+    "ProcessManager::endpoint_queue_entries_wf",
+    "ProcessManager::endpoint_inv"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Position-indexed queue facts match indexed queue traversal, and an opaque predicate encapsulates the representation while providing clients the back-pointer guarantee they need."
+}

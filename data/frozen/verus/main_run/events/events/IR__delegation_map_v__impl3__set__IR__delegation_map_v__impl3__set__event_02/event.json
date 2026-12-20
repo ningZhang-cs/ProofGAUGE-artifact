@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__delegation_map_v__impl3__set__event_02",
+  "task": "IR__delegation_map_v__impl3__set",
+  "task_file": "IR__delegation_map_v__impl3__set.rs",
+  "title": "Report whether a key was inserted",
+  "intent": "Return a flag indicating whether set inserted a new key.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The map is updated as before and the return value is true exactly when the key was absent.",
+  "affected_items": [
+    "StrictlyOrderedMap::set"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers need to track newly allocated entries without doing another lookup."
+}

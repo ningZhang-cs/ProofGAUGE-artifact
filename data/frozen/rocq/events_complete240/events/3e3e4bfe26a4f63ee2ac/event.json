@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__zfc__IN_Paire_left__event_02",
+  "task_id": "zfc__zfc__IN_Paire_left",
+  "title": "Support optional insertion into a pair",
+  "intent": "Add a boolean-controlled pair constructor that inserts the left component only when enabled, and specify membership of that component.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The left component belongs exactly when insertion is enabled or it is extensionally equal to the retained component.",
+  "changed_symbols": [
+    "Paire_optional",
+    "IN_Paire_left"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A configurable insertion operation can avoid adding an optional element while retaining a precise membership contract."
+}

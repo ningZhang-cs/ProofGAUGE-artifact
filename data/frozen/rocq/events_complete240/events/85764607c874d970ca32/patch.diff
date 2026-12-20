@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -59,7 +59,7 @@
+ Lemma orS (b1 b2 : bool) : b1 || b2 -> {b1} + {b2}.
+ Proof. by case: b1 => /= [_|H]; [left|right]. Qed.
+ 
+-Lemma forall_consT {T : eqType} {a : T} {s} {P : T -> Type} :
+-  (forall b, b \in a :: s -> P b) <-T-> (P a * (forall b, b \in s -> P b)).
+-Proof.
+-Admitted.
++Lemma forall_consT {T : eqType} {s1 s2 : seq T} {P : T -> Type} :
++  (forall b, b \in s1 ++ s2 -> P b) <-T->
++  ((forall b, b \in s1 -> P b) * (forall b, b \in s2 -> P b)).
++Proof. Admitted.

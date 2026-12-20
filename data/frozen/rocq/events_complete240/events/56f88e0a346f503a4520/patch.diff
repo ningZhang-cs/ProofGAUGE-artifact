@@ -1,0 +1,38 @@
+--- base_task.v
++++ changed_task.v
+@@ -163,8 +163,34 @@
+ 
+ (** ** Total correctness proof of [gcd] *)
+ 
+-Lemma gcd_total_proof:
++Definition gcd_nonnegative :=
++  Iif (EQ VX (const 0%Z)) (Iset VX VY)
++    (Iif (EQ VY (const 0%Z)) Iskip gcd).
++
++Lemma gcd_positive_total:
+  forall x0 y0, (fun e => (VX e)=x0 /\ (VY e)=y0 /\ x0 > 0 /\ y0 > 0)
+   |= gcd  [= fun e => (Zis_gcd x0 y0 (VX e)) =].
+ Proof.
++ intros x0 y0. apply THL.soundness. simpl.
++ intros e [Hx [Hy [Hxp Hyp]]].
++ exists (fun s => (0 < fst s)%Z /\ (0 < snd s)%Z /\
++   forall d, Zis_gcd (fst s) (snd s) d -> Zis_gcd x0 y0 d).
++ exists (ltof _ (fun s : Env => Z.to_nat (fst s + snd s))).
++ split; [apply well_founded_ltof|].
++ split.
++
++ - simpl. split; [lia|]. split; [lia|]. intros d H; now rewrite <- Hx, <- Hy.
++ - split.
++  + intros [a b] [Ha [Hb Hg]] Hneq. simpl in *. apply Zneq_bool_false in Hneq. subst b. apply Hg. auto with zarith.
++  + split.
++   * intros [a b] [Ha [Hb Hg]] Hneq. simpl in *. apply Zneq_bool_true in Hneq. split; intros Hle; simpl.
++     -- apply Zle_bool_imp_le in Hle. split; [lia|]. split; [lia|]. intros d Hd. apply Hg. apply Zgcd_minus; exact Hd.
++     -- apply Z.leb_gt in Hle. split; [lia|]. split; [lia|]. intros d Hd. apply Hg. apply Zis_gcd_sym. apply Zgcd_minus. apply Zis_gcd_sym. exact Hd.
++   * intros [a b] [Ha [Hb Hg]] Hneq. simpl in *. apply Zneq_bool_true in Hneq. split; intros Hle; simpl; unfold ltof; simpl; apply Z2Nat.inj_lt; try lia.
++Qed.
++
++Lemma gcd_total_proof:
++ forall x0 y0, (fun e => VX e = x0 /\ VY e = y0 /\ x0 >= 0 /\ y0 >= 0)
++  |= gcd_nonnegative [= fun e => Zis_gcd x0 y0 (VX e) =].
++Proof.
+ Admitted.

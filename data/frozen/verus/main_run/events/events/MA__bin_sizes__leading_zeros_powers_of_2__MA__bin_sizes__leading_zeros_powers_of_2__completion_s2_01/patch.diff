@@ -1,0 +1,44 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -23,31 +23,31 @@
+ -----
+ */
+ 
+-pub open spec fn pow2(i: int) -> nat
++pub open spec fn pow2(i: nat) -> nat
+     decreases i
+ {
+-    if i <= 0 {
++    if i == 0 {
+         1
+     } else {
+-        pow2(i - 1) * 2
++        pow2((i - 1) as nat) * 2
+     }
+ }
+ 
+ #[verifier::external_body]
+ proof fn pow2_properties()
+     ensures
+-        forall |e:int| pow2(e) > 0,
+-        forall |e:int| e > 0 ==> #[trigger] pow2(e) / 2 == pow2(e - 1),
+-        forall |e1, e2| 0 <= e1 < e2 ==> pow2(e1) < pow2(e2),
+-        forall |e1, e2| 0 <= e1 && 0 <= e2 ==> pow2(e1) * pow2(e2) == #[trigger] pow2(e1 + e2),
+-        forall |e1, e2| 0 <= e1 <= e2 ==> pow2(e2) / pow2(e1) == #[trigger] pow2(e2 - e1),
++        forall |e:nat| pow2(e) > 0,
++        forall |e:nat| e > 0 ==> #[trigger] pow2(e) / 2 == pow2((e - 1) as nat),
++        forall |e1:nat, e2:nat| e1 < e2 ==> pow2(e1) < pow2(e2),
++        forall |e1:nat, e2:nat| pow2(e1) * pow2(e2) == #[trigger] pow2((e1 + e2) as nat),
++        forall |e1:nat, e2:nat| e1 <= e2 ==> pow2(e2) / pow2(e1) == #[trigger] pow2((e2 - e1) as nat),
+ 	{
+ 		unimplemented!()
+ 	}
+ 
+-proof fn leading_zeros_powers_of_2(i: u64, exp: nat)
++proof fn leading_zeros_powers_of_2(i: u64, exp: u32)
+     requires
+-        i == pow2(exp as int),
++        i == pow2(exp as nat),
+         exp < 64
+     ensures
+         u64_leading_zeros(i) == 64 - exp - 1,

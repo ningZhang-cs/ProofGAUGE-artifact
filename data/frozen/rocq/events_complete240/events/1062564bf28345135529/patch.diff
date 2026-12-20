@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -440,7 +440,9 @@
+   by rewrite /k rot_i -cat_cons arc1 index_cat (negbTE yNarc1) /= ?eqxx ?addn0.
+ Qed.
+ 
++Definition guarded_next (T : eqType) (s : seq T) (x : T) : T :=
++  if x \in s then next s x else x.
++
+ Lemma next_iter (T : eqType) (x y : T) (s : seq T) :
+-  uniq s -> x \in s -> y \in s -> exists n, iter n (next s) x == y.
+-Proof.
+-Admitted.
++  uniq s -> x \in s -> y \in s -> exists n, iter n (guarded_next s) x == y.
++Proof. Admitted.

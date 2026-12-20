@@ -1,0 +1,57 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -64,6 +64,15 @@
+     ($n:expr) => { if $n == 0 { 0 } else { UInt::MAX >> (((8 * uint_size!()) - $n) as usize) } }
+ }
+ 
++// 0xff is reserved as an out-of-band marker in this encoding.
++pub open spec fn is_reserved_marker_spec(byte: u8) -> bool { byte == 0xff }
++
++pub fn is_reserved_marker(byte: u8) -> (reserved: bool)
++    ensures reserved == is_reserved_marker_spec(byte),
++{
++    byte == 0xff
++}
++
+ impl SpecCombinator for UnsignedLEB128 {
+     type Type = UInt;
+ 
+@@ -72,7 +81,7 @@
+     {
+         let v = take_low_7_bits!(s.first());
+ 
+-        if s.len() != 0 {
++        if s.len() != 0 && !is_reserved_marker_spec(s.first()) {
+             if is_high_8_bit_set!(s.first()) {
+                 match self.spec_parse(s.drop_first()) {
+                     Some(
+@@ -97,6 +106,21 @@
+ }
+ 
+ 
++// Decode a complete one-byte value, rejecting reserved and continuation bytes.
++pub fn parse_terminal_byte(byte: u8) -> (result: Option<UInt>)
++    ensures
++        match result {
++            Some(value) => UnsignedLEB128.spec_parse(seq![byte]) == Some((1int, value)),
++            None => UnsignedLEB128.spec_parse(seq![byte]).is_none(),
++        },
++{
++    if is_reserved_marker(byte) || byte >= 0x80 {
++        None
++    } else {
++        Some((byte & 0x7f) as UInt)
++    }
++}
++
+ impl UnsignedLEB128 {
+ 
+     proof fn lemma_spec_parse_low_7_bits(&self, s: Seq<u8>)
+@@ -107,6 +131,7 @@
+                 let s0 = s[0];
+                 take_low_7_bits!(x) == take_low_7_bits!(s0)
+             },
++            self.spec_parse(s).is_some() ==> !is_reserved_marker_spec(s[0]),
+     {
+     }
+ 

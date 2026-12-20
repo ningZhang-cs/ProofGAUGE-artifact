@@ -1,0 +1,14 @@
+{
+  "event_id": "buchberger__theories__Bar__subRelGRBar__event_02",
+  "task_id": "buchberger__theories__Bar__subRelGRBar",
+  "title": "Include a seed in translated histories",
+  "intent": "Change history translation to add an initial target observation before the mapped source history.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The seeded translation preserves the bar property for every seed.",
+  "changed_symbols": [
+    "seededMap",
+    "subRelGRBar"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A consumer can start a translated history with an initial observation supplied by its environment."
+}

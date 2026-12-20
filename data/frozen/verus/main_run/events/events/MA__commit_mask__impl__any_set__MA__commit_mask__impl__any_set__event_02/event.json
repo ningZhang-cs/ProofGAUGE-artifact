@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__impl__any_set__event_02",
+  "task": "MA__commit_mask__impl__any_set",
+  "task_file": "MA__commit_mask__impl__any_set.rs",
+  "title": "Scan high words first",
+  "intent": "Search the mask from the highest word down so overlap detection favors recently allocated high indices.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The query visits words in descending order and still reports whether the masks overlap.",
+  "affected_items": [
+    "CommitMask::any_set"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Allocation policies can cluster recent commits at high indices, making reverse search an appropriate performance change."
+}

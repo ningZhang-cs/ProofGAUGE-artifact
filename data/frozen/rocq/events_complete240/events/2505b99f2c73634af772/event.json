@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Sets__INC_tran__event_03",
+  "task_id": "zfc__Sets__INC_tran",
+  "title": "Support empty inclusion chains",
+  "intent": "Generalize transitivity to a list of intermediate sets, including the zero-step chain.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "An empty chain gives reflexivity, and any finite chain of inclusion steps gives inclusion of its endpoints.",
+  "changed_symbols": [
+    "INC_chain",
+    "INC_tran"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "APIs that process dependency paths need to handle zero or many inclusion steps."
+}

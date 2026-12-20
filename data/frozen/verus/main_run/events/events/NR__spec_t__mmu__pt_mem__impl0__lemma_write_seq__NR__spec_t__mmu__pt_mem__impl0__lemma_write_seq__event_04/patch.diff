@@ -1,0 +1,29 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -10,6 +10,11 @@
+     pub pml4: usize,
+ }
+ 
++pub struct PTWrite {
++    pub addr: usize,
++    pub value: usize,
++}
++
+ impl PTMem {
+ 
+     pub open spec fn write(self, addr: usize, value: usize) -> PTMem {
+@@ -19,11 +24,11 @@
+         }
+     }
+ 
+-    pub open spec fn write_seq(self, writes: Seq<(usize, usize)>) -> Self {
+-        writes.fold_left(self, |acc: PTMem, wr: (_, _)| acc.write(wr.0, wr.1))
++    pub open spec fn write_seq(self, writes: Seq<PTWrite>) -> Self {
++        writes.fold_left(self, |acc: PTMem, wr: PTWrite| acc.write(wr.addr, wr.value))
+     }
+ 
+-    pub proof fn lemma_write_seq(self, writes: Seq<(usize, usize)>)
++    pub proof fn lemma_write_seq(self, writes: Seq<PTWrite>)
+         ensures #![trigger self.write_seq(writes)]
+             self.write_seq(writes).pml4 == self.pml4,
+             self.mem.dom().subset_of(self.write_seq(writes).mem.dom()),

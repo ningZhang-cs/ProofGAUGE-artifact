@@ -1,0 +1,46 @@
+--- base_task.v
++++ changed_task.v
+@@ -133,25 +133,30 @@
+  [ idtac | Elimc H'2; intros H'2 ]; auto with stalmarck.
+ Qed.
+ 
+-(** Check if a variable is in a list of triplets*)
+-Fixpoint inTriplets (v : rZ) (l : list triplet) {struct l} : Prop :=
+-  match l with
+-  | nil => eqRz v (rZPlus zero)
+-  | t :: q => inTriplet v t \/ inTriplets v q
+-  end.
++(** Membership is represented by a list occurrence or the reserved variable. *)
++Definition inTriplets (v : rZ) (l : list triplet) : Prop :=
++  Exists (inTriplet v) l \/ eqRz v (rZPlus zero).
+ 
+ Definition inTripletsDec :
+   forall (a : rZ) (L : list triplet), {inTriplets a L} + {~ inTriplets a L}.
+-intros a L; elim L; simpl in |- *; auto with stalmarck.
+-unfold eqRz in |- *; apply rNatDec; auto with stalmarck.
+-intros a0 l H'; case H'; auto with stalmarck.
+-case (inTripletDec a a0); auto with stalmarck.
+-intros H'0 H'1; right; red in |- *; intros H'2; elim H'2; auto with stalmarck.
+-Qed.
++Proof.
++intros a L; unfold inTriplets.
++destruct (rNatDec (valRz a) zero) as [Hz | Hz].
++- left; right; exact Hz.
++- assert (Hdec : {Exists (inTriplet a) L} + {~ Exists (inTriplet a) L}).
++  { induction L as [|t L IH].
++    - right; intro H; inversion H.
++    - destruct (inTripletDec a t) as [Ht | Ht].
++      + left; constructor; exact Ht.
++      + destruct IH as [HL | HL].
++        * left; apply Exists_cons_tl; exact HL.
++        * right; intro H; inversion H; contradiction. }
++  destruct Hdec as [H | H]; [left; auto | right; unfold eqRz; simpl; intuition].
++Defined.
+ 
+ Theorem inTripletsTrue : forall L : list triplet, inTriplets rZTrue L.
+ Proof.
+-intros L; elim L; simpl in |- *; auto with stalmarck.
++intros L; unfold inTriplets; right; reflexivity.
+ Qed.
+ 
+ Theorem inTripletsFalse : forall L : list triplet, inTriplets rZFalse L.

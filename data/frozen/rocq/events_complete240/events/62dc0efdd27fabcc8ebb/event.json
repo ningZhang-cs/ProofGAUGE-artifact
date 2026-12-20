@@ -1,0 +1,13 @@
+{
+  "event_id": "sudoku__theories__Div__mod_small__event_01",
+  "task_id": "sudoku__theories__Div__mod_small",
+  "title": "Strengthen the small-dividend contract",
+  "intent": "Expose both parts of division when the dividend is below the divisor.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The quotient is zero and the remainder is the original dividend.",
+  "changed_symbols": [
+    "mod_small"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers often need the quotient and remainder together when checking a bounded index."
+}

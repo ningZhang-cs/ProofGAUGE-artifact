@@ -1,0 +1,21 @@
+--- base_task.v
++++ changed_task.v
+@@ -19,7 +19,7 @@
+                                          Laurent.Thery@inria.fr (2002)
+   *********************************************************************)
+ 
+-From Coq Require Import Arith ArithRing Peano_dec Wf_nat.
++From Coq Require Import Arith ArithRing Peano_dec Wf_nat Lia.
+ From Coq Require Export Euclid.
+ From Bertrand Require Export Misc Power.
+ 
+@@ -217,6 +217,6 @@
+ Qed.
+ 
+ Lemma divides_plus2 :
+- forall a b c : nat, divides a b -> divides a (b + c) -> divides a c.
+-Proof.
+-Admitted.
++ forall a b c : nat, divides a b ->
++ (divides a (b + c) <-> divides a c).
++Proof. Admitted.

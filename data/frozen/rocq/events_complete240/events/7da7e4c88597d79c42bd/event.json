@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__state__realizeStateNil__event_04",
+  "task_id": "stalmarck__theories__Algorithm__state__realizeStateNil",
+  "title": "Represent realization with Forall",
+  "intent": "Express realization as a list-wide Forall predicate over equation pairs and adapt the empty-state theorem.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The empty list satisfies the new list-wide realization predicate for every valuation.",
+  "changed_symbols": [
+    "realizeState",
+    "realizeStateNil"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Using the standard Forall predicate makes structural list reasoning and library lemmas available to callers."
+}

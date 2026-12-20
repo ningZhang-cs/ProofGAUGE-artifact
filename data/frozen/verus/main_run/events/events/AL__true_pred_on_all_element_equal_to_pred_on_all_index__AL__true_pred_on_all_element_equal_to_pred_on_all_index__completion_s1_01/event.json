@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__true_pred_on_all_element_equal_to_pred_on_all_index__completion_s1_01",
+  "task": "AL__true_pred_on_all_element_equal_to_pred_on_all_index",
+  "task_file": "AL__true_pred_on_all_element_equal_to_pred_on_all_index.rs",
+  "title": "Expose existential element and index equivalence",
+  "intent": "Extend the sequence predicate theorem to support existence queries as well as universal queries. Keep the existing universal guarantee.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A predicate holds for some contained element exactly when it holds at some valid sequence index; the existing universal equivalence also holds.",
+  "affected_items": [
+    "true_pred_on_all_element_equal_to_pred_on_all_index"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need both all-match and any-match formulations when translating between element-based and indexed sequence specifications."
+}

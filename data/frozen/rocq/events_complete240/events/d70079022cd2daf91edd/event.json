@@ -1,0 +1,15 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qhomographic_sign_properties__sg_neg_1__event_03",
+  "task_id": "qarith_stern_brocot__theories__Qhomographic_sign_properties__sg_neg_1",
+  "title": "Support absent input with a negative sentinel",
+  "intent": "Accept an absent positive-rational input and return a fixed negative sentinel with nonzero coefficient sums. Extend the negative-result guarantee to both present and absent inputs.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Every negative result, including the absent-input sentinel, has coefficient sums with opposite strict signs.",
+  "changed_symbols": [
+    "optional_sign_precondition",
+    "Qhomographic_sign_optional",
+    "sg_neg_1"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A caller processing optional inputs needs an explicit, safe sentinel with a documented sign invariant."
+}

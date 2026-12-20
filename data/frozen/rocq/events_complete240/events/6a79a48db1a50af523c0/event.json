@@ -1,0 +1,14 @@
+{
+  "event_id": "reglang__theories__wmso__satNNPP__event_04",
+  "task_id": "reglang__theories__wmso__satNNPP",
+  "title": "Return decidable satisfaction as a Boolean",
+  "intent": "Expose a Boolean satisfaction result based on the existing decision procedure and update stability to return this representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Double-negated satisfaction entails that the Boolean satisfaction result is true.",
+  "changed_symbols": [
+    "satb",
+    "satNNPP"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Computable Boolean results are useful at interfaces that consume executable checks."
+}

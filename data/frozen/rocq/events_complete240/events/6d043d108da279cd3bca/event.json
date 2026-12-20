@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__Divides__divides_plus2__event_03",
+  "task_id": "bertrand__theories__Divides__divides_plus2",
+  "title": "Expose the zero-divisor boundary",
+  "intent": "Retain cancellation and additionally specify the forced values when the divisor is zero.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The second addend is divisible, and a zero divisor forces both addends to be zero.",
+  "changed_symbols": [
+    "divides_plus2"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients handling zero divisors need explicit constraints without imposing positivity."
+}

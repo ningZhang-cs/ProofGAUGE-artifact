@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__size_of_bin_bounds__event_01",
+  "task": "MA__bin_sizes__size_of_bin_bounds",
+  "task_file": "MA__bin_sizes__size_of_bin_bounds.rs",
+  "title": "Expose alignment and maximum bin size",
+  "intent": "Strengthen the bin-size bounds contract to expose pointer-size alignment and the finite sentinel maximum.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every valid bin size is pointer-aligned and at most 4,194,312 bytes as well as at least one pointer.",
+  "affected_items": [
+    "size_of_bin_bounds"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients calculating storage and overflow limits need these existing bin-table guarantees."
+}

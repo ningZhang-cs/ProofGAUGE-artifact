@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -39,6 +39,11 @@
+   * rewrite Hj Hj2. apply/eqP. apply/ord_inj. by rewrite lift0.
+ Qed.
+ 
+-Lemma ord2P0 n : ord2P (@ord0 n.+1) = Ord20 (eqxx _).
+-Proof.
+-Admitted.
++Lemma ord2P0 n (m : 'I_n.+2) :
++  m == ord0 ->
++  match ord2P m with
++  | Ord20 _ => true
++  | Ord2M _ => false
++  | Ord2C _ _ => false
++  end.
++Proof. Admitted.

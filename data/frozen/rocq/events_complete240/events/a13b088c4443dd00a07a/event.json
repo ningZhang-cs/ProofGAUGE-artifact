@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__ZAux__Zopp_lt__event_04",
+  "task_id": "poltac__ZAux__Zopp_lt",
+  "title": "Use integer comparison results for order reversal",
+  "intent": "Represent strict order through the three-way integer comparison result and state negation reversal in that representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Comparing the negated operands yields Lt exactly when comparing the original operands in the same order yields Gt.",
+  "changed_symbols": [
+    "Zopp_lt"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Comparison-based algorithms consume Lt and Gt results directly instead of propositional inequalities."
+}

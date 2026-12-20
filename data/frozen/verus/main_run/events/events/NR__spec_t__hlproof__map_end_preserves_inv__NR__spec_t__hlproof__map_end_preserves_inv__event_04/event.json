@@ -1,0 +1,16 @@
+{
+  "event_id": "NR__spec_t__hlproof__map_end_preserves_inv__event_04",
+  "task": "NR__spec_t__hlproof__map_end_preserves_inv",
+  "task_file": "NR__spec_t__hlproof__map_end_preserves_inv.rs",
+  "title": "Represent in-flight virtual ranges explicitly",
+  "intent": "Store the virtual region of an in-flight mapping explicitly and require its length to match the physical frame at completion.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Map completion uses the virtual region base and accepts only in-flight regions whose size matches the frame.",
+  "affected_items": [
+    "ThreadState",
+    "step_MapEnd",
+    "map_end_preserves_inv"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Representing both ends as regions makes mapping extents explicit and enforces consistent lengths."
+}

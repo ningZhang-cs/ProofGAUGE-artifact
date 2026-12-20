@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__PowerDiv__div_dirac_power_div__event_01",
+  "task_id": "bertrand__theories__PowerDiv__div_dirac_power_div",
+  "title": "Expose the valuation cutoff",
+  "intent": "Replace the indirect non-divisibility premise with an explicit bound on the valuation.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The Dirac sum equals the valuation when the supplied prefix covers it.",
+  "changed_symbols": [
+    "div_dirac_power_div"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients that already track a valuation can supply a direct coverage bound."
+}

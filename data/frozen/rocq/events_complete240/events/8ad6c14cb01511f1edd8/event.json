@@ -1,0 +1,13 @@
+{
+  "event_id": "hoare_tut__exgcd__Zgcd_minus__event_01",
+  "task_id": "hoare_tut__exgcd__Zgcd_minus",
+  "title": "Make subtraction preservation bidirectional",
+  "intent": "Expose both directions of gcd preservation across a subtraction step, so callers can move the invariant between pre- and post-state.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For any integers a, b and d, d is a gcd of a and b-a exactly when it is a gcd of a and b.",
+  "changed_symbols": [
+    "Zgcd_minus"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need both directions of an invariant when proving loop transformations."
+}

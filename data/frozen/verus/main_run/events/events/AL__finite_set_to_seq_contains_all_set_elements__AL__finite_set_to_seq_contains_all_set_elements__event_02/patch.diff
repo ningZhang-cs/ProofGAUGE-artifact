@@ -1,0 +1,31 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -16,10 +16,25 @@
+     ensures s.contains(e),
+ { unimplemented!() }
+ 
+-pub proof fn finite_set_to_seq_contains_all_set_elements<A>(s: Set<A>)
+-    requires s.finite(),
+-    ensures forall |e: A| #[trigger] s.contains(e) <==> #[trigger] s.to_seq().contains(e)
++pub fn finite_set_to_seq_contains_all_set_elements(
++    s: Ghost<Set<u64>>, values: &Vec<u64>, needle: u64,
++) -> (found: bool)
++    requires s@.finite(), values@ == s@.to_seq(),
++    ensures found <==> s@.contains(needle),
+ {
++    let mut i: usize = 0;
++    while i < values.len()
++        invariant
++            i <= values.len(),
++            forall |j: int| 0 <= j < i ==> values@[j] != needle,
++        decreases values.len() - i,
++    {
++        if values[i] == needle {
++            return true;
++        }
++        i = i + 1;
++    }
++    false
+ }
+ 
+ }

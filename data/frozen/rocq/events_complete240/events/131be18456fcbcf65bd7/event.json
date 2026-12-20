@@ -1,0 +1,15 @@
+{
+  "event_id": "ext_lib__theories__Data__Prop__impl_iff__event_04",
+  "task_id": "ext_lib__theories__Data__Prop__impl_iff",
+  "title": "Represent implications as guarded rules",
+  "intent": "Package implications as guarded rule records so rule-processing clients can attach an explicit interface to a proof of implication.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Inhabitation of a guarded rule is preserved when its guard and result are transported across the stated equivalences.",
+  "changed_symbols": [
+    "guarded_rule",
+    "apply_guarded_rule",
+    "impl_iff"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A rule engine can expose implication through a named record instead of passing raw functions."
+}

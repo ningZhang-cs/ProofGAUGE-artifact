@@ -1,0 +1,21 @@
+--- base_task.v
++++ changed_task.v
+@@ -184,9 +184,13 @@
+ rewrite Nat.add_sub; auto; rewrite Nat.sub_diag; auto.
+ Qed.
+ 
+-(** gcd as a function *) 
+-Definition gcd (a b : nat) := proj1_sig (gcd_ex a b).
+- 
++(** gcd as a function, with direct zero-input paths *)
++Definition gcd (a b : nat) :=
++  match a, b with
++  | 0, _ => b
++  | _, 0 => a
++  | S _, S _ => proj1_sig (gcd_ex a b)
++  end.
++
+ Lemma gcd_correct : forall a b : nat, gcd_spec a b (gcd a b).
+-Proof.
+-Admitted.
++Proof. Admitted.

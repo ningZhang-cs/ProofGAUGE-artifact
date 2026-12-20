@@ -1,0 +1,10 @@
+--- base_task.v
++++ changed_task.v
+@@ -151,6 +151,6 @@
+ Qed.
+ 
+ 
+-Lemma IN_Ord_Ord : forall E E' : Ens, Ord E -> IN E' E -> Ord E'.
++Lemma IN_Ord_Ord : forall E E' : Ens, Ord E -> IN E' E -> Ord E' /\ (forall X : Ens, IN X E' -> Ord X).
+ Proof.
+ Admitted.

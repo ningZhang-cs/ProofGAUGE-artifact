@@ -1,0 +1,17 @@
+{
+  "event_id": "AL__or_leads_to_combine__event_02",
+  "task": "AL__or_leads_to_combine",
+  "task_file": "AL__or_leads_to_combine.rs",
+  "title": "Support exclusive choice evaluation",
+  "intent": "Provide an executable exclusive-choice evaluator and guarantee progress when exactly one alternative holds.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Provide an executable exclusive-choice evaluator and guarantee progress when exactly one alternative holds.",
+  "affected_items": [
+    "evaluate_exclusive_choice",
+    "exclusive_choice",
+    "exclusive",
+    "or_leads_to_combine"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Systems commonly filter ambiguous inputs while retaining progress guarantees for a single selected branch."
+}

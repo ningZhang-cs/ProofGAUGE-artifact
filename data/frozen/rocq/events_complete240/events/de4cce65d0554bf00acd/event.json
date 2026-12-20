@@ -1,0 +1,13 @@
+{
+  "event_id": "sudoku__theories__Div__mod_small__event_03",
+  "task_id": "sudoku__theories__Div__mod_small",
+  "title": "Include the divisor boundary",
+  "intent": "Extend the small-remainder theorem to include a dividend equal to the divisor.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For n at most m with positive m, the remainder is zero at equality and n otherwise.",
+  "changed_symbols": [
+    "mod_small"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers handling closed intervals need the endpoint to be specified explicitly."
+}

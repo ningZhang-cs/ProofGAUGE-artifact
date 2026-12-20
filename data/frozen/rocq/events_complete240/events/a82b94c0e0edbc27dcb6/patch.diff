@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -99,6 +99,9 @@
+ intros a1; elim (e1 a1); intros a2 H2; exists a2; auto.
+ Qed.
+ 
+-Theorem EQ_INC : forall E E' : Ens, EQ E E' -> INC E E'.
++Definition IsEmpty (E : Ens) : Prop := forall x : Ens, ~ IN x E.
++
++Theorem EQ_INC : forall E E' : Ens,
++  EQ E E' \/ IsEmpty E -> INC E E'.
+ Proof.
+ Admitted.

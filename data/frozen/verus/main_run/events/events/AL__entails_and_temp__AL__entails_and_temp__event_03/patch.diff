@@ -1,0 +1,32 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -30,6 +30,14 @@
+         TempPred::new(|ex: Execution<T>| self.satisfied_by(ex) && other.satisfied_by(ex))
+     }
+ 
++    // An absent optional predicate imposes no extra constraint.
++    pub open spec fn and_optional(self, other: Option<Self>) -> Self {
++        match other {
++            Some(q) => self.and(q),
++            None => self,
++        }
++    }
++
+     pub open spec fn implies(self, other: Self) -> Self {
+         TempPred::new(|ex: Execution<T>| self.satisfied_by(ex) ==> other.satisfied_by(ex))
+     }
+@@ -57,11 +65,11 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn entails_and_temp<T>(spec: TempPred<T>, p: TempPred<T>, q: TempPred<T>)
++pub proof fn entails_and_temp<T>(spec: TempPred<T>, p: TempPred<T>, q: Option<TempPred<T>>)
+     requires
+         spec.entails(p),
+-        spec.entails(q),
+-    ensures spec.entails(p.and(q)),
++        match q { Some(predicate) => spec.entails(predicate), None => true },
++    ensures spec.entails(p.and_optional(q)),
+ {
+ }
+ 

@@ -1,0 +1,13 @@
+{
+  "event_id": "reglang__theories__misc__size_induction__event_03",
+  "task_id": "reglang__theories__misc__size_induction",
+  "title": "Support an explicit small-size base region",
+  "intent": "Allow callers to provide base cases up to an inclusive size threshold and use the induction step only above that threshold.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The theorem covers all sizes, including zero and the threshold itself, using the supplied base proof for each size at or below the threshold.",
+  "changed_symbols": [
+    "size_induction"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Algorithms commonly have specialized behavior for small inputs, so a threshold-based induction principle matches their structure."
+}

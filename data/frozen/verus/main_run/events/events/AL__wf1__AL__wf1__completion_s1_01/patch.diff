@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -162,7 +162,7 @@
+         forall |s: T| #[trigger] p(s) ==> enabled(forward)(s),
+         spec.entails(always(lift_action(next))),
+         spec.entails(weak_fairness(forward)),
+-    ensures spec.entails(lift_state(p).leads_to(lift_state(q))),
++    ensures spec.entails(lift_state(p).or(lift_state(q)).leads_to(lift_state(q))),
+ {
+ }
+ 

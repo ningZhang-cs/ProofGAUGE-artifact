@@ -1,0 +1,16 @@
+{
+  "event_id": "IR__verus_extra__map_set_finite_auto__event_02",
+  "task": "IR__verus_extra__map_set_finite_auto",
+  "task_file": "IR__verus_extra__map_set_finite_auto.rs",
+  "title": "Gate image processing with an executable decision",
+  "intent": "Add an executable gate that returns whether image processing is enabled, and make its contract guarantee a finite image when enabled. Extend the automatic lemma to cover the same gate.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The gate returns the requested flag; its corresponding image is finite, with an empty image when disabled.",
+  "affected_items": [
+    "gated_image",
+    "map_set_finite_auto",
+    "image_processing_enabled"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An execution-time feature flag can control whether downstream code processes a mathematical image."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "NR__impl_u__l1__impl2__lemma_interp_entries_insert_implies_interp_insert__event_01",
+  "task": "NR__impl_u__l1__impl2__lemma_interp_entries_insert_implies_interp_insert",
+  "task_file": "NR__impl_u__l1__impl2__lemma_interp_entries_insert_implies_interp_insert.rs",
+  "title": "Expose the inserted mapping",
+  "intent": "Strengthen the insertion lemma so callers can directly retrieve the newly inserted PTE.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "After insertion, the updated interpretation contains the address and maps it to the supplied PTE.",
+  "affected_items": [
+    "Directory::lemma_interp_entries_insert_implies_interp_insert"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers of a mapping operation commonly need a direct lookup guarantee."
+}

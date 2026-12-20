@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__stateDec__eqConstrStateTrans__event_01",
+  "task_id": "stalmarck__theories__Algorithm__stateDec__eqConstrStateTrans",
+  "title": "Characterize composition through a known link",
+  "intent": "Strengthen the transitivity contract to characterize the second link when the first link is known.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For related a and b, b is related to c exactly when a is related to c.",
+  "changed_symbols": [
+    "eqConstrStateTrans"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need a bidirectional interface to rewrite relations through a known equivalence."
+}

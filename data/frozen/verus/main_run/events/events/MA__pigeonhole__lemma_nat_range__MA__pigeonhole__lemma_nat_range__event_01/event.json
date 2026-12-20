@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__pigeonhole__lemma_nat_range__event_01",
+  "task": "MA__pigeonhole__lemma_nat_range",
+  "task_file": "MA__pigeonhole__lemma_nat_range.rs",
+  "title": "Expose splitting of a natural-number interval",
+  "intent": "Strengthen the range lemma to establish that splitting an interval at an in-range boundary produces disjoint adjacent parts whose union is the original interval.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For lo <= mid <= hi, the original interval is finite, has length hi - lo, and is the disjoint union of the two subintervals.",
+  "affected_items": [
+    "lemma_nat_range"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients that partition work into adjacent ranges need a reusable disjointness and coverage guarantee."
+}

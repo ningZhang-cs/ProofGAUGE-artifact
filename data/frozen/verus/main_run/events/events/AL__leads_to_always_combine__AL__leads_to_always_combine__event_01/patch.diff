@@ -1,0 +1,21 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -118,15 +118,16 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn leads_to_always_combine<T>(spec: TempPred<T>, p: TempPred<T>, q: TempPred<T>, r: TempPred<T>)
++pub proof fn leads_to_always_combine<T>(spec: TempPred<T>, p: TempPred<T>, q: TempPred<T>, r: TempPred<T>, s: TempPred<T>)
+     requires
+         spec.entails(p.leads_to(always(q))),
+         spec.entails(p.leads_to(always(r))),
++        spec.entails(p.leads_to(always(s))),
+     ensures
+         spec.entails(p.leads_to(always(q.and(r)))),
+         spec.entails(p.leads_to(always(q).and(always(r)))),
++        spec.entails(p.leads_to(always(q.and(r).and(s)))),
+ {
+ }
+ 
+-
+ }

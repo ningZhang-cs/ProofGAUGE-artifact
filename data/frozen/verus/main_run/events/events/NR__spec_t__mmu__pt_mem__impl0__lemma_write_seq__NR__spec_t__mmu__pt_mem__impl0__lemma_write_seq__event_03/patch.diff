@@ -1,0 +1,24 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -19,14 +19,18 @@
+         }
+     }
+ 
+-    pub open spec fn write_seq(self, writes: Seq<(usize, usize)>) -> Self {
+-        writes.fold_left(self, |acc: PTMem, wr: (_, _)| acc.write(wr.0, wr.1))
++    pub open spec fn write_seq(self, writes: Option<Seq<(usize, usize)>>) -> Self {
++        match writes {
++            None => self,
++            Some(batch) => batch.fold_left(self, |acc: PTMem, wr: (_, _)| acc.write(wr.0, wr.1)),
++        }
+     }
+ 
+-    pub proof fn lemma_write_seq(self, writes: Seq<(usize, usize)>)
++    pub proof fn lemma_write_seq(self, writes: Option<Seq<(usize, usize)>>)
+         ensures #![trigger self.write_seq(writes)]
+             self.write_seq(writes).pml4 == self.pml4,
+             self.mem.dom().subset_of(self.write_seq(writes).mem.dom()),
++            writes.is_none() ==> self.write_seq(writes) == self,
+     {
+     }
+ }

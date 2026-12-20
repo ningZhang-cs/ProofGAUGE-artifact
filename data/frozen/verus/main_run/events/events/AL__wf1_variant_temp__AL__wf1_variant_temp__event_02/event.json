@@ -1,0 +1,17 @@
+{
+  "event_id": "AL__wf1_variant_temp__event_02",
+  "task": "AL__wf1_variant_temp",
+  "task_file": "AL__wf1_variant_temp.rs",
+  "title": "Monitor a two-observation progress window",
+  "intent": "Add a runtime progress check that accepts a goal in either of the next two observations, and use the same rule in the liveness theorem.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The monitor accepts either response offset and the temporal rule still proves eventual q.",
+  "affected_items": [
+    "progress_accepted",
+    "check_progress",
+    "monitored_progress",
+    "wf1_variant_temp"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A runtime monitor can tolerate one extra observation of latency while retaining eventual completion guarantees."
+}

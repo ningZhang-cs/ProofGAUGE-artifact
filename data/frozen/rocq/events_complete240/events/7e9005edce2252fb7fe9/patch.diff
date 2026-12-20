@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -114,6 +114,6 @@
+ Qed.
+ 
+ Lemma countable_exp (X Y : Type) :
+-  FiniteT X -> CountableT Y -> CountableT (X -> Y).
+-Proof.
+-Admitted.
++  FiniteT X -> CountableT Y ->
++  exists encode : (X -> Y) -> nat, injective encode.
++Proof. Admitted.

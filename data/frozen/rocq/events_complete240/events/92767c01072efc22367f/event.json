@@ -1,0 +1,14 @@
+{
+  "event_id": "fourcolor__theories__kempetree__ctree_max_size_proper__event_03",
+  "task_id": "fourcolor__theories__kempetree__ctree_max_size_proper",
+  "title": "Accept uncontracted empty nodes",
+  "intent": "Allow noncanonical nodes whose three branches are empty when checking a height bound.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Every tree with correctly placed leaves has the height capacity bound, including trees with uncontracted empty nodes.",
+  "changed_symbols": [
+    "ctree_shape_proper",
+    "ctree_max_size_proper"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Tree-processing clients benefit from a stable, explicit contract for this form of size query."
+}

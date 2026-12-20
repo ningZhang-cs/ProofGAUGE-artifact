@@ -1,0 +1,29 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -107,16 +107,19 @@
+     fn keys_in_index_range_agree(&self, lo: usize, hi: usize, v: &ID) -> (ret: (bool, bool))
+         requires
+             self.valid(),
+-            0 <= lo <= hi < self.keys@.len(),
++            lo <= hi <= self.keys@.len(),
+         ensures
+-            ret.0 == forall|i| #![auto] lo <= i <= hi ==> self@[self.keys@[i]]@ == v@,
+-            !ret.0 ==> (ret.1 == (self@[self.keys@[hi as int]]@ != v@ && (forall|i|
++            ret.0 == forall|i| #![auto] lo <= i < hi ==> self@[self.keys@[i]]@ == v@,
++            !ret.0 ==> (ret.1 == (self@[self.keys@[(hi - 1) as int]]@ != v@ && (forall|i|
+                 #![auto]
+-                lo <= i < hi ==> self@[self.keys@[i]]@ == v@))),
++                lo <= i < hi - 1 ==> self@[self.keys@[i]]@ == v@))),
+     {
+-        let (agree, almost) = self.values_agree(lo, hi, v);
+-        let ret = (agree, almost);
+-        ret
++        if lo == hi {
++            (true, false)
++        } else {
++            let (agree, almost) = self.values_agree(lo, hi - 1, v);
++            (agree, almost)
++        }
+     }
+ }
+ 

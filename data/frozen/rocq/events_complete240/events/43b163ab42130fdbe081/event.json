@@ -1,0 +1,15 @@
+{
+  "event_id": "poltac__RAux__Rplus_neg_compat_l__event_04",
+  "task_id": "poltac__RAux__Rplus_neg_compat_l",
+  "title": "Translate points represented as records",
+  "intent": "Replace scalar operands with two-dimensional point records and translate their horizontal coordinates. Preserve distinction between points under this representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Horizontal translation of two-dimensional points preserves inequality of the whole records.",
+  "changed_symbols": [
+    "RPoint",
+    "translate_point",
+    "Rplus_neg_compat_l"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Geometry clients often replace separate scalar coordinates with records while retaining translation guarantees."
+}

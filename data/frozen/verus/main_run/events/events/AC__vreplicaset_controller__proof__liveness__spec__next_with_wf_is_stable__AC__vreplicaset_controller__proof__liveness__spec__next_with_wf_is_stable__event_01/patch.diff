@@ -1,0 +1,10 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -3598,6 +3598,7 @@
+     .and(tla_forall(|input| cluster.external_next().weak_fairness((controller_id, input))))
+     .and(cluster.disable_req_drop().weak_fairness(()))
+     .and(cluster.disable_pod_monkey().weak_fairness(()))
++    .and(tla_forall(|input| cluster.restart_controller().weak_fairness(input)))
+ }
+ 
+ pub proof fn next_with_wf_is_stable(cluster: Cluster, controller_id: int)

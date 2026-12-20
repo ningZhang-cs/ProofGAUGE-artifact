@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__interState__interMemEqStateRz__event_04",
+  "task_id": "stalmarck__theories__Algorithm__interState__interMemEqStateRz",
+  "title": "Store intersection equations in reverse order",
+  "intent": "Store the computed intersection in reverse list order for consumers that process the newest generated equations first.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Reordering the stored equations preserves all equalities common to the inputs.",
+  "changed_symbols": [
+    "interStateReversed",
+    "interMemEqStateRz"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "State intersection clients benefit from an explicit and maintainable interface as requirements and data handling evolve."
+}

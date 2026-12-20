@@ -1,0 +1,21 @@
+--- base_task.v
++++ changed_task.v
+@@ -254,10 +254,12 @@
+       assumption.
+ Qed.
+ 
++Definition select_family {Y : Type} (F : Family Y)
++  (P : Ensemble Y -> Prop) : Family Y :=
++  fun S => In F S /\ P S.
++
+ Lemma inverse_image_family_union_image
+-  {X Y : Type}
+-  (f : X -> Y)
+-  (F : Family Y) :
+-  inverse_image f (FamilyUnion F) = FamilyUnion (Im F (inverse_image f)).
+-Proof.
+-Admitted.
++  {X Y : Type} (f : X -> Y) (F : Family Y) (P : Ensemble Y -> Prop) :
++  inverse_image f (FamilyUnion (select_family F P)) =
++  FamilyUnion (Im (select_family F P) (inverse_image f)).
++Proof. Admitted.

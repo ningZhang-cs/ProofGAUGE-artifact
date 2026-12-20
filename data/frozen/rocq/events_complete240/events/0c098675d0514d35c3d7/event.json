@@ -1,0 +1,15 @@
+{
+  "event_id": "ext_lib__theories__Data__ListFirstnSkipn__skipn_app_L__event_04",
+  "task_id": "ext_lib__theories__Data__ListFirstnSkipn__skipn_app_L",
+  "title": "Represent concatenation as a segmented buffer",
+  "intent": "Introduce a segmented buffer holding left and right lists, and state the drop law over its flattened representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Dropping within the left segment of a flattened buffer preserves its right segment.",
+  "changed_symbols": [
+    "segmented_buffer",
+    "flatten_buffer",
+    "skipn_app_L"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A segmented buffer packages two related lists into a reusable representation without changing their order."
+}

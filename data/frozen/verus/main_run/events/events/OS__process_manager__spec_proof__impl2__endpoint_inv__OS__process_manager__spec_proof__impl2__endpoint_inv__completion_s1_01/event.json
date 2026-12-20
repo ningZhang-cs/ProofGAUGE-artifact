@@ -1,0 +1,14 @@
+{
+  "event_id": "OS__process_manager__spec_proof__impl2__endpoint_inv__completion_s1_01",
+  "task": "OS__process_manager__spec_proof__impl2__endpoint_inv",
+  "task_file": "OS__process_manager__spec_proof__impl2__endpoint_inv.rs",
+  "title": "Recognize endpoints with no owners",
+  "intent": "Expose the zero-reference boundary of an endpoint so callers can identify an endpoint with no owning descriptors.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "An endpoint has reference count zero exactly when its owning-thread descriptor set is empty.",
+  "affected_items": [
+    "ProcessManager::endpoint_inv"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Endpoint cleanup needs to recognize the final descriptor release, including an initially empty owner set."
+}

@@ -1,0 +1,29 @@
+--- base_task.v
++++ changed_task.v
+@@ -461,13 +461,20 @@
+    to [traverse]. In other words, composing a substitution and a (not
+    necessarily bijective) renaming yields another substitution. *)
+ 
++Record traversal_pipeline (V : Type) := {
++  run_renaming : nat -> nat -> nat;
++  run_substitution : nat -> nat -> V
++}.
++
++Definition fuse_pipeline {V} (p : traversal_pipeline V) (depth x : nat) : V :=
++  run_substitution p depth (run_renaming p depth x).
++
+ Lemma traverse_traverse_var:
+   forall `{Var V, Traverse V V, Traverse V T},
+   @TraverseFunctorial V _ T _ ->
+-  @TraverseRelative V T _ -> (* TraverseExtensional *)
++  @TraverseRelative V T _ ->
+   @TraverseIdentifiesVar V _ _ ->
+-  forall f g t l,
+-  traverse g l (traverse_var f l t) =
+-  traverse (fun l x => g l (f l x)) l t.
+-Proof.
+-Admitted.
++  forall (p : traversal_pipeline V) t l,
++  traverse (run_substitution p) l (traverse_var (run_renaming p) l t) =
++  traverse (fuse_pipeline p) l t.
++Proof. Admitted.

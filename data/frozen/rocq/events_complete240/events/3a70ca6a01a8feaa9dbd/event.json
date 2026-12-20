@@ -1,0 +1,14 @@
+{
+  "event_id": "hoare_tut__exgcd__Zgcd_minus__event_02",
+  "task_id": "hoare_tut__exgcd__Zgcd_minus",
+  "title": "Subtract two copies when safe",
+  "intent": "Accelerate the positive-input subtraction loop by taking a double subtraction when the second operand is at least twice the first. Update the invariant lemma for that branch.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The optimized branch preserves the gcd of its two operands.",
+  "changed_symbols": [
+    "gcd",
+    "Zgcd_minus"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A guarded double step reduces loop iterations while retaining positive operands."
+}

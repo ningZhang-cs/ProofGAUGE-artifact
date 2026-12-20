@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__partition__indexed_partition__event_04",
+  "task_id": "graph_theory__theories__core__partition__indexed_partition",
+  "title": "Use a finite incidence relation",
+  "intent": "Represent blocks by a finite relation between indices and elements, rather than a function returning sets.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The rows of the incidence relation form a partition and are injectively indexed.",
+  "changed_symbols": [
+    "indexed_partition"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Finite partition clients commonly need this interface when adapting how indexed blocks are supplied or consumed."
+}

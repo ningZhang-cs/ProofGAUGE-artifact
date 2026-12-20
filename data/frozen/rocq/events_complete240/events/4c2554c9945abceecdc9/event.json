@@ -1,0 +1,13 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__restrictState__InState__event_01",
+  "task_id": "stalmarck__theories__Algorithm__restrictState__InState",
+  "title": "Expose supporting literals",
+  "intent": "Strengthen the support contract to return the actual literals occurring in the state as well as their variable identifiers.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every nontrivial equality in a consistent, covered state has both endpoints in stripRz and both identifiers in the tracked domain.",
+  "changed_symbols": [
+    "InState"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients building a witness or projecting a state need literal-level evidence, not just identifier membership."
+}

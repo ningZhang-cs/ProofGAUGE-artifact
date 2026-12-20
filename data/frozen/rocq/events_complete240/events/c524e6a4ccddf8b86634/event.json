@@ -1,0 +1,13 @@
+{
+  "event_id": "huffman__theories__AuxLib__fold_left_permutation__event_01",
+  "task_id": "huffman__theories__AuxLib__fold_left_permutation",
+  "title": "Limit commutation to input elements",
+  "intent": "Allow clients to establish commutation only for elements present in the input list.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Folds agree for permutations when all pairs of elements in the original list commute.",
+  "changed_symbols": [
+    "fold_left_permutation"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Local preconditions avoid requiring unrelated elements of the type to commute."
+}

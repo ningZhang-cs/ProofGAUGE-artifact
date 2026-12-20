@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__commit_mask__impl__lemma_change_one_entry__event_04",
+  "task": "MA__commit_mask__impl__lemma_change_one_entry",
+  "task_file": "MA__commit_mask__impl__lemma_change_one_entry.rs",
+  "title": "Express the mask view by membership",
+  "intent": "Represent the mask view directly as the set of bit numbers with an underlying word and bit witness.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The public view remains the set of all set bit positions, and the one-entry update lemma holds for the direct membership representation.",
+  "affected_items": [
+    "CommitMask::view",
+    "CommitMask::lemma_change_one_entry"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Commit masks evolve as their callers and supported platforms change; the specification must continue to describe the actual bit positions."
+}

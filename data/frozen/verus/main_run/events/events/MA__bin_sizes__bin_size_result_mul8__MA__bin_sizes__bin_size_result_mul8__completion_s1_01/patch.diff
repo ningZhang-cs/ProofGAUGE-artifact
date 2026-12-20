@@ -1,0 +1,46 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -88,30 +88,29 @@
+     131072 >= size_of_bin(smallest_bin_fitting_size(size)) >= size
+ }
+ 
+-spec fn check_bin(size_start:int, size_end:int) -> bool
+-    decreases size_end - size_start + 8,
++// Store the checked interval in word indices rather than byte offsets.
++spec fn check_bin(word_start:int, word_end:int) -> bool
++    decreases word_end - word_start,
+ {
+-   if size_start >= size_end {
++   if word_start >= word_end {
+        true
+    } else {
+-          property_bin(size_start)
+-       && check_bin(size_start + 8, size_end)
++       property_bin(word_start * 8) && check_bin(word_start + 1, word_end)
+    }
+ }
+ 
+ spec fn id(i:int) -> bool { true }
+ 
+ #[verifier::external_body]
+-proof fn result_bin(size_start:int, size_end:int)
+-    requires size_start % 8 == 0,
++proof fn result_bin(word_start:int, word_end:int)
+     ensures
+-        check_bin(size_start, size_end) ==>
+-            (forall |size: int| size_start <= size < size_end && size % 8 == 0 ==>
+-                 #[trigger] id(size) && property_bin(size)),
+-    decreases size_end - size_start + 8,
+-	{
+-		unimplemented!()
+-	}
++        check_bin(word_start, word_end) ==>
++            (forall |word: int| word_start <= word < word_end ==>
++                 #[trigger] id(word) && property_bin(word * 8)),
++    decreases word_end - word_start,
++    {
++        unimplemented!()
++    }
+ 
+ pub proof fn bin_size_result_mul8(size: usize)
+     requires

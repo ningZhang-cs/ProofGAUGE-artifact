@@ -1,0 +1,17 @@
+{
+  "event_id": "dblib__src__DemoExplicitSystemF__term_weakening__event_02",
+  "task_id": "dblib__src__DemoExplicitSystemF__term_weakening",
+  "title": "Add let expressions",
+  "intent": "Extend terms, reduction, and typing with a nonrecursive let binding and maintain weakening for the new binder.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Let reduces by substitution and weakening shifts its bound expression and body at the appropriate depths.",
+  "changed_symbols": [
+    "term",
+    "traverse_term",
+    "red",
+    "j",
+    "term_weakening"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A language implementation commonly grows a let binder and corresponding operational and typing rules."
+}

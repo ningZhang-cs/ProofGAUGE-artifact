@@ -1,0 +1,14 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -62,9 +62,10 @@
+ 
+ proof fn result_sbin_idx_smallest_sbin_fitting_size(size_start:int, size_end:int)
+     ensures
+-        check_sbin_idx_smallest_sbin_fitting_size(size_start, size_end) ==>
++        check_sbin_idx_smallest_sbin_fitting_size(size_start, size_end) <==>
+             (forall |size| size_start <= size < size_end ==>
+                  property_sbin_idx_smallest_sbin_fitting_size(size)),
++    decreases size_end - size_start,
+ {
+ }
+ 

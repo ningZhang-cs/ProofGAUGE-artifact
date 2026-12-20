@@ -1,0 +1,14 @@
+{
+  "event_id": "NR__impl_u__l1__impl2__lemma_interp_of_entry_disjoint_mappings__completion_s1_01",
+  "task": "NR__impl_u__l1__impl2__lemma_interp_of_entry_disjoint_mappings",
+  "task_file": "NR__impl_u__l1__impl2__lemma_interp_of_entry_disjoint_mappings.rs",
+  "title": "Disjointness for either entry order",
+  "intent": "Allow callers to establish disjoint mappings for any two distinct entries, regardless of index order.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Both entry orders are accepted and their interpreted mappings remain disjoint.",
+  "affected_items": [
+    "Directory::lemma_interp_of_entry_disjoint_mappings"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Page-table clients need this guarantee when reasoning about virtual address ranges."
+}

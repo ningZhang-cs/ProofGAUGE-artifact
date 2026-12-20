@@ -1,0 +1,16 @@
+{
+  "event_id": "VE__utils__compare_slice__event_02",
+  "task": "VE__utils__compare_slice",
+  "task_file": "VE__utils__compare_slice.rs",
+  "title": "Compare ASCII without case",
+  "intent": "Make byte-slice comparison ignore ASCII letter case while leaving all other bytes unchanged.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Equal-length inputs compare equal exactly when each corresponding byte has the same ASCII lowercase form.",
+  "affected_items": [
+    "compare_slice",
+    "fold_byte",
+    "folded"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "ASCII protocol tokens commonly require case-insensitive matching."
+}

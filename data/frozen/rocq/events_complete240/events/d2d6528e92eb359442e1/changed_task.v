@@ -1,0 +1,667 @@
+Set Implicit Arguments.
+Require Import List.
+Require Import Arith.
+Require Import Lia.
+Opaque plus. (* avoid pesky reductions *)
+From Dblib Require Import DblibTactics DeBruijn.
+
+(* ---------------------------------------------------------------------------- *)
+
+(* Environments map variables to data. *)
+
+(* Environments are homogeneous -- there is only one kind of variables --
+   and non-dependent -- variables do not occur within data. *)
+
+(* What should be the type of an environment? Multiple answers come to mind,
+   such as [list A], [nat -> option A], [list (option A)], etc. The choice of
+   a definition is guided by the desire that [lookup] and [insert] be total
+   functions that satisfy a number of natural laws. In particular, if [insert]
+   is a total function, then we cannot expect the domain of an environment to
+   be contiguous. This rules out [list A]. Representing an environment by its
+   lookup function, of type [nat -> option A], works, but does not allow
+   defining [fold] over environments. In the end, representing an environment
+   by a finite list of possibly-null entries seems to be a reasonable
+   choice. *)
+
+Definition env A :=
+  list (option A).
+
+(* What notion of equality over environments do we need? Extensional equality
+   of the [lookup] functions seems to be the most natural notion. The
+   predicate [agree], defined below, is a bounded version of this
+   notion. Perhaps by chance, the basic laws that relate [lookup], [insert],
+   and [map] are valid with respect to Leibniz equality, so we do not define
+   extensional equality. *)
+
+(* ---------------------------------------------------------------------------- *)
+
+(* Operations on environments. *)
+
+(* The empty environment is undefined everywhere. *)
+
+Definition empty A : env A :=
+  nil.
+
+(* Environment lookup. *)
+
+Fixpoint lookup A (x : nat) (e : env A) : option A :=
+  match e, x with
+  | nil, _ =>
+      None
+  | entry :: _, 0 =>
+      entry
+  | _ :: e, S x =>
+      lookup x e
+  end.
+
+(* [insert x a e] inserts a new variable [x], associated with data [a], in the
+   environment [e]. The pre-existing environment entries at index [x] and
+   above are shifted up. Thus, [insert x] is closely analogous to [shift x]
+   for terms. *)
+
+(* [insert] inserts a non-null entry in the environment. We define it in terms
+   of [raw_insert], which can also be used to insert a null entry. [raw_insert]
+   is useful because it allows generating every environment (thus, it can be
+   used in the formulation of an induction principle). *)
+
+Fixpoint raw_insert A (x : nat) (o : option A) (e : env A) : env A :=
+  match x, e with
+  | 0, _ =>
+      o :: e
+  | S x, entry :: e =>
+      entry :: raw_insert x o e
+  | S x, nil =>
+      None :: raw_insert x o e
+  end.
+
+Notation insert x a e :=
+  (raw_insert x (Some a) e).
+
+(* [map f e] is the environment obtained by applying [f] to every datum
+   in the environment [e]. *)
+
+Fixpoint map A B (f : A -> B) (e : env A) :=
+  match e with
+  | nil =>
+      nil
+  | None :: e =>
+      None :: map f e
+  | Some a :: e =>
+      Some (f a) :: map f e
+  end.
+
+(* [fold f e accu] performs an iteration over all entries in the environment.
+   Older entries are visited first: in other words, the initial accumulator
+   should make sense at the toplevel, outside of the environment, and is
+   pushed successively into every binding, so as to yield a final accumulator
+   that makes sense inside this environment. *)
+
+Fixpoint fold A B (f : option A -> B -> B) (e : env A) (accu : B) : B :=
+  match e with
+  | nil =>
+      accu
+  | o :: e =>
+      f o (fold f e accu)
+  end.
+
+(* ---------------------------------------------------------------------------- *)
+
+(* Basic arithmetic simplifications. *)
+
+Lemma one_plus_x_minus_one_left:
+  forall x,
+  (1 + x) - 1 = x.
+Proof.
+  intros. lia.
+Qed.
+
+Lemma one_plus_x_minus_one_right:
+  forall x,
+  x > 0 ->
+  1 + (x - 1) = x.
+Proof.
+  intros. lia.
+Qed.
+
+Ltac one_plus_x_minus_one :=
+  repeat rewrite one_plus_x_minus_one_left in *;
+  repeat rewrite one_plus_x_minus_one_right in * by lia.
+  (* I tried [autorewrite with ... using lia]; it does not work. *)
+
+(* ---------------------------------------------------------------------------- *)
+
+(* Trivial facts. *)
+
+Lemma raw_insert_zero:
+  forall A o (e : env A),
+  raw_insert 0 o e = o :: e.
+Proof.
+  reflexivity.
+Qed.
+
+Lemma raw_insert_successor:
+  forall A x o (e : env A),
+  raw_insert (S x) o e =
+  lookup 0 e :: raw_insert x o (tail e).
+Proof.
+  intros. destruct e; reflexivity. (* ! *)
+Qed. (* Maybe this should be the definition of [raw_insert]. *)
+
+Lemma empty_eq_insert:
+  forall A x o (e : env A),
+  empty _ = insert x o e ->
+  False.
+Proof.
+  unfold empty; intros; destruct x.
+  - rewrite raw_insert_zero in *. congruence.
+  - rewrite raw_insert_successor in *. congruence.
+Qed.
+
+(* ---------------------------------------------------------------------------- *)
+
+(* Interaction between [lookup] and [empty]. *)
+
+Lemma lookup_empty_None:
+  forall A x,
+  lookup x (@empty A) = None.
+Proof.
+  destruct x; simpl; reflexivity.
+Qed.
+
+Lemma lookup_empty_Some:
+  forall A x (a : A),
+  lookup x (@empty _) = Some a ->
+  False.
+Proof.
+  destruct x; simpl; congruence.
+Qed.
+
+Lemma lookup_successor:
+  forall A x (e : env A),
+  lookup (S x) e = lookup x (tail e).
+Proof.
+  destruct e.
+  - do 2 rewrite lookup_empty_None. reflexivity.
+  - reflexivity.
+Qed.
+
+(* ---------------------------------------------------------------------------- *)
+
+(* Interaction between [lookup] and [insert]. *)
+
+Lemma lookup_insert_bingo:
+  forall A x y (o : option A) e,
+  x = y ->
+  lookup x (raw_insert y o e) = o.
+(* Hence, [lookup x (insert y a e) = Some a]. *)
+Proof.
+  induction x; intros; destruct y; destruct e; simpl; intuition; lia.
+Qed.
+
+Lemma lookup_insert_recent:
+  forall A x y (o : option A) e,
+  x < y ->
+  lookup x (raw_insert y o e) = lookup x e.
+(* Hence, [lookup x (insert y a e) = lookup x e]. *)
+Proof.
+  induction x; intros; destruct y; destruct e; simpl; intuition; try lia.
+    - (* One troublesome case. *)
+      erewrite <- lookup_empty_None. intuition.
+Qed.
+
+Lemma lookup_insert_old:
+  forall A x y (o : option A) e,
+  x > y ->
+  lookup x (raw_insert y o e) = lookup (x - 1) e.
+(* Hence, [lookup x (insert y a e) = lookup (x - 1) e]. *)
+Proof.
+  (* Induction over [x], which is non-zero. *)
+  induction x; intros; [ elimtype False; lia | replace (S x - 1) with x by lia ].
+  - { (* Case analysis. *)
+      destruct y; destruct e; simpl; try solve [ eauto ].
+      - (* One troublesome case. *)
+        rewrite lookup_empty_None. erewrite <- lookup_empty_None. intuition.
+      - (* Another troublesome case. *)
+        destruct x; intros;
+        [ elimtype False; lia | replace (S x - 1) with x in * by lia ].
+        simpl lookup at 2.
+        intuition.
+    }
+Qed.
+
+Lemma lookup_shift_insert:
+  forall A x y (o : option A) e,
+  lookup (shift y x) (raw_insert y o e) = lookup x e.
+(* Hence, [lookup (shift y x) (insert y a e) = lookup x e]. *)
+Proof.
+  intros. destruct_lift_idx.
+  - rewrite lookup_insert_old by lia. f_equal. lia.
+  - rewrite lookup_insert_recent by lia. reflexivity.
+Qed.
+
+Ltac lookup_insert :=
+  first [
+    rewrite lookup_insert_bingo by lia
+  | rewrite lookup_insert_old by lia; one_plus_x_minus_one
+  | rewrite lookup_insert_recent by lia
+  | rewrite lookup_shift_insert
+  ].
+
+Ltac lookup_insert_all :=
+  first [
+    rewrite lookup_insert_bingo in * by lia;
+    try match goal with h: Some _ = Some _ |- _ => injection h; intro; subst; clear h end
+  | rewrite lookup_insert_old in * by lia; one_plus_x_minus_one
+  | rewrite lookup_insert_recent in * by lia
+  | rewrite lookup_shift_insert in *
+  ].
+
+Hint Extern 1 (lookup _ (raw_insert _ _ _) = _) =>
+  lookup_insert
+: lookup_insert.
+
+Hint Extern 1 (lookup _ _ = _) =>
+  lookup_insert_all
+: lookup_insert.
+
+(* ---------------------------------------------------------------------------- *)
+
+(* Interaction between [map] and [empty]. *)
+
+Lemma map_empty:
+  forall A B (f : A -> B),
+  map f (@empty _) = @empty _.
+Proof.
+  reflexivity.
+Qed.
+
+(* ---------------------------------------------------------------------------- *)
+
+(* Interaction between [lookup] and [map]. *)
+
+Lemma lookup_map_none:
+  forall A B x e (f : A -> B),
+  lookup x e = None ->
+  lookup x (map f e) = None.
+Proof.
+  induction x; intros; destruct e as [ | [ | ] ? ]; simpl in *; subst;
+  solve [ eauto | congruence ].
+Qed.
+
+Lemma lookup_map_some:
+  forall A B x a e (f : A -> B),
+  lookup x e = Some a ->
+  lookup x (map f e) = Some (f a).
+Proof.
+  induction x; intros; destruct e as [ | [ | ] ? ]; simpl in *; subst; try solve [
+    congruence
+  | eauto
+  ].
+Qed.
+
+Lemma lookup_map_some_reverse:
+  forall A B x b e (f : A -> B),
+  lookup x (map f e) = Some b ->
+  exists a,
+  lookup x e = Some a /\ b = f a.
+Proof.
+  induction x; intros; destruct e as [ | [ | ] ? ]; simpl in *; subst; try solve [
+    congruence
+  | eauto
+  ].
+  - eexists. split. reflexivity. congruence.
+Qed.
+
+(* ---------------------------------------------------------------------------- *)
+
+(* [insert] commutes with itself, just like [lift] commutes with itself. *)
+
+Lemma insert_insert:
+  forall A k s (a b : option A) e,
+  k <= s ->
+  raw_insert k a (raw_insert s b e) = raw_insert (1 + s) b (raw_insert k a e).
+Proof.
+  intros ? k s. generalize s k; clear s k. induction s; intros.
+  - (* Case [s = 0]. *)
+    destruct k; [ | elimtype False; lia ]. reflexivity.
+  - (* Case [s > 0]. *)
+    { destruct k.
+      - (* Sub-case [k = 0]. *)
+        reflexivity.
+      - (* Sub-case [k > 0]. *)
+        destruct e; replace (1 + S s) with (S (1 + s)) by lia;
+          simpl; f_equal; intuition.
+    }
+Qed.
+
+(* Even when it is not known which of [k] and [s] is greater, [insert] commutes
+   with itself. The formula is slightly horrid, but can be very useful. *)
+
+Lemma insert_insert_always:
+  forall A k s (a b : option A) e,
+  raw_insert k a (raw_insert s b e) =
+  raw_insert (shift k s) b (raw_insert (if le_gt_dec k s then k else k - 1) a e).
+Proof.
+  intros.
+  destruct (le_gt_dec k s).
+  - rewrite lift_idx_old by assumption. eauto using insert_insert.
+  - rewrite lift_idx_recent by assumption.
+    replace k with (1 + (k - 1)) in * by lia. rewrite <- insert_insert by lia.
+    do 2 f_equal. lia.
+Qed.
+
+(* Attempting to rewrite in both directions may seem redundant, because of the
+   symmetry of the law [insert_insert]. It is not: because [lia] fails in
+   the presence of meta-variables, rewriting in one direction may be possible
+   while the other direction fails. *)
+
+Ltac insert_insert :=
+  first [
+    rewrite    insert_insert; [ reflexivity | lia ]
+  | rewrite <- insert_insert; [ reflexivity | lia ]
+  ].
+
+Hint Extern 1 (raw_insert _ _ _ = _) =>
+  insert_insert
+: insert_insert.
+
+Hint Extern 1 (_ = raw_insert _ _ _) =>
+  insert_insert
+: insert_insert.
+
+(* The result of an insertion cannot be nil. *)
+
+Lemma insert_nil:
+  forall A x a (e : env A),
+  insert x a e = nil ->
+  False.
+Proof.
+  destruct x; destruct e; simpl; congruence.
+Qed.
+
+(* Two lemmas about equations of the form [insert x a1 e1 = insert x a2 e2].
+   Note that we have [a1 = a2], but not [e1 = e2], due to padding. *)
+
+Lemma insert_eq_insert_1:
+  forall A x a1 a2 (e1 e2 : env A),
+  insert x a1 e1 = insert x a2 e2 ->
+  a1 = a2.
+Proof.
+  intros.
+  assert (lookup x (insert x a1 e1) = Some a1). eauto using lookup_insert_bingo.
+  assert (lookup x (insert x a2 e2) = Some a2). eauto using lookup_insert_bingo.
+  congruence.
+Qed.
+
+Lemma insert_eq_insert_2:
+  forall A x a1 a2 (e1 e2 : env A),
+  insert x a1 e1 = insert x a2 e2 ->
+  forall b,
+  insert x b e1 = insert x b e2.
+Proof.
+  induction x; simpl; intros.
+  - congruence.
+  - destruct e1; destruct e2;
+      match goal with h: _ = _ |- _ => injection h; clear h; intros end;
+      f_equal; try congruence; eauto.
+Qed.
+
+(* This is a really crazy diamond lemma that says, roughly, if the equation
+    [insert x1 a1 e1 = insert x2 a2 e2] holds, then [e1] and [e2] can be
+    constructed out of a common environment [e]. We would like to conclude
+    [e1 = insert x2 a2 e /\ e2 = insert x1 a1 e], but this is false, because
+    one of the indices is off-by-one in one way or the other. We need to
+    adjust, and the arithmetic is a bit painful. *)
+
+Lemma insert_eq_insert_3:
+  forall A x1 x2 a1 a2 (e1 e2 : env A),
+  insert x1 a1 e1 = insert x2 a2 e2 ->
+  x1 <> x2 ->
+  exists e y1 y2,
+  e1 = insert y1 a2 e /\
+  e2 = insert y2 a1 e /\
+  shift x1 y1 = x2 /\
+  y2 = (if le_gt_dec x1 y1 then x1 else x1 - 1).
+Proof.
+  induction x1; intros.
+  - (* Case [x1 = 0]. *)
+    { destruct x2; [ lia | ].
+    - rewrite raw_insert_zero in *. rewrite raw_insert_successor in *.
+      match goal with h: _ = _ |- _ =>
+        injection h; clear h; intros
+      end.
+      { destruct e2; [ congruence | ].
+      - subst. simpl.
+        exists e2. exists x2. exists 0. eauto.
+      }
+    }
+  - (* Case [x1 > 0]. *)
+    { destruct x2.
+      - (* Sub-case [x2 = 0]. *)
+        rewrite raw_insert_zero in *. rewrite raw_insert_successor in *.
+        match goal with h: _ = _ |- _ =>
+         injection h; clear h; intros
+        end.
+        { destruct e1; [ congruence | ]. subst.
+        - exists e1. exists 0. exists x1.
+          split. eauto.
+          split. eauto.
+          split. eauto.
+          dblib_by_cases. lia.
+        }
+      - (* Sub-case [x2 > 0]. *)
+        do 2 rewrite raw_insert_successor in *.
+        assert (xx: x1 <> x2). lia.
+        match goal with h: _ = _ |- _ =>
+          injection h; clear h; intros h ?;
+          generalize (IHx1 _ _ _ _ _ h xx); intros [ e [ y1 [ y2 [ ? [ ? [ ? ? ]]]]]]
+        end.
+        (* [e1] and [e2] must be non-nil. *)
+        { destruct e1; simpl tl in *; [ elimtype False; eauto using insert_nil | ].
+        - destruct e2; simpl tl in *; [ elimtype False; eauto using insert_nil | ].
+        + exists (o :: e). exists (S y1). exists (S y2).
+          split. simpl. congruence.
+          split. simpl. congruence.
+          split. eapply translate_lift with (k := 1). eauto.
+          dblib_by_cases; lia.
+        }}
+Qed.
+
+(* ---------------------------------------------------------------------------- *)
+
+(* Interaction between [map] and [insert]. *)
+
+Lemma map_insert:
+  forall A B (f : A -> B) x a e,
+  map f (insert x a e) = insert x (f a) (map f e).
+Proof.
+  induction x; intros; destruct e; simpl; eauto.
+  - rewrite IHx. reflexivity.
+  - match goal with o: option _ |- _ => destruct o end; f_equal; eauto.
+Qed.
+
+(* The following variant is easier to use for [eauto]. *)
+
+Lemma map_insert_eq:
+  forall A B (f : A -> B) x a b e,
+  f a = b ->
+  map f (insert x a e) = insert x b (map f e).
+Proof.
+  intros; subst. eapply map_insert.
+Qed.
+
+Ltac map_insert :=
+  first [
+    rewrite map_insert; reflexivity
+  | rewrite <- map_insert; reflexivity
+  ].
+
+Hint Extern 1 (map _ (insert _ _ _) = insert _ _ (map _ _)) =>
+  map_insert
+: map_insert.
+
+Hint Extern 1 (insert _ _ (map _ _) = map _ (insert _ _ _)) =>
+  map_insert
+: map_insert.
+
+Lemma map_raw_insert:
+  forall A B (f : A -> B) x e,
+  map f (raw_insert x None e) = raw_insert x None (map f e).
+Proof.
+  induction x; intros; destruct e; simpl; eauto.
+  - rewrite IHx. reflexivity.
+  - match goal with o: option _ |- _ => destruct o end; f_equal; eauto.
+Qed.
+
+(* ---------------------------------------------------------------------------- *)
+
+(* [map] composes with itself. *)
+
+Lemma map_map_fuse:
+  forall A B C (f : B -> C) (g : A -> B) h e,
+  (forall (d : A), f (g d) = h d) ->
+  map f (map g e) = map h e.
+Proof.
+  induction e; intros;
+    try match goal with o: option _ |- _ => destruct o end;
+    simpl; eauto with f_equal.
+Qed.
+
+Lemma map_map_exchange:
+  forall A F G B (f1 : F -> B) (f2 : A -> F) (g1 : G -> B) (g2 : A -> G) e,
+  (forall (d : A), f1 (f2 d) = g1 (g2 d)) ->
+  map f1 (map f2 e) = map g1 (map g2 e).
+Proof.
+  induction e; intros;
+    try match goal with o: option _ |- _ => destruct o end;
+    simpl; eauto with f_equal.
+Qed.
+
+Lemma map_lift_map_lift:
+  forall T k s wk ws (e : env T),
+  forall `{Lift T},
+  @LiftLift T _ ->
+  k <= s ->
+  map (lift wk k) (map (lift ws s) e) = map (lift ws (wk + s)) (map (lift wk k) e).
+Proof.
+  eauto using map_map_exchange, @lift_lift.
+Qed.
+
+Lemma map_insert_map:
+  forall A (f g h : A -> A) x (a : A) e,
+  (forall a, f (g a) = g (h a)) ->
+  map f (insert x a (map g e)) =
+  insert x (f a) (map g (map h e)).
+Proof.
+  intros.
+  rewrite map_insert. f_equal.
+  eapply map_map_exchange.
+  eauto.
+Qed.
+
+Lemma map_map_vanish:
+  forall A B (f : B -> A) (g : A -> B) (e : env A),
+  (forall x, f (g x) = x) ->
+  map f (map g e) = e.
+Proof.
+  induction e; intros;
+    try match goal with o: option _ |- _ => destruct o end;
+    simpl; eauto with f_equal.
+Qed.
+
+(* ---------------------------------------------------------------------------- *)
+
+(* Properties of [fold]. *)
+
+(* Interaction between [fold] and [empty]. *)
+
+Lemma fold_empty:
+  forall A B (f : option A -> B -> B) accu,
+  fold f (@empty _) accu = accu.
+Proof.
+  reflexivity.
+Qed.
+
+(* Interaction between [fold] and [insert]. *)
+
+Lemma fold_insert:
+  forall A B (f : option A -> B -> B) o e accu,
+  fold f (raw_insert 0 o e) accu = f o (fold f e accu).
+Proof.
+  reflexivity.
+Qed.
+
+(* An induction principle. In order to prove that a property [P] holds of
+   [fold f e accu], it suffices to hold that it holds of the initial
+   accumulator and that it is preserved by one iteration. The statement is
+   expressed in terms of [empty] and [raw_insert], so the fact that
+   environments are implemented as lists is not exposed. *)
+
+Lemma fold_invariant:
+  forall A B (P : env A -> B -> Prop) f accu,
+  P (@empty _) accu ->
+  (forall o e accu, P e accu -> P (raw_insert 0 o e) (f o accu)) ->
+  forall e,
+  P e (fold f e accu).
+Proof.
+  intros ? ? ? ? ? init step.
+  induction e; simpl.
+  - eapply init.
+  - eapply step. eauto.
+Qed.
+
+(* ---------------------------------------------------------------------------- *)
+
+(* [length e] should be viewed as an upper bound on the true length of the
+   environment [e], since there may be useless [None] entries at the end.
+   We are careful to always work with hypotheses and goals of the form
+   [length e <= k]. *)
+
+Lemma length_monotonic:
+  forall A (e : env A) k1 k2,
+  length e <= k1 ->
+  k1 <= k2 ->
+  length e <= k2.
+Proof.
+  intros. lia.
+Qed.
+
+Lemma lookup_beyond_length:
+  forall A (e : env A) x,
+  length e <= x ->
+  lookup x e = None.
+Proof.
+  induction e; simpl; intros.
+  - eapply lookup_empty_None.
+  - destruct x; [ lia | ]. simpl. eapply IHe. lia.
+Qed.
+
+(* Every variable that is defined in the environment is less than the
+   length of the environment. *)
+
+Lemma defined_implies_below_length:
+  forall A (e : env A) x k a,
+  length e <= k ->
+  lookup x e = Some a ->
+  x < k.
+Proof.
+  intros.
+  (* If [x < k] holds, the result is immediate. Consider the other case,
+     [k <= x]. *)
+  { case (le_gt_dec k x); intro; try tauto.
+  - (* By definition of [length], [lookup x e] is [None]. *)
+    assert (lookup x e = None). eapply lookup_beyond_length. lia.
+    (* We obtain a contradiction. *)
+    congruence.
+  }
+Qed.
+
+Hint Resolve defined_implies_below_length : lift_idx_hints.
+
+(* An empty environment may reserve slots without defining any binding. *)
+Definition padded_empty A (n : nat) : env A := repeat None n.
+
+Lemma length_empty:
+  forall A n k,
+  length (@padded_empty A n) <= k <-> n <= k.
+Proof. Admitted.

@@ -1,0 +1,15 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -21,9 +21,9 @@
+ 		unimplemented!()
+ 	}
+ 
+-proof fn bitand_with_mask_gives_rounding(x: usize, y: usize)
+-    requires y != 0, y & sub(y, 1) == 0,
+-    ensures x & !sub(y, 1) == (x / y) * y,
++proof fn bitand_with_mask_gives_rounding(x: usize, mask: usize)
++    requires mask < usize::MAX, mask & ((mask + 1) as usize) == 0,
++    ensures x & !mask == (x / ((mask + 1) as usize)) * (mask + 1),
+ {
+ }
+ 

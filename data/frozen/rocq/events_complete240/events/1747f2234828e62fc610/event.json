@@ -1,0 +1,16 @@
+{
+  "event_id": "math_classes__theory__integers__to_ring_self__event_04",
+  "task_id": "math_classes__theory__integers__to_ring_self",
+  "title": "Bundle integer endomorphisms",
+  "intent": "Represent an integer endomorphism as a record containing its function and morphism evidence, and adapt the identity guarantee to that API.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Applying the function stored in any valid endomorphism record returns its input.",
+  "changed_symbols": [
+    "integer_endomorphism",
+    "endomorphism_map",
+    "endomorphism_morphism",
+    "to_ring_self"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Bundling a function with its algebraic evidence is a common way to make an API easier to pass around."
+}

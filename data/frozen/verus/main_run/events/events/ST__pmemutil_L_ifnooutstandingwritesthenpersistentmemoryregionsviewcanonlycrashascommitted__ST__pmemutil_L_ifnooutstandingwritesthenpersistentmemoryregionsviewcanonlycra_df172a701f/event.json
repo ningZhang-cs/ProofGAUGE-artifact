@@ -1,0 +1,18 @@
+{
+  "event_id": "ST__pmemutil_L_ifnooutstandingwritesthenpersistentmemoryregionsviewcanonlycrashascommitted__event_02",
+  "task": "ST__pmemutil_L_ifnooutstandingwritesthenpersistentmemoryregionsviewcanonlycrashascommitted",
+  "task_file": "ST__pmemutil_L_ifnooutstandingwritesthenpersistentmemoryregionsviewcanonlycrashascommitted.rs",
+  "title": "Flush pending byte writes",
+  "intent": "Add an executable byte flush and model flushing all regions, then establish uniqueness of the resulting crash state even when the original view has pending writes.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Flushing commits each pending byte and clears it; the flushed collection can crash only as its committed state.",
+  "affected_items": [
+    "PersistentMemoryByte::flush",
+    "PersistentMemoryByte::flushed",
+    "PersistentMemoryRegionView::flushed",
+    "PersistentMemoryRegionsView::flushed",
+    "lemma_if_no_outstanding_writes_then_persistent_memory_regions_view_can_only_crash_as_committed"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A persistent-memory implementation must be able to complete pending writes and characterize the resulting durable state."
+}

@@ -1,0 +1,30 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -29,9 +29,14 @@
+ 
+ pub struct CommitMask {
+     mask: [usize; 8],
++    clear_count: Ghost<nat>,
+ }
+ 
+ impl CommitMask{
++    pub closed spec fn clear_count(&self) -> nat {
++        self.clear_count@
++    }
++
+     pub closed spec fn view(&self) -> Set<int> {
+         Set::new(|t: (int, usize)|
+                  0 <= t.0 < 8 && t.1 < 64
+@@ -57,8 +62,11 @@
+ 	}
+ 
+     pub fn create_empty(&mut self)
+-        ensures self@ == Set::<int>::empty(),
++        ensures
++            self@ == Set::<int>::empty(),
++            self.clear_count() == old(self).clear_count() + 1,
+     {
++        self.clear_count = Ghost(self.clear_count@ + 1);
+         let mut i = 0;
+         while i < 8
+         {

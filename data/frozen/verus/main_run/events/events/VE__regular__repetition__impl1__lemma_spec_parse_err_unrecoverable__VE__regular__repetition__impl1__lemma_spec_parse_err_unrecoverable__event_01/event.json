@@ -1,0 +1,14 @@
+{
+  "event_id": "VE__regular__repetition__impl1__lemma_spec_parse_err_unrecoverable__event_01",
+  "task": "VE__regular__repetition__impl1__lemma_spec_parse_err_unrecoverable",
+  "task_file": "VE__regular__repetition__impl1__lemma_spec_parse_err_unrecoverable.rs",
+  "title": "Expose the failure frontier",
+  "intent": "Guarantee that once repetition fails at a count, every larger representable count fails too.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The lemma supplies both the requested count result and a quantified failure frontier.",
+  "affected_items": [
+    "lemma_spec_parse_err_unrecoverable"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients checking several repetition counts can reuse one failure fact without repeatedly invoking the lemma."
+}

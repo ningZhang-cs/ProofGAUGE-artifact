@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__entails_and_temp__completion_s1_01",
+  "task": "AL__entails_and_temp",
+  "task_file": "AL__entails_and_temp.rs",
+  "title": "Allow a dependent second temporal consequence",
+  "intent": "Generalize the conjunction rule so the proof of the second consequence may use the first consequence alongside the original specification. Preserve the guarantee that the specification entails both consequences together.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "If spec entails p and spec conjoined with p entails q, then spec entails p conjoined with q.",
+  "affected_items": [
+    "entails_and_temp"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Temporal proof rules often derive later properties using facts established earlier; accepting that dependency makes the conjunction rule usable without separately deriving q from the original specification."
+}

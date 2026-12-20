@@ -1,0 +1,10 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -85,6 +85,7 @@
+     requires
+         combiners.dom().finite(),
+     ensures
++        combiner_request_ids(combiners).finite(),
+         combiner_request_id_fresh(combiners, rid) <==> !combiner_request_ids(combiners).contains(
+             rid,
+         ),

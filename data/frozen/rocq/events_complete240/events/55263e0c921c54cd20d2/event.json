@@ -1,0 +1,14 @@
+{
+  "event_id": "stalmarck__theories__Algorithm__doTriplets__doTripletsIncl__event_04",
+  "task_id": "stalmarck__theories__Algorithm__doTriplets__doTripletsIncl",
+  "title": "Use a membership predicate for triplet collections",
+  "intent": "Introduce a predicate-based propagation relation so callers can supply triplet collections without materializing a list.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Propagation using any predicate-based collection preserves the input state.",
+  "changed_symbols": [
+    "doTripletsBy",
+    "doTripletsIncl"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A predicate interface supports implicit or indexed collections without building a list."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__log2__event_03",
+  "task": "MA__bin_sizes__log2",
+  "task_file": "MA__bin_sizes__log2.rs",
+  "title": "Define the zero-input result",
+  "intent": "Support zero as an input and return zero for that case while preserving the existing bounds for positive inputs.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "log2 is defined on all u64 values; zero maps to zero and positive values retain their logarithm bounds.",
+  "affected_items": [
+    "log2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers handling empty bins can avoid a separate precondition check."
+}

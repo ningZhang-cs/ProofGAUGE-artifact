@@ -1,0 +1,14 @@
+{
+  "event_id": "hoare_tut__exgcd__gcd_total_proof__event_02",
+  "task_id": "hoare_tut__exgcd__gcd_total_proof",
+  "title": "Return the sum of final operands",
+  "intent": "Add a final assignment that stores the sum of the equal loop results in X while preserving the gcd in Y.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The program terminates with Y a gcd and X equal to Y plus Y.",
+  "changed_symbols": [
+    "gcd_sum",
+    "gcd_total_proof"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A caller may need both the gcd and a derived aggregate from a single run."
+}

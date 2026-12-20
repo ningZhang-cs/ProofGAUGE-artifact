@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -450,6 +450,6 @@
+ Qed.
+ 
+ Lemma prev_iter (T : eqType) (x y : T) (s : seq T) :
+-  uniq s -> x \in s -> y \in s -> exists n, iter n (prev s) x == y.
+-Proof.
+-Admitted.
++  x \in s -> y \in s ->
++  (exists n, iter n (prev s) x == y) \/ ~~ uniq s.
++Proof. Admitted.

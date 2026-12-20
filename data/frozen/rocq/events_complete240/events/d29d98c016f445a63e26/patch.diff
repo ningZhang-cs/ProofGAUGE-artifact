@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -314,6 +314,12 @@
+ apply H1; trivial.
+ Qed.
+ 
+-Lemma ord_lt_irrefl: forall alpha:Ordinal, ~(alpha < alpha).
+-Proof.
+-Admitted.
++Fixpoint ord_advance (steps:nat) (alpha:Ordinal) : Ordinal :=
++  match steps with
++  | O => alpha
++  | S n => ordS (ord_advance n alpha)
++  end.
++
++Lemma ord_lt_irrefl: forall (steps:nat) (alpha:Ordinal),
++  ~ (ord_advance steps alpha < alpha).
++Proof. Admitted.

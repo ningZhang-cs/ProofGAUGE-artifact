@@ -1,0 +1,14 @@
+{
+  "event_id": "ext_lib__theories__Tactics__BoolTac__negb_true__event_03",
+  "task_id": "ext_lib__theories__Tactics__BoolTac__negb_true",
+  "title": "Handle an absent Boolean input",
+  "intent": "Extend negation to optional inputs, treating an absent value as true, and characterize all successful cases.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Optional negation yields true exactly for a missing input or an explicitly false input.",
+  "changed_symbols": [
+    "optional_negb",
+    "negb_true"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Optional configuration values need an explicit default and a theorem that includes the missing-value case."
+}

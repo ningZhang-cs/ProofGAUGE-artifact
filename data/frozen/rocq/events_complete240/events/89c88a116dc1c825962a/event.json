@@ -1,0 +1,14 @@
+{
+  "event_id": "poltac__Rex__polr_test2__event_02",
+  "task_id": "poltac__Rex__polr_test2",
+  "title": "Clamp positive scaling factors",
+  "intent": "Change the scaling operation to clamp positive factors to zero, so callers can pass any real factor.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The scaled inequality holds non-strictly for every factor and remains strict for negative factors.",
+  "changed_symbols": [
+    "nonpositive_scale",
+    "polr_test2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A scaling API may clamp unsupported positive inputs to avoid reversing the intended ordering."
+}

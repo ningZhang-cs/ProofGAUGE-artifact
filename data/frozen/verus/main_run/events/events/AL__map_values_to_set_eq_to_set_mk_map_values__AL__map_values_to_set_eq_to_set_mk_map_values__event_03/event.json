@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__map_values_to_set_eq_to_set_mk_map_values__event_03",
+  "task": "AL__map_values_to_set_eq_to_set_mk_map_values",
+  "task_file": "AL__map_values_to_set_eq_to_set_mk_map_values.rs",
+  "title": "Supply a fallback for empty inputs",
+  "intent": "Support empty inputs by substituting a singleton fallback before mapping, and guarantee an output value.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Empty inputs produce the mapped fallback; nonempty inputs retain their original mapped values.",
+  "affected_items": [
+    "map_values_to_set_eq_to_set_mk_map_values",
+    "with_nonempty_default"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Consumers requiring at least one mapped value need a defined result for an empty input."
+}

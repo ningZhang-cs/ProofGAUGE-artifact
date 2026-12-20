@@ -1,0 +1,20 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -87,9 +87,14 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn tla_forall_always_equality_variant<T, A>(a_to_always: spec_fn(A) -> TempPred<T>, a_to_p: spec_fn(A) -> TempPred<T>)
+-    requires forall |a: A| #![trigger a_to_always(a)] a_to_always(a).entails((|a: A| always(a_to_p(a)))(a)) && ((|a: A| always(a_to_p(a)))(a)).entails(a_to_always(a)),
+-    ensures tla_forall(a_to_always) == always(tla_forall(a_to_p)),
++pub proof fn tla_forall_always_equality_variant<T, A>(a_to_always: spec_fn(A) -> TempPred<T>, a_to_p: spec_fn(A) -> TempPred<T>, absent_always: TempPred<T>, absent_p: TempPred<T>)
++    requires
++        forall |a: A| #![trigger a_to_always(a)] a_to_always(a).entails(always(a_to_p(a))) && always(a_to_p(a)).entails(a_to_always(a)),
++        absent_always.entails(always(absent_p)),
++    ensures
++        tla_forall(a_to_always) == always(tla_forall(a_to_p)),
++        forall |ex: Execution<T>, i: nat| #![trigger absent_always.satisfied_by(ex), ex.suffix(i)]
++            absent_always.satisfied_by(ex) ==> absent_p.satisfied_by(ex.suffix(i)),
+ {
+ }
+ 

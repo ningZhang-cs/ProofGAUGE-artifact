@@ -1,0 +1,18 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_pending_req_in_flight_or_resp_in_flight_at_all_create_to_create_n__event_02",
+  "task": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_pending_req_in_flight_or_resp_in_flight_at_all_create_to_create_n",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__terminate__lemma_from_pending_req_in_flight_or_resp_in_flight_at_all_create_to_create_n.rs",
+  "title": "Track pending creates during retries",
+  "intent": "Add a retry decision after a failed create and extend the liveness invariant to retrying create states.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The retry transition is enabled when a nonzero number of creates remain, and both the normal create state and an enabled retry at n satisfy the pending-message invariant.",
+  "affected_items": [
+    "next_create_retry_step",
+    "retry_decision_step",
+    "create_retry_enabled",
+    "VReplicaSetRecStepView",
+    "lemma_from_pending_req_in_flight_or_resp_in_flight_at_all_create_to_create_n"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Controllers commonly retry failed API creates; liveness reasoning must cover the additional active state."
+}

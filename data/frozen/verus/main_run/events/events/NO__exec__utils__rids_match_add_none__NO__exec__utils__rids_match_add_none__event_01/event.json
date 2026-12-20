@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__exec__utils__rids_match_add_none__event_01",
+  "task": "NO__exec__utils__rids_match_add_none",
+  "task_file": "NO__exec__utils__rids_match_add_none.rs",
+  "title": "Preserve matches under arbitrary suffixes",
+  "intent": "Generalize the append lemma to preserve a match when any sequence of optional request IDs is appended outside the matched range.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Any appended suffix preserves the original bounded match.",
+  "affected_items": [
+    "rids_match_add_none"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Consumers may batch append new slots after an already validated range."
+}

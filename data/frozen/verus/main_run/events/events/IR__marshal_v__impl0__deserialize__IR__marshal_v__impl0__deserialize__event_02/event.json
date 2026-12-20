@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__marshal_v__impl0__deserialize__event_02",
+  "task": "IR__marshal_v__impl0__deserialize",
+  "task_file": "IR__marshal_v__impl0__deserialize.rs",
+  "title": "Reject the reserved zero value",
+  "intent": "Reserve the all-zero integer encoding for future protocol use and reject it during decoding. Validate decoded bytes against their canonical re-encoding before returning success.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A decoded zero is rejected; nonzero values retain their existing decoding behavior.",
+  "affected_items": [
+    "u64::deserialize"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Protocols commonly reserve a value for future use."
+}

@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__Bertrand__upper_bound__event_03",
+  "task_id": "bertrand__theories__Bertrand__upper_bound",
+  "title": "Include the zero input",
+  "intent": "Extend the bound to n = 0 by providing a non-strict comparison, while retaining support for the original large-input range.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "For n = 0 or n at least 128, the central coefficient is at most the original product when the interval has no primes.",
+  "changed_symbols": [
+    "upper_bound"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A totalized numeric API often needs its zero input covered even when a strict estimate fails there."
+}

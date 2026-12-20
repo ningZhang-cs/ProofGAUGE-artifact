@@ -1,0 +1,15 @@
+{
+  "event_id": "NO__spec__cyclicbuffer__map_min_value_smallest__event_04",
+  "task": "NO__spec__cyclicbuffer__map_min_value_smallest",
+  "task_file": "NO__spec__cyclicbuffer__map_min_value_smallest.rs",
+  "title": "Use a sequence for buffer values",
+  "intent": "Represent the contiguous buffer as a sequence and update the minimum theorem.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The sequence prefix minimum is bounded by and attained within that prefix.",
+  "affected_items": [
+    "map_min_value",
+    "map_min_value_smallest"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Contiguous buffer entries are naturally represented by a sequence."
+}

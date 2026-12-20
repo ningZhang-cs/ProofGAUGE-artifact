@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -353,7 +353,13 @@
+ Qed.
+ 
+ 
++Definition Union_sigma (E : Ens) : Ens :=
++  match E with
++  | sup A f => sup {a : A & pi1 (f a)}
++      (fun p => pi2 (f (projT1 p)) (projT2 p))
++  end.
++
+ Theorem Union_soundC :
+- forall E E' : Ens, EQC E E' -> EQC (Union E) (Union E').
++ forall E E' : Ens, EQC E E' -> EQC (Union_sigma E) (Union_sigma E').
+ Proof.
+ Admitted.

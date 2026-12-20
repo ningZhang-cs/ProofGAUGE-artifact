@@ -1,0 +1,34 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -19,6 +19,22 @@
+ 
+ 
+ 
++pub open spec fn entry_last_from_index(base: nat, idx: nat, entry_size: nat) -> nat
++    recommends entry_size > 0
++{
++    (next_entry_base_from_index(base, idx, entry_size) - 1) as nat
++}
++
++pub fn entry_last_address(base: usize, idx: usize, entry_size: usize) -> (last: usize)
++    requires
++        entry_size > 0,
++        (base as nat) + (idx as nat) * (entry_size as nat) + (entry_size as nat) <= usize::MAX,
++    ensures
++        last as nat == entry_last_from_index(base as nat, idx as nat, entry_size as nat),
++{
++    base + idx * entry_size + entry_size - 1
++}
++
+ // File: extra.rs
+ #[verifier::external_body]
+ pub proof fn mod_add_zero(a: nat, b: nat, c: nat)
+@@ -73,6 +89,8 @@
+             0 < n && aligned(base, n) && aligned(entry_size, n) ==> #[trigger] aligned(next_entry_base_from_index(base, idx, entry_size), n),
+         aligned(base, entry_size) ==> aligned(entry_base_from_index(base, idx, entry_size), entry_size),
+         base <= entry_base_from_index(base, idx, entry_size),
++        entry_base_from_index(base, idx, entry_size) <= entry_last_from_index(base, idx, entry_size),
++        entry_last_from_index(base, idx, entry_size) + 1 == next_entry_base_from_index(base, idx, entry_size),
+ {
+ }
+ }

@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -144,6 +144,8 @@
+ symmetry; assumption.
+ Qed.
+ 
+-Lemma nat_infinite: ~ FiniteT nat.
+-Proof.
+-Admitted.
++Require Import Lia.
++
++Lemma nat_infinite: forall lower:nat,
++  ~ FiniteT { n:nat | lower <= n }.
++Proof. Admitted.

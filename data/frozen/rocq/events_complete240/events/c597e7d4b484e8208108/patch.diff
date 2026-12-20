@@ -1,0 +1,41 @@
+--- base_task.v
++++ changed_task.v
+@@ -18,7 +18,8 @@
+ (*        cfreducible cf <-> cfmap cf is semantically C-reducible with        *)
+ (*                           contract cfcontract cf.                          *)
+ (*  reducible_in_range i j cfs <-> all configurations in the range [i, j) in  *)
+-(*                           cfs : seq_config pass the check_reducible test.  *)
++(*                           cfs : seq_config pass the check_reducible test,  *)
++(*                           indexed by offsets after dropping i entries.     *)
+ (*        CheckReducible :: tactic using computational reflection to prove a  *)
+ (*                           reducible_in_range i j cfs subgoal.              *)
+ (*  CatReducible lem1 .. lem5 :: tactic for proving a reducible_in_range i j  *)
+@@ -33,14 +34,13 @@
+ 
+ Section CfReducible.
+ 
+-Variable cf : config.
+-
+-Definition check_reducible :=
++Definition check_reducible (cf : config) :=
+   oapp (ctree_disjoint (Kempe_tree (cfprog cf))) false (contract_ctree cf).
+ 
+-Definition cfreducible := C_reducible (cfring cf) (cfcontract cf).
++Definition cfreducible (cf : config) := C_reducible (cfring cf) (cfcontract cf).
+ 
+-Lemma check_reducible_valid : check_reducible -> cfreducible.
++Lemma check_reducible_valid (cf : config) :
++  check_reducible cf -> cfreducible cf.
+ Proof.
+ rewrite /check_reducible /cfreducible; have:= contract_ctreeP cf.
+ move: (cfcontract cf) (contract_ctree cf) => cc [] // cct [cc_ok cc_col] cc'K.
+@@ -79,7 +79,8 @@
+ End IndexConfig.
+ 
+ Definition reducible_in_range j1 j2 (cfs : seq config) :=
+-  forall i, j1 <= i -> i < j2 -> cfreducible (nth cf000 cfs i).
++  forall offset, offset < j2 - j1 ->
++    cfreducible (nth cf000 (drop j1 cfs) offset).
+ 
+ Lemma check_reducible_in_range j1 j2 (cfs : seq config) :
+     (forall i, let n := j2 - j1 in

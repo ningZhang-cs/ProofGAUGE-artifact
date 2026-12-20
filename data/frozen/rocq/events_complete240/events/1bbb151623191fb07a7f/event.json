@@ -1,0 +1,16 @@
+{
+  "event_id": "poltac__Rex__polf_test1__event_04",
+  "task_id": "poltac__Rex__polf_test1",
+  "title": "Group scaling inputs in a record",
+  "intent": "Package the amount and multiplier into a scaling input record and adapt the bound to consume that representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The original nonnegative amount and multiplier bound holds when the inputs are supplied through record fields.",
+  "changed_symbols": [
+    "scaling_inputs",
+    "scale_amount",
+    "scale_factor",
+    "polf_test1"
+  ],
+  "difficulty": "small",
+  "why_realistic": "An API may group related numeric arguments into a record as more scaling operations are added."
+}

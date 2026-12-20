@@ -1,0 +1,16 @@
+{
+  "event_id": "MA__bin_sizes__smallest_bin_fitting_size_size_of_bin__event_04",
+  "task": "MA__bin_sizes__smallest_bin_fitting_size_size_of_bin",
+  "task_file": "MA__bin_sizes__smallest_bin_fitting_size_size_of_bin.rs",
+  "title": "Represent bin capacities in words",
+  "intent": "Express bin capacities through a word-count specification and expose the relationship in the mapping theorem.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The byte capacity is eight times the bin word count, and the mapping theorem supplies the corresponding word count for every valid bin.",
+  "affected_items": [
+    "size_of_bin_words",
+    "size_of_bin",
+    "smallest_bin_fitting_size_size_of_bin"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Allocator metadata is naturally stored in words while clients continue to reason about byte capacities."
+}

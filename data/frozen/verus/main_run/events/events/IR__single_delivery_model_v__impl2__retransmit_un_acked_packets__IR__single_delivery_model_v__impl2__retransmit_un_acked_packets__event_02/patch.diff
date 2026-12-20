@@ -1,0 +1,38 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -796,28 +796,27 @@
+         unimplemented!()
+     }
+ 
+-    pub fn retransmit_un_acked_packets(&self, src: &EndPoint) -> (packets: Vec<CPacket>)
++    pub fn retransmit_un_acked_packets(&self, src: &EndPoint, packets: &mut Vec<CPacket>)
+         requires
+             self.valid(),
+             src.abstractable(),
++            outbound_packet_seq_is_valid(old(packets)@),
++            outbound_packet_seq_has_correct_srcs(old(packets)@, src@),
++            Self::packets_are_valid_messages(old(packets)@),
+         ensures
+-            abstractify_seq_of_cpackets_to_set_of_sht_packets(packets@) == self@.un_acked_messages(
+-                src@,
+-            ),
++            packets@.map_values(|p: CPacket| p@).to_set() ==
++                old(packets)@.map_values(|p: CPacket| p@).to_set() + self@.un_acked_messages(src@),
+             outbound_packet_seq_is_valid(packets@),
+             outbound_packet_seq_has_correct_srcs(packets@, src@),
+-            self@.un_acked_messages(src@) == packets@.map_values(|p: CPacket| p@).to_set(),
+             Self::packets_are_valid_messages(packets@),
+     {
+-        let mut packets = Vec::new();
+         let dests = self.send_state.epmap.keys();
+         let mut dst_i = 0;
+         while dst_i < dests.len() {
+             let dst = &dests[dst_i];
+-            self.retransmit_un_acked_packets_for_dst(src, dst, &mut packets);
++            self.retransmit_un_acked_packets_for_dst(src, dst, packets);
+             dst_i = dst_i + 1;
+         }
+-        packets
+     }
+ }
+ 

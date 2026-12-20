@@ -1,0 +1,16 @@
+{
+  "event_id": "reglang__theories__dfa__regular_quotR__event_02",
+  "task_id": "reglang__theories__dfa__regular_quotR",
+  "title": "Include the empty suffix by default",
+  "intent": "Change right quotient so the empty suffix is always eligible, even when the suffix language omits it.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The quotient includes the original language as well as words accepted using a suffix from the supplied language.",
+  "changed_symbols": [
+    "quotR",
+    "dfa_quot",
+    "dfa_quotP",
+    "regular_quotR"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients benefit from an explicit, usable automata interface as language-processing requirements evolve."
+}

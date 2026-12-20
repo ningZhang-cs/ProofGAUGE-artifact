@@ -1,0 +1,14 @@
+{
+  "event_id": "OS__process_manager__spec_proof__impl2__endpoint_inv__event_01",
+  "task": "OS__process_manager__spec_proof__impl2__endpoint_inv",
+  "task_file": "OS__process_manager__spec_proof__impl2__endpoint_inv.rs",
+  "title": "Expose queue back-pointers",
+  "intent": "Strengthen endpoint_inv to guarantee each queued thread points back to its endpoint and has a reverse list pointer.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every queued thread is blocked, identifies its endpoint, and has a reverse pointer.",
+  "affected_items": [
+    "ProcessManager::endpoint_inv"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers removing blocked threads need the reverse-link guarantees without unpacking global invariants."
+}

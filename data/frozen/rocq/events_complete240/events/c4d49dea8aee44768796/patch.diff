@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -8,6 +8,12 @@
+ Local Existing Instance injective_mor.
+ Local Existing Instance surjective_mor.
+ 
+-Lemma equal_because_sole `{Setoid T} (P: T → Prop) x: is_sole P x → forall y z, P y → P z → y = z.
+-Proof.
+-Admitted.
++Record sole_witness `{Equiv T} (P : T → Prop) := {
++  sole_value : T;
++  sole_holds : P sole_value;
++  sole_unique : forall y, P y → y = sole_value
++}.
++
++Lemma equal_because_sole `{Setoid T} (P: T → Prop)
++  (witness : sole_witness P): forall y z, P y → P z → y = z.
++Proof. Admitted.

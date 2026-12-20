@@ -1,0 +1,15 @@
+{
+  "event_id": "AC__vreplicaset_controller__proof__liveness__spec__derived_invariants_since_beginning_is_stable__event_04",
+  "task": "AC__vreplicaset_controller__proof__liveness__spec__derived_invariants_since_beginning_is_stable",
+  "task_file": "AC__vreplicaset_controller__proof__liveness__spec__derived_invariants_since_beginning_is_stable.rs",
+  "title": "Group controller isolation invariants",
+  "intent": "Represent the controller isolation checks as a single per-state predicate under one always operator. Preserve the stability theorem with the grouped representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The grouped predicate checks request isolation, pod ownership, and controller message keys at every state.",
+  "affected_items": [
+    "derived_invariants_since_beginning",
+    "derived_invariants_since_beginning_is_stable"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Controller liveness arguments must track changes to reconciliation and cluster safety assumptions."
+}

@@ -1,0 +1,15 @@
+{
+  "event_id": "dblib__src__DemoExplicitSystemF__term_weakening__event_03",
+  "task_id": "dblib__src__DemoExplicitSystemF__term_weakening",
+  "title": "Support empty and multiple extensions",
+  "intent": "Generalize weakening to insert a list of bindings at the front, including the empty extension.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "An empty extension leaves typing unchanged, and each added binding shifts the term once.",
+  "changed_symbols": [
+    "insert_many",
+    "shift_many",
+    "term_weakening"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Context-building passes often add zero or several bindings at once."
+}

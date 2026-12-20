@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__Ordinals__ord_lt_irrefl__event_03",
+  "task_id": "zorns_lemma__Ordinals__ord_lt_irrefl",
+  "title": "Expose the empty supremum boundary",
+  "intent": "Expose the empty supremum as ordinal zero and extend the strict-order contract to cover comparisons below zero.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Every ordinal is irreflexive under strict order, and no ordinal is strictly below the empty supremum.",
+  "changed_symbols": [
+    "ord_zero",
+    "ord_lt_irrefl"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Naming the least ordinal makes the empty-index boundary explicit for clients."
+}

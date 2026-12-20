@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -54,6 +54,7 @@
+ #[export] Hint Resolve eqConstrStateNil eqConstrStateTail eqConstrStateComp1
+   eqConstrStateComp2 eqConstrStateComp3 eqConstrStateComp4 eqConstrStateContr : stalmarck.
+ 
+-Theorem eqConstrStateRef : forall (a : rZ) (S : State), eqConstrState S a a.
+-Proof.
+-Admitted.
++Theorem eqConstrStateRef : forall (a b : rZ) (S : State),
++  a = b -> eqConstrState S a b /\
++           eqConstrState S (rZComp a) (rZComp b).
++Proof. Admitted.

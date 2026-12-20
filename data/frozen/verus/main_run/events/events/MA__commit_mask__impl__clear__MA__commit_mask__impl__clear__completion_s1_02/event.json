@@ -1,0 +1,17 @@
+{
+  "event_id": "MA__commit_mask__impl__clear__completion_s1_02",
+  "task": "MA__commit_mask__impl__clear",
+  "task_file": "MA__commit_mask__impl__clear.rs",
+  "title": "Split the mask into 32-bit logical segments",
+  "intent": "Store the 512 commit positions in sixteen 32-bit logical segments while preserving clear’s set behavior.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Each position maps to its 32-bit segment and offset, and clear removes exactly the positions in the other mask.",
+  "affected_items": [
+    "CommitMask::mask",
+    "CommitMask::view",
+    "CommitMask::lemma_view",
+    "CommitMask::clear"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A fixed-width segmented representation can support interoperability with a format organized into 32-bit units."
+}

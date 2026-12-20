@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__Raux__sqr_Rsqrt__event_03",
+  "task_id": "bertrand__theories__Raux__sqr_Rsqrt",
+  "title": "Support signed integer magnitudes",
+  "intent": "Extend the square-root bound to signed integers by taking their magnitude before computing the integer root.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The root of the magnitude of any signed integer is bounded by the real square root of its absolute value.",
+  "changed_symbols": [
+    "sqr_Rsqrt"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Integer-facing callers need the same guarantee for negative inputs as for positive ones."
+}

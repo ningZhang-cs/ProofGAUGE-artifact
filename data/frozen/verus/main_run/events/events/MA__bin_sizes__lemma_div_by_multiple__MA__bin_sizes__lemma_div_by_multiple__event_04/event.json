@@ -1,0 +1,16 @@
+{
+  "event_id": "MA__bin_sizes__lemma_div_by_multiple__event_04",
+  "task": "MA__bin_sizes__lemma_div_by_multiple",
+  "task_file": "MA__bin_sizes__lemma_div_by_multiple.rs",
+  "title": "Represent a bin multiple as a value object",
+  "intent": "Replace separate count and width arguments with a bin-multiple value and state the quotient contract in terms of its total-size specification.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The total-size specification on a valid bin multiple divided by its width yields its count and has zero remainder.",
+  "affected_items": [
+    "BinMultiple",
+    "BinMultiple::total",
+    "lemma_div_by_multiple"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Grouping a bin count and its width makes their relationship explicit when passing size information through an API."
+}

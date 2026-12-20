@@ -1,0 +1,13 @@
+{
+  "event_id": "hoare_tut__exgcd__Zneq_bool_false__event_01",
+  "task_id": "hoare_tut__exgcd__Zneq_bool_false",
+  "title": "Characterize the false comparison result",
+  "intent": "Strengthen the inequality-test contract so clients can also derive the Boolean result from integer equality.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The test returns false exactly when its operands are equal.",
+  "changed_symbols": [
+    "Zneq_bool_false"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need both directions of a Boolean reflection contract when rewriting guards."
+}

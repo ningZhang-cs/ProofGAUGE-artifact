@@ -1,0 +1,39 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -47,6 +47,17 @@
+     })
+ }
+ 
++/// The exclusive tail after appending two entries.
++pub open spec fn append_pair_end(tail: nat) -> nat { tail + 2 }
++
++/// Reserve two consecutive slots for a pair of entries.
++pub fn append_pair_indices(tail: u64) -> (slots: (u64, u64, u64))
++    requires tail <= u64::MAX - 2,
++    ensures slots.0 == tail, slots.1 == tail + 1, slots.2 as nat == append_pair_end(tail as nat),
++{
++    (tail, tail + 1, tail + 2)
++}
++
+ proof fn LogRangeNoNodeId_append_other<DT: Dispatch>(
+     log: Map<nat, LogEntry<DT>>,
+     new_log: Map<nat, LogEntry<DT>>,
+@@ -54,14 +65,16 @@
+     logIndexUpper: nat,
+     node_id: NodeId,
+     log_entry: LogEntry<DT>,
++    second_entry: LogEntry<DT>,
+ )
+     requires
+         logIndexLower <= logIndexUpper,
+         log_entry.node_id != node_id,
++        second_entry.node_id != node_id,
+         LogRangeNoNodeId(log, logIndexLower, logIndexUpper, node_id),
+-        new_log === log.insert(logIndexUpper, log_entry),
++        new_log === log.insert(logIndexUpper, log_entry).insert(logIndexUpper + 1, second_entry),
+     ensures
+-        LogRangeNoNodeId(new_log, logIndexLower, logIndexUpper + 1, node_id),
++        LogRangeNoNodeId(new_log, logIndexLower, append_pair_end(logIndexUpper), node_id),
+ {
+ }
+ 

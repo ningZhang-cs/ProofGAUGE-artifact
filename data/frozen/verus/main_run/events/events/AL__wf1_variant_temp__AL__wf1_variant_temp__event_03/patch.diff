@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -140,7 +140,7 @@
+ pub proof fn wf1_variant_temp<T>(spec: TempPred<T>, next: TempPred<T>, forward: TempPred<T>, p: TempPred<T>, q: TempPred<T>)
+     requires
+         spec.entails(always(p.and(next).implies(later(p).or(later(q))))),
+-        spec.entails(always(p.and(next).and(forward).implies(later(q)))),
++        spec.entails(always(p.and(next).and(forward).implies(q.or(later(q))))),
+         spec.entails(always(next)),
+         spec.entails(always(p).leads_to(forward)),
+     ensures spec.entails(p.leads_to(q)),

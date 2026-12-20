@@ -1,0 +1,14 @@
+{
+  "event_id": "graph_theory__theories__core__equiv__equiv_of_sub__event_02",
+  "task_id": "graph_theory__theories__core__equiv__equiv_of_sub",
+  "title": "Include reversed edges in the input relation",
+  "intent": "Expose a bidirectional edge relation and prove its equivalence closure stays within any equivalence containing the original directed edges.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The new Boolean relation accepts an edge in either direction, and its closure remains contained in the target.",
+  "changed_symbols": [
+    "undirected_edges",
+    "equiv_of_sub"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Graph clients often need an explicit undirected edge view while retaining directed input data."
+}

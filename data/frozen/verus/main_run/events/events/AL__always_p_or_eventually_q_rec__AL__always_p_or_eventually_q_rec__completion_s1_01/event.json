@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__always_p_or_eventually_q_rec__completion_s1_01",
+  "task": "AL__always_p_or_eventually_q_rec",
+  "task_file": "AL__always_p_or_eventually_q_rec.rs",
+  "title": "Limit temporal assumptions to the requested prefix",
+  "intent": "Allow callers to prove the invariant at a finite index without establishing transition availability and absence of the stopping condition for the entire execution.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Given the existing transition rule and initial p, p holds at index i when next holds at every index below i and q is absent at indices 1 through i.",
+  "affected_items": [
+    "always_p_or_eventually_q_rec"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Finite-horizon analyses often know properties only through the point being checked, so requiring facts about the unbounded future unnecessarily restricts callers."
+}

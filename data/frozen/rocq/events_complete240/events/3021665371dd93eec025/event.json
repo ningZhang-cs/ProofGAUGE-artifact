@@ -1,0 +1,15 @@
+{
+  "event_id": "math_classes__theory__jections__bijective_applied__event_02",
+  "task_id": "math_classes__theory__jections__bijective_applied",
+  "title": "Round trip through two bijections",
+  "intent": "Support a pipeline that applies two bijections and then their chosen inverses in reverse order.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Decoding the result of the two-stage pipeline recovers the original input up to equivalence.",
+  "changed_symbols": [
+    "bijective_pipeline",
+    "bijective_pipeline_inverse",
+    "bijective_applied"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Composed encoders and decoders need a round-trip guarantee for the actual pipeline."
+}

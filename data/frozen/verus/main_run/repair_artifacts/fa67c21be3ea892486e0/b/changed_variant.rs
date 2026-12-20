@@ -1,0 +1,97 @@
+use vstd::{multiset::*, prelude::*};
+
+fn main() {}
+
+verus! {
+
+#[verifier::external_body]
+pub proof fn len_is_zero_means_count_for_each_value_is_zero<V>(m: Multiset<V>)
+    ensures (forall |v| m.count(v) == 0) == (m.len() == 0),
+{unimplemented!()}
+
+
+#[verifier::external_body]
+pub proof fn filtered_size_is_zero_means_no_such_value<V>(m: Multiset<V>, f: spec_fn(V) -> bool)
+    ensures (m.filter(f).len() == 0) == (forall |v: V| !(#[trigger] m.contains(v) && f(v)))
+{ unimplemented!()}
+
+
+pub proof fn filtered_size_is_one_means_only_one_such_value<V>(m: Multiset<V>, f: spec_fn(V) -> bool)
+    ensures
+        forall |v: V| #[trigger] m.contains(v) && f(v) ==> m.count(v) <= m.filter(f).len(),
+        (m.filter(f).len() == 1) == {
+            &&& exists |v| #[trigger] m.contains(v) && f(v)
+            &&& forall |v| #[trigger] m.contains(v) && f(v) ==> {
+                &&& m.count(v) == 1
+                &&& forall |u: V| #[trigger] m.contains(u) && f(u) ==> u == v
+            }
+        }
+{
+    broadcast use group_multiset_axioms;
+    let s = m.filter(f);
+    if s.len() == 1 {
+        let v = s.choose();
+        axiom_choose_count(s);
+        assert(m.contains(v) && f(v));
+        assert(exists |v| #[trigger] m.contains(v) && f(v));
+        assert(Multiset::singleton(v).subset_of(s)) by {
+            assert forall |u: V| Multiset::singleton(v).count(u) <= s.count(u) by {
+                if u == v {
+                    axiom_multiset_singleton(v);
+                } else {
+                    axiom_multiset_singleton_different(v, u);
+                }
+            }
+        }
+        axiom_len_sub(s, Multiset::singleton(v));
+        assert(s.remove(v).len() == 0);
+        assert forall |u: V| #[trigger] m.contains(u) && f(u) implies {
+            &&& m.count(u) == 1
+            &&& forall |w: V| #[trigger] m.contains(w) && f(w) ==> w == u
+        } by {
+            assert(s.count(u) > 0);
+            assert(s.count(u) <= s.len());
+            assert(u == v) by {
+                if u != v {
+                    assert(s.remove(v).count(u) == s.count(u));
+                    axiom_count_le_len(s.remove(v), u);
+                }
+            }
+            assert forall |w: V| #[trigger] m.contains(w) && f(w) implies w == u by {
+                if w != v {
+                    assert(s.remove(v).count(w) == s.count(w));
+                    axiom_count_le_len(s.remove(v), w);
+                }
+            }
+        }
+    } else {
+        if (exists |v| #[trigger] m.contains(v) && f(v)) &&
+            (forall |v| #[trigger] m.contains(v) && f(v) ==> {
+                &&& m.count(v) == 1
+                &&& forall |u: V| #[trigger] m.contains(u) && f(u) ==> u == v
+            }) {
+            let v = choose |v| #[trigger] m.contains(v) && f(v);
+            assert(m.count(v) == 1);
+            assert forall |u: V| #[trigger] m.contains(u) && f(u) implies u == v by {
+            }
+            assert(s =~= Multiset::singleton(v)) by {
+                assert forall |u: V| s.count(u) == Multiset::singleton(v).count(u) by {
+                    axiom_filter_count(m, f, u);
+                    if u == v {
+                        axiom_multiset_singleton(v);
+                    } else {
+                        axiom_multiset_singleton_different(v, u);
+                        if s.count(u) > 0 {
+                            assert(m.contains(u) && f(u));
+                            assert(u == v);
+                        }
+                    }
+                }
+            }
+            axiom_len_singleton(v);
+            assert(s.len() == 1);
+        }
+    }
+}
+
+}

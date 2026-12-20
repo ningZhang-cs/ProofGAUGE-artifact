@@ -1,0 +1,14 @@
+{
+  "event_id": "coqeal__refinements__trivial_seq__size_seqE__event_02",
+  "task_id": "coqeal__refinements__trivial_seq__size_seqE",
+  "title": "Count a terminal slot",
+  "intent": "Change the sequence size implementation to count the terminal slot as well as the elements.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For natural-number operations, the reported size is one more than the element count, including for an empty sequence.",
+  "changed_symbols": [
+    "size_seq",
+    "size_seqE"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A storage layout can reserve one terminal slot in addition to element slots."
+}

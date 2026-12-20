@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -124,8 +124,6 @@
+ 
+ Global Hint Resolve Zgcd_minus: zarith.
+ 
+-(** Two other lemmas relating [Zneq_bool] function with inequality
+-relation *)
+-Lemma Zneq_bool_false: forall x y, Zneq_bool x y=false -> x=y.
+-Proof.
+-Admitted.
++(** The inequality test is false exactly for equal operands. *)
++Lemma Zneq_bool_false: forall x y, Zneq_bool x y = false <-> x = y.
++Proof. Admitted.

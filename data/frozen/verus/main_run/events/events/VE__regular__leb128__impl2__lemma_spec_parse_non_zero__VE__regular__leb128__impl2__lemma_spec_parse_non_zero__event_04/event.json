@@ -1,0 +1,15 @@
+{
+  "event_id": "VE__regular__leb128__impl2__lemma_spec_parse_non_zero__event_04",
+  "task": "VE__regular__leb128__impl2__lemma_spec_parse_non_zero",
+  "task_file": "VE__regular__leb128__impl2__lemma_spec_parse_non_zero.rs",
+  "title": "Express payload assembly arithmetically",
+  "intent": "Represent the recursive payload combination as multiplication by 128 plus the low payload, keeping the existing overflow guard.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The parser uses arithmetic positional assembly and a successful multi-byte value is at least 128.",
+  "affected_items": [
+    "spec_parse",
+    "lemma_spec_parse_non_zero"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An arithmetic representation makes the base-128 positional value explicit to specifications and downstream arithmetic proofs."
+}

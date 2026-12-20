@@ -1,0 +1,13 @@
+{
+  "event_id": "reglang__theories__misc__forall_consT__event_03",
+  "task_id": "reglang__theories__misc__forall_consT",
+  "title": "Allow an absent leading element",
+  "intent": "Support an optional head when constructing the sequence, so the same API handles both an empty prefix and a present head.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A missing head requires only unit evidence; a present head requires its predicate evidence, with the tail checked in both cases.",
+  "changed_symbols": [
+    "forall_consT"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A reusable sequence helper needs to track the data and contracts used by its callers as those APIs evolve."
+}

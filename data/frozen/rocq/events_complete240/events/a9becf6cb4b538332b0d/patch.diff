@@ -1,0 +1,20 @@
+--- base_task.v
++++ changed_task.v
+@@ -270,12 +270,10 @@
+ Qed.
+ 
+ Lemma inverse_image_singleton
+-  {X Y : Type}
+-  (f : X -> Y)
+-  (g : Y -> X)
+-  (T : Ensemble Y) :
++  {X Y : Type} (f : X -> Y) (g : Y -> X) (T : Ensemble Y) :
+   (forall x, g (f x) = x) ->
+   (forall y, f (g y) = y) ->
+-  inverse_image (inverse_image g) (Singleton T) = Singleton (inverse_image f T).
+-Proof.
+-Admitted.
++  forall S : Ensemble X,
++    In (inverse_image (inverse_image g) (Singleton T)) S <->
++    S = inverse_image f T.
++Proof. Admitted.

@@ -1,0 +1,13 @@
+{
+  "event_id": "math_classes__interfaces__additional_operations__shiftl_spec_from_int_pow__event_01",
+  "task_id": "math_classes__interfaces__additional_operations__shiftl_spec_from_int_pow",
+  "title": "Factor the shift contract through the shift of one",
+  "intent": "Accept a shift implementation described by its action on one and by scaling, rather than requiring callers to provide the expanded power formula.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A shift satisfying both component contracts implements ShiftLSpec.",
+  "changed_symbols": [
+    "shiftl_spec_from_int_pow"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Implementations often expose scaling and a unit value as separate interface laws."
+}

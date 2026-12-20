@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -93,6 +93,5 @@
+ Proof. reflexivity. Qed.
+ 
+ Lemma nat_induction (P : nat → Prop) :
+-  P 0 → (∀ n, P n → P (1 + n)) → ∀ n, P n.
+-Proof.
+-Admitted.
++  (∀ n, (∀ m, (m < n)%nat → P m) → P n) → ∀ n, P n.
++Proof. Admitted.

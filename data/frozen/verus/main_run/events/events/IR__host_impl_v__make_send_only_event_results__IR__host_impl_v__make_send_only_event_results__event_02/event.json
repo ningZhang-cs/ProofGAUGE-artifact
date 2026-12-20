@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__host_impl_v__make_send_only_event_results__event_02",
+  "task": "IR__host_impl_v__make_send_only_event_results",
+  "task_file": "IR__host_impl_v__make_send_only_event_results.rs",
+  "title": "Return the send batch size",
+  "intent": "Return the executable batch size alongside the ghost event results, with the supplied size tied to the ghost sequence length.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable return includes the number of sends, and the ghost results retain their existing guarantees.",
+  "affected_items": [
+    "make_send_only_event_results"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A caller can use the returned batch size for runtime accounting while the contract connects it to the modeled events."
+}

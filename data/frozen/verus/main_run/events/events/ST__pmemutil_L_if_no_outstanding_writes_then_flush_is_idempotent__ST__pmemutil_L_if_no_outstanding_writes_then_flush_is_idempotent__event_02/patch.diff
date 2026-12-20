@@ -1,0 +1,39 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -7,6 +7,21 @@
+ }
+ 
+ impl PersistentMemoryByte {
++    pub fn flush_in_place(&mut self) -> (had_write: bool)
++        ensures
++            *self == old(self).flush(),
++            had_write == old(self).outstanding_write.is_some(),
++    {
++        match self.outstanding_write {
++            None => false,
++            Some(b) => {
++                self.state_at_last_flush = b;
++                self.outstanding_write = None;
++                true
++            },
++        }
++    }
++
+     pub open spec fn flush_byte(self) -> u8 {
+         match self.outstanding_write {
+             None => self.state_at_last_flush,
+@@ -84,10 +99,11 @@
+ pub proof fn lemma_if_no_outstanding_writes_then_flush_is_idempotent(
+     regions_view: PersistentMemoryRegionsView,
+ )
+-    requires
+-        regions_view.no_outstanding_writes(),
+     ensures
+-        regions_view.flush() == regions_view,
++        regions_view.no_outstanding_writes() ==> regions_view.flush() == regions_view,
++        forall|i: int, k: int| #![auto]
++            0 <= i < regions_view.len() && 0 <= k < regions_view[i].state.len() ==>
++            regions_view.flush()[i].state[k].state_at_last_flush == regions_view[i].state[k].flush_byte(),
+ {
+ }
+ 

@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Hierarchy__IN_Big_small__event_04",
+  "task_id": "zfc__Hierarchy__IN_Big_small",
+  "title": "Use standard existential witnesses",
+  "intent": "Replace the custom existential in the public membership result with Coq’s standard existential representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Clients can destruct the small representative using the standard existential interface.",
+  "changed_symbols": [
+    "IN_Big_small"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Standard existential witnesses interoperate with ordinary Coq tactics and downstream interfaces."
+}

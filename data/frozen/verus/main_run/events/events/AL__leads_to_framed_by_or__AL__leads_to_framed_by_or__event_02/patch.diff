@@ -1,0 +1,28 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -111,9 +111,23 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn leads_to_framed_by_or<T>(spec: TempPred<T>, p: TempPred<T>, q: TempPred<T>, r: TempPred<T>)
++pub open spec fn frame_value(base: bool, frame: bool, enabled: bool) -> bool {
++    base || (enabled && frame)
++}
++
++pub fn frame_now(base: bool, frame: bool, enabled: bool) -> (result: bool)
++    ensures result == frame_value(base, frame, enabled),
++{
++    base || (enabled && frame)
++}
++
++pub open spec fn optional_frame<T>(r: TempPred<T>, enabled: bool) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| frame_value(false, r.satisfied_by(ex), enabled))
++}
++
++pub proof fn leads_to_framed_by_or<T>(spec: TempPred<T>, p: TempPred<T>, q: TempPred<T>, r: TempPred<T>, enabled: bool)
+     requires spec.entails(p.leads_to(q)),
+-    ensures spec.entails(p.or(r).leads_to(q.or(r))),
++    ensures spec.entails(p.or(optional_frame(r, enabled)).leads_to(q.or(optional_frame(r, enabled)))),
+ {
+ }
+ 

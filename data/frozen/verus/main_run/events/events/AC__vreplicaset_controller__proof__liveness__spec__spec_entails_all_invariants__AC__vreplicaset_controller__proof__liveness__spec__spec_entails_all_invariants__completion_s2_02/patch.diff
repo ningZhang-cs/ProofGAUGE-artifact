@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -5038,7 +5038,7 @@
+     .and(always(lift_state(Cluster::there_is_the_controller_state(controller_id))))
+     .and(always(lift_state(Cluster::there_is_no_request_msg_to_external_from_controller(controller_id))))
+     .and(always(lift_state(Cluster::cr_states_are_unmarshallable::<VReplicaSetReconcileState, VReplicaSetView>(controller_id))))
+-    .and(always(tla_forall(|vrs: VReplicaSetView| lift_state(Cluster::no_pending_req_msg_at_reconcile_state(controller_id, vrs.object_ref(), at_step_closure(VReplicaSetRecStepView::Init))))))
++    .and(always(tla_forall(|key: ObjectRef| lift_state(Cluster::no_pending_req_msg_at_reconcile_state(controller_id, key, at_step_closure(VReplicaSetRecStepView::Init))))))
+     .and(always(tla_forall(|vrs: VReplicaSetView| lift_state(Cluster::pending_req_in_flight_or_resp_in_flight_at_reconcile_state(controller_id, vrs.object_ref(), at_step_closure(VReplicaSetRecStepView::AfterListPods))))))
+     .and(always(tla_forall(|vrs: VReplicaSetView| lift_state(Cluster::pending_req_in_flight_or_resp_in_flight_at_reconcile_state(controller_id, vrs.object_ref(), unwrap_local_state_closure(
+         |s: VReplicaSetReconcileState| s.reconcile_step.is_AfterCreatePod()

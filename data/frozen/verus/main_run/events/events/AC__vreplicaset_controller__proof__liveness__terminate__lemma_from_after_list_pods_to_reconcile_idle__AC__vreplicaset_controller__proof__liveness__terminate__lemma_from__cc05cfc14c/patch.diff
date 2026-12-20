@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -4480,7 +4480,7 @@
+         spec.entails(lift_state(at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::Error))
+             .leads_to(lift_state(|s: ClusterState| !s.ongoing_reconciles(controller_id).contains_key(vrs.object_ref())))),
+     ensures
+-        spec.entails(lift_state(at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::AfterListPods))
++        spec.entails(lift_state(at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::AfterListPods)).or(lift_state(at_step_state_pred(controller_id, vrs, VReplicaSetRecStepView::Done)))
+             .leads_to(lift_state(|s: ClusterState| !s.ongoing_reconciles(controller_id).contains_key(vrs.object_ref())))),
+ {
+ }

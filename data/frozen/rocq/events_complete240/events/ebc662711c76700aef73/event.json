@@ -1,0 +1,15 @@
+{
+  "event_id": "graph_theory__theories__core__bij__bij_bijective__event_04",
+  "task_id": "graph_theory__theories__core__bij__bij_bijective",
+  "title": "Bundle inverse laws in the bijection record",
+  "intent": "Store the two inverse laws as one paired record field and adapt the bijectivity theorem to the new representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A bijection still carries forward and backward maps, with their cancellation laws bundled together.",
+  "changed_symbols": [
+    "bij",
+    "bij_laws",
+    "bij_bijective"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Bundling related invariants simplifies passing and extending the representation."
+}

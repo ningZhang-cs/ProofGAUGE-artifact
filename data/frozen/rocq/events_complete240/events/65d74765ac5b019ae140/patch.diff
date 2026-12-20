@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -144,6 +144,6 @@
+ symmetry; assumption.
+ Qed.
+ 
+-Lemma nat_infinite: ~ FiniteT nat.
+-Proof.
+-Admitted.
++Lemma nat_infinite: forall (X:Type) (f:X -> nat),
++  FiniteT X -> ~ surjective f.
++Proof. Admitted.

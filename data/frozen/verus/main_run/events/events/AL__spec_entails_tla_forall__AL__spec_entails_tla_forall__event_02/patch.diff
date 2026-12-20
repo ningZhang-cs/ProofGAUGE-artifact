@@ -1,0 +1,29 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -57,9 +57,23 @@
+ 		unimplemented!()
+ 	}
+ 
+-pub proof fn spec_entails_tla_forall<T, A>(spec: TempPred<T>, a_to_p: spec_fn(A) -> TempPred<T>)
+-    requires forall |a: A| spec.entails(#[trigger] a_to_p(a)),
+-    ensures spec.entails(tla_forall(a_to_p)),
++// Runtime policy for choosing whether the zero-indexed case is included.
++pub struct IndexPolicy { pub include_zero: bool }
++
++pub fn make_index_policy(skip_zero: bool) -> (policy: IndexPolicy)
++    ensures policy.include_zero == !skip_zero,
++{
++    IndexPolicy { include_zero: !skip_zero }
++}
++
++pub open spec fn indexed_forall<T>(policy: IndexPolicy, p: spec_fn(nat) -> TempPred<T>) -> TempPred<T> {
++    TempPred::new(|ex: Execution<T>| forall |i: nat|
++        (policy.include_zero || i > 0) ==> #[trigger] p(i).satisfied_by(ex))
++}
++
++pub proof fn spec_entails_tla_forall<T>(spec: TempPred<T>, policy: IndexPolicy, a_to_p: spec_fn(nat) -> TempPred<T>)
++    requires forall |i: nat| (policy.include_zero || i > 0) ==> spec.entails(#[trigger] a_to_p(i)),
++    ensures spec.entails(indexed_forall(policy, a_to_p)),
+ {
+ }
+ 

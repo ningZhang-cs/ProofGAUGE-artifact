@@ -1,0 +1,13 @@
+{
+  "event_id": "dblib__src__DemoValueTerm__lift_MyVAbs__event_01",
+  "task_id": "dblib__src__DemoValueTerm__lift_MyVAbs",
+  "title": "Characterize lifted abstraction equality",
+  "intent": "Strengthen the abstraction lifting contract so clients can decide equality against a proposed abstraction body.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A lifted abstraction equals an abstraction with body u exactly when its lifted body equals u.",
+  "changed_symbols": [
+    "lift_MyVAbs"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Downstream proofs often need a bidirectional constructor equality to invert a computed result."
+}

@@ -1,0 +1,13 @@
+{
+  "event_id": "buchberger__theories__Bar__monExistsL1__event_01",
+  "task_id": "buchberger__theories__Bar__monExistsL1",
+  "title": "Lift witnesses through predicate weakening",
+  "intent": "Allow callers to weaken the predicate while prefixing a list.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "A witness satisfying P in the suffix yields a witness satisfying Q in the combined list when P implies Q.",
+  "changed_symbols": [
+    "monExistsL1"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often reuse a witness after weakening the property they need."
+}

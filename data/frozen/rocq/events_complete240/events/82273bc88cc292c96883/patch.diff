@@ -1,0 +1,49 @@
+--- base_task.v
++++ changed_task.v
+@@ -11,7 +11,8 @@
+ Inductive term :=
+   | TVar: nat -> term
+   | TAbs: term -> term
+-  | TApp: term -> term -> term.
++  | TApp: term -> term -> term
++  | TLet: term -> term -> term.
+ 
+ (* ---------------------------------------------------------------------------- *)
+ 
+@@ -29,6 +30,8 @@
+       TAbs (traverse_term f (1 + l) t)
+   | TApp t1 t2 =>
+       TApp (traverse_term f l t1) (traverse_term f l t2)
++  | TLet t1 t2 =>
++      TLet (traverse_term f l t1) (traverse_term f (1 + l) t2)
+   end.
+ 
+ Instance Traverse_term : Traverse term term := {
+@@ -69,6 +72,8 @@
+       forall t1 t2,
+       red (TApp (TAbs t1) t2)
+           (subst t2 0 t1)
++  | RedLet:
++      forall t1 t2, red (TLet t1 t2) (subst t1 0 t2)
+   | RedContextTAbs:
+       forall t1 t2,
+       red t1 t2 ->
+@@ -175,6 +180,11 @@
+       j m1 E t1 (TyArrow T1 T2) ->
+       j m2 E t2 T1 ->
+       j n E (TApp t1 t2) T2
++  | JLet:
++      forall n m1 m2 E t1 t2 T1 T2,
++      j m1 E t1 T1 ->
++      j m2 (insert 0 T1 E) t2 T2 ->
++      j n E (TLet t1 t2) T2
+   | JTyAbs:
+       forall n E t T,
+       j n (map (shift 0) E) t T ->
+@@ -247,5 +257,4 @@
+      derivations are plugged in at variables. *)
+   k >= m + n ->
+   j k E (subst t1 x t2) T2.
+-Proof.
+-Admitted.
++Proof. Admitted.

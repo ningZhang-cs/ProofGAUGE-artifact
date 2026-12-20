@@ -1,0 +1,15 @@
+{
+  "event_id": "zorns_lemma__FiniteTypes__finite_inj_surj__event_02",
+  "task_id": "zorns_lemma__FiniteTypes__finite_inj_surj",
+  "title": "Lift finite injections to optional values",
+  "intent": "Support an optional-value wrapper that preserves None and maps Some through the finite injection.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The lifted endomorphism is surjective, including at None.",
+  "changed_symbols": [
+    "option_map_endomorphism",
+    "finite_inj_surj",
+    "finiteT_enumerable"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Finite-domain APIs commonly evolve to support richer guarantees and domain representations used by callers."
+}

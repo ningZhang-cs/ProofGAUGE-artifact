@@ -1,0 +1,13 @@
+{
+  "event_id": "math_classes__theory__adjunctions__equal_because_sole__event_01",
+  "task_id": "math_classes__theory__adjunctions__equal_because_sole",
+  "title": "Expose the witness alongside uniqueness",
+  "intent": "Return evidence that the designated witness satisfies the predicate together with pairwise uniqueness.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The result contains P x and equality of any two satisfying elements.",
+  "changed_symbols": [
+    "equal_because_sole"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need the existence evidence as well as the uniqueness guarantee."
+}

@@ -1,0 +1,28 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -625,6 +625,16 @@
+ 
+ 
+ // File: temporal_logic/defs.rs
++// Replay processes two recorded transitions in one observation.
++pub open spec fn replay_stride() -> nat { 2 }
++
++pub fn advance_replay_index(index: u64) -> (next: u64)
++    requires index <= u64::MAX - 2,
++    ensures next as nat == index as nat + replay_stride(),
++{
++    index + 2
++}
++
+ pub struct Execution<T> {
+     pub nat_to_state: spec_fn(nat) -> T,
+ }
+@@ -636,7 +646,7 @@
+     }
+ 
+     pub open spec fn head_next(self) -> T {
+-        (self.nat_to_state)(1)
++        (self.nat_to_state)(replay_stride())
+     }
+ 
+     pub open spec fn suffix(self, pos: nat) -> Self {

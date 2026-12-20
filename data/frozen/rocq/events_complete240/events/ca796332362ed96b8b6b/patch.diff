@@ -1,0 +1,25 @@
+--- base_task.v
++++ changed_task.v
+@@ -301,7 +301,19 @@
+ 
+ #[export] Hint Resolve interStateEq : stalmarck.
+ 
++(** Intersection requests can now be passed as a single value. *)
++Record InterRequest : Type := mkInterRequest {
++  interLeft : State;
++  interRight : State
++}.
++
++Definition swapInterRequest (r : InterRequest) : InterRequest :=
++  mkInterRequest (interRight r) (interLeft r).
++
++Definition runInterRequest (r : InterRequest) : State :=
++  interState (interLeft r) (interRight r).
++
+ Theorem interStateSym :
+- forall S1 S2 : State, eqState (interState S1 S2) (interState S2 S1).
+-Proof.
+-Admitted.
++ forall r : InterRequest,
++ eqState (runInterRequest r) (runInterRequest (swapInterRequest r)).
++Proof. Admitted.

@@ -1,0 +1,12 @@
+--- base_task.v
++++ changed_task.v
+@@ -17,6 +17,8 @@
+ End size_seq.
+ Parametricity size_seq.
+ 
+-Lemma size_seqE T (s : seq T) : (@size_seq _ _ 0%N 1%N addn) s = size s.
++Lemma size_seqE T (s t : seq T) :
++  (@size_seq _ _ 0%N 1%N addn) s = size s /\
++  (@size_seq _ _ 0%N 1%N addn) (s ++ t) = size s + size t.
+ Proof.
+ Admitted.

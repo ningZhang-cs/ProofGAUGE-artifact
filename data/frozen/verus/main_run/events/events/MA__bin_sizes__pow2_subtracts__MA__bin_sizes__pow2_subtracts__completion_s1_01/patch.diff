@@ -1,0 +1,22 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -30,11 +30,13 @@
+     unimplemented!()
+ }
+ 
+-proof fn pow2_subtracts(e1:nat, e2:nat)
+-    requires e1 <= e2,
+-    ensures 
+-        pow2(e2 as int) / pow2(e1 as int) == pow2((e2 - e1) as int),
++// Represent an ordered pair of exponents by its lower exponent and the
++// nonnegative distance to its upper exponent.
++proof fn pow2_subtracts(base: nat, distance: nat)
++    ensures
++        pow2((base + distance) as int) / pow2(base as int) == pow2(distance as int),
++        pow2((base + distance) as int) % pow2(base as int) == 0,
+ {
+ }
+ 
+-}
+\ No newline at end of file
++}

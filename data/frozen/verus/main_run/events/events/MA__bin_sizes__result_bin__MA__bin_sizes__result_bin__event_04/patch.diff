@@ -1,0 +1,12 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -94,7 +94,8 @@
+        true
+    } else {
+           property_bin(size_start)
+-       && check_bin(size_start + 8, size_end)
++       && (size_start + 8 >= size_end ||
++           (property_bin(size_start + 8) && check_bin(size_start + 16, size_end)))
+    }
+ }
+ 

@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__minor__minor_map_comp__event_03",
+  "task_id": "graph_theory__theories__core__minor__minor_map_comp",
+  "title": "Allow composition into an empty target",
+  "intent": "Support an empty target graph even when the input maps are not minor maps.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Composition is a minor map when both input maps are minor maps, or when the target has no vertices.",
+  "changed_symbols": [
+    "minor_map_comp"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Empty target graphs occur in generic algorithms and impose no branch-set obligations."
+}

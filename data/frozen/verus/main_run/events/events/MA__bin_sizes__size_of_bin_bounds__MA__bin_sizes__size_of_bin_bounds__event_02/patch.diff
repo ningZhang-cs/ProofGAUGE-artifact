@@ -1,0 +1,24 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -128,8 +128,20 @@
+ 
+ pub proof fn size_of_bin_bounds(b: int)
+     requires valid_bin_idx(b),
+-    ensures size_of_bin(b) >= INTPTR_SIZE,
++    ensures
++        size_of_bin(b) >= INTPTR_SIZE,
++        b >= 2 ==> size_of_bin(b) >= 2 * INTPTR_SIZE,
+ {
+ }
+ 
++// A cheap conservative lower bound for callers that have a runtime bin index.
++pub fn bin_size_floor(b: u64) -> (floor: u64)
++    requires valid_bin_idx(b as int),
++    ensures floor == if b == 1 { INTPTR_SIZE } else { 16u64 },
++            floor <= size_of_bin(b as int),
++{
++    proof { size_of_bin_bounds(b as int); }
++    if b == 1 { INTPTR_SIZE } else { 2 * INTPTR_SIZE }
++}
++
+ }

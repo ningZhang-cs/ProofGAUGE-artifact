@@ -1,0 +1,17 @@
+{
+  "event_id": "MA__commit_mask__impl__next_run__event_04",
+  "task": "MA__commit_mask__impl__next_run",
+  "task_file": "MA__commit_mask__impl__next_run.rs",
+  "title": "Store uncommitted bits as ones",
+  "intent": "Invert the physical word encoding so a zero bit represents a committed slice. Update the abstract view and scanner to preserve the logical interface.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The abstract set and scan interpret clear storage bits as committed slices.",
+  "affected_items": [
+    "CommitMask::mask",
+    "CommitMask::view",
+    "CommitMask::lemma_view",
+    "CommitMask::next_run"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An inverted bitmap can match an allocator representation where cleared bits mark committed resources."
+}

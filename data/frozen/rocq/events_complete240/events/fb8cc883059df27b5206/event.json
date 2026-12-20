@@ -1,0 +1,13 @@
+{
+  "event_id": "bertrand__theories__sTactic__Contradict1__event_01",
+  "task_id": "bertrand__theories__sTactic__Contradict1",
+  "title": "Reject a derived consequence",
+  "intent": "Generalize the contradiction contract to reject a candidate when it derives a forbidden consequence from the available evidence.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Given evidence b, a derivation of c from a and b, and a refutation of c, the theorem proves ~a.",
+  "changed_symbols": [
+    "Contradict1"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often derive a forbidden consequence indirectly from existing evidence rather than contradicting the evidence itself."
+}

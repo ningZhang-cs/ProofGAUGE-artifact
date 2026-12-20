@@ -1,0 +1,13 @@
+{
+  "event_id": "poltac__NatAux__mult_lt_compat_rev_l2__event_03",
+  "task_id": "poltac__NatAux__mult_lt_compat_rev_l2",
+  "title": "Support non-strict comparison at zero",
+  "intent": "Extend cancellation to non-strict product comparisons, including the zero multiplier case. State explicitly when the comparison can hold.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The scaled non-strict comparison holds exactly when the multiplier is zero or the original operands are ordered.",
+  "changed_symbols": [
+    "mult_lt_compat_rev_l2"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Non-strict comparisons arise in bounds checking, where a zero scale makes both products equal."
+}

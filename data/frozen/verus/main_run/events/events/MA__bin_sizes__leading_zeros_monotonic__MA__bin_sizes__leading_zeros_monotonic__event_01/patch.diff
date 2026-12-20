@@ -1,0 +1,15 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -23,9 +23,10 @@
+ -----
+ */
+ 
+-proof fn leading_zeros_monotonic(w:u64)
++proof fn leading_zeros_monotonic(w: u64)
+     ensures
+-       forall |x:u64| x < w ==> u64_leading_zeros(w) <= u64_leading_zeros(x),
++        forall |x: u64| x < w ==> u64_leading_zeros(w) <= u64_leading_zeros(x),
++        forall |x: u64| w > 0 && x <= w / 2 ==> u64_leading_zeros(w) < u64_leading_zeros(x),
+ {
+ }
+ 

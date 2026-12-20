@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__FiniteTypes__Finite_ens_type__event_04",
+  "task_id": "zorns_lemma__FiniteTypes__Finite_ens_type",
+  "title": "Store carrier witnesses in a dependent pair",
+  "intent": "Represent ensemble members with a dependent sum instead of a subset type and preserve carrier finiteness.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A finite ensemble has a finite dependent-pair carrier, with membership evidence stored in the second component.",
+  "changed_symbols": [
+    "Finite_ens_type"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Dependent sums are used when APIs standardize their representation of values with evidence."
+}

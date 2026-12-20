@@ -1,0 +1,14 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Q_field__add_sub_le1__event_02",
+  "task_id": "qarith_stern_brocot__theories__Q_field__add_sub_le1",
+  "title": "Check a bound with saturating subtraction",
+  "intent": "Add an executable bound check that treats nonpositive differences as zero, and prove its acceptance is sound.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Whenever the check accepts, a is bounded by b plus c, including when a is no greater than b.",
+  "changed_symbols": [
+    "Qpositive_difference_fits",
+    "add_sub_le1"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A rational arithmetic API often needs a decidable check for use in executable clients."
+}

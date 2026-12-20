@@ -1,0 +1,16 @@
+{
+  "event_id": "zorns_lemma__Cardinals__le_cardinal_antisym__event_03",
+  "task_id": "zorns_lemma__Cardinals__le_cardinal_antisym",
+  "title": "Support omitted cardinal bounds as zero",
+  "intent": "Allow callers to compare optional cardinal bounds, interpreting a missing bound as the empty cardinal.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Mutual optional-cardinal bounds imply equality after interpreting None as zero, including Some of an empty type.",
+  "changed_symbols": [
+    "cardinal_or_zero",
+    "le_cardinal_optional",
+    "eq_cardinal_optional",
+    "le_cardinal_antisym"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Optional bounds arise in APIs where an absent lower bound represents zero and must interoperate with explicitly empty types."
+}

@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -140,6 +140,5 @@
+ 
+ Theorem eqConstrStateTrans :
+  forall (S : State) (a b c : rZ),
+- eqConstrState S a b -> eqConstrState S b c -> eqConstrState S a c.
+-Proof.
+-Admitted.
++ eqConstrState S a b -> (eqConstrState S b c <-> eqConstrState S a c).
++Proof. Admitted.

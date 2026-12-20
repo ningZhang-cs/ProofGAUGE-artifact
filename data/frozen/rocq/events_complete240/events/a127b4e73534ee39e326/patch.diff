@@ -1,0 +1,31 @@
+--- base_task.v
++++ changed_task.v
+@@ -193,7 +193,11 @@
+   if t isn't CtreeNode t1 t2 t3 then t else
+   ctree_cons (ctree_rotr t2) (ctree_rotr t3) (ctree_rotr t1).
+ 
+-Definition ctree_cons_rot t := ctree_cons t (ctree_rotl t) (ctree_rotr t).
++(* Keep the three rotated branches together for consumers that inspect them. *)
++Definition ctree_rot_branches t := (t, ctree_rotl t, ctree_rotr t).
++
++Definition ctree_cons_rot t :=
++  let: (t1, t2, t3) := ctree_rot_branches t in ctree_cons t1 t2 t3.
+ 
+ (*   The input to subsequent restrictions is the union of the left and right  *)
+ (* rotations of the set of traces that were reached in during the previous    *)
+@@ -428,11 +432,10 @@
+ Lemma ctree_cons_rot_proper h t :
+   ctree_proper h t -> ctree_proper h.+1 (ctree_cons_rot t).
+ Proof.
+-by rewrite /ctree_cons_rot => t_ok; apply: ctree_cons_proper;
++by rewrite /ctree_cons_rot /ctree_rot_branches => t_ok; apply: ctree_cons_proper;
+   [| apply: ctree_rotl_proper | apply: ctree_rotr_proper].
+ Qed.
+ 
+-Lemma ctree_mem_cons_rot t et :
+-  ctree_mem (ctree_cons_rot t) et = ctree_mem t (ttail et).
+-Proof.
+-Admitted.
++Lemma ctree_mem_cons_rot t e et :
++  ctree_mem (ctree_cons_rot t) (e :: et) = ctree_mem t (ttail (e :: et)).
++Proof. Admitted.

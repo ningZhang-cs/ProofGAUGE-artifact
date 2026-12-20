@@ -1,0 +1,14 @@
+{
+  "event_id": "zorns_lemma__CountableTypes__positive_countable__event_04",
+  "task_id": "zorns_lemma__CountableTypes__positive_countable",
+  "title": "Represent positive values as nonzero naturals",
+  "intent": "Switch the countable positive-value domain to a subtype of natural numbers with a positivity proof.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The new PositiveCode representation is countable by its natural-number projection.",
+  "changed_symbols": [
+    "PositiveCode",
+    "positive_countable"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A subtype representation supports interoperability with APIs that already consume natural numbers."
+}

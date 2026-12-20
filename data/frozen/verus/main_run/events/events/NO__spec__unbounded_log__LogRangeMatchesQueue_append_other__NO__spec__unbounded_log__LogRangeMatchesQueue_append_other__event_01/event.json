@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__spec__unbounded_log__LogRangeMatchesQueue_append_other__event_01",
+  "task": "NO__spec__unbounded_log__LogRangeMatchesQueue_append_other",
+  "task_file": "NO__spec__unbounded_log__LogRangeMatchesQueue_append_other.rs",
+  "title": "Cover the newly appended remote entry",
+  "intent": "When the matched range ends at the append position, also establish matching through the new remote entry.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The old range remains matched, and an adjacent appended remote entry extends the matched range by one.",
+  "affected_items": [
+    "LogRangeMatchesQueue_append_other"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers advancing their log watermark need the matching invariant for the newly completed range."
+}

@@ -1,0 +1,13 @@
+{
+  "event_id": "hoare_tut__exgcd__Zneq_bool_true__event_01",
+  "task_id": "hoare_tut__exgcd__Zneq_bool_true",
+  "title": "Expose both directions of the inequality test",
+  "intent": "Strengthen the inequality-test contract to characterize exactly when the result is true.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For all integers, the test returns true if and only if its operands differ.",
+  "changed_symbols": [
+    "Zneq_bool_true"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need the converse of a one-way Boolean specification for rewriting and decision procedures."
+}

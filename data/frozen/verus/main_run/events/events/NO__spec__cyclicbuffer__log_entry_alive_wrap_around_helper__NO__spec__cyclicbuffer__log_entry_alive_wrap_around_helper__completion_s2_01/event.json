@@ -1,0 +1,14 @@
+{
+  "event_id": "NO__spec__cyclicbuffer__log_entry_alive_wrap_around_helper__completion_s2_01",
+  "task": "NO__spec__cyclicbuffer__log_entry_alive_wrap_around_helper",
+  "task_file": "NO__spec__cyclicbuffer__log_entry_alive_wrap_around_helper.rs",
+  "title": "Include the upper endpoint of the live window",
+  "intent": "Support a closed logical window, including the final entry and a single-entry window when low equals high.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "If each entry from low through high is dead one buffer later, the corresponding entire shifted closed interval is dead, including high plus buffer_size.",
+  "affected_items": [
+    "log_entry_alive_wrap_around_helper"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers that track inclusive last indices need the final slot covered, including singleton windows."
+}

@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__Cardinals__le_cardinal_antisym__event_01",
+  "task_id": "zorns_lemma__Cardinals__le_cardinal_antisym",
+  "title": "Characterize cardinal equality by mutual embeddings",
+  "intent": "Expose the reverse direction as well as antisymmetry, so clients can rewrite cardinal equality into the two embedding obligations.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Cardinal equality holds exactly when embeddings exist in both directions.",
+  "changed_symbols": [
+    "le_cardinal_antisym"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A characterization lets clients use the relation in either direction without maintaining separate lemmas."
+}

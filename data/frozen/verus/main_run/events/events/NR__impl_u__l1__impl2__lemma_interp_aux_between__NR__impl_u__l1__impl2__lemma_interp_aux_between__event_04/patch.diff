@@ -1,0 +1,35 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -289,11 +289,30 @@
+         }
+     }
+ 
+-    pub open spec fn interp_aux(self, i: nat) -> Map<nat, PTE>
++    pub open spec fn interp_aux_domain(self, i: nat, rest: Map<nat, PTE>) -> Set<nat>
++        decreases self, self.entries.len() - i, 2nat
++    {
++        Set::new(|va: nat| self.interp_of_entry(i).contains_key(va) || rest.contains_key(va))
++    }
++
++    pub open spec fn interp_aux_lookup(self, i: nat, rest: Map<nat, PTE>, va: nat) -> PTE
+         decreases self, self.entries.len() - i, 2nat
+     {
++        if self.interp_of_entry(i).contains_key(va) {
++            self.interp_of_entry(i)[va]
++        } else {
++            rest[va]
++        }
++    }
++
++    pub open spec fn interp_aux(self, i: nat) -> Map<nat, PTE>
++        decreases self, self.entries.len() - i, 3nat
++    {
+         if i < self.entries.len() {
+-            self.interp_aux(i + 1).union_prefer_right(self.interp_of_entry(i))
++            Map::new(
++                |va: nat| self.interp_aux_domain(i, self.interp_aux(i + 1)).contains(va),
++                |va: nat| self.interp_aux_lookup(i, self.interp_aux(i + 1), va),
++            )
+         } else { // i < self.entries.len()
+             map![]
+         }

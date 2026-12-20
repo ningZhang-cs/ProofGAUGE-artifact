@@ -1,0 +1,14 @@
+{
+  "event_id": "buchberger__theories__ListProps__rev_in__event_03",
+  "task_id": "buchberger__theories__ListProps__rev_in",
+  "title": "Accept an absent input list",
+  "intent": "Allow callers to reverse an optional list, interpreting an absent list as empty, and state membership for both cases.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Membership in the reversed result implies membership in the supplied list; the absent case has no members.",
+  "changed_symbols": [
+    "rev_optional",
+    "rev_in"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Optional inputs arise at API boundaries and should have defined empty-case behavior."
+}

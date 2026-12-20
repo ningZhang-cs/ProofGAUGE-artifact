@@ -1,0 +1,13 @@
+{
+  "event_id": "dblib__src__DemoExplicitSystemF__type_weakening__event_01",
+  "task_id": "dblib__src__DemoExplicitSystemF__type_weakening",
+  "title": "Combined term and type context weakening",
+  "intent": "Extend weakening to insert a term binding as well as a type variable in one operation.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The shifted term is typed in the environment with shifted types and a new binding.",
+  "changed_symbols": [
+    "type_weakening"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A typing development needs this evolution to support client programs and reusable metatheory."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "qarith_stern_brocot__theories__Qquadratic_sign_properties__inside_square_1_inf__event_02",
+  "task_id": "qarith_stern_brocot__theories__Qquadratic_sign_properties__inside_square_1_inf",
+  "title": "Return an executable region classification",
+  "intent": "Add a classifier that distinguishes the positive and negative regions and returns no result outside them. Prove its results characterize both regions.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Some true denotes the positive region, Some false the negative region, and all other points return None.",
+  "changed_symbols": [
+    "inside_square_1_classify",
+    "inside_square_1_inf"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Consumers need an executable region tag for routing and must trust its correspondence with the logical predicate."
+}

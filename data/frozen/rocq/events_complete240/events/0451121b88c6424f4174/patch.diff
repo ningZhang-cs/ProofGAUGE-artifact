@@ -1,0 +1,13 @@
+--- base_task.v
++++ changed_task.v
+@@ -121,7 +121,6 @@
+   (* todo: clean up ring in the same way *)
+ 
+ Lemma decode_morphism_and_ops
+-  `{InVariety theory x} `{InVariety theory y} `{!HomoMorphism theory x y f}:
+-    SemiRing_Morphism (f tt).
+-Proof.
+-Admitted.
++  `{InVariety theory x}:
++    SemiRing_Morphism (@id (x tt)).
++Proof. Admitted.

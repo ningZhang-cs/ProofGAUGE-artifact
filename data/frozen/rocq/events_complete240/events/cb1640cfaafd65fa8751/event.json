@@ -1,0 +1,14 @@
+{
+  "event_id": "zfc__Plump__Ord_Succ__event_02",
+  "task_id": "zfc__Plump__Ord_Succ",
+  "title": "Collect strict ordinal predecessors",
+  "intent": "Change the successor operation to collect ordinal subsets that are also members of the input; preserve ordinal closure for ordinal inputs.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "For an ordinal input, the strict collection is an ordinal.",
+  "changed_symbols": [
+    "Succ",
+    "Ord_Succ"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Ordinal libraries evolve their set-level APIs and maintain closure guarantees as client requirements change."
+}

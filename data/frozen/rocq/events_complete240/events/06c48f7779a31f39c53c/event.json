@@ -1,0 +1,14 @@
+{
+  "event_id": "bertrand__theories__Product__prod_nm_le__event_02",
+  "task_id": "bertrand__theories__Product__prod_nm_le",
+  "title": "Compare products of capped factors",
+  "intent": "Cap each factor before multiplication and preserve monotonicity for the resulting product.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Pointwise ordered inputs produce ordered products after each factor is capped.",
+  "changed_symbols": [
+    "prod_nm_capped",
+    "prod_nm_le"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients need this product interface to match evolving interval and factor-processing requirements."
+}

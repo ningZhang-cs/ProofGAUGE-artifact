@@ -1,0 +1,24 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -24,8 +24,21 @@
+         buffer_size > 0,
+     ensures
+         log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),
++        (i + buffer_size as int) / (buffer_size as int) == i / (buffer_size as int) + 1,
+ {
+ }
+ 
++/// Advance a logical index by one full ring and update its alive bit.
++pub fn advance_ring(i: u64, buffer_size: u64, alive: bool) -> (result: (u64, bool))
++    requires
++        buffer_size > 0,
++        i <= u64::MAX - buffer_size,
++        alive == log_entry_alive_value(i as int, buffer_size as nat),
++    ensures
++        result.0 as int == i as int + buffer_size as int,
++        result.1 == log_entry_alive_value(result.0 as int, buffer_size as nat),
++{
++    (i + buffer_size, !alive)
++}
+ 
+ }

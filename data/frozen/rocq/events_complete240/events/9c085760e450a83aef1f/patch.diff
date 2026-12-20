@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -149,6 +149,13 @@
+ unfold INC in |- *; auto with zfc.
+ Qed.
+ 
+-Theorem INC_tran : forall E E' E'' : Ens, INC E E' -> INC E' E'' -> INC E E''.
++Definition set_union (E F : Ens) : Ens :=
++  match E, F with
++  | sup A f, sup B g =>
++      sup (A + B) (fun i => match i with inl a => f a | inr b => g b end)
++  end.
++
++Theorem INC_tran : forall E F M N : Ens,
++  INC E M -> INC F M -> INC M N -> INC (set_union E F) N.
+ Proof.
+ Admitted.

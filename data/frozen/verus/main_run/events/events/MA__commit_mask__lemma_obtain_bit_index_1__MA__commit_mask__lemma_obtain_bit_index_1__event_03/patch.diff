@@ -1,0 +1,18 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -34,12 +34,10 @@
+ }
+ 
+ proof fn lemma_obtain_bit_index_1(a: usize) -> (b: usize)
+-    requires a != 0
+-    ensures
+-        b < 64,
+-        is_bit_set(a, b)
++    ensures b <= 64, (a == 0) <==> (b == 64),
++        a != 0 ==> (b < 64 && is_bit_set(a, b))
+ {
+-    proof_from_false() // TODO: replace with appropriate return value
++    proof_from_false()
+ }
+ 
+ }

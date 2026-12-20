@@ -1,0 +1,17 @@
+{
+  "event_id": "NR__spec_t__mmu__pt_mem__impl0__lemma_write_seq__event_02",
+  "task": "NR__spec_t__mmu__pt_mem__impl0__lemma_write_seq",
+  "task_file": "NR__spec_t__mmu__pt_mem__impl0__lemma_write_seq.rs",
+  "title": "Protect the root address from batch writes",
+  "intent": "Introduce an executable address guard and model writes to the root address as ignored. Preserve the root address mapping through a batch.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A write targeting pml4 leaves memory unchanged, while other writes still update memory; batches preserve the original root mapping.",
+  "affected_items": [
+    "writable",
+    "should_write",
+    "PTMem::write",
+    "PTMem::lemma_write_seq"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Protecting a reserved root slot prevents batch updates from corrupting page-table metadata."
+}

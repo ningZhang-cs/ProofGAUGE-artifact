@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__result2_idx_out_of_range_has_different_bin_size__event_01",
+  "task": "MA__bin_sizes__result2_idx_out_of_range_has_different_bin_size",
+  "task_file": "MA__bin_sizes__result2_idx_out_of_range_has_different_bin_size.rs",
+  "title": "Expose per-bin checks",
+  "intent": "Expose the per-bin checker result as well as the quantified property when the whole range passes.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every bin in the requested range has a passing size checker, in addition to satisfying the existing property.",
+  "affected_items": [
+    "result2_idx_out_of_range_has_different_bin_size"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers often need per-bin evidence to process or report failures."
+}

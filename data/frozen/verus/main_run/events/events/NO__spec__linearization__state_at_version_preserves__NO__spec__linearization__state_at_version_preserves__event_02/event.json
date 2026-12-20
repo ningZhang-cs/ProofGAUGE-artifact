@@ -1,0 +1,15 @@
+{
+  "event_id": "NO__spec__linearization__state_at_version_preserves__event_02",
+  "task": "NO__spec__linearization__state_at_version_preserves",
+  "task_file": "NO__spec__linearization__state_at_version_preserves.rs",
+  "title": "Append two entries in one operation",
+  "intent": "Add a batch append operation for two entries and update the preservation lemma to cover its result.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "Appending two entries in order preserves all states at versions within the original log.",
+  "affected_items": [
+    "append_two",
+    "state_at_version_preserves"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Batching adjacent log writes avoids repeated append calls."
+}

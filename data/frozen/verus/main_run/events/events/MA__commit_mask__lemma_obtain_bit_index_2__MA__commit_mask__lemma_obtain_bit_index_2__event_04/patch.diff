@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -9,7 +9,7 @@
+ 
+ #[verifier::opaque]
+ spec fn is_bit_set(a: usize, b: usize) -> bool {
+-    a & (1usize << b) == (1usize << b)
++    b < 64 && (a >> b) & 1usize == 1usize
+ }
+ 
+ 	#[verifier::external_body]

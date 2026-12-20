@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -133,8 +133,8 @@
+ Theorem InState :
+  forall (S : State) (L : list rNat),
+  (forall a b : rZ, In (a, b) S -> In (valRz a) L /\ In (valRz b) L) ->
+- forall a b : rZ,
+- eqStateRz S a b ->
+- a <> b -> ~ contradictory S -> In (valRz a) L /\ In (valRz b) L.
++ forall a b : rZ, eqStateRz S a b -> a <> b -> ~ contradictory S ->
++ In a (stripRz S) /\ In b (stripRz S) /\
++ In (valRz a) L /\ In (valRz b) L.
+ Proof.
+ Admitted.

@@ -1,0 +1,26 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -2129,10 +2129,10 @@
+     .and(always(tla_forall(|vrs: VReplicaSetView| lift_state(Cluster::no_pending_req_msg_at_reconcile_state(controller_id, vrs.object_ref(), at_step_closure(VReplicaSetRecStepView::Init))))))
+     .and(always(tla_forall(|vrs: VReplicaSetView| lift_state(Cluster::pending_req_in_flight_or_resp_in_flight_at_reconcile_state(controller_id, vrs.object_ref(), at_step_closure(VReplicaSetRecStepView::AfterListPods))))))
+     .and(always(tla_forall(|vrs: VReplicaSetView| lift_state(Cluster::pending_req_in_flight_or_resp_in_flight_at_reconcile_state(controller_id, vrs.object_ref(), unwrap_local_state_closure(
+-        |s: VReplicaSetReconcileState| s.reconcile_step.is_AfterCreatePod()
++        |s: VReplicaSetReconcileState| s.reconcile_step.is_AfterCreatePod() && s.reconcile_step->AfterCreatePod_0 > 0
+     ))))))
+     .and(always(tla_forall(|vrs: VReplicaSetView| lift_state(Cluster::pending_req_in_flight_or_resp_in_flight_at_reconcile_state(controller_id, vrs.object_ref(), unwrap_local_state_closure(
+-        |s: VReplicaSetReconcileState| s.reconcile_step.is_AfterDeletePod()
++        |s: VReplicaSetReconcileState| s.reconcile_step.is_AfterDeletePod() && s.reconcile_step->AfterDeletePod_0 > 0
+     ))))))
+     .and(always(lift_state(Cluster::no_pending_req_msg_at_reconcile_state(
+         controller_id,
+@@ -2147,6 +2147,10 @@
+     .and(always(tla_forall(|vrs: VReplicaSetView| lift_state(vrs_reconcile_request_only_interferes_with_itself(controller_id, vrs)))))
+     .and(always(lift_state(each_vrs_in_reconcile_implies_filtered_pods_owned_by_vrs(controller_id))))
+     .and(always(lift_state(every_msg_from_vrs_controller_carries_vrs_key(controller_id))))
++    .and(always(tla_forall(|vrs: VReplicaSetView| lift_state(Cluster::no_pending_req_msg_at_reconcile_state(controller_id, vrs.object_ref(), unwrap_local_state_closure(
++        |s: VReplicaSetReconcileState| (s.reconcile_step.is_AfterCreatePod() && s.reconcile_step->AfterCreatePod_0 == 0)
++            || (s.reconcile_step.is_AfterDeletePod() && s.reconcile_step->AfterDeletePod_0 == 0)
++    ))))))
+ }
+ 
+ pub proof fn derived_invariants_since_beginning_is_stable(vrs: VReplicaSetView, cluster: Cluster, controller_id: int)

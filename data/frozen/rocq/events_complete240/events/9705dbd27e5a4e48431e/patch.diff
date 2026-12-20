@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -180,7 +180,9 @@
+ now destruct H1, (proof_irrelevance _ i i0).
+ Qed.
+ 
+-Lemma countable_img {X Y : Type} (f : X -> Y) (S : Ensemble X) :
+-  Countable S -> Countable (Im S f).
+-Proof.
+-Admitted.
++Definition ImageWithFallback {X Y : Type} (f : X -> Y) (S : Ensemble X) (fallback : Y) : Ensemble Y :=
++  fun y => y = fallback \/ In (Im S f) y.
++
++Lemma countable_img {X Y : Type} (f : X -> Y) (S : Ensemble X) (fallback : Y) :
++  Countable S -> Countable (ImageWithFallback f S fallback).
++Proof. Admitted.

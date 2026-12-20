@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__zfc__IN_Paire_right__event_01",
+  "task_id": "zfc__zfc__IN_Paire_right",
+  "title": "Characterize pair membership",
+  "intent": "Strengthen the membership contract to characterize every member by extensional equality with either component.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Membership in a pair holds exactly for sets extensionally equal to one of its components.",
+  "changed_symbols": [
+    "IN_Paire_right"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often need elimination as well as introduction rules for a set constructor."
+}

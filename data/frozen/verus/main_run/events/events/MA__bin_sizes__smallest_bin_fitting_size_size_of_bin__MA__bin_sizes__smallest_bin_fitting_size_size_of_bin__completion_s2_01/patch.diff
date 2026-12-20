@@ -1,0 +1,33 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -163,6 +163,19 @@
+     }
+ }
+ 
++// Allocation requests now include one word of allocator metadata.
++pub open spec fn smallest_bin_fitting_payload(payload: int) -> int {
++    smallest_bin_fitting_size(payload + 8)
++}
++
++pub fn allocation_size_with_header(payload: u64) -> (total: u64)
++    requires payload <= u64::MAX - 8,
++    ensures total == payload + 8,
++        smallest_bin_fitting_size(total as int) == smallest_bin_fitting_payload(payload as int),
++{
++    payload + 8
++}
++
+ spec fn property_smallest_bin_fitting_size_size_of_bin(bin_idx:int) -> bool
+ {
+     smallest_bin_fitting_size(size_of_bin(bin_idx) as int) == bin_idx
+@@ -192,7 +205,9 @@
+ 
+ pub proof fn smallest_bin_fitting_size_size_of_bin(bin_idx: int)
+     requires valid_bin_idx(bin_idx),
+-    ensures smallest_bin_fitting_size(size_of_bin(bin_idx) as int) == bin_idx,
++    ensures
++        smallest_bin_fitting_size(size_of_bin(bin_idx) as int) == bin_idx,
++        bin_idx >= 2 ==> smallest_bin_fitting_payload(size_of_bin(bin_idx) as int - 9) == bin_idx,
+ {
+ }
+ 

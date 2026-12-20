@@ -1,0 +1,24 @@
+--- base_task.v
++++ changed_task.v
+@@ -259,6 +259,18 @@
+   injection H1 as H1; f_equal; auto.
+ Qed.
+ 
+-Lemma Q_countable: CountableT Q.
+-Proof.
+-Admitted.
++Record rational_parts := RationalParts {
++  parts_num : Z;
++  parts_den : positive
++}.
++
++Definition parts_to_Q (p : rational_parts) : Q :=
++  Qmake (parts_num p) (parts_den p).
++Definition Q_to_parts (q : Q) : rational_parts :=
++  RationalParts (Qnum q) (Qden q).
++
++Lemma Q_countable :
++  CountableT rational_parts /\
++  (forall p, Q_to_parts (parts_to_Q p) = p) /\
++  (forall q, parts_to_Q (Q_to_parts q) = q).
++Proof. Admitted.

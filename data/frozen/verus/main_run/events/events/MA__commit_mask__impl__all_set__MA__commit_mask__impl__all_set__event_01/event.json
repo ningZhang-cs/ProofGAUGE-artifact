@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__impl__all_set__event_01",
+  "task": "MA__commit_mask__impl__all_set",
+  "task_file": "MA__commit_mask__impl__all_set.rs",
+  "title": "Expose the word-level containment guarantee",
+  "intent": "Strengthen all_set so callers can use its result to establish containment for every underlying word.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The result characterizes both set inclusion and word-by-word bit containment.",
+  "affected_items": [
+    "CommitMask::all_set"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Callers that process mask words need a precise guarantee without repeating the subset proof."
+}

@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__equiv__equiv_of_sub__event_03",
+  "task_id": "graph_theory__theories__core__equiv__equiv_of_sub",
+  "title": "Support graphs with only self loops",
+  "intent": "Extend closure containment to relations with no nontrivial edges without requiring symmetry or transitivity of the target.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The original general case remains supported, and self-loop-only graphs need only a reflexive target containing their edges.",
+  "changed_symbols": [
+    "equiv_of_sub"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Empty graphs and graphs containing only self loops can be handled with weaker assumptions than general graphs."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__lemma_bitmask_to_is_bit_set__event_04",
+  "task": "MA__commit_mask__lemma_bitmask_to_is_bit_set",
+  "task_file": "MA__commit_mask__lemma_bitmask_to_is_bit_set.rs",
+  "title": "Build masks from high-bit truncation",
+  "intent": "Represent a nonempty mask by right-shifting the all-ones word before positioning it; handle zero width explicitly.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The new representation retains the original bit-range guarantees for every previously supported input.",
+  "affected_items": [
+    "lemma_bitmask_to_is_bit_set"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "An all-ones representation avoids subtraction and can match a platform implementation of field masks."
+}

@@ -1,0 +1,13 @@
+{
+  "event_id": "huffman__theories__Ordered__ordered_map_inv__event_01",
+  "task_id": "huffman__theories__Ordered__ordered_map_inv",
+  "title": "Preserve order across a relation refinement",
+  "intent": "Generalize mapping to allow a source relation that implies the target relation after mapping.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every source-ordered list maps to a target-ordered list when the mapping respects the two relations.",
+  "changed_symbols": [
+    "ordered_map_inv"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "APIs often generalize order-preservation lemmas to work across distinct source and target relations."
+}

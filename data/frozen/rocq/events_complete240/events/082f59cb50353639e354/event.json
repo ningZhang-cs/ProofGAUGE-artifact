@@ -1,0 +1,13 @@
+{
+  "event_id": "graph_theory__theories__core__excluded__K4_of_vseparators__event_03",
+  "task_id": "graph_theory__theories__core__excluded__K4_of_vseparators",
+  "title": "Handle graphs of every size",
+  "intent": "Extend the result to arbitrary finite graphs, explicitly returning the small-graph alternative.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Every graph satisfying the separator bound either has at most three vertices or contains a K4 minor.",
+  "changed_symbols": [
+    "K4_of_vseparators"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A total theorem avoids forcing callers to split off small graphs themselves."
+}

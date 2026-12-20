@@ -1,0 +1,14 @@
+{
+  "event_id": "fourcolor__theories__gtree__has_matchP__event_02",
+  "task_id": "fourcolor__theories__gtree__has_matchP",
+  "title": "Bound accepted trace length",
+  "intent": "Add a maximum-length guard to matching so callers can cap the work accepted by the matcher.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "A match is reported exactly when the chromogram length is within the bound and an accepted matching trace exists.",
+  "changed_symbols": [
+    "has_match",
+    "has_matchP"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A matching API commonly evolves as callers need more explicit guarantees or a representation suited to their inputs."
+}

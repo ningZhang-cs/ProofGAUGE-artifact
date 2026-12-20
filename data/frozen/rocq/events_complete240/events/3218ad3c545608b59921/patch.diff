@@ -1,0 +1,10 @@
+--- base_task.v
++++ changed_task.v
+@@ -20,6 +20,6 @@
+ 
+ Notation "P =p Q" := (forall x, P x <-> Q x) (at level 30).
+ 
+-Lemma dec_iff P Q : decidable P -> Q <-> P -> decidable Q.
++Lemma dec_iff P Q R : decidable P -> (R -> (Q <-> P)) -> R -> decidable Q.
+ Proof.
+ Admitted.

@@ -1,0 +1,15 @@
+{
+  "event_id": "MA__layout__impl__calculate_page_block_at__event_04",
+  "task": "MA__layout__impl__calculate_page_block_at",
+  "task_file": "MA__layout__impl__calculate_page_block_at.rs",
+  "title": "Express block locations as byte offsets",
+  "intent": "Represent the final argument of the block-location specification as a byte offset, and adapt the calculator contract to convert its block index to that representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "The calculator retains indexed addressing while block_start_at accepts an already scaled byte offset.",
+  "affected_items": [
+    "block_start_at",
+    "calculate_page_block_at"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A byte-offset specification can also describe positions that are not naturally expressed as block indices."
+}

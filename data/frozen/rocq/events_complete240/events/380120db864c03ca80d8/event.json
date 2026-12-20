@@ -1,0 +1,14 @@
+{
+  "event_id": "buchberger__theories__Bar__monGoodR__event_02",
+  "task_id": "buchberger__theories__Bar__monGoodR",
+  "title": "Add an executable good-pair test",
+  "intent": "Replace the target contract with monotonicity of a Boolean pair search.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "If the executable search succeeds, inserting a segment preserves success.",
+  "changed_symbols": [
+    "goodb",
+    "monGoodR"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A Boolean search lets programs compute the predicate instead of carrying proof objects."
+}

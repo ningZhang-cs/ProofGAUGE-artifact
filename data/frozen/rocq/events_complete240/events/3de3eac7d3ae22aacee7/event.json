@@ -1,0 +1,14 @@
+{
+  "event_id": "dblib__src__DeBruijn__translate_lift__event_02",
+  "task_id": "dblib__src__DeBruijn__translate_lift",
+  "title": "Support optional lifting during translation",
+  "intent": "Add a switch that allows a renaming pass to disable lifting while preserving translation compatibility.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The enabled pass lifts as before; the disabled pass leaves the index unchanged, and both commute with translation.",
+  "changed_symbols": [
+    "lift_if_enabled",
+    "translate_lift"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A configurable renaming pass can share code between transformations that do and do not lift indices."
+}

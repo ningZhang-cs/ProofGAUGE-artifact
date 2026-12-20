@@ -1,0 +1,13 @@
+{
+  "event_id": "ext_lib__theories__Data__Fin__fin_case__event_01",
+  "task_id": "ext_lib__theories__Data__Fin__fin_case",
+  "title": "Unique successor predecessor",
+  "intent": "Strengthen the successor case so clients can rely on the predecessor being unique.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every element is zero or has exactly one successor predecessor.",
+  "changed_symbols": [
+    "fin_case"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Downstream proofs often need a canonical predecessor to avoid repeated injectivity arguments."
+}

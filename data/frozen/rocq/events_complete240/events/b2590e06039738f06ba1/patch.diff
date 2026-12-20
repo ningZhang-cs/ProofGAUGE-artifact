@@ -1,0 +1,16 @@
+--- base_task.v
++++ changed_task.v
+@@ -32,7 +32,9 @@
+   simpl. right. apply List.in_map. auto.
+ Qed.
+ 
+-Theorem fin_case : forall n (f : fin (S n)),
+-  f = F0 \/ exists f', f = FS f'.
+-Proof.
+-Admitted.
++Theorem fin_case : forall n (f : fin n),
++  match n as k return fin k -> Prop with
++  | 0 => fun _ => False
++  | S k => fun x => x = F0 \/ exists p : fin k, x = FS p
++  end f.
++Proof. Admitted.

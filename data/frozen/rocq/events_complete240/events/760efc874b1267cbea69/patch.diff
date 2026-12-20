@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -259,6 +259,8 @@
+   injection H1 as H1; f_equal; auto.
+ Qed.
+ 
+-Lemma Q_countable: CountableT Q.
+-Proof.
+-Admitted.
++Definition Q_shift (q : Q) : Q :=
++  Qmake (Qnum q + Zpos (Qden q)) (Qden q).
++
++Lemma Q_countable : injective Q_shift /\ CountableT Q.
++Proof. Admitted.

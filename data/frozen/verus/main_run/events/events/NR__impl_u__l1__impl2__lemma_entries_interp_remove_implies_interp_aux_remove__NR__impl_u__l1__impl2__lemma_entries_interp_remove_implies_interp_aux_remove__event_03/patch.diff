@@ -1,0 +1,27 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -314,20 +314,20 @@
+ 
+     proof fn lemma_entries_interp_remove_implies_interp_aux_remove(self, other: Directory, idx: nat, vaddr: nat, i: nat)
+         requires
+-            idx < self.entries.len(),
++            idx <= self.entries.len(),
+             self.inv(),
+             other.inv(),
+             self.arch == other.arch,
+             self.layer == other.layer,
+             self.base_vaddr == other.base_vaddr,
+             // This precondition isn't really necessary
+-            self.entries[idx as int].interp(self.entry_base(idx)).contains_key(vaddr),
+-            other.entries[idx as int].interp(self.entry_base(idx)) == self.entries[idx as int].interp(self.entry_base(idx)).remove(vaddr),
++            idx < self.entries.len() ==> self.entries[idx as int].interp(self.entry_base(idx)).contains_key(vaddr),
++            idx < self.entries.len() ==> other.entries[idx as int].interp(self.entry_base(idx)) == self.entries[idx as int].interp(self.entry_base(idx)).remove(vaddr),
+             forall|j: nat| i <= j < self.entries.len() && j != idx
+                 ==> (#[trigger] self.entries[j as int]).interp(self.entry_base(j))
+                             == other.entries[j as int].interp(self.entry_base(j)),
+         ensures
+-            if idx < i {
++            if idx < i || idx == self.entries.len() {
+                 other.interp_aux(i) === self.interp_aux(i)
+             } else {
+                 other.interp_aux(i) === self.interp_aux(i).remove(vaddr)

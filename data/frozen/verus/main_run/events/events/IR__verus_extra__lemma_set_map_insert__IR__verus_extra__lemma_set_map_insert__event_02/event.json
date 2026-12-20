@@ -1,0 +1,15 @@
+{
+  "event_id": "IR__verus_extra__lemma_set_map_insert__event_02",
+  "task": "IR__verus_extra__lemma_set_map_insert",
+  "task_file": "IR__verus_extra__lemma_set_map_insert.rs",
+  "title": "Clamp executable insertions and account for both entries",
+  "intent": "Add an executable clamped insertion selection and specify the mapped image after inserting both the selected value and the upper bound.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "The executable function returns the smaller of its two inputs and its set-image contract accounts for both insertions.",
+  "affected_items": [
+    "lemma_set_map_insert",
+    "insert_clamped"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A bounded insertion API may need a deterministic selected value and a proof that its accompanying bound is represented."
+}

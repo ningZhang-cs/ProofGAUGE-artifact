@@ -1,0 +1,11 @@
+--- base_task.v
++++ changed_task.v
+@@ -28,7 +28,7 @@
+ (* unpleasant.                                                    *)
+ 
+ 
+-Definition Couple (E E' : Ens) := Paire (Sing E) (Paire Vide (Sing E')).
++Definition Couple (E E' : Ens) := Paire (Sing E) (Paire (Sing Vide) (Sing E')).
+ 
+ Theorem Couple_inj_left :
+  forall A A' B B' : Ens, EQ (Couple A A') (Couple B B') -> EQ A B.

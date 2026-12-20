@@ -1,0 +1,13 @@
+{
+  "event_id": "dblib__src__DemoImplicitSystemF__term_substitution__event_03",
+  "task_id": "dblib__src__DemoImplicitSystemF__term_substitution",
+  "title": "Support optional substitution",
+  "intent": "Allow clients to request either one substitution or no substitution through the same typing contract.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "A missing replacement preserves the original term and context; a present replacement retains the substitution guarantee.",
+  "changed_symbols": [
+    "term_substitution"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Optional transformations commonly need an identity case when no rewrite is selected."
+}

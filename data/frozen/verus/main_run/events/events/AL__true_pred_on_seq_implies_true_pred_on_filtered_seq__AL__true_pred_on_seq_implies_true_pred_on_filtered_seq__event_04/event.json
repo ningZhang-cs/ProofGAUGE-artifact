@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__true_pred_on_seq_implies_true_pred_on_filtered_seq__event_04",
+  "task": "AL__true_pred_on_seq_implies_true_pred_on_filtered_seq",
+  "task_file": "AL__true_pred_on_seq_implies_true_pred_on_filtered_seq.rs",
+  "title": "Express universal properties by index",
+  "intent": "Represent the all-elements predicate using valid sequence indices, and update the filtering lemma to consume and produce that representation.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "If the predicate holds at every valid input index, it also holds at every valid filtered index.",
+  "affected_items": [
+    "all_satisfy",
+    "true_pred_on_seq_implies_true_pred_on_filtered_seq"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Index-based invariants integrate naturally with sequence-processing loops."
+}

@@ -1,0 +1,13 @@
+{
+  "event_id": "zorns_lemma__InverseImage__inverse_image_singleton__event_03",
+  "task_id": "zorns_lemma__InverseImage__inverse_image_singleton",
+  "title": "Handle sets that split a fiber",
+  "intent": "Handle a non-injective map when the target set contains one input but excludes another input with the same image.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The singleton preimage is empty when the target set splits a fiber of g.",
+  "changed_symbols": [
+    "inverse_image_singleton"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A non-injective map cannot represent a set that distinguishes inputs with the same mapped value."
+}

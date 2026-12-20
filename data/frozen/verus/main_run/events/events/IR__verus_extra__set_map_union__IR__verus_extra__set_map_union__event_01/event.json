@@ -1,0 +1,14 @@
+{
+  "event_id": "IR__verus_extra__set_map_union__event_01",
+  "task": "IR__verus_extra__set_map_union",
+  "task_file": "IR__verus_extra__set_map_union.rs",
+  "title": "Guarantee intersection preservation for injective mappings",
+  "intent": "Extend the union-mapping lemma to also guarantee that mapping preserves intersection when the mapping is injective.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The original union equality holds, and injective mappings also preserve the intersection of the input sets.",
+  "affected_items": [
+    "set_map_union"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients using injective encodings often need intersection facts in addition to union distribution."
+}

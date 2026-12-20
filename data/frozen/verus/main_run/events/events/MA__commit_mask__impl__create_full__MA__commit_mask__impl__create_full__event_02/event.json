@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__commit_mask__impl__create_full__event_02",
+  "task": "MA__commit_mask__impl__create_full",
+  "task_file": "MA__commit_mask__impl__create_full.rs",
+  "title": "Initialize the mask in reverse order",
+  "intent": "Fill the backing words from the last word to the first while retaining the full-mask contract.",
+  "change_type": "exec-behavior-evolution",
+  "expected_behavior": "All words are initialized in descending index order and the logical mask is full.",
+  "affected_items": [
+    "CommitMask::create_full"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Reverse traversal can match a surrounding reverse scan or initialization strategy."
+}

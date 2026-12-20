@@ -1,0 +1,13 @@
+{
+  "event_id": "math_classes__implementations__ne_list__list_map__event_01",
+  "task_id": "math_classes__implementations__ne_list__list_map",
+  "title": "Preserve the mapped head in the contract",
+  "intent": "Strengthen list_map to expose the mapped head alongside the list conversion law.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Mapping preserves the head and agrees with standard list mapping.",
+  "changed_symbols": [
+    "list_map"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Clients often need direct access to a mapped head without re-proving it."
+}

@@ -1,0 +1,11 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -85,6 +85,8 @@
+         combiners.dom().finite(),
+     ensures
+         combiner_request_ids(combiners).finite(),
++        forall|node: NodeId| combiners.dom().contains(node) ==>
++            seq_to_set(combiners[node].queued_ops()).subset_of(combiner_request_ids(combiners)),
+ {
+ }
+ 

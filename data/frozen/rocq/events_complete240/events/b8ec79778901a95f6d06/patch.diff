@@ -1,0 +1,14 @@
+--- base_task.v
++++ changed_task.v
+@@ -1128,7 +1128,7 @@
+ Qed.
+ 
+ Lemma concat_app:
+-  forall (A : Type) e1 (e2 e3 : list A),
+-    concat e1 (e2 ++ e3) = concat (concat e1 e2) e3.
+-Proof.
+-Admitted.
++  forall (A : Type) (e1 : env A) (bindings : list A) n,
++    concat e1 bindings =
++    concat (concat e1 (firstn n bindings)) (skipn n bindings).
++Proof. Admitted.

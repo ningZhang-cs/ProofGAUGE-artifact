@@ -1,0 +1,19 @@
+--- a/base_task.v
++++ b/changed_task.v
+@@ -89,9 +89,13 @@
+  intro. apply_simplified (laws _ e_mult_1_r)...
+ Qed.
+ 
++Definition lift_carrier_map (A B: unit → Type) (f: A tt → B tt)
++  (u: unit): A u → B u :=
++  match u as v return A v → B v with tt => f end.
++
+ Lemma encode_morphism_only
+   `{AlgebraOps theory A} `{∀ u, Equiv (A u)}
+   `{AlgebraOps theory B} `{∀ u, Equiv (B u)}
+-  (f: ∀ u, A u → B u) `{!Monoid_Morphism (f tt)}: HomoMorphism sig A B f.
+-Proof.
+-Admitted.
++  (f: A tt → B tt) `{!Monoid_Morphism f}:
++  HomoMorphism sig A B (lift_carrier_map A B f).
++Proof. Admitted.

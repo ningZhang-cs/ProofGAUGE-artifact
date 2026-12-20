@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -82,7 +82,9 @@
+ 
+ pub proof fn always_tla_forall_apply<T, A>(spec: TempPred<T>, a_to_p: spec_fn(A) -> TempPred<T>, a: A)
+     requires spec.entails(always(tla_forall(a_to_p))),
+-    ensures spec.entails(always(a_to_p(a))),
++    ensures
++        spec.entails(always(a_to_p(a))),
++        spec.entails(tla_forall(|b: A| always(a_to_p(b)))),
+ {
+ }
+ 

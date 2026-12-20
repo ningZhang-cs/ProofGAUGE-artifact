@@ -1,0 +1,18 @@
+--- base_task.v
++++ changed_task.v
+@@ -59,7 +59,11 @@
+ Lemma orS (b1 b2 : bool) : b1 || b2 -> {b1} + {b2}.
+ Proof. by case: b1 => /= [_|H]; [left|right]. Qed.
+ 
+-Lemma forall_consT {T : eqType} {a : T} {s} {P : T -> Type} :
+-  (forall b, b \in a :: s -> P b) <-T-> (P a * (forall b, b \in s -> P b)).
+-Proof.
+-Admitted.
++Inductive occurs {T : Type} (x : T) : seq T -> Type :=
++| occurs_head s : occurs x (x :: s)
++| occurs_tail y s : occurs x s -> occurs x (y :: s).
++
++Lemma forall_consT {T : Type} {a : T} {s : seq T} {P : T -> Type} :
++  (forall b, occurs b (a :: s) -> P b) <-T->
++  (P a * (forall b, occurs b s -> P b)).
++Proof. Admitted.

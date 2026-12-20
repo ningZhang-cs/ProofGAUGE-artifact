@@ -1,0 +1,13 @@
+{
+  "event_id": "fourcolor__theories__color__permt_id__event_01",
+  "task_id": "fourcolor__theories__color__permt_id",
+  "title": "Generalize identity to permutations fixing the trace",
+  "intent": "Allow callers to use the identity result for any edge permutation that fixes every color in the input trace.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For any edge permutation, pointwise fixation of the input trace implies that permuting the trace returns it unchanged.",
+  "changed_symbols": [
+    "permt_id"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients often know that a transformation fixes only the colors present in a particular trace, even when the transformation is not globally the identity."
+}

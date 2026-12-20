@@ -1,0 +1,49 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -44,34 +44,9 @@
+ 
+ }
+ 
+-#[via_fn]
+-proof fn combiner_request_ids_decreases(combiners: Map<NodeId, CombinerState>) {
+-    if combiners.dom().finite() {
+-        if combiners.dom().len() == 0 {
+-        } else {
+-            let node_id = combiners.dom().choose();
+-            assert(combiners.remove(node_id).dom().len() < combiners.dom().len());  // INCOMPLETENESS weird incompleteness
+-        }
+-    } else {
+-    }
+-}
+-
+-pub open spec fn combiner_request_ids(combiners: Map<NodeId, CombinerState>) -> Set<ReqId>
+-    decreases combiners.dom().len(),
+-    when (combiners.dom().finite() && combiners.dom().len() >= 0)
+-    via combiner_request_ids_decreases
+-{
+-    if combiners.dom().finite() {
+-        if combiners.dom().len() == 0 {
+-            Set::empty()
+-        } else {
+-            let node_id = combiners.dom().choose();
+-            let req_ids = combiner_request_ids(combiners.remove(node_id));
+-            req_ids + seq_to_set(combiners[node_id].queued_ops())
+-        }
+-    } else {
+-        arbitrary()
+-    }
++pub open spec fn combiner_request_ids(combiners: Map<NodeId, CombinerState>) -> Set<ReqId> {
++    Set::new(|rid: ReqId| exists|node: NodeId|
++        #[trigger] combiners.contains_key(node) && combiners[node].queued_ops().contains(rid))
+ }
+ 
+ pub open spec fn combiner_request_id_fresh(
+@@ -82,8 +57,6 @@
+ }
+ 
+ pub proof fn combiner_request_ids_not_contains(combiners: Map<NodeId, CombinerState>, rid: ReqId)
+-    requires
+-        combiners.dom().finite(),
+     ensures
+         combiner_request_id_fresh(combiners, rid) <==> !combiner_request_ids(combiners).contains(
+             rid,

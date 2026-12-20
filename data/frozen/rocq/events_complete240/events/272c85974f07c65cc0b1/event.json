@@ -1,0 +1,13 @@
+{
+  "event_id": "zfc__Cartesian__Couple_inj_right__event_01",
+  "task_id": "zfc__Cartesian__Couple_inj_right",
+  "title": "Right-component equivalence contract",
+  "intent": "Strengthen the fixed-left pair contract to characterize pair equality by equality of the right components.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "For a fixed left component, two pairs are extensionally equal exactly when their right components are equal.",
+  "changed_symbols": [
+    "Couple_inj_right"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients can use one theorem in both directions when comparing pairs with a shared key."
+}

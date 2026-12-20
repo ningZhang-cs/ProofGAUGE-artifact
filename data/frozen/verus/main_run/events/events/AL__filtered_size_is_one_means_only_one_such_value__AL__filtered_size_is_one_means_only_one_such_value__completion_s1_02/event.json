@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__filtered_size_is_one_means_only_one_such_value__completion_s1_02",
+  "task": "AL__filtered_size_is_one_means_only_one_such_value",
+  "task_file": "AL__filtered_size_is_one_means_only_one_such_value.rs",
+  "title": "Represent a single match as a singleton multiset",
+  "intent": "Express the single-match result using singleton multiset equality and characterize which value can be its singleton witness.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "A filtered multiset has size one exactly when it equals a singleton, and singleton equality for any candidate holds exactly when that candidate is the unique matching occurrence.",
+  "affected_items": [
+    "filtered_size_is_one_means_only_one_such_value"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Clients manipulating multisets need a composable singleton representation and a candidate-specific witness characterization."
+}

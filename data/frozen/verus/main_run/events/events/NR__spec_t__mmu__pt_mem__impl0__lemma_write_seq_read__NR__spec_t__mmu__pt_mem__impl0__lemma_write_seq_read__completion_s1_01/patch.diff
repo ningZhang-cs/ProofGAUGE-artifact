@@ -1,0 +1,21 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -19,8 +19,16 @@
+         }
+     }
+ 
+-    pub open spec fn write_seq(self, writes: Seq<(usize, usize)>) -> Self {
+-        writes.fold_left(self, |acc: PTMem, wr: (_, _)| acc.write(wr.0, wr.1))
++    pub open spec fn write_seq(self, writes: Seq<(usize, usize)>) -> Self
++        decreases writes.len(),
++    {
++        if writes.len() == 0 {
++            self
++        } else {
++            let prefix = writes.drop_last();
++            let last = writes.last();
++            self.write_seq(prefix).write(last.0, last.1)
++        }
+     }
+ 
+     pub proof fn lemma_write_seq_read(self, writes: Seq<(usize, usize)>, i: int)

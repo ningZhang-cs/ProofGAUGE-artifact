@@ -1,0 +1,14 @@
+{
+  "event_id": "MA__bin_sizes__smallest_bin_fitting_size_size_of_bin__event_01",
+  "task": "MA__bin_sizes__smallest_bin_fitting_size_size_of_bin",
+  "task_file": "MA__bin_sizes__smallest_bin_fitting_size_size_of_bin.rs",
+  "title": "Expose the preceding bin capacity",
+  "intent": "Strengthen the mapping lemma to guarantee that the preceding bin has strictly less capacity than the selected bin.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "Every valid bin maps back to its index, and every bin after the first has a strictly larger capacity than its predecessor.",
+  "affected_items": [
+    "smallest_bin_fitting_size_size_of_bin"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "Callers need a strict capacity ordering to justify that the mapped bin is minimal."
+}

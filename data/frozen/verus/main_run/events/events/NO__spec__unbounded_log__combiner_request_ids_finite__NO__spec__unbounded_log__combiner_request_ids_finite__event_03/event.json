@@ -1,0 +1,15 @@
+{
+  "event_id": "NO__spec__unbounded_log__combiner_request_ids_finite__event_03",
+  "task": "NO__spec__unbounded_log__combiner_request_ids_finite",
+  "task_file": "NO__spec__unbounded_log__combiner_request_ids_finite.rs",
+  "title": "Define results for infinite node maps",
+  "intent": "Define the combined request set as empty for an infinite node domain, and establish finiteness without requiring a finite domain.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "The result is finite for every map; infinite domains produce the empty set.",
+  "affected_items": [
+    "combiner_request_ids",
+    "combiner_request_ids_finite"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A total, documented fallback makes the specification usable even for unconstrained abstract maps."
+}

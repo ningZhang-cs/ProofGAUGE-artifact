@@ -1,0 +1,17 @@
+--- base_task.v
++++ changed_task.v
+@@ -39,6 +39,13 @@
+ intros H'2; elim H'2.
+ Qed.
+ 
+-Lemma in_rev : forall (A : Type) (a : A) (l : list A), In a l -> In a (rev l).
++Fixpoint rev_into {A : Type} (l acc : list A) : list A :=
++ match l with
++ | nil => acc
++ | x :: xs => rev_into xs (x :: acc)
++ end.
++
++Lemma in_rev : forall (A : Type) (a : A) (l acc : list A),
++ In a (rev_into l acc) <-> In a l \/ In a acc.
+ Proof.
+ Admitted.

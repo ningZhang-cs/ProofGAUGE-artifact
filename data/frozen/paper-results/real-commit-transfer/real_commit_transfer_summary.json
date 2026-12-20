@@ -1,0 +1,559 @@
+{
+  "verus": {
+    "arm": "verus",
+    "view": "full_atomic_v2",
+    "model": "prob_random_forest",
+    "funnel": {
+      "mined_commits": 22,
+      "variant_b_verified_distinct": 22,
+      "both_repaired_consistent": 19,
+      "strict_non_tie": 13,
+      "failure_aware_non_tie": 2
+    },
+    "strict": {
+      "rows": 13,
+      "correct": 11,
+      "accuracy": 0.8461538461538461,
+      "auc": 0.7272727272727273,
+      "regret_recovery": 0.625531914893617
+    },
+    "failure_aware": {
+      "rows": 15,
+      "correct": 13,
+      "accuracy": 0.8666666666666667,
+      "auc": 0.7692307692307693
+    },
+    "strict_rows": [
+      {
+        "commit_id": "verus__lib_examples__886c84eb",
+        "repo": "verus-lang/verus",
+        "sha": "886c84eb4f3734b59f5e17756cacc0f2e57c72cb",
+        "ple_a": 7.0,
+        "ple_b": 36.0,
+        "true_a_better": 1,
+        "prob_a": 0.6949242041065034,
+        "pred_a_better": 1,
+        "correct": 1
+      },
+      {
+        "commit_id": "verus__exec_termination_example__a71d2717",
+        "repo": "verus-lang/verus",
+        "sha": "a71d271765344ed821f563895c69ff4775718a85",
+        "ple_a": 0.0,
+        "ple_b": 11.0,
+        "true_a_better": 1,
+        "prob_a": 0.6707772091202985,
+        "pred_a_better": 1,
+        "correct": 1
+      },
+      {
+        "commit_id": "verus__lib_examples__187ab6d8",
+        "repo": "verus-lang/verus",
+        "sha": "187ab6d8036ab0b0fc35c1569a4928439b3ccd38",
+        "ple_a": 0.0,
+        "ple_b": 10.0,
+        "true_a_better": 1,
+        "prob_a": 0.6864445555372342,
+        "pred_a_better": 1,
+        "correct": 1
+      },
+      {
+        "commit_id": "verus__bitvector_garbage_collection__2ef523a4",
+        "repo": "verus-lang/verus",
+        "sha": "2ef523a47266d0473533ccf52167c67bd0aa6ea3",
+        "ple_a": 0.0,
+        "ple_b": 31.0,
+        "true_a_better": 1,
+        "prob_a": 0.6486139340897733,
+        "pred_a_better": 1,
+        "correct": 1
+      },
+      {
+        "commit_id": "verus__calc__2ef523a4",
+        "repo": "verus-lang/verus",
+        "sha": "2ef523a47266d0473533ccf52167c67bd0aa6ea3",
+        "ple_a": 0.0,
+        "ple_b": 16.0,
+        "true_a_better": 1,
+        "prob_a": 0.5221708125404878,
+        "pred_a_better": 1,
+        "correct": 1
+      },
+      {
+        "commit_id": "verus__ext_equal__2ef523a4",
+        "repo": "verus-lang/verus",
+        "sha": "2ef523a47266d0473533ccf52167c67bd0aa6ea3",
+        "ple_a": 0.0,
+        "ple_b": 4.0,
+        "true_a_better": 1,
+        "prob_a": 0.681592241782866,
+        "pred_a_better": 1,
+        "correct": 1
+      },
+      {
+        "commit_id": "verus__lib_examples__2ef523a4",
+        "repo": "verus-lang/verus",
+        "sha": "2ef523a47266d0473533ccf52167c67bd0aa6ea3",
+        "ple_a": 2.0,
+        "ple_b": 38.0,
+        "true_a_better": 1,
+        "prob_a": 0.5475095815231886,
+        "pred_a_better": 1,
+        "correct": 1
+      },
+      {
+        "commit_id": "verus__chapter-1-22__2ef523a4",
+        "repo": "verus-lang/verus",
+        "sha": "2ef523a47266d0473533ccf52167c67bd0aa6ea3",
+        "ple_a": 50.0,
+        "ple_b": 8.0,
+        "true_a_better": 0,
+        "prob_a": 0.6524063348896152,
+        "pred_a_better": 1,
+        "correct": 0
+      },
+      {
+        "commit_id": "verus__chapter-2-1__2ef523a4",
+        "repo": "verus-lang/verus",
+        "sha": "2ef523a47266d0473533ccf52167c67bd0aa6ea3",
+        "ple_a": 0.0,
+        "ple_b": 16.0,
+        "true_a_better": 1,
+        "prob_a": 0.701747930110209,
+        "pred_a_better": 1,
+        "correct": 1
+      },
+      {
+        "commit_id": "verus__trait_for_fn__2ef523a4",
+        "repo": "verus-lang/verus",
+        "sha": "2ef523a47266d0473533ccf52167c67bd0aa6ea3",
+        "ple_a": 0.0,
+        "ple_b": 10.0,
+        "true_a_better": 1,
+        "prob_a": 0.7328886435242604,
+        "pred_a_better": 1,
+        "correct": 1
+      },
+      {
+        "commit_id": "verus__vectors__2ef523a4",
+        "repo": "verus-lang/verus",
+        "sha": "2ef523a47266d0473533ccf52167c67bd0aa6ea3",
+        "ple_a": 8.0,
+        "ple_b": 6.0,
+        "true_a_better": 0,
+        "prob_a": 0.6543028139776405,
+        "pred_a_better": 1,
+        "correct": 0
+      },
+      {
+        "commit_id": "verus__ext_equal__4f6aea1b",
+        "repo": "verus-lang/verus",
+        "sha": "4f6aea1b8e674335ff0aa413fb7a041729bd9698",
+        "ple_a": 2.0,
+        "ple_b": 29.0,
+        "true_a_better": 1,
+        "prob_a": 0.6781327743641385,
+        "pred_a_better": 1,
+        "correct": 1
+      },
+      {
+        "commit_id": "verus__trait_for_fn__4f6aea1b",
+        "repo": "verus-lang/verus",
+        "sha": "4f6aea1b8e674335ff0aa413fb7a041729bd9698",
+        "ple_a": 1.0,
+        "ple_b": 2.0,
+        "true_a_better": 1,
+        "prob_a": 0.6919605603350797,
+        "pred_a_better": 1,
+        "correct": 1
+      }
+    ],
+    "failure_aware_rows": [
+      {
+        "commit_id": "verus__ext_equal__886c84eb",
+        "repo": "verus-lang/verus",
+        "sha": "886c84eb4f3734b59f5e17756cacc0f2e57c72cb",
+        "ple_a": 0,
+        "ple_b": null,
+        "true_a_better": 1,
+        "prob_a": 0.6774064986105117,
+        "pred_a_better": 1,
+        "correct": 1
+      },
+      {
+        "commit_id": "verus__lib_examples__886c84eb",
+        "repo": "verus-lang/verus",
+        "sha": "886c84eb4f3734b59f5e17756cacc0f2e57c72cb",
+        "ple_a": 7.0,
+        "ple_b": 36.0,
+        "true_a_better": 1,
+        "prob_a": 0.6949242041065034,
+        "pred_a_better": 1,
+        "correct": 1
+      },
+      {
+        "commit_id": "verus__exec_termination_example__a71d2717",
+        "repo": "verus-lang/verus",
+        "sha": "a71d271765344ed821f563895c69ff4775718a85",
+        "ple_a": 0.0,
+        "ple_b": 11.0,
+        "true_a_better": 1,
+        "prob_a": 0.6707772091202985,
+        "pred_a_better": 1,
+        "correct": 1
+      },
+      {
+        "commit_id": "verus__option_test__f589a6df",
+        "repo": "verus-lang/verus",
+        "sha": "f589a6df7fb69a1eb2170195797dbbaf398cb712",
+        "ple_a": 0,
+        "ple_b": null,
+        "true_a_better": 1,
+        "prob_a": 0.6824341751867907,
+        "pred_a_better": 1,
+        "correct": 1
+      },
+      {
+        "commit_id": "verus__lib_examples__187ab6d8",
+        "repo": "verus-lang/verus",
+        "sha": "187ab6d8036ab0b0fc35c1569a4928439b3ccd38",
+        "ple_a": 0.0,
+        "ple_b": 10.0,
+        "true_a_better": 1,
+        "prob_a": 0.6864445555372342,
+        "pred_a_better": 1,
+        "correct": 1
+      },
+      {
+        "commit_id": "verus__bitvector_garbage_collection__2ef523a4",
+        "repo": "verus-lang/verus",
+        "sha": "2ef523a47266d0473533ccf52167c67bd0aa6ea3",
+        "ple_a": 0.0,
+        "ple_b": 31.0,
+        "true_a_better": 1,
+        "prob_a": 0.6486139340897733,
+        "pred_a_better": 1,
+        "correct": 1
+      },
+      {
+        "commit_id": "verus__calc__2ef523a4",
+        "repo": "verus-lang/verus",
+        "sha": "2ef523a47266d0473533ccf52167c67bd0aa6ea3",
+        "ple_a": 0.0,
+        "ple_b": 16.0,
+        "true_a_better": 1,
+        "prob_a": 0.5221708125404878,
+        "pred_a_better": 1,
+        "correct": 1
+      },
+      {
+        "commit_id": "verus__ext_equal__2ef523a4",
+        "repo": "verus-lang/verus",
+        "sha": "2ef523a47266d0473533ccf52167c67bd0aa6ea3",
+        "ple_a": 0.0,
+        "ple_b": 4.0,
+        "true_a_better": 1,
+        "prob_a": 0.681592241782866,
+        "pred_a_better": 1,
+        "correct": 1
+      },
+      {
+        "commit_id": "verus__lib_examples__2ef523a4",
+        "repo": "verus-lang/verus",
+        "sha": "2ef523a47266d0473533ccf52167c67bd0aa6ea3",
+        "ple_a": 2.0,
+        "ple_b": 38.0,
+        "true_a_better": 1,
+        "prob_a": 0.5475095815231886,
+        "pred_a_better": 1,
+        "correct": 1
+      },
+      {
+        "commit_id": "verus__chapter-1-22__2ef523a4",
+        "repo": "verus-lang/verus",
+        "sha": "2ef523a47266d0473533ccf52167c67bd0aa6ea3",
+        "ple_a": 50.0,
+        "ple_b": 8.0,
+        "true_a_better": 0,
+        "prob_a": 0.6524063348896152,
+        "pred_a_better": 1,
+        "correct": 0
+      },
+      {
+        "commit_id": "verus__chapter-2-1__2ef523a4",
+        "repo": "verus-lang/verus",
+        "sha": "2ef523a47266d0473533ccf52167c67bd0aa6ea3",
+        "ple_a": 0.0,
+        "ple_b": 16.0,
+        "true_a_better": 1,
+        "prob_a": 0.701747930110209,
+        "pred_a_better": 1,
+        "correct": 1
+      },
+      {
+        "commit_id": "verus__trait_for_fn__2ef523a4",
+        "repo": "verus-lang/verus",
+        "sha": "2ef523a47266d0473533ccf52167c67bd0aa6ea3",
+        "ple_a": 0.0,
+        "ple_b": 10.0,
+        "true_a_better": 1,
+        "prob_a": 0.7328886435242604,
+        "pred_a_better": 1,
+        "correct": 1
+      },
+      {
+        "commit_id": "verus__vectors__2ef523a4",
+        "repo": "verus-lang/verus",
+        "sha": "2ef523a47266d0473533ccf52167c67bd0aa6ea3",
+        "ple_a": 8.0,
+        "ple_b": 6.0,
+        "true_a_better": 0,
+        "prob_a": 0.6543028139776405,
+        "pred_a_better": 1,
+        "correct": 0
+      },
+      {
+        "commit_id": "verus__ext_equal__4f6aea1b",
+        "repo": "verus-lang/verus",
+        "sha": "4f6aea1b8e674335ff0aa413fb7a041729bd9698",
+        "ple_a": 2.0,
+        "ple_b": 29.0,
+        "true_a_better": 1,
+        "prob_a": 0.6781327743641385,
+        "pred_a_better": 1,
+        "correct": 1
+      },
+      {
+        "commit_id": "verus__trait_for_fn__4f6aea1b",
+        "repo": "verus-lang/verus",
+        "sha": "4f6aea1b8e674335ff0aa413fb7a041729bd9698",
+        "ple_a": 1.0,
+        "ple_b": 2.0,
+        "true_a_better": 1,
+        "prob_a": 0.6919605603350797,
+        "pred_a_better": 1,
+        "correct": 1
+      }
+    ],
+    "mining_funnel": {
+      "scanned_commits": 370,
+      "file_pairs_checked": 1099,
+      "localized_proof_plus_surface": 232,
+      "parent_and_child_verified": 22
+    }
+  },
+  "rocq": {
+    "arm": "rocq",
+    "view": "full_atomic_v2",
+    "model": "prob_random_forest",
+    "funnel": {
+      "mined_commits": 44,
+      "variant_b_verified_distinct": 28,
+      "both_repaired_consistent": 27,
+      "strict_non_tie": 7,
+      "failure_aware_non_tie": 1
+    },
+    "strict": {
+      "rows": 7,
+      "correct": 5,
+      "accuracy": 0.7142857142857143,
+      "auc": 1.0,
+      "regret_recovery": 0.8596491228070176
+    },
+    "failure_aware": {
+      "rows": 8,
+      "correct": 5,
+      "accuracy": 0.625,
+      "auc": 1.0
+    },
+    "strict_rows": [
+      {
+        "commit_id": "rocq__coqeal__30d578a8__refines_option",
+        "repo": "coqeal",
+        "sha": "30d578a80a2f75b00f13989e037c056c63f3abdc",
+        "ple_a": 14.0,
+        "ple_b": 5.0,
+        "true_a_better": 0,
+        "prob_a": 0.4333423917682779,
+        "pred_a_better": 0,
+        "correct": 1
+      },
+      {
+        "commit_id": "rocq__ext-lib__94212362__wf_R_list_len",
+        "repo": "ext-lib",
+        "sha": "94212362ffe187e21ed3abb12aad7cec6e99bfed",
+        "ple_a": 22.0,
+        "ple_b": 0.0,
+        "true_a_better": 0,
+        "prob_a": 0.36467273810842804,
+        "pred_a_better": 0,
+        "correct": 1
+      },
+      {
+        "commit_id": "rocq__graph-theory__86cd0780__bigID",
+        "repo": "graph-theory",
+        "sha": "86cd07806e24dbb14cde4fc4ebeed3220ebbd269",
+        "ple_a": 2.0,
+        "ple_b": 0.0,
+        "true_a_better": 0,
+        "prob_a": 0.566361111449322,
+        "pred_a_better": 1,
+        "correct": 0
+      },
+      {
+        "commit_id": "rocq__poltac__6e7b72fe__lt_Nlt",
+        "repo": "poltac",
+        "sha": "6e7b72fec6adede96ce37b570920eb5f1812502f",
+        "ple_a": 2.0,
+        "ple_b": 0.0,
+        "true_a_better": 0,
+        "prob_a": 0.5273280593974978,
+        "pred_a_better": 1,
+        "correct": 0
+      },
+      {
+        "commit_id": "rocq__qarith-stern-brocot__25a17fc0__odd_pred2n",
+        "repo": "qarith-stern-brocot",
+        "sha": "25a17fc0e57b4cf31e773630da6e8571ba411890",
+        "ple_a": 3.0,
+        "ple_b": 17.0,
+        "true_a_better": 1,
+        "prob_a": 0.6244223920500228,
+        "pred_a_better": 1,
+        "correct": 1
+      },
+      {
+        "commit_id": "rocq__sudoku__9bfd7e8d__length_list_prod",
+        "repo": "sudoku",
+        "sha": "9bfd7e8da989ceb949c3dbaa78755de491962087",
+        "ple_a": 2.0,
+        "ple_b": 0.0,
+        "true_a_better": 0,
+        "prob_a": 0.4957843272207277,
+        "pred_a_better": 0,
+        "correct": 1
+      },
+      {
+        "commit_id": "rocq__ext-lib__c117b8fe__rel_dec_eq_true",
+        "repo": "ext-lib",
+        "sha": "c117b8fed93746e5b4c7e57c719ffc7bc6b3bca2",
+        "ple_a": 0.0,
+        "ple_b": 6.0,
+        "true_a_better": 1,
+        "prob_a": 0.6593656811016283,
+        "pred_a_better": 1,
+        "correct": 1
+      }
+    ],
+    "failure_aware_rows": [
+      {
+        "commit_id": "rocq__bertrand__dc8e659f__prime_2",
+        "repo": "bertrand",
+        "sha": "dc8e659f1024e554a5a44d09701c9f6f6d9f69b0",
+        "ple_a": null,
+        "ple_b": 2,
+        "true_a_better": 0,
+        "prob_a": 0.5184508211925708,
+        "pred_a_better": 1,
+        "correct": 0
+      },
+      {
+        "commit_id": "rocq__coqeal__30d578a8__refines_option",
+        "repo": "coqeal",
+        "sha": "30d578a80a2f75b00f13989e037c056c63f3abdc",
+        "ple_a": 14.0,
+        "ple_b": 5.0,
+        "true_a_better": 0,
+        "prob_a": 0.4333423917682779,
+        "pred_a_better": 0,
+        "correct": 1
+      },
+      {
+        "commit_id": "rocq__ext-lib__94212362__wf_R_list_len",
+        "repo": "ext-lib",
+        "sha": "94212362ffe187e21ed3abb12aad7cec6e99bfed",
+        "ple_a": 22.0,
+        "ple_b": 0.0,
+        "true_a_better": 0,
+        "prob_a": 0.36467273810842804,
+        "pred_a_better": 0,
+        "correct": 1
+      },
+      {
+        "commit_id": "rocq__graph-theory__86cd0780__bigID",
+        "repo": "graph-theory",
+        "sha": "86cd07806e24dbb14cde4fc4ebeed3220ebbd269",
+        "ple_a": 2.0,
+        "ple_b": 0.0,
+        "true_a_better": 0,
+        "prob_a": 0.566361111449322,
+        "pred_a_better": 1,
+        "correct": 0
+      },
+      {
+        "commit_id": "rocq__poltac__6e7b72fe__lt_Nlt",
+        "repo": "poltac",
+        "sha": "6e7b72fec6adede96ce37b570920eb5f1812502f",
+        "ple_a": 2.0,
+        "ple_b": 0.0,
+        "true_a_better": 0,
+        "prob_a": 0.5273280593974978,
+        "pred_a_better": 1,
+        "correct": 0
+      },
+      {
+        "commit_id": "rocq__qarith-stern-brocot__25a17fc0__odd_pred2n",
+        "repo": "qarith-stern-brocot",
+        "sha": "25a17fc0e57b4cf31e773630da6e8571ba411890",
+        "ple_a": 3.0,
+        "ple_b": 17.0,
+        "true_a_better": 1,
+        "prob_a": 0.6244223920500228,
+        "pred_a_better": 1,
+        "correct": 1
+      },
+      {
+        "commit_id": "rocq__sudoku__9bfd7e8d__length_list_prod",
+        "repo": "sudoku",
+        "sha": "9bfd7e8da989ceb949c3dbaa78755de491962087",
+        "ple_a": 2.0,
+        "ple_b": 0.0,
+        "true_a_better": 0,
+        "prob_a": 0.4957843272207277,
+        "pred_a_better": 0,
+        "correct": 1
+      },
+      {
+        "commit_id": "rocq__ext-lib__c117b8fe__rel_dec_eq_true",
+        "repo": "ext-lib",
+        "sha": "c117b8fed93746e5b4c7e57c719ffc7bc6b3bca2",
+        "ple_a": 0.0,
+        "ple_b": 6.0,
+        "true_a_better": 1,
+        "prob_a": 0.6593656811016283,
+        "pred_a_better": 1,
+        "correct": 1
+      }
+    ],
+    "mining_funnel": {
+      "scanned_commits": 2635,
+      "v_file_snapshots": 3189,
+      "localized_proof_plus_surface": 765,
+      "parent_and_child_verified": 44,
+      "broke_parent_proof": 16
+    }
+  },
+  "combined": {
+    "strict": {
+      "rows": 20,
+      "correct": 16,
+      "accuracy": 0.8,
+      "regret_recovery": 0.6712328767123288
+    },
+    "failure_aware": {
+      "rows": 23,
+      "correct": 18,
+      "accuracy": 0.782608695652174
+    }
+  }
+}

@@ -1,0 +1,28 @@
+--- base_task.v
++++ changed_task.v
+@@ -7,18 +7,14 @@
+ Unset Strict Implicit.
+ Unset Printing Implicit Defensive.
+ 
+-(** * Bijections between Types  *)
+-
++(** * Bijections between Types *)
+ Set Primitive Projections.
+-Record bij (A B: Type): Type := Bij
+-  { bij_fwd:> A -> B;
+-    bij_bwd: B -> A;
+-    bijK: cancel bij_fwd bij_bwd;
+-    bijK': cancel bij_bwd bij_fwd }.
+-Notation "h '^-1'" := (bij_bwd h). 
++Record bij (A B : Type) : Type := Bij
++  { bij_fwd :> A -> B;
++    bij_bwd : B -> A;
++    bij_laws : cancel bij_fwd bij_bwd /\ cancel bij_bwd bij_fwd }.
++Notation "h '^-1'" := (bij_bwd h).
+ 
+ (** Facts about Bijections *)
+-
+ Lemma bij_bijective A B (f : bij A B) : bijective f.
+-Proof.
+-Admitted.
++Proof. Admitted.

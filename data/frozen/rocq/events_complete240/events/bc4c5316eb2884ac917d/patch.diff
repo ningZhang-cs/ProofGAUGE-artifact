@@ -1,0 +1,24 @@
+--- base_task.v
++++ changed_task.v
+@@ -275,11 +275,16 @@
+    Well, one can check that if [k >= s + ws] holds, then the law
+    applies in the other direction. The following lemma proves this. *)
+ 
++(* Limit each requested lift to the capacity available in the context. *)
++Definition capped_lift `{Lift T} (capacity width cutoff : nat) (t : T) : T :=
++  lift (Nat.min capacity width) cutoff t.
++
+ Lemma lift_lift_reversed:
+   forall `{Lift T},
+   LiftLift ->
+-  forall wk k ws s t,
+-  k >= s + ws ->
+-  lift wk k (lift ws s t) = lift ws s (lift wk (k - ws) t).
+-Proof.
+-Admitted.
++  forall capacity wk k ws s t,
++  k >= s + Nat.min capacity ws ->
++  capped_lift capacity wk k (capped_lift capacity ws s t) =
++  capped_lift capacity ws s
++    (capped_lift capacity wk (k - Nat.min capacity ws) t).
++Proof. Admitted.

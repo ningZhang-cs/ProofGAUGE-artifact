@@ -1,0 +1,13 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -266,6 +266,10 @@
+                     prev_info.log_length as int,
+                     log_area_offset,
+                 )
++            &&& pm_region_view.no_outstanding_writes_in_range(
++                0int, bytes_to_append_part2.len() as int,
++            )
++            &&& bytes_to_append_part2.len() <= write_addr
+             &&& info_consistent_with_log_area(pm_region_view3, new_info, new_state)
+         }),
+ {

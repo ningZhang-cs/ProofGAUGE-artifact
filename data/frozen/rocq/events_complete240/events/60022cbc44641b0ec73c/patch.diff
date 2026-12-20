@@ -1,0 +1,15 @@
+--- base_task.v
++++ changed_task.v
+@@ -288,8 +288,9 @@
+ apply restrictStateIncl.
+ Qed.
+ 
++(** A consistent state does not need zero in the requested variable set. *)
+ Theorem restrictStateInZeroL :
+  forall (S : State) (L : list rNat) (a b : rZ),
+- In zero L -> In (a, b) (restrictState S L) -> In (valRz a) L.
+-Proof.
+-Admitted.
++ ~ contradictory S -> In (a, b) (restrictState S L) ->
++ In (valRz a) L /\ In (valRz b) L.
++Proof. Admitted.

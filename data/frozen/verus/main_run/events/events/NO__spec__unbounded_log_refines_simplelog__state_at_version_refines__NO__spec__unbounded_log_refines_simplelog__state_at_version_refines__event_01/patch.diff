@@ -1,0 +1,10 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -130,6 +130,7 @@
+         idx <= gtail,
+         s_log == interp_log(gtail, i_log),
+     ensures
++        forall|v: nat| v <= idx ==> s_nrstate_at_version::<DT>(s_log, v) == i_nrstate_at_version::<DT>(i_log, v),
+         s_nrstate_at_version::<DT>(s_log, idx) == i_nrstate_at_version::<DT>(i_log, idx),
+ {
+ }

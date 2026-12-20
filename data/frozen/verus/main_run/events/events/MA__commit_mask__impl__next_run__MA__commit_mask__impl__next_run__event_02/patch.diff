@@ -1,0 +1,25 @@
+--- base_task.rs
++++ changed_task.rs
+@@ -68,6 +68,7 @@
+         requires 0 <= idx < COMMIT_MASK_BITS,
+         ensures ({ let (next_idx, count) = res;
+             next_idx + count <= COMMIT_MASK_BITS
++            && count <= 64
+             && (forall |t| next_idx <= t < next_idx + count ==> self@.contains(t))
+         }),
+         // This should be true, but isn't strictly needed to prove safety:
+@@ -103,12 +104,13 @@
+             // Count 1 bits in this run
+             let mut count: usize = 0;
+             let next_idx = i * usize::BITS as usize + ofs;
+-            loop
++            'count_run: loop
+             {
+                 loop
+                 {
+                     count += 1;
+                     mask = mask >> 1usize;
++                    if count == 64 { break 'count_run; }
+ 
+                     if (mask & 1) != 1 {
+                         break;

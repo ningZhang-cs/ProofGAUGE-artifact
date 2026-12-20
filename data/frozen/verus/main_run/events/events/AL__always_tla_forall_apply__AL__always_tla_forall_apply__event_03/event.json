@@ -1,0 +1,15 @@
+{
+  "event_id": "AL__always_tla_forall_apply__event_03",
+  "task": "AL__always_tla_forall_apply",
+  "task_file": "AL__always_tla_forall_apply.rs",
+  "title": "Allow a delayed monitoring start",
+  "intent": "Support temporal guarantees that begin at any natural-number offset, including zero.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "If every predicate holds from the requested start onward, the selected predicate also holds from that offset.",
+  "affected_items": [
+    "always_from",
+    "always_tla_forall_apply"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Monitoring commonly starts after initialization, while a start of zero retains whole-execution coverage."
+}

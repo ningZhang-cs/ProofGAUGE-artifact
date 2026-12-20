@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__always_p_or_eventually_q__event_01",
+  "task": "AL__always_p_or_eventually_q",
+  "task_file": "AL__always_p_or_eventually_q.rs",
+  "title": "Allow an already-established recovery condition",
+  "intent": "Permit the recovery condition to hold at the current state when establishing the next-step progress rule.",
+  "change_type": "contract-evolution",
+  "expected_behavior": "The temporal guarantee follows even when the step rule uses the current recovery condition.",
+  "affected_items": [
+    "always_p_or_eventually_q"
+  ],
+  "difficulty": "small",
+  "why_realistic": "A transition protocol may report recovery before taking its next step."
+}

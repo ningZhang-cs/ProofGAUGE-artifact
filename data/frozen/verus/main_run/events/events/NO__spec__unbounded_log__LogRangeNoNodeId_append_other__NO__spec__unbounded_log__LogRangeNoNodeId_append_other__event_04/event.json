@@ -1,0 +1,15 @@
+{
+  "event_id": "NO__spec__unbounded_log__LogRangeNoNodeId_append_other__event_04",
+  "task": "NO__spec__unbounded_log__LogRangeNoNodeId_append_other",
+  "task_file": "NO__spec__unbounded_log__LogRangeNoNodeId_append_other.rs",
+  "title": "Use a quantified range predicate",
+  "intent": "Represent node exclusion directly as a property of every index in the half-open interval and adapt the append proof.",
+  "change_type": "representation-refactoring",
+  "expected_behavior": "Every index in the extended interval is present and has a different node ID.",
+  "affected_items": [
+    "LogRangeNoNodeId",
+    "LogRangeNoNodeId_append_other"
+  ],
+  "difficulty": "medium",
+  "why_realistic": "A pointwise predicate makes individual log entries easier for downstream specifications to query."
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "AL__len_is_zero_means_count_for_each_value_is_zero__event_03",
+  "task": "AL__len_is_zero_means_count_for_each_value_is_zero",
+  "task_file": "AL__len_is_zero_means_count_for_each_value_is_zero.rs",
+  "title": "Handle removing the last occurrence",
+  "intent": "Extend the lemma to characterize emptiness after removing one occurrence, including removal from an empty multiset.",
+  "change_type": "boundary-case-support",
+  "expected_behavior": "Both the original multiset and the result of removal have zero length exactly when all their counts are zero.",
+  "affected_items": [
+    "len_is_zero_means_count_for_each_value_is_zero"
+  ],
+  "difficulty": "small",
+  "why_realistic": "Consumers that remove an item need the empty-result case to work even when the item was absent."
+}
